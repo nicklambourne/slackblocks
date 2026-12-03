@@ -75,14 +75,7 @@ class View:
         blocks_list = coerce_to_list(blocks, class_=Block, max_size=VIEW_BLOCKS_MAX_ITEMS)
         assert blocks_list is not None
         self.blocks = blocks_list
-        validate_surface_blocks(self.blocks, type.value)
-        markdown = sum(
-            len(block["text"])
-            for block in descendants([resolve(block) for block in self.blocks])
-            if block.get("type") == "markdown"
-        )
-        if markdown > MARKDOWN_TOTAL_TEXT_MAX_LENGTH:
-            raise LengthError("Markdown text exceeds the view-wide 12,000-character limit.")
+        self._validate_blocks()
         self.private_metadata = validate_string(
             private_metadata,
             field_name="private_metadata",
@@ -102,11 +95,25 @@ class View:
             allow_none=True,
         )
 
+    def _validate_blocks(self) -> list[dict[str, Any]]:
+        blocks: list[Block] | None = coerce_to_list(
+            self.blocks, class_=Block, max_size=VIEW_BLOCKS_MAX_ITEMS
+        )
+        assert blocks is not None
+        rendered = [resolve(block) for block in blocks]
+        validate_surface_blocks(rendered, ViewType(self.type_).value)
+        markdown = sum(
+            len(block["text"]) for block in descendants(rendered) if block.get("type") == "markdown"
+        )
+        if markdown > MARKDOWN_TOTAL_TEXT_MAX_LENGTH:
+            raise LengthError("Markdown text exceeds the view-wide 12,000-character limit.")
+        return rendered
+
     def _resolve(self) -> dict[str, Any]:
         return resolve(
             {
                 "type": self.type_,
-                "blocks": self.blocks,
+                "blocks": self._validate_blocks(),
                 "private_metadata": self.private_metadata if self.private_metadata else None,
                 "callback_id": self.callback_id if self.callback_id else None,
                 "external_id": self.external_id if self.external_id else None,
