@@ -61,6 +61,12 @@ defmodule Slackblocks.PropertyTest do
     end
   end
 
+  test "recursive JSON generation handles repeated empty map keys" do
+    check all(value <- json(), initial_seed: 692_699, max_runs: 100) do
+      assert {:ok, _} = Jason.encode(value)
+    end
+  end
+
   defp json do
     scalar =
       one_of([
@@ -74,7 +80,11 @@ defmodule Slackblocks.PropertyTest do
     tree(scalar, fn child ->
       one_of([
         list_of(child, max_length: 4),
-        map_of(string(:alphanumeric, max_length: 8), child, max_length: 4)
+        # Collapsing duplicate pairs keeps empty keys valid at small generation sizes.
+        map(
+          list_of(tuple({string(:alphanumeric, max_length: 8), child}), max_length: 4),
+          &Map.new/1
+        )
       ])
     end)
   end
