@@ -2791,10 +2791,10 @@ validSurfaceUpdate3 = do
   pure (toJSON v3)
 
 validChannelTab0 :: Result Value
-validChannelTab0 = toJSON <$> buildRichTextChannel (richTextChannel "C0261C65XNY") {richTextChannelTabId = Just ("code")}
+validChannelTab0 = toJSON <$> buildRichTextChannel (richTextChannel "C0261C65XNY") {richTextChannelTabId = Just "code"}
 
 validChannelTab1 :: Result Value
-validChannelTab1 = toJSON <$> buildRichTextChannel (richTextChannel "C0261C65XNY") {richTextChannelTabId = Just ("V12345678")}
+validChannelTab1 = toJSON <$> buildRichTextChannel (richTextChannel "C0261C65XNY") {richTextChannelTabId = Just "V12345678"}
 
 validChannelTab2 :: Result Value
 validChannelTab2 = toJSON <$> buildRichTextChannel (richTextChannel "C0261C65XNY") {richTextChannelTabId = Just (T.replicate 3001 "x")}
