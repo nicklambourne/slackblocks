@@ -5623,7 +5623,9 @@ can be a Home layout child; Markdown remains invalid as a layout child.
 
 Markdown blocks use standard Markdown, distinct from a `mrkdwn` text object.
 Across all Markdown blocks in one message or view, text may total at most 12,000
-Unicode code points. Slack ignores their `block_id`. Tables retain their
+Unicode code points. Python rechecks view placement and the aggregate limit when
+serializing, so edits to a view or its child blocks cannot bypass these checks.
+Slack ignores their `block_id`. Tables retain their
 10,000-code-point per-table bound and message-wide aggregate bound; this change
 does not invent an aggregate table limit for views. Alerts still allow at most
 200 characters and plain-text or `mrkdwn` content.

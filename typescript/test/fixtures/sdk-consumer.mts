@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { WebClient } from '@slack/web-api';
-import { Message, SectionBlock, message, Confirmation, RichTextEmoji, Button, LayoutBlock, LayoutRow, LayoutItem } from '@nicklambourne/slackblocks';
+import { Message, SectionBlock, message, Confirmation, RichTextEmoji, Button, LayoutBlock, LayoutRow, LayoutItem, AlertBlock } from '@nicklambourne/slackblocks';
 
 const payload = Message().channel('C_TEST').text('SDK fallback').blocks(SectionBlock().text('SDK body').accessory(Button().text('Ask').agentPrompt('Ask Slackbot').agentPromptDisplay('Summary'))).build();
 assert.equal(Confirmation().title('Confirm').text('Proceed?').confirm('Yes').deny('No').style('danger').build().style, 'danger');
@@ -17,7 +17,7 @@ const received: URLSearchParams[] = [];
 const server = createServer(async (request, response) => {
   const chunks: Buffer[] = [];
   for await (const chunk of request) chunks.push(Buffer.from(chunk));
-  assert.equal(request.url, '/chat.postMessage');
+  assert.ok(['/chat.postMessage', '/views.publish'].includes(request.url ?? ''));
   received.push(new URLSearchParams(Buffer.concat(chunks).toString()));
   response.writeHead(200, { 'content-type': 'application/json' });
   response.end(JSON.stringify({ ok: true, channel: 'C_TEST', ts: '123.456' }));
@@ -35,7 +35,10 @@ try {
   const layout = LayoutBlock().label('SDK layout').rows(LayoutRow().items(LayoutItem().block(SectionBlock().text('Native child')).width('wide').horizontalAlignment('end'))).fallback(SectionBlock().text('Fallback')).build();
   const layoutPayload = Message().channel('C_TEST').text('Layout fallback').blocks(layout).build();
   await client.chat.postMessage(layoutPayload);
-  assert.equal(received.length, 3);
+  const homeAlert = AlertBlock().text('Home notice').level('info').build();
+  await client.views.publish({ user_id: 'U_TEST', view: { type: 'home', blocks: [homeAlert] } });
+  assert.deepEqual(JSON.parse(received[3]?.get('view') ?? 'null'), { type: 'home', blocks: [homeAlert] });
+  assert.equal(received.length, 4);
   assert.deepEqual(JSON.parse(received[2]?.get('blocks') ?? 'null'), [layout]);
   const blocks = JSON.parse(received[0]?.get('blocks') ?? 'null');
   assert.equal(blocks[0].accessory.agent_prompt, 'Ask Slackbot');
@@ -43,7 +46,7 @@ try {
   assert.equal(received[0]?.get('channel'), 'C_TEST');
   assert.equal(received[0]?.get('text'), 'SDK fallback');
   assert.deepEqual(JSON.parse(received[0]?.get('blocks') ?? 'null'), payload.blocks);
-  console.log('Installed package: strict SDK types and three loopback HTTP requests passed');
+  console.log('Installed package: strict SDK types and four loopback HTTP requests passed');
 } finally {
   server.close();
   await once(server, 'close');
