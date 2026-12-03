@@ -73,7 +73,7 @@ through a binary floating-point number. Exponents are compared without expanding
 them into potentially enormous integers.
 
 Run `cabal test all` from the package directory. Tests use local data and make no
-Slack requests. The package version is the coordinated 4.0.0 release;
+Slack requests. The package version is the coordinated 4.0.1 release;
 the independent shared contract version is 1.6.0.
 
 The conformance suite constructs all 120 valid fixtures through native APIs and

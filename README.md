@@ -98,7 +98,7 @@ go get github.com/nicklambourne/slackblocks/go/v4
 <dependency>
   <groupId>io.github.nicklambourne</groupId>
   <artifactId>slackblocks</artifactId>
-  <version>4.0.0</version>
+  <version>4.0.1</version>
 </dependency>
 ```
 
@@ -126,7 +126,7 @@ gem install slackblocks
 <summary>Rust (1.85+, edition 2024)</summary>
 
 ```bash
-cargo add slackblocks@4.0.0
+cargo add slackblocks@4.0.1
 cargo add serde_json
 ```
 
