@@ -85,9 +85,12 @@ package/name conventions, wire name/type, role interfaces, field kind and child
 type, required/default/coercion behavior, descriptions, rule descriptions and
 Slack link. Model prose should explain the wire contract without promising one
 language's SDK behavior to every language. A list marked `nullableItems: true`
-preserves explicit null items in their original positions; it does not allow
-nulls in other lists or change whole-field omission. Cover its native types,
-checked parsers and item-count limits in every language.
+accepts native null items in their original positions; it does not allow nulls
+in other lists or change whole-field omission. Table `column_settings` serializes
+these slots as empty default-setting objects because Slack rejects literal nulls.
+Keep native nullable inputs and getters, accept legacy nulls in supported checked
+parsers, and test canonical wire round trips separately from native object equality.
+Cover item-count limits and unchanged opaque metadata in every language.
 
 Check all parents that should accept the new type. A matching `type` string is
 not enough: image blocks and image elements share a discriminator but have

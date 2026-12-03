@@ -1,0 +1,149 @@
+{
+  "reviewed_date": "2026-12-04",
+  "source": "https://docs.slack.dev/reference/block-kit/blocks/table-block/",
+  "documented_behavior": "Null entries skip columns.",
+  "observed_behavior": "Literal null rejected by message/modal validation and chat.postMessage; otherwise identical default-object controls accepted.",
+  "decision": "Keep nullable native inputs and positions; serialize null slots as empty objects in all ten languages. Preserve optional omission, explicit false and the 20-slot bound. Checked parsers accept legacy null and canonical empty objects.",
+  "limitations": [
+    "Isolated Slack stress workspace; no visual rendering assertion.",
+    "Modal schema validation is not actual modal publication."
+  ],
+  "controls": [
+    {
+      "case": "sparse-schema-message-null",
+      "at_utc": "2026-12-03T21:47:16.478569+00:00",
+      "method": "blocks.validate",
+      "ok": false,
+      "error": "invalid_message",
+      "errors": [
+        {
+          "code": "invalid_type",
+          "message": "must provide an object",
+          "pointer": "/blocks/0/column_settings/0"
+        }
+      ],
+      "column_settings": [
+        null,
+        {
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "case": "sparse-schema-modal-null",
+      "at_utc": "2026-12-03T21:47:18.680529+00:00",
+      "method": "blocks.validate",
+      "ok": false,
+      "error": "invalid_view",
+      "errors": [
+        {
+          "code": "failed_constraint",
+          "constraint": {
+            "type": "all_of"
+          },
+          "message": "failed to match all allowed schemas",
+          "pointer": ""
+        },
+        {
+          "code": "invalid_type",
+          "message": "must provide an object",
+          "pointer": "/blocks/0/column_settings/0"
+        }
+      ],
+      "column_settings": [
+        null,
+        {
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "case": "sparse-delivery-null",
+      "at_utc": "2026-12-03T21:47:20.880621+00:00",
+      "method": "chat.postMessage",
+      "ok": false,
+      "error": "invalid_blocks",
+      "errors": [
+        "must provide an object [json-pointer:/blocks/0/column_settings/0]"
+      ],
+      "column_settings": [
+        null,
+        {
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "case": "sparse-schema-message-object",
+      "at_utc": "2026-12-03T21:47:23.083558+00:00",
+      "method": "blocks.validate",
+      "ok": true,
+      "error": null,
+      "errors": [],
+      "column_settings": [
+        {},
+        {
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "case": "sparse-schema-modal-object",
+      "at_utc": "2026-12-03T21:47:25.285736+00:00",
+      "method": "blocks.validate",
+      "ok": true,
+      "error": null,
+      "errors": [],
+      "column_settings": [
+        {},
+        {
+          "align": "right"
+        }
+      ]
+    },
+    {
+      "case": "sparse-delivery-object",
+      "at_utc": "2026-12-03T21:47:27.485918+00:00",
+      "method": "chat.postMessage",
+      "ok": true,
+      "error": null,
+      "errors": [],
+      "column_settings": [
+        {},
+        {
+          "align": "right"
+        }
+      ]
+    }
+  ],
+  "fixed_native_verification": [
+    {
+      "case": "sparse-fix-schema-message",
+      "at_utc": "2026-12-03T22:22:47.037572+00:00",
+      "method": "blocks.validate",
+      "ok": true
+    },
+    {
+      "case": "sparse-fix-schema-modal",
+      "at_utc": "2026-12-03T22:22:49.245041+00:00",
+      "method": "blocks.validate",
+      "ok": true
+    },
+    {
+      "case": "sparse-fix-delivery",
+      "at_utc": "2026-12-03T22:22:51.455044+00:00",
+      "method": "chat.postMessage",
+      "ok": true
+    }
+  ],
+  "fixed_native_column_settings": [
+    {},
+    {
+      "align": "right",
+      "is_wrapped": false
+    },
+    {},
+    {},
+    {}
+  ]
+}

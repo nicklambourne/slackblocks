@@ -60,6 +60,16 @@ public final class WireObjects {
     return Collections.unmodifiableMap(result);
   }
 
+  /** Serializes nullable table column slots as empty default-setting objects. */
+  public static Map<String, Object> withDefaultColumnSettings(Map<String, Object> wire) {
+    if (!(wire.get("column_settings") instanceof List<?> items)) return wire;
+    List<Object> settings = new ArrayList<>(items.size());
+    for (Object item : items) settings.add(item == null ? Map.of() : item);
+    Map<String, Object> result = new LinkedHashMap<>(wire);
+    result.put("column_settings", Collections.unmodifiableList(settings));
+    return Collections.unmodifiableMap(result);
+  }
+
   /**
    * Returns an unmodifiable snapshot of configured builder fields that keeps the typed values
    * passed to the builder, copying any lists and maps so later builder changes cannot leak in.

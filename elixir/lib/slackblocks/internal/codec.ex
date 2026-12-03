@@ -65,6 +65,16 @@ defmodule Slackblocks.Internal.Codec do
     context = if name == "PlanBlock" and field.key == :tasks, do: :plan, else: :complete
     rendered = field_wire(field, value, p, context)
     limits(rendered, field.limits, p)
+
+    rendered =
+      if name == "TableBlock" and field.wire == "column_settings",
+        do:
+          Enum.map(rendered, fn
+            nil -> %{}
+            setting -> setting
+          end),
+        else: rendered
+
     Map.put(acc, field.wire, rendered)
   end
 
