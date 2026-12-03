@@ -874,7 +874,11 @@ valid112 = do
 
 validCases :: [(String, Result Value, Value -> Result Value)]
 validCases =
-  [ ("blocks/layout_chart_majority", validLayoutChartMajority, \value -> toJSON <$> (fromValue value :: Result LayoutBlock)),
+  [ ("views/home_surface_updates", validSurfaceUpdate0, \value -> toJSON <$> (fromValue value :: Result HomeTabView)),
+    ("views/modal_surface_updates", validSurfaceUpdate1, \value -> toJSON <$> (fromValue value :: Result ModalView)),
+    ("views/home_markdown_at_limit", validSurfaceUpdate2, \value -> toJSON <$> (fromValue value :: Result HomeTabView)),
+    ("views/modal_markdown_at_limit", validSurfaceUpdate3, \value -> toJSON <$> (fromValue value :: Result ModalView)),
+    ("blocks/layout_chart_majority", validLayoutChartMajority, \value -> toJSON <$> (fromValue value :: Result LayoutBlock)),
     ("blocks/layout_block", validLayout0, \value -> toJSON <$> (fromValue value :: Result LayoutBlock)),
     ("blocks/layout_styled", validLayout1, \value -> toJSON <$> (fromValue value :: Result LayoutBlock)),
     ("blocks/layout_empty_fallback", validLayout2, \value -> toJSON <$> (fromValue value :: Result LayoutBlock)),
@@ -1439,20 +1443,6 @@ invalid71 = do
   v0 <- buildPlainText ((plainText "Modal only") {plainTextEmoji = Nothing})
   v1 <- buildAlertBlock ((alertBlock (plainTextAsText v0)) {alertBlockLevel = Nothing, alertBlockBlockId = Nothing})
   v2 <- buildMessagePayload ((messagePayload "C123") {messagePayloadBlocks = Just [alertBlockAsBlock v1], messagePayloadAttachments = Nothing, messagePayloadText = Nothing, messagePayloadMrkdwn = Nothing, messagePayloadUnfurlLinks = Nothing, messagePayloadUnfurlMedia = Nothing, messagePayloadMetadata = Nothing})
-  v2 `seq` pure ()
-
-invalid72 :: Result ()
-invalid72 = do
-  v0 <- buildPlainText ((plainText "Invalid") {plainTextEmoji = Nothing})
-  v1 <- buildMarkdownBlock ((markdownBlock "Message only") {markdownBlockBlockId = Nothing})
-  v2 <- buildModalView ((modalView v0 [markdownBlockAsBlock v1]) {modalViewClose = Nothing, modalViewSubmit = Nothing, modalViewPrivateMetadata = Nothing, modalViewCallbackId = Nothing, modalViewClearOnClose = Nothing, modalViewNotifyOnClose = Nothing, modalViewExternalId = Nothing, modalViewSubmitDisabled = Nothing})
-  v2 `seq` pure ()
-
-invalid73 :: Result ()
-invalid73 = do
-  v0 <- buildPlainText ((plainText "Modal only") {plainTextEmoji = Nothing})
-  v1 <- buildAlertBlock ((alertBlock (plainTextAsText v0)) {alertBlockLevel = Nothing, alertBlockBlockId = Nothing})
-  v2 <- buildHomeTabView ((homeTabView [alertBlockAsBlock v1]) {homeTabViewPrivateMetadata = Nothing, homeTabViewCallbackId = Nothing, homeTabViewExternalId = Nothing})
   v2 `seq` pure ()
 
 invalid74 :: Result ()
@@ -2198,9 +2188,12 @@ invalid188 = do
 
 invalidCases :: [(String, Maybe (Result ()), Result ())]
 invalidCases =
-  [ ("raw-number-empty-text", Just (void (buildRawNumber (rawNumber 0 ""))), void (fromValue (object ["type" .= String "raw_number", "value" .= (0 :: Int), "text" .= String ""]) :: Result RawNumber)),
-    ("layout-home-alert", Just invalidLayoutAudit0, void (fromValue (object ["type" .= String "home", "blocks" .= toJSON ([object ["type" .= String "layout", "label" .= String "Layout", "rows" .= toJSON ([object ["items" .= toJSON ([object ["block" .= object ["type" .= String "alert", "text" .= object ["type" .= String "plain_text", "text" .= String "Modal only"]]]] :: [Value])]] :: [Value])]] :: [Value])]) :: Result HomeTabView)),
-    ("layout-modal-fallback-table", Just invalidLayoutAudit1, void (fromValue (object ["type" .= String "modal", "title" .= object ["type" .= String "plain_text", "text" .= String "Grid"], "blocks" .= toJSON ([object ["type" .= String "layout", "label" .= String "Layout", "rows" .= toJSON ([object ["items" .= toJSON ([object ["block" .= object ["type" .= String "divider"]]] :: [Value])]] :: [Value]), "fallback" .= toJSON ([object ["type" .= String "table", "rows" .= toJSON ([toJSON ([object ["type" .= String "raw_text", "text" .= String "Cell"]] :: [Value])] :: [Value])]] :: [Value])]] :: [Value])]) :: Result ModalView)),
+  [ ("home-invalid-block-surface", Just invalidSurfaceUpdate0, void (fromValue (object ["type" .= String "home", "blocks" .= toJSON ([object ["type" .= String "file", "external_id" .= String "synthetic", "source" .= String "remote"]] :: [Value])]) :: Result HomeTabView)),
+    ("modal-invalid-block-surface", Just invalidSurfaceUpdate1, void (fromValue (object ["type" .= String "modal", "title" .= object ["type" .= String "plain_text", "text" .= String "Surface updates"], "blocks" .= toJSON ([object ["type" .= String "file", "external_id" .= String "synthetic", "source" .= String "remote"]] :: [Value])]) :: Result ModalView)),
+    ("layout-home-file", Just invalidSurfaceUpdate2, void (fromValue (object ["type" .= String "home", "blocks" .= toJSON ([object ["type" .= String "layout", "label" .= String "Layout", "rows" .= toJSON ([object ["items" .= toJSON ([object ["block" .= object ["type" .= String "file", "external_id" .= String "synthetic", "source" .= String "remote"]]] :: [Value])]] :: [Value]), "block_id" .= String "layout"]] :: [Value])]) :: Result HomeTabView)),
+    ("home-markdown-total-too-long", Just invalidSurfaceUpdate3, void (fromValue (object ["type" .= String "home", "blocks" .= toJSON ([object ["type" .= String "markdown", "text" .= String (T.replicate 6000 "😀"), "block_id" .= String "first"], object ["type" .= String "markdown", "text" .= String (T.replicate 6001 "😀"), "block_id" .= String "second"]] :: [Value])]) :: Result HomeTabView)),
+    ("modal-markdown-total-too-long", Just invalidSurfaceUpdate4, void (fromValue (object ["type" .= String "modal", "title" .= object ["type" .= String "plain_text", "text" .= String "Surface updates"], "blocks" .= toJSON ([object ["type" .= String "markdown", "text" .= String (T.replicate 6000 "😀"), "block_id" .= String "first"], object ["type" .= String "markdown", "text" .= String (T.replicate 6001 "😀"), "block_id" .= String "second"]] :: [Value])]) :: Result ModalView)),
+    ("raw-number-empty-text", Just (void (buildRawNumber (rawNumber 0 ""))), void (fromValue (object ["type" .= String "raw_number", "value" .= (0 :: Int), "text" .= String ""]) :: Result RawNumber)),
     ("layout-chart-three-items", Just invalidLayoutAudit2, void (fromValue (object ["items" .= toJSON ([object ["block" .= object ["type" .= String "divider"]], object ["block" .= object ["type" .= String "data_visualization", "title" .= String "Chart", "chart" .= object ["type" .= String "pie", "segments" .= toJSON ([object ["label" .= String "One", "value" .= Number 1]] :: [Value])]]], object ["block" .= object ["type" .= String "divider"]]] :: [Value])]) :: Result LayoutRow)),
     ("layout-nested-table-total", Just invalidLayoutAudit3, void (fromValue (object ["channel" .= String "C123", "blocks" .= toJSON ([object ["type" .= String "container", "title" .= object ["type" .= String "plain_text", "text" .= String "Group"], "child_blocks" .= toJSON ([object ["type" .= String "layout", "label" .= String "Layout", "rows" .= toJSON ([object ["items" .= toJSON ([object ["block" .= object ["type" .= String "data_table", "rows" .= toJSON ([toJSON ([object ["type" .= String "raw_text", "text" .= String "H"]] :: [Value]), toJSON ([object ["type" .= String "raw_text", "text" .= String (T.replicate 10000 "x")]] :: [Value])] :: [Value]), "caption" .= String "Data"]]] :: [Value])]] :: [Value])], object ["type" .= String "layout", "label" .= String "Layout", "rows" .= toJSON ([object ["items" .= toJSON ([object ["block" .= object ["type" .= String "data_table", "rows" .= toJSON ([toJSON ([object ["type" .= String "raw_text", "text" .= String "H"]] :: [Value]), toJSON ([object ["type" .= String "raw_text", "text" .= String (T.replicate 10000 "x")]] :: [Value])] :: [Value]), "caption" .= String "Data"]]] :: [Value])]] :: [Value])]] :: [Value])]] :: [Value])]) :: Result MessagePayload)),
     ("layout-message-budget", Just layoutMessageBudget, void (fromValue (object ["channel" .= String "C123", "blocks" .= replicate 51 layoutBudgetWire]) :: Result MessagePayload)),
@@ -2292,8 +2285,6 @@ invalidCases =
     ("message-too-many-blocks", Just invalid69, void (fromValue (object ["channel" .= String "C123", "blocks" .= toJSON (replicate 51 (object ["type" .= String "divider"]))]) :: Result MessagePayload)),
     ("message-too-many-attachments", Just invalid70, void (fromValue (object ["channel" .= String "C123", "attachments" .= toJSON (replicate 101 (object ["blocks" .= toJSON ([object ["type" .= String "divider"]] :: [Value])]))]) :: Result MessagePayload)),
     ("message-invalid-block-surface", Just invalid71, void (fromValue (object ["channel" .= String "C123", "blocks" .= toJSON ([object ["type" .= String "alert", "text" .= object ["type" .= String "plain_text", "text" .= String "Modal only"]]] :: [Value])]) :: Result MessagePayload)),
-    ("modal-invalid-block-surface", Just invalid72, void (fromValue (object ["type" .= String "modal", "title" .= object ["type" .= String "plain_text", "text" .= String "Invalid"], "blocks" .= toJSON ([object ["type" .= String "markdown", "text" .= String "Message only"]] :: [Value])]) :: Result ModalView)),
-    ("home-invalid-block-surface", Just invalid73, void (fromValue (object ["type" .= String "home", "blocks" .= toJSON ([object ["type" .= String "alert", "text" .= object ["type" .= String "plain_text", "text" .= String "Modal only"]]] :: [Value])]) :: Result HomeTabView)),
     ("modal-input-requires-submit", Just invalid74, void (fromValue (object ["type" .= String "modal", "title" .= object ["type" .= String "plain_text", "text" .= String "Missing submit"], "blocks" .= toJSON ([object ["type" .= String "input", "label" .= object ["type" .= String "plain_text", "text" .= String "Name"], "element" .= object ["type" .= String "plain_text_input", "action_id" .= String "a"]]] :: [Value])]) :: Result ModalView)),
     ("view-too-many-blocks", Just invalid75, void (fromValue (object ["type" .= String "home", "blocks" .= toJSON (replicate 101 (object ["type" .= String "divider"]))]) :: Result HomeTabView)),
     ("view-private-metadata-too-long", Just invalid76, void (fromValue (object ["type" .= String "home", "blocks" .= toJSON ([object ["type" .= String "divider"]] :: [Value]), "private_metadata" .= String (T.replicate 3001 "x")]) :: Result HomeTabView)),
@@ -2678,28 +2669,6 @@ validLayoutChartMajority = do
   v7 <- buildLayoutBlock ((layoutBlock "Chart summary" [v6]) {layoutBlockBlockId = Just "layout"})
   pure (toJSON v7)
 
-invalidLayoutAudit0 :: Result ()
-invalidLayoutAudit0 = do
-  v0 <- buildPlainText (plainText "Modal only")
-  v1 <- buildAlertBlock (alertBlock (plainTextAsText v0))
-  v2 <- buildLayoutItem (layoutItem (alertBlockAsLayoutChild v1))
-  v3 <- buildLayoutRow (layoutRow [v2])
-  v4 <- buildLayoutBlock (layoutBlock "Layout" [v3])
-  v5 <- buildHomeTabView (homeTabView [layoutBlockAsBlock v4])
-  v5 `seq` pure ()
-
-invalidLayoutAudit1 :: Result ()
-invalidLayoutAudit1 = do
-  v0 <- buildPlainText (plainText "Grid")
-  v1 <- buildDividerBlock dividerBlock
-  v2 <- buildLayoutItem (layoutItem (dividerBlockAsLayoutChild v1))
-  v3 <- buildLayoutRow (layoutRow [v2])
-  v4 <- buildRawText (rawText "Cell")
-  v5 <- buildTableBlock (tableBlock [[rawTextAsTableCell v4]])
-  v6 <- buildLayoutBlock ((layoutBlock "Layout" [v3]) {layoutBlockFallback = Just [tableBlockAsLayoutFallback v5]})
-  v7 <- buildModalView (modalView v0 [layoutBlockAsBlock v6])
-  v7 `seq` pure ()
-
 invalidLayoutAudit2 :: Result ()
 invalidLayoutAudit2 = do
   v0 <- buildDividerBlock dividerBlock
@@ -2736,3 +2705,83 @@ sparseDefaultsTable :: Result TableBlock
 sparseDefaultsTable = do
   cell <- buildRawText (rawText "Defaults")
   buildTableBlock ((tableBlock [[rawTextAsTableCell cell]]) {tableBlockColumnSettings = Just (replicate 20 Nothing), tableBlockBlockId = Just "fake_block_id"})
+
+invalidSurfaceUpdate0 :: Result ()
+invalidSurfaceUpdate0 = do
+  v0 <- buildFileBlock (fileBlock "synthetic" "remote")
+  v1 <- buildHomeTabView (homeTabView [fileBlockAsBlock v0])
+  v1 `seq` pure ()
+
+invalidSurfaceUpdate1 :: Result ()
+invalidSurfaceUpdate1 = do
+  v0 <- buildPlainText (plainText "Surface updates")
+  v1 <- buildFileBlock (fileBlock "synthetic" "remote")
+  v2 <- buildModalView (modalView v0 [fileBlockAsBlock v1])
+  v2 `seq` pure ()
+
+invalidSurfaceUpdate2 :: Result ()
+invalidSurfaceUpdate2 = do
+  v0 <- buildFileBlock (fileBlock "synthetic" "remote")
+  v1 <- buildLayoutItem (layoutItem (fileBlockAsLayoutChild v0))
+  v2 <- buildLayoutRow (layoutRow [v1])
+  v3 <- buildLayoutBlock ((layoutBlock "Layout" [v2]) {layoutBlockBlockId = Just "layout"})
+  v4 <- buildHomeTabView (homeTabView [layoutBlockAsBlock v3])
+  v4 `seq` pure ()
+
+invalidSurfaceUpdate3 :: Result ()
+invalidSurfaceUpdate3 = do
+  v0 <- buildMarkdownBlock ((markdownBlock (T.replicate 6000 "😀")) {markdownBlockBlockId = Just "first"})
+  v1 <- buildMarkdownBlock ((markdownBlock (T.replicate 6001 "😀")) {markdownBlockBlockId = Just "second"})
+  v2 <- buildHomeTabView (homeTabView [markdownBlockAsBlock v0, markdownBlockAsBlock v1])
+  v2 `seq` pure ()
+
+invalidSurfaceUpdate4 :: Result ()
+invalidSurfaceUpdate4 = do
+  v0 <- buildPlainText (plainText "Surface updates")
+  v1 <- buildMarkdownBlock ((markdownBlock (T.replicate 6000 "😀")) {markdownBlockBlockId = Just "first"})
+  v2 <- buildMarkdownBlock ((markdownBlock (T.replicate 6001 "😀")) {markdownBlockBlockId = Just "second"})
+  v3 <- buildModalView (modalView v0 [markdownBlockAsBlock v1, markdownBlockAsBlock v2])
+  v3 `seq` pure ()
+
+validSurfaceUpdate0 :: Result Value
+validSurfaceUpdate0 = do
+  v0 <- buildPlainText (plainText "Home alert")
+  v1 <- buildAlertBlock ((alertBlock (plainTextAsText v0)) {alertBlockLevel = Just AlertLevelInfo, alertBlockBlockId = Just "alert"})
+  v2 <- buildMarkdownBlock ((markdownBlock "**Home markdown**") {markdownBlockBlockId = Just "markdown"})
+  v3 <- buildPlainText (plainText "Home alert")
+  v4 <- buildAlertBlock ((alertBlock (plainTextAsText v3)) {alertBlockLevel = Just AlertLevelInfo, alertBlockBlockId = Just "nested-alert"})
+  v5 <- buildLayoutItem (layoutItem (alertBlockAsLayoutChild v4))
+  v6 <- buildLayoutRow (layoutRow [v5])
+  v7 <- buildLayoutBlock ((layoutBlock "Layout" [v6]) {layoutBlockBlockId = Just "layout"})
+  v8 <- buildHomeTabView (homeTabView [alertBlockAsBlock v1, markdownBlockAsBlock v2, layoutBlockAsBlock v7])
+  pure (toJSON v8)
+
+validSurfaceUpdate1 :: Result Value
+validSurfaceUpdate1 = do
+  v0 <- buildPlainText (plainText "Surface updates")
+  v1 <- buildMarkdownBlock ((markdownBlock "**Modal markdown**") {markdownBlockBlockId = Just "markdown"})
+  v2 <- buildRawText (rawText "Cell")
+  v3 <- buildTableBlock ((tableBlock [[rawTextAsTableCell v2]]) {tableBlockBlockId = Just "table"})
+  v4 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "divider"})
+  v5 <- buildLayoutItem (layoutItem (dividerBlockAsLayoutChild v4))
+  v6 <- buildLayoutRow (layoutRow [v5])
+  v7 <- buildRawText (rawText "Cell")
+  v8 <- buildTableBlock ((tableBlock [[rawTextAsTableCell v7]]) {tableBlockBlockId = Just "fallback-table"})
+  v9 <- buildLayoutBlock ((layoutBlock "Layout" [v6]) {layoutBlockBlockId = Just "layout", layoutBlockFallback = Just [tableBlockAsLayoutFallback v8]})
+  v10 <- buildModalView (modalView v0 [markdownBlockAsBlock v1, tableBlockAsBlock v3, layoutBlockAsBlock v9])
+  pure (toJSON v10)
+
+validSurfaceUpdate2 :: Result Value
+validSurfaceUpdate2 = do
+  v0 <- buildMarkdownBlock ((markdownBlock (T.replicate 6000 "😀")) {markdownBlockBlockId = Just "first"})
+  v1 <- buildMarkdownBlock ((markdownBlock (T.replicate 6000 "😀")) {markdownBlockBlockId = Just "second"})
+  v2 <- buildHomeTabView (homeTabView [markdownBlockAsBlock v0, markdownBlockAsBlock v1])
+  pure (toJSON v2)
+
+validSurfaceUpdate3 :: Result Value
+validSurfaceUpdate3 = do
+  v0 <- buildPlainText (plainText "Surface updates")
+  v1 <- buildMarkdownBlock ((markdownBlock (T.replicate 6000 "😀")) {markdownBlockBlockId = Just "first"})
+  v2 <- buildMarkdownBlock ((markdownBlock (T.replicate 6000 "😀")) {markdownBlockBlockId = Just "second"})
+  v3 <- buildModalView (modalView v0 [markdownBlockAsBlock v1, markdownBlockAsBlock v2])
+  pure (toJSON v3)

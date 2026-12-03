@@ -166,9 +166,12 @@ rules owner value = case owner of
   "MessageResponse" -> message value
   "WebhookMessage" -> message value
   "ModalView" -> do
+    viewMarkdown (array (get "blocks"))
     surface "modal" [Field "blocks"] (array (get "blocks"))
     check MissingRequired [Field "submit"] "view.submit.required" (present "submit" || not (any (any ((== String "input") . at "type") . descendants) (array (get "blocks"))))
-  "HomeTabView" -> surface "home" [Field "blocks"] (array (get "blocks"))
+  "HomeTabView" -> do
+    viewMarkdown (array (get "blocks"))
+    surface "home" [Field "blocks"] (array (get "blocks"))
   _ -> Right ()
   where
     get key = at key value
@@ -288,3 +291,11 @@ chart value = do
     )
     (zip [0 ..] series)
   check InvalidUsage [Field "series"] "data_visualization.series.unique" (unique (map (at "name") series))
+
+viewMarkdown :: [Value] -> Result ()
+viewMarkdown blocks =
+  check
+    LengthExceeded
+    []
+    "markdown.total_text.max_length"
+    (sum [count (at "text" b) | b <- concatMap descendants blocks, at "type" b == String "markdown"] <= limit "markdown.total_text.max_length")

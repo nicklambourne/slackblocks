@@ -1,6 +1,6 @@
 // Generated from the shared limits, vocabulary and manifest.
 /// Shared specification implemented by this crate.
-pub(crate) const SPEC_VERSION: &str = "1.6.0";
+pub(crate) const SPEC_VERSION: &str = "1.7.0";
 pub(crate) const LIMITS: &[(&str, i64)] = &[
     ("action_id.max_length", 255),
     ("actions.elements.max_items", 25),
@@ -222,6 +222,7 @@ pub(crate) const ICONS: &[&str] = &[
 ];
 pub(crate) const HOME_BLOCKS: &[&str] = &[
     "actions",
+    "alert",
     "card",
     "carousel",
     "container",
@@ -233,6 +234,7 @@ pub(crate) const HOME_BLOCKS: &[&str] = &[
     "image",
     "input",
     "layout",
+    "markdown",
     "rich_text",
     "section",
     "table",
@@ -271,7 +273,9 @@ pub(crate) const MODAL_BLOCKS: &[&str] = &[
     "image",
     "input",
     "layout",
+    "markdown",
     "rich_text",
     "section",
+    "table",
     "video",
 ];

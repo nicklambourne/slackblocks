@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.6.0",
+  "spec_version": "1.7.0",
   "fixtures": [
     {
       "id": "attachments/attachment_multi_block",
@@ -744,6 +744,30 @@
       "description": "Raw and numeric text across two tables at the 10000-code-point message boundary",
       "slack_docs": "https://docs.slack.dev/reference/block-kit/blocks/table-block/",
       "since": "1.6.0"
+    },
+    {
+      "id": "views/home_markdown_at_limit",
+      "description": "Home Markdown At Limit",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/blocks/markdown-block/",
+      "since": "1.7.0"
+    },
+    {
+      "id": "views/home_surface_updates",
+      "description": "Home Surface Updates",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/blocks/markdown-block/",
+      "since": "1.7.0"
+    },
+    {
+      "id": "views/modal_markdown_at_limit",
+      "description": "Modal Markdown At Limit",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/blocks/markdown-block/",
+      "since": "1.7.0"
+    },
+    {
+      "id": "views/modal_surface_updates",
+      "description": "Modal Surface Updates",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/blocks/markdown-block/",
+      "since": "1.7.0"
     }
   ]
 }

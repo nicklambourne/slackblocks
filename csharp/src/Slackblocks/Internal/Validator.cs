@@ -130,7 +130,7 @@ internal static partial class Validator
     /// <param name="value">The wire object.</param>
     public static void Validate(string name, JsonObject value)
     {
-        if (value.Count == 0)
+        if (value.Count == 0 && name != "ColumnSettings")
         {
             Fail(ErrorCategory.MissingRequired, name, "expected at least one field");
         }
@@ -847,6 +847,14 @@ internal static partial class Validator
         var blocks = ListAt(value["blocks"], Child(path, "blocks"));
         SliceLength(blocks, Child(path, "blocks"), 0, SlackLimits.ViewBlocksMaxItems);
         ValidateSurface(blocks, type, Child(path, "blocks"));
+        var markdownTotal = 0;
+        var dataTableTotal = 0;
+        var tableTotal = 0;
+        AddMessageTotals(value["blocks"], ref markdownTotal, ref dataTableTotal, ref tableTotal);
+        if (markdownTotal > SlackLimits.MarkdownTotalTextMaxLength)
+        {
+            Fail(ErrorCategory.LengthExceeded, path, "view markdown total exceeded");
+        }
         CheckOptionalString(value, "private_metadata", path, SlackLimits.ViewPrivateMetadataMaxLength);
         CheckOptionalString(value, "callback_id", path, SlackLimits.ViewCallbackIdMaxLength);
         CheckOptionalString(value, "external_id", path, SlackLimits.ViewExternalIdMaxLength);

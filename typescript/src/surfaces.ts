@@ -42,6 +42,8 @@ const BLOCK_TYPES_BY_SURFACE: Record<BlockSurface, ReadonlySet<string>> = {
     "rich_text",
     "section",
     "video",
+    "markdown",
+    "table",
   ]),
   home: new Set([
     "actions",
@@ -60,6 +62,8 @@ const BLOCK_TYPES_BY_SURFACE: Record<BlockSurface, ReadonlySet<string>> = {
     "section",
     "table",
     "video",
+    "alert",
+    "markdown",
   ]),
 };
 

@@ -9,6 +9,7 @@ from slackblocks import (
     ContainerBlock,
     DataVisualizationBlock,
     DividerBlock,
+    FileBlock,
     HomeTabView,
     InvalidUsageError,
     LayoutBlock,
@@ -73,7 +74,7 @@ def test_generic_parser_recognizes_layout_and_reports_the_explicit_limitation():
 @pytest.mark.parametrize("surface", ["message", "home"])
 @pytest.mark.parametrize("position", ["layout", "container-layout", "top-level-sibling"])
 def test_surface_error_retains_the_actual_nested_path(surface, position):
-    bad = AlertBlock("Modal only")
+    bad = AlertBlock("View only") if surface == "message" else FileBlock("synthetic")
     nested = LayoutBlock(
         "Grid",
         [
@@ -98,16 +99,14 @@ def test_surface_error_retains_the_actual_nested_path(surface, position):
             Message(channel="C123", blocks=blocks)
         else:
             HomeTabView(blocks=blocks)
-    assert str(caught.value) == f"{path} type 'alert' is not supported on {surface} surfaces"
+    kind = "alert" if surface == "message" else "file"
+    assert str(caught.value) == f"{path} type {kind!r} is not supported on {surface} surfaces"
 
 
-def test_surface_error_retains_the_fallback_path():
+def test_modal_accepts_table_in_layout_fallback():
     blocks = [DividerBlock(), layout(fallback=[DividerBlock(), TableBlock([[RawText("Cell")]])])]
-    with pytest.raises(TypeMismatchError) as caught:
-        ModalView(title="Test", blocks=blocks)
-    assert str(caught.value) == (
-        "blocks[1].fallback[1] type 'table' is not supported on modal surfaces"
-    )
+    view = ModalView(title="Test", blocks=blocks)
+    assert view.to_dict()["blocks"][1]["fallback"][1]["type"] == "table"
 
 
 @pytest.mark.parametrize(

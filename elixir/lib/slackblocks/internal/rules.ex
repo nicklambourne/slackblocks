@@ -75,6 +75,8 @@ defmodule Slackblocks.Internal.Rules do
   end
 
   defp local(name, w, p) when name in ["ModalView", "HomeTabView"] do
+    {markdown, _, _} = totals(w["blocks"])
+    max_size(markdown, "markdown.total_text.max_length", p)
     surface(w["blocks"], if(name == "ModalView", do: "modal", else: "home"), p ++ ["blocks"])
 
     if name == "ModalView" and not Map.has_key?(w, "submit") and

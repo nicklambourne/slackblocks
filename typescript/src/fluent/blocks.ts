@@ -39,7 +39,7 @@ type FirstInput<Factory extends (...args: never[]) => unknown> = Parameters<Fact
 type Output<Factory extends (...args: never[]) => unknown> = ReturnType<Factory>;
 
 /**
- * Creates a fluent severity-labelled alert for a modal. Supply the alert copy as
+ * Creates a fluent severity-labelled alert for a modal or App Home tab. Supply the alert copy as
  * a string or text object and choose one of Slack's supported severity levels.
  *
  * See: <https://docs.slack.dev/reference/block-kit/blocks/alert-block>.

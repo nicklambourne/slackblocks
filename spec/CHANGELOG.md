@@ -1,5 +1,13 @@
 # Spec changelog
 
+## 1.7.0 — unreleased
+
+- Serialize native null slots in table `column_settings` as empty default-setting objects (`{}`), preserving column positions, nullable native readers and explicit wrapping/alignment values. Slack rejects literal null slots during message delivery. Supported checked parsers accept legacy nulls and emit canonical objects; native equality may differ after decoding, while wire round trips remain stable. Runtime floors and package versions are unchanged.
+  This supersedes the historical 1.6.0 literal-null exception below; see `evidence/table-sparse-defaults-20261204.json`.
+
+- Extend MarkdownBlock to modal/Home surfaces and TableBlock to modals; live schema checks and current official surface metadata agree. Add AlertBlock to Home after actual `views.publish` acceptance for direct and nested layout alerts in the isolated test app. Slack's modal-only alert prose conflicts with its Home metadata and receiving endpoint. Keep the confirmed/documented 200-character bound.
+- Apply Markdown's documented cumulative 12,000 Unicode-code-point limit to views. The Home receiving endpoint currently accepts 12,002 characters; retain the stricter documented payload rule, separately from message-only table/chart totals. Do not infer rendering, old-client behavior, or modal publication from schema success. See `evidence/view-surfaces-20261203.json`.
+
 ## Unreleased
 
 - Preserve sparse `column_settings` null placeholders in all ten native APIs and checked parsers. Nulls count toward the 20-entry maximum. This explicitly requested documented wire support is an exception to the stricter-validator policy: Slack’s reference permits null, but the 2026-11-14 structural validator rejects it. Record the discrepancy and default-object fallback in the guide and evidence. Require non-empty numeric display labels, as confirmed by an isolated accepted/rejected control pair.

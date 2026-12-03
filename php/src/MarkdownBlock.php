@@ -7,7 +7,7 @@ declare(strict_types=1);
 namespace Slackblocks;
 
 /**
- * Standard markdown rendered by Slack, intended for AI-generated content.
+ * Standard markdown rendered by Slack in messages, modals and App Home. Markdown text totals at most 12,000 Unicode code points per payload.
  * @see https://docs.slack.dev/reference/block-kit/blocks/markdown-block
  */
 final readonly class MarkdownBlock extends Value implements Block
@@ -17,14 +17,14 @@ final readonly class MarkdownBlock extends Value implements Block
      */
     public string $text;
 
-    /** Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
+    /** Slack ignores this field on markdown blocks and does not retain it.
      * @var string|null
      */
     public string|null $blockId;
 
     /**
      * @param string $text Sets standard markdown content, which Slack renders directly.
-     * @param string|null $blockId Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
+     * @param string|null $blockId Slack ignores this field on markdown blocks and does not retain it.
      * @param JsonObject|null $extensions Additional JSON fields; modeled names and type are reserved.
      */
     public function __construct(

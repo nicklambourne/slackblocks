@@ -2,9 +2,13 @@
 # Each case is constructed through the public Ruby API by FixtureDriver.
 module InvalidCases
   IDS = %w[
+    home-invalid-block-surface
+    modal-invalid-block-surface
+    layout-home-file
+    home-markdown-total-too-long
+    modal-markdown-total-too-long
+
     raw-number-empty-text
-    layout-home-alert
-    layout-modal-fallback-table
     layout-chart-three-items
     layout-nested-table-total
 
@@ -100,8 +104,6 @@ module InvalidCases
     message-too-many-blocks
     message-too-many-attachments
     message-invalid-block-surface
-    modal-invalid-block-surface
-    home-invalid-block-surface
     modal-input-requires-submit
     view-too-many-blocks
     view-private-metadata-too-long
@@ -227,9 +229,13 @@ module InvalidCases
 
   def for(id)
     case id
+    when "home-invalid-block-surface" then invalid_case("HomeTabView", map("type", "home", "blocks", items(map("type", "file", "external_id", "synthetic", "source", "remote"))))
+    when "modal-invalid-block-surface" then invalid_case("ModalView", map("type", "modal", "title", map("type", "plain_text", "text", "Surface updates"), "blocks", items(map("type", "file", "external_id", "synthetic", "source", "remote"))))
+    when "layout-home-file" then invalid_case("HomeTabView", map("type", "home", "blocks", items(map("type", "layout", "label", "Layout", "rows", items(map("items", items(map("block", map("type", "file", "external_id", "synthetic", "source", "remote"))))), "block_id", "layout"))))
+    when "home-markdown-total-too-long" then invalid_case("HomeTabView", map("type", "home", "blocks", items(map("type", "markdown", "text", "😀" * 6000, "block_id", "first"), map("type", "markdown", "text", "😀" * 6001, "block_id", "second"))))
+    when "modal-markdown-total-too-long" then invalid_case("ModalView", map("type", "modal", "title", map("type", "plain_text", "text", "Surface updates"), "blocks", items(map("type", "markdown", "text", "😀" * 6000, "block_id", "first"), map("type", "markdown", "text", "😀" * 6001, "block_id", "second"))))
+
     when "raw-number-empty-text" then invalid_case("RawNumber", map("type", "raw_number", "value", 0, "text", ""))
-    when "layout-home-alert" then invalid_case("HomeTabView", map("type", "home", "blocks", items(map("type", "layout", "label", "Layout", "rows", items(map("items", items(map("block", map("type", "alert", "text", map("type", "plain_text", "text", "Modal only"))))))))))
-    when "layout-modal-fallback-table" then invalid_case("ModalView", map("type", "modal", "title", map("type", "plain_text", "text", "Grid"), "blocks", items(map("type", "layout", "label", "Layout", "rows", items(map("items", items(map("block", map("type", "divider"))))), "fallback", items(map("type", "table", "rows", items(items(map("type", "raw_text", "text", "Cell")))))))))
     when "layout-chart-three-items" then invalid_case("LayoutRow", map("items", items(map("block", map("type", "divider")), map("block", map("type", "data_visualization", "title", "Chart", "chart", map("type", "pie", "segments", items(map("label", "One", "value", 1))))), map("block", map("type", "divider")))))
     when "layout-nested-table-total" then invalid_case("MessagePayload", map("channel", "C123", "blocks", items(map("type", "container", "title", map("type", "plain_text", "text", "Group"), "child_blocks", items(map("type", "layout", "label", "Layout", "rows", items(map("items", items(map("block", map("type", "data_table", "rows", items(items(map("type", "raw_text", "text", "H")), items(map("type", "raw_text", "text", "x" * 10000))), "caption", "Data")))))), map("type", "layout", "label", "Layout", "rows", items(map("items", items(map("block", map("type", "data_table", "rows", items(items(map("type", "raw_text", "text", "H")), items(map("type", "raw_text", "text", "x" * 10000))), "caption", "Data")))))))))))
 
@@ -315,8 +321,6 @@ module InvalidCases
     when "message-too-many-blocks" then invalid_case("Message", map("channel", "C123", "blocks", copies(51, ->(index) { divider })))
     when "message-too-many-attachments" then invalid_case("Message", map("channel", "C123", "attachments", copies(101, ->(index) { map("blocks", items(divider)) })))
     when "message-invalid-block-surface" then invalid_case("Message", map("channel", "C123", "blocks", items(obj("alert", "text", plain("Modal only")))))
-    when "modal-invalid-block-surface" then typed("Modal", "modal", "title", plain("Invalid"), "blocks", items(obj("markdown", "text", "Message only")))
-    when "home-invalid-block-surface" then typed("HomeTab", "home", "blocks", items(obj("alert", "text", plain("Modal only"))))
     when "modal-input-requires-submit" then typed("Modal", "modal", "title", plain("Missing submit"), "blocks", items(input_block))
     when "view-too-many-blocks" then typed("HomeTab", "home", "blocks", copies(101, ->(index) { divider }))
     when "view-private-metadata-too-long" then typed("HomeTab", "home", "blocks", items(divider), "private_metadata", repeated("x", 3001))

@@ -125,8 +125,8 @@ var (
 
 var surfaceBlocks = map[string]map[string]bool{
 	"message": stringSet("layout", "actions", "card", "carousel", "container", "context", "context_actions", "data_table", "data_visualization", "divider", "file", "header", "image", "input", "markdown", "plan", "rich_text", "section", "table", "task_card", "video"),
-	"modal":   stringSet("layout", "actions", "alert", "card", "context", "divider", "header", "image", "input", "rich_text", "section", "video"),
-	"home":    stringSet("layout", "actions", "card", "carousel", "container", "context", "data_table", "data_visualization", "divider", "header", "image", "input", "rich_text", "section", "table", "video"),
+	"modal":   stringSet("actions", "alert", "card", "context", "divider", "header", "image", "input", "layout", "markdown", "rich_text", "section", "table", "video"),
+	"home":    stringSet("actions", "alert", "card", "carousel", "container", "context", "data_table", "data_visualization", "divider", "header", "image", "input", "layout", "markdown", "rich_text", "section", "table", "video"),
 }
 
 func stringSet(values ...string) map[string]bool {
@@ -906,6 +906,10 @@ func validateObject(object Object, path string) error {
 		}
 		if err := validateSurface(blocks, typeName, child(path, "blocks")); err != nil {
 			return err
+		}
+		markdown, _, _ := messageTotals(object["blocks"])
+		if markdown > limitMarkdownTotalTextMaxLength {
+			return validationError(LengthExceeded, path, "view markdown total exceeds maximum %d", limitMarkdownTotalTextMaxLength)
 		}
 		if value, ok := object["private_metadata"].(string); ok {
 			if err := stringLength(value, child(path, "private_metadata"), 0, limitViewPrivateMetadataMaxLength); err != nil {

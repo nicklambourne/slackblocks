@@ -142,7 +142,7 @@ public final class Validator {
     if (name.isEmpty()) {
       throw new IllegalArgumentException("builder name must not be empty");
     }
-    if (value.isEmpty()) {
+    if (value.isEmpty() && !name.equals("ColumnSettings")) {
       fail(ErrorCategory.MISSING_REQUIRED, name, "expected at least one field");
     }
     validateBuilder(name, value);
@@ -847,6 +847,11 @@ public final class Validator {
     List<?> blocks = listAt(value.get("blocks"), child(path, "blocks"));
     sliceLength(blocks, child(path, "blocks"), 0, SlackLimits.VIEW_BLOCKS_MAX_ITEMS);
     validateSurface(blocks, type, child(path, "blocks"));
+    int[] totals = new int[4];
+    addMessageTotals(blocks, totals);
+    if (totals[0] > SlackLimits.MARKDOWN_TOTAL_TEXT_MAX_LENGTH) {
+      fail(ErrorCategory.LENGTH_EXCEEDED, path, "view markdown total exceeded");
+    }
     checkOptionalString(
         value, "private_metadata", path, SlackLimits.VIEW_PRIVATE_METADATA_MAX_LENGTH);
     checkOptionalString(value, "callback_id", path, SlackLimits.VIEW_CALLBACK_ID_MAX_LENGTH);

@@ -637,13 +637,14 @@ class MarkdownBlock(Block):
     `MarkdownBlock` uses **GitHub-flavored Markdown** for richer formatting,
     including features like tables and code blocks. Added to Slack in 2024
     for AI / agentic app outputs.
+    Supported in messages, modals and App Home, with a cumulative limit of
+    12,000 Unicode code points across Markdown blocks in each payload.
 
     See: <https://api.slack.com/reference/block-kit/blocks#markdown>.
 
     Args:
         text: the Markdown-formatted text to display (max 12000 characters).
-        block_id: you can use this field to provide a deterministic identifier
-            for the block.
+        block_id: accepted for compatibility; Slack ignores it and does not retain it.
 
     Throws:
         LengthError: if `text` is longer than 12000 characters.
@@ -875,7 +876,11 @@ class TableBlock(Block):
             {
                 **self._attributes(),
                 "rows": [[self._resolve_cell(cell) for cell in row] for row in self.rows],
-                "column_settings": self.column_settings if self.column_settings else None,
+                "column_settings": [
+                    setting if setting is not None else {} for setting in self.column_settings
+                ]
+                if self.column_settings
+                else None,
             }
         )
 
@@ -1047,7 +1052,7 @@ AlertLevel: TypeAlias = Literal["default", "info", "warning", "error", "success"
 
 class AlertBlock(Block):
     """
-    A severity-labelled alert displayed in a modal.
+    A severity-labelled alert displayed in a modal or App Home tab.
 
     See: <https://docs.slack.dev/reference/block-kit/blocks/alert-block>.
 

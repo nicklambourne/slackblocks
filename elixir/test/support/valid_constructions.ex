@@ -4,6 +4,83 @@ defmodule Slackblocks.Test.ValidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"views/home_surface_updates",
+       fn ->
+         Views.Home.new!(
+           blocks: [
+             Blocks.Alert.new!(
+               text: Objects.PlainText.new!(text: "Home alert"),
+               level: :info,
+               block_id: "alert"
+             ),
+             Blocks.Markdown.new!(text: "**Home markdown**", block_id: "markdown"),
+             Blocks.Layout.new!(
+               label: "Layout",
+               rows: [
+                 Objects.LayoutRow.new!(
+                   items: [
+                     Objects.LayoutItem.new!(
+                       block:
+                         Blocks.Alert.new!(
+                           text: Objects.PlainText.new!(text: "Home alert"),
+                           level: :info,
+                           block_id: "nested-alert"
+                         )
+                     )
+                   ]
+                 )
+               ],
+               block_id: "layout"
+             )
+           ]
+         )
+       end},
+      {"views/modal_surface_updates",
+       fn ->
+         Views.Modal.new!(
+           title: Objects.PlainText.new!(text: "Surface updates"),
+           blocks: [
+             Blocks.Markdown.new!(text: "**Modal markdown**", block_id: "markdown"),
+             Blocks.Table.new!(rows: [[Objects.RawText.new!(text: "Cell")]], block_id: "table"),
+             Blocks.Layout.new!(
+               label: "Layout",
+               rows: [
+                 Objects.LayoutRow.new!(
+                   items: [
+                     Objects.LayoutItem.new!(block: Blocks.Divider.new!(block_id: "divider"))
+                   ]
+                 )
+               ],
+               block_id: "layout",
+               fallback: [
+                 Blocks.Table.new!(
+                   rows: [[Objects.RawText.new!(text: "Cell")]],
+                   block_id: "fallback-table"
+                 )
+               ]
+             )
+           ]
+         )
+       end},
+      {"views/home_markdown_at_limit",
+       fn ->
+         Views.Home.new!(
+           blocks: [
+             Blocks.Markdown.new!(text: String.duplicate("😀", 6000), block_id: "first"),
+             Blocks.Markdown.new!(text: String.duplicate("😀", 6000), block_id: "second")
+           ]
+         )
+       end},
+      {"views/modal_markdown_at_limit",
+       fn ->
+         Views.Modal.new!(
+           title: Objects.PlainText.new!(text: "Surface updates"),
+           blocks: [
+             Blocks.Markdown.new!(text: String.duplicate("😀", 6000), block_id: "first"),
+             Blocks.Markdown.new!(text: String.duplicate("😀", 6000), block_id: "second")
+           ]
+         )
+       end},
       {"blocks/layout_chart_majority",
        fn ->
          Blocks.Layout.new!(

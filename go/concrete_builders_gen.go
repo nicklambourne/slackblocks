@@ -502,7 +502,7 @@ func (b *ActionsBlockBuilder) BlockID(value string) *ActionsBlockBuilder {
 
 // AlertBlockBuilder is the concrete fluent builder returned by NewAlertBlock.
 //
-// A severity-labelled alert, available in modals.
+// A severity-labelled alert, available in modals and App Home tabs.
 //
 //   - Required: Text.
 //
@@ -2184,6 +2184,7 @@ func (b *HeaderBlockBuilder) BlockID(value string) *HeaderBlockBuilder {
 //
 //   - Required: Blocks.
 //   - Only blocks supported on the App Home tab are accepted.
+//   - Markdown block text totals at most 12,000 Unicode code points across the view.
 //
 // See https://docs.slack.dev/surfaces/app-home for Slack's reference.
 type HomeTabBuilder struct{ *concreteBuilder }
@@ -2660,7 +2661,7 @@ func (b *MarkdownBuilder) Verbatim(value bool) *MarkdownBuilder {
 
 // MarkdownBlockBuilder is the concrete fluent builder returned by NewMarkdownBlock.
 //
-// Standard markdown rendered by Slack, intended for AI-generated content.
+// Standard markdown rendered by Slack in messages, modals and App Home. Markdown text totals at most 12,000 Unicode code points per payload.
 //
 //   - Required: Text.
 //
@@ -2678,9 +2679,8 @@ func (b *MarkdownBlockBuilder) Text(value string) *MarkdownBlockBuilder {
 	return b
 }
 
-// BlockID sets a unique identifier for this block. Slack returns it in interaction payloads, so
-// use a stable value when you need to find the block again. Slack allows at most 255
-// characters.
+// BlockID Slack ignores this field on markdown blocks and does not retain it. Slack allows at
+// most 255 characters.
 func (b *MarkdownBlockBuilder) BlockID(value string) *MarkdownBlockBuilder {
 	b.core.BlockID(value)
 	return b
@@ -2830,6 +2830,7 @@ func (b *MessageResponseBuilder) ResponseType(value ResponseType) *MessageRespon
 //   - Required: Title and Blocks.
 //   - Only blocks supported in modals are accepted.
 //   - A modal that contains an input block must have a submit label.
+//   - Markdown block text totals at most 12,000 Unicode code points across the view.
 //
 // See https://docs.slack.dev/surfaces/modals for Slack's reference.
 type ModalBuilder struct{ *concreteBuilder }
@@ -4073,7 +4074,7 @@ func (b *StaticSelectBuilder) PlaceholderObject(value *PlainTextBuilder) *Static
 
 // TableBlockBuilder is the concrete fluent builder returned by NewTableBlock.
 //
-// A simple table of raw text, numeric and rich text cells. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.
+// A simple table for messages, modals and App Home. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.
 //
 //   - Required: Rows.
 //
@@ -4097,9 +4098,9 @@ func (b *TableBlockBuilder) Rows(rows ...[]TableCell) *TableBlockBuilder {
 	return b
 }
 
-// ColumnSettings Optional settings for leading columns, up to 20 entries. Use null to retain a
-// column’s default settings without shifting later entries. Slack allows at most 20 items.
-// Each call appends to any values already added.
+// ColumnSettings Optional settings for leading columns, up to 20 entries. Native null slots
+// serialize as empty default-setting objects without shifting later entries. Slack allows at
+// most 20 items. Each call appends to any values already added.
 func (b *TableBlockBuilder) ColumnSettings(values ...*ColumnSettingsBuilder) *TableBlockBuilder {
 	items := make([]any, len(values))
 	for index, value := range values {

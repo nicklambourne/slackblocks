@@ -59,6 +59,7 @@
   "surface_block_types": {
     "home": [
       "actions",
+      "alert",
       "card",
       "carousel",
       "container",
@@ -70,6 +71,7 @@
       "image",
       "input",
       "layout",
+      "markdown",
       "rich_text",
       "section",
       "table",
@@ -108,8 +110,10 @@
       "image",
       "input",
       "layout",
+      "markdown",
       "rich_text",
       "section",
+      "table",
       "video"
     ]
   }

@@ -655,7 +655,7 @@ impl std::str::FromStr for LayoutGridLines {
 pub enum Block {
     /// A block that holds interactive elements such as buttons and menus.
     Actions(Box<ActionsBlock>),
-    /// A severity-labelled alert, available in modals.
+    /// A severity-labelled alert, available in modals and App Home tabs.
     Alert(Box<AlertBlock>),
     /// A compact card with an image, text, and up to three buttons.
     Card(Box<CardBlock>),
@@ -681,7 +681,7 @@ pub enum Block {
     Image(Box<ImageBlock>),
     /// A labelled input that collects a value in a modal, App Home, or message.
     Input(Box<InputBlock>),
-    /// Standard markdown rendered by Slack, intended for AI-generated content.
+    /// Standard markdown rendered by Slack in messages, modals and App Home. Markdown text totals at most 12,000 Unicode code points per payload.
     Markdown(Box<MarkdownBlock>),
     /// A titled sequence of task cards.
     Plan(Box<PlanBlock>),
@@ -689,7 +689,7 @@ pub enum Block {
     RichText(Box<RichTextBlock>),
     /// Text, a grid of fields, or both, with an optional accessory element.
     Section(Box<SectionBlock>),
-    /// A simple table of raw text, numeric and rich text cells. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.
+    /// A simple table for messages, modals and App Home. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.
     Table(Box<TableBlock>),
     /// One task with its status, details, output, and sources.
     TaskCard(Box<TaskCardBlock>),
@@ -1961,7 +1961,7 @@ impl From<RichTextUserGroup> for RichTextSectionElement {
 pub enum LayoutChild {
     /// A block that holds interactive elements such as buttons and menus.
     ActionsBlock(Box<ActionsBlock>),
-    /// A severity-labelled alert, available in modals.
+    /// A severity-labelled alert, available in modals and App Home tabs.
     AlertBlock(Box<AlertBlock>),
     /// A compact card with an image, text, and up to three buttons.
     CardBlock(Box<CardBlock>),
@@ -1989,7 +1989,7 @@ pub enum LayoutChild {
     RichTextBlock(Box<RichTextBlock>),
     /// Text, a grid of fields, or both, with an optional accessory element.
     SectionBlock(Box<SectionBlock>),
-    /// A simple table of raw text, numeric and rich text cells. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.
+    /// A simple table for messages, modals and App Home. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.
     TableBlock(Box<TableBlock>),
     /// An embedded video player.
     VideoBlock(Box<VideoBlock>),
@@ -2182,7 +2182,7 @@ pub enum LayoutFallback {
     RichTextBlock(Box<RichTextBlock>),
     /// Text, a grid of fields, or both, with an optional accessory element.
     SectionBlock(Box<SectionBlock>),
-    /// A simple table of raw text, numeric and rich text cells. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.
+    /// A simple table for messages, modals and App Home. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.
     TableBlock(Box<TableBlock>),
     /// An embedded video player.
     VideoBlock(Box<VideoBlock>),
@@ -2437,7 +2437,7 @@ impl<'de> Deserialize<'de> for ActionsBlock {
     }
 }
 
-/// A severity-labelled alert, available in modals.
+/// A severity-labelled alert, available in modals and App Home tabs.
 ///
 /// [Slack reference](https://docs.slack.dev/reference/block-kit/blocks/alert-block).
 
@@ -5255,7 +5255,7 @@ impl<'de> Deserialize<'de> for InputBlock {
     }
 }
 
-/// Standard markdown rendered by Slack, intended for AI-generated content.
+/// Standard markdown rendered by Slack in messages, modals and App Home. Markdown text totals at most 12,000 Unicode code points per payload.
 ///
 /// [Slack reference](https://docs.slack.dev/reference/block-kit/blocks/markdown-block).
 
@@ -5298,7 +5298,7 @@ impl MarkdownBlock {
     pub fn text(&self) -> &str {
         &self.text
     }
-    /// Borrows or copies `block_id`. Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
+    /// Borrows or copies `block_id`. Slack ignores this field on markdown blocks and does not retain it.
     pub fn block_id(&self) -> Option<&str> {
         self.block_id.as_deref()
     }
@@ -5325,7 +5325,7 @@ impl MarkdownBlockBuilder {
         self.text = Some(value.into());
         self
     }
-    /// Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
+    /// Slack ignores this field on markdown blocks and does not retain it.
     pub fn block_id(mut self, value: impl Into<String>) -> Self {
         self.block_id = Some(value.into());
         self
@@ -5970,7 +5970,7 @@ impl<'de> Deserialize<'de> for SectionBlock {
     }
 }
 
-/// A simple table of raw text, numeric and rich text cells. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.
+/// A simple table for messages, modals and App Home. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.
 ///
 /// [Slack reference](https://docs.slack.dev/reference/block-kit/blocks/table-block).
 
@@ -6017,7 +6017,7 @@ impl TableBlock {
     pub fn rows(&self) -> &[Vec<TableCell>] {
         &self.rows
     }
-    /// Borrows or copies `column_settings`. Optional settings for leading columns, up to 20 entries. Use null to retain a column’s default settings without shifting later entries.
+    /// Borrows or copies `column_settings`. Optional settings for leading columns, up to 20 entries. Native null slots serialize as empty default-setting objects without shifting later entries.
     pub fn column_settings(&self) -> Option<&[Option<ColumnSettings>]> {
         self.column_settings.as_deref()
     }
@@ -6034,7 +6034,14 @@ impl TableBlock {
         map.serialize_entry("type", "table")?;
         map.serialize_entry("rows", &self.rows)?;
         if let Some(value) = &self.column_settings {
-            map.serialize_entry("column_settings", value)?;
+            let defaults = ColumnSettings::builder()
+                .build()
+                .map_err(serde::ser::Error::custom)?;
+            let settings: Vec<_> = value
+                .iter()
+                .map(|setting| setting.as_ref().unwrap_or(&defaults))
+                .collect();
+            map.serialize_entry("column_settings", &settings)?;
         }
         if let Some(value) = &self.block_id {
             map.serialize_entry("block_id", value)?;
@@ -6072,7 +6079,7 @@ impl TableBlockBuilder {
             .push(row.into_iter().map(Into::into).collect());
         self
     }
-    /// Optional settings for leading columns, up to 20 entries. Use null to retain a column’s default settings without shifting later entries.
+    /// Optional settings for leading columns, up to 20 entries. Native null slots serialize as empty default-setting objects without shifting later entries.
     /// Replaces the collection; order is preserved.
     pub fn column_settings<I, T>(mut self, values: I) -> Self
     where
@@ -19968,7 +19975,7 @@ impl<'de> Deserialize<'de> for Attachment {
 /// The payload for publishing an App Home tab with views.publish.
 ///
 /// [Slack reference](https://docs.slack.dev/surfaces/app-home).
-/// Only blocks supported on the App Home tab are accepted.
+/// Only blocks supported on the App Home tab are accepted. Markdown block text totals at most 12,000 Unicode code points across the view.
 #[derive(Clone, Debug, PartialEq)]
 pub struct HomeTabView {
     blocks: Vec<Block>,
@@ -20809,7 +20816,7 @@ impl<'de> Deserialize<'de> for MessageResponse {
 /// The view payload for views.open, views.push, and views.update.
 ///
 /// [Slack reference](https://docs.slack.dev/surfaces/modals).
-/// Only blocks supported in modals are accepted. A modal that contains an input block must have a submit label.
+/// Only blocks supported in modals are accepted. A modal that contains an input block must have a submit label. Markdown block text totals at most 12,000 Unicode code points across the view.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ModalView {
     title: PlainText,

@@ -8,6 +8,7 @@
  */
 import type {
   ActionsBlock,
+  AlertBlock as SlackAlertBlock,
   ContextBlock,
   DividerBlock,
   FileBlock,
@@ -37,7 +38,7 @@ export type ContainerWidth = "narrow" | "standard" | "wide" | "full";
 export type TaskStatus = "pending" | "in_progress" | "complete" | "error";
 
 /**
- * Creates a severity-labelled notice for a modal.
+ * Creates a severity-labelled notice for a modal or App Home tab.
  *
  * @param input - Alert content, severity, and optional block identifier.
  * @param settings - Per-call validation settings.
@@ -54,12 +55,12 @@ export function alertBlock(
     blockId?: string;
   },
   settings: FactorySettings = {},
-): SlackObject<"alert"> {
+): SlackWire<SlackAlertBlock> {
   return create(
     "alert",
     { ...input, text: asText(input.text, "mrkdwn", settings) },
     settings,
-  );
+  ) as SlackWire<SlackAlertBlock>;
 }
 
 /**
@@ -591,14 +592,18 @@ export function tableBlock(
   input: {
     /** Up to 100 rows of raw-text, raw-number or rich-text cells. */
     rows: JsonObject[][];
-    /** Optional leading-column settings; null preserves the default at that position. */
+    /** Optional leading-column settings; null serializes as an empty default object at that position. */
     columnSettings?: (JsonObject | null)[];
     /** Deterministic identifier, up to 255 characters. */
     blockId?: string;
   },
   settings: FactorySettings = {},
 ): SlackWire<TableBlock> {
-  return create("table", input, settings) as SlackWire<TableBlock>;
+  const output = create("table", input, settings);
+  if (Array.isArray(output.column_settings)) {
+    output.column_settings = output.column_settings.map((setting) => setting === null ? {} : setting);
+  }
+  return output as SlackWire<TableBlock>;
 }
 
 /**

@@ -7,7 +7,7 @@ declare(strict_types=1);
 namespace Slackblocks;
 
 /**
- * A severity-labelled alert, available in modals.
+ * A severity-labelled alert, available in modals and App Home tabs.
  * @see https://docs.slack.dev/reference/block-kit/blocks/alert-block
  */
 final readonly class AlertBlock extends Value implements Block, LayoutChild

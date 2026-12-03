@@ -12,6 +12,7 @@ namespace Slackblocks.Payloads;
 /// <item><description>Required: <c>title</c>, <c>blocks</c>.</description></item>
 /// <item><description>Only blocks supported in modals are accepted.</description></item>
 /// <item><description>A modal that contains an input block must have a submit label.</description></item>
+/// <item><description>Markdown block text totals at most 12,000 Unicode code points across the view.</description></item>
 /// </list>
 /// <para>See the <see href="https://docs.slack.dev/surfaces/modals">Slack reference</see>.</para>
 /// </remarks>

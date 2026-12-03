@@ -235,6 +235,10 @@ module Slackblocks
       values.fetch(:additional_fields).each { |key, value| wire[key.dup] = detach(value) }
       if klass.name == "Slackblocks::PlanBlock" && wire.key?("tasks")
         wire["tasks"].each { |task| task.delete("type") }
+      elsif klass.name == "Slackblocks::TableBlock" && wire.key?("column_settings")
+        # @type var default_setting: Hash[String, untyped]
+        default_setting = {}
+        wire["column_settings"] = wire["column_settings"].map { |setting| setting.nil? ? default_setting.dup : setting }
       elsif klass.name == "Slackblocks::Attachment" && wire["color"].is_a?(String)
         color = wire["color"]
         wire["color"] = "##{color}" if color.match?(/\A[0-9a-fA-F]{6}\z/)

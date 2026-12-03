@@ -7,7 +7,7 @@ declare(strict_types=1);
 namespace Slackblocks;
 
 /**
- * A simple table of raw text, numeric and rich text cells. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.
+ * A simple table for messages, modals and App Home. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.
  * @see https://docs.slack.dev/reference/block-kit/blocks/table-block
  */
 final readonly class TableBlock extends Value implements Block, LayoutChild, LayoutFallback
@@ -17,7 +17,7 @@ final readonly class TableBlock extends Value implements Block, LayoutChild, Lay
      */
     public array $rows;
 
-    /** Optional settings for leading columns, up to 20 entries. Use null to retain a column’s default settings without shifting later entries.
+    /** Optional settings for leading columns, up to 20 entries. Native null slots serialize as empty default-setting objects without shifting later entries.
      * @var list<ColumnSettings|null>|null
      */
     public array|null $columnSettings;
@@ -29,7 +29,7 @@ final readonly class TableBlock extends Value implements Block, LayoutChild, Lay
 
     /**
      * @param list<list<TableCell>> $rows Adds complete table rows in display order.
-     * @param list<ColumnSettings|null>|null $columnSettings Optional settings for leading columns, up to 20 entries. Use null to retain a column’s default settings without shifting later entries.
+     * @param list<ColumnSettings|null>|null $columnSettings Optional settings for leading columns, up to 20 entries. Native null slots serialize as empty default-setting objects without shifting later entries.
      * @param string|null $blockId Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
      * @param JsonObject|null $extensions Additional JSON fields; modeled names and type are reserved.
      */

@@ -25,6 +25,19 @@ reject label category path value = case value of
 
 main :: IO ()
 main = do
+  cell <- accept (buildRawText (rawText "A"))
+  right <- accept (buildColumnSettings (columnSettings {columnSettingsAlign = Just ColumnAlignRight, columnSettingsIsWrapped = Just False}))
+  defaults <- accept (buildColumnSettings columnSettings)
+  let slots = [Nothing, Just right, Nothing, Just defaults, Nothing]
+      rows = [[rawTextAsTableCell cell]]
+      expected = object ["type" .= String "table", "rows" .= rows, "column_settings" .= [object [], object ["align" .= String "right", "is_wrapped" .= False], object [], object [], object []]]
+      legacy = object ["type" .= String "table", "rows" .= rows, "column_settings" .= slots]
+  table <- accept (buildTableBlock ((tableBlock rows) {tableBlockColumnSettings = Just slots}))
+  assert "sparse columns retain native slots" (tableBlockColumnSettings (inspectTableBlock table) == Just slots)
+  assert "sparse columns serialize default objects" (toJSON table == expected)
+  parsed <- accept (fromValue legacy :: Result TableBlock)
+  assert "legacy null slots parse and canonicalize" (toJSON parsed == expected)
+  accept (fromValue expected :: Result TableBlock) >>= assert "canonical sparse wire roundtrip" . ((== expected) . toJSON)
   let pending = taskCardBlock "task" "Waiting" TaskStatusPending
       pendingWire = object ["type" .= String "task_card", "task_id" .= String "task", "title" .= String "Waiting", "status" .= String "pending"]
   reject "standalone pending construction" TypeMismatch [Field "status"] (buildTaskCardBlock pending)

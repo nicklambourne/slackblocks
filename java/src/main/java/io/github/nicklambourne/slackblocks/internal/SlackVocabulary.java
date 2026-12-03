@@ -70,6 +70,7 @@ public final class SlackVocabulary {
           "home",
               Set.of(
                   "actions",
+                  "alert",
                   "card",
                   "carousel",
                   "container",
@@ -81,6 +82,7 @@ public final class SlackVocabulary {
                   "image",
                   "input",
                   "layout",
+                  "markdown",
                   "rich_text",
                   "section",
                   "table",
@@ -119,8 +121,10 @@ public final class SlackVocabulary {
                   "image",
                   "input",
                   "layout",
+                  "markdown",
                   "rich_text",
                   "section",
+                  "table",
                   "video"));
 
   private SlackVocabulary() {}

@@ -10,6 +10,163 @@ pub struct ValidCase {
 
 pub const VALID: &[ValidCase] = &[
     ValidCase {
+        id: "views/home_surface_updates",
+        build: || {
+            Ok(serde_json::to_value(
+                HomeTabView::builder()
+                    .blocks(vec![
+                        Block::from(
+                            AlertBlock::builder()
+                                .text(Text::from(PlainText::builder().text("Home alert").build()?))
+                                .level(AlertLevel::Info)
+                                .block_id("alert")
+                                .build()?,
+                        ),
+                        Block::from(
+                            MarkdownBlock::builder()
+                                .text("**Home markdown**")
+                                .block_id("markdown")
+                                .build()?,
+                        ),
+                        Block::from(
+                            LayoutBlock::builder()
+                                .label("Layout")
+                                .rows(vec![
+                                    LayoutRow::builder()
+                                        .items(vec![
+                                            LayoutItem::builder()
+                                                .block(LayoutChild::from(
+                                                    AlertBlock::builder()
+                                                        .text(Text::from(
+                                                            PlainText::builder()
+                                                                .text("Home alert")
+                                                                .build()?,
+                                                        ))
+                                                        .level(AlertLevel::Info)
+                                                        .block_id("nested-alert")
+                                                        .build()?,
+                                                ))
+                                                .build()?,
+                                        ])
+                                        .build()?,
+                                ])
+                                .block_id("layout")
+                                .build()?,
+                        ),
+                    ])
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| HomeTabView::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "views/modal_surface_updates",
+        build: || {
+            Ok(serde_json::to_value(
+                ModalView::builder()
+                    .title(PlainText::builder().text("Surface updates").build()?)
+                    .blocks(vec![
+                        Block::from(
+                            MarkdownBlock::builder()
+                                .text("**Modal markdown**")
+                                .block_id("markdown")
+                                .build()?,
+                        ),
+                        Block::from(
+                            TableBlock::builder()
+                                .rows(vec![vec![TableCell::from(
+                                    RawText::builder().text("Cell").build()?,
+                                )]])
+                                .block_id("table")
+                                .build()?,
+                        ),
+                        Block::from(
+                            LayoutBlock::builder()
+                                .label("Layout")
+                                .rows(vec![
+                                    LayoutRow::builder()
+                                        .items(vec![
+                                            LayoutItem::builder()
+                                                .block(LayoutChild::from(
+                                                    DividerBlock::builder()
+                                                        .block_id("divider")
+                                                        .build()?,
+                                                ))
+                                                .build()?,
+                                        ])
+                                        .build()?,
+                                ])
+                                .block_id("layout")
+                                .fallback(vec![LayoutFallback::from(
+                                    TableBlock::builder()
+                                        .rows(vec![vec![TableCell::from(
+                                            RawText::builder().text("Cell").build()?,
+                                        )]])
+                                        .block_id("fallback-table")
+                                        .build()?,
+                                )])
+                                .build()?,
+                        ),
+                    ])
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| ModalView::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "views/home_markdown_at_limit",
+        build: || {
+            Ok(serde_json::to_value(
+                HomeTabView::builder()
+                    .blocks(vec![
+                        Block::from(
+                            MarkdownBlock::builder()
+                                .text("😀".repeat(6000))
+                                .block_id("first")
+                                .build()?,
+                        ),
+                        Block::from(
+                            MarkdownBlock::builder()
+                                .text("😀".repeat(6000))
+                                .block_id("second")
+                                .build()?,
+                        ),
+                    ])
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| HomeTabView::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "views/modal_markdown_at_limit",
+        build: || {
+            Ok(serde_json::to_value(
+                ModalView::builder()
+                    .title(PlainText::builder().text("Surface updates").build()?)
+                    .blocks(vec![
+                        Block::from(
+                            MarkdownBlock::builder()
+                                .text("😀".repeat(6000))
+                                .block_id("first")
+                                .build()?,
+                        ),
+                        Block::from(
+                            MarkdownBlock::builder()
+                                .text("😀".repeat(6000))
+                                .block_id("second")
+                                .build()?,
+                        ),
+                    ])
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| ModalView::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
         id: "blocks/layout_chart_majority",
         build: || {
             Ok(serde_json::to_value(

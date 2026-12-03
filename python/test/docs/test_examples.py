@@ -20,7 +20,12 @@ EXCLUDED_SECTIONS: set[str] = {"Higher-Level Components"}
 # Prose-only guidance is checked separately so adding an executable example
 # cannot silently bypass the block-example harness. Layout code lives in the
 # Recipe Book and is executed by docs/scripts/check_recipe_examples.py.
-NARRATIVE_SECTIONS = {"Ownership and edits", "Omission and defaults", "Layout grids"}
+NARRATIVE_SECTIONS = {
+    "Ownership and edits",
+    "Omission and defaults",
+    "Layout grids",
+    "Choosing a receiving surface",
+}
 
 PYTHON_FENCE = re.compile(r"```python\n(.*?)```", re.DOTALL)
 JSON_FENCE = re.compile(r"```json\n(.*?)```", re.DOTALL)

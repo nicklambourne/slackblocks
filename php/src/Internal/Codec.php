@@ -31,6 +31,9 @@ final class Codec
                 continue;
             }
             $wire[$field['wire']] = self::encodeChild($child, $name === 'PlanBlock' && $field['wire'] === 'tasks');
+            if ($name === 'TableBlock' && $field['wire'] === 'column_settings') {
+                $wire[$field['wire']] = array_map(static fn(mixed $setting): mixed => $setting ?? new \stdClass(), $wire[$field['wire']]);
+            }
         }
         foreach ($value->extensions?->toArray() ?? [] as $key => $child) {
             $wire[$key] = $child;

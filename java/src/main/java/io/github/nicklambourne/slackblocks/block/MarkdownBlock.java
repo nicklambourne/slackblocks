@@ -11,7 +11,8 @@ import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
 
 /**
- * Standard markdown rendered by Slack, intended for AI-generated content.
+ * Standard markdown rendered by Slack in messages, modals and App Home. Markdown text totals at
+ * most 12,000 Unicode code points per payload.
  *
  * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
  * Builder#build()} to validate and create an immutable value.
@@ -100,8 +101,7 @@ public final class MarkdownBlock implements Block {
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
-     * stable value when you need to find the block again.
+     * Slack ignores this field on markdown blocks and does not retain it.
      *
      * <p>Slack allows at most 255 characters.
      *

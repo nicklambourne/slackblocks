@@ -987,3 +987,57 @@ CONSTRUCTIONS.update(
         ),
     }
 )
+
+CONSTRUCTIONS.update(
+    {
+        "views/home_surface_updates": lambda: HomeTabView(
+            blocks=[
+                AlertBlock(text=PlainText(text="Home alert"), level="info", block_id="alert"),
+                MarkdownBlock(text="**Home markdown**", block_id="markdown"),
+                LayoutBlock(
+                    label="Layout",
+                    rows=[
+                        LayoutRow(
+                            items=[
+                                LayoutItem(
+                                    block=AlertBlock(
+                                        text=PlainText(text="Home alert"),
+                                        level="info",
+                                        block_id="nested-alert",
+                                    )
+                                )
+                            ]
+                        )
+                    ],
+                    block_id="layout",
+                ),
+            ]
+        ),
+        "views/modal_surface_updates": lambda: Modal(
+            title=PlainText(text="Surface updates"),
+            blocks=[
+                MarkdownBlock(text="**Modal markdown**", block_id="markdown"),
+                TableBlock(rows=[[RawText(text="Cell")]], block_id="table"),
+                LayoutBlock(
+                    label="Layout",
+                    rows=[LayoutRow(items=[LayoutItem(block=DividerBlock(block_id="divider"))])],
+                    block_id="layout",
+                    fallback=[TableBlock(rows=[[RawText(text="Cell")]], block_id="fallback-table")],
+                ),
+            ],
+        ),
+        "views/home_markdown_at_limit": lambda: HomeTabView(
+            blocks=[
+                MarkdownBlock(text="😀" * 6000, block_id="first"),
+                MarkdownBlock(text="😀" * 6000, block_id="second"),
+            ]
+        ),
+        "views/modal_markdown_at_limit": lambda: Modal(
+            title=PlainText(text="Surface updates"),
+            blocks=[
+                MarkdownBlock(text="😀" * 6000, block_id="first"),
+                MarkdownBlock(text="😀" * 6000, block_id="second"),
+            ],
+        ),
+    }
+)

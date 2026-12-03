@@ -292,6 +292,13 @@ internal sealed class WireBuilder
 
         transform?.Invoke(values);
         Validator.Validate(name, values);
+        if (name == "TableBlock" && values["column_settings"] is JsonArray settings)
+        {
+            for (var i = 0; i < settings.Count; i++)
+            {
+                if (settings[i] is null) settings[i] = new JsonObject();
+            }
+        }
         return values;
     }
 

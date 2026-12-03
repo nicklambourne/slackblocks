@@ -14,7 +14,7 @@ import { payload } from "../../docs/examples/typescript/section_hello.js";
 const EXCLUDED_SECTIONS = new Set(["Higher-Level Components"]);
 // These sections contain prose only. Layout examples run in the ten-language
 // Recipe Book harness; a code fence here must not silently escape execution.
-const NARRATIVE_SECTIONS = new Set(["Ownership and edits", "Omission and defaults", "Layout grids"]);
+const NARRATIVE_SECTIONS = new Set(["Ownership and edits", "Omission and defaults", "Layout grids", "Choosing a receiving surface"]);
 
 const usingBlocksPath = resolve(
   import.meta.dirname,

@@ -757,7 +757,7 @@ specVersion :: Text
 
 packageVersion = "4.0.0"
 
-specVersion = "1.6.0"
+specVersion = "1.7.0"
 
 -- | Severity levels supported by alert blocks.
 data AlertLevel
@@ -1068,7 +1068,7 @@ instance FromSlackJSON ActionsBlock where
 
 instance FromJSON ActionsBlock where parseJSON = checkedParser
 
--- | A severity-labelled alert, available in modals.
+-- | A severity-labelled alert, available in modals and App Home tabs.
 --
 -- <https://docs.slack.dev/reference/block-kit/blocks/alert-block>
 newtype AlertBlock = CheckedAlertBlock AlertBlockFields deriving (Eq, Show)
@@ -1794,7 +1794,7 @@ instance FromSlackJSON InputBlock where
 
 instance FromJSON InputBlock where parseJSON = checkedParser
 
--- | Standard markdown rendered by Slack, intended for AI-generated content.
+-- | Standard markdown rendered by Slack in messages, modals and App Home. Markdown text totals at most 12,000 Unicode code points per payload.
 --
 -- <https://docs.slack.dev/reference/block-kit/blocks/markdown-block>
 newtype MarkdownBlock = CheckedMarkdownBlock MarkdownBlockFields deriving (Eq, Show)
@@ -1803,7 +1803,7 @@ newtype MarkdownBlock = CheckedMarkdownBlock MarkdownBlockFields deriving (Eq, S
 data MarkdownBlockFields = MarkdownBlockFields
   { -- | Sets standard markdown content, which Slack renders directly. Required. Shared limit: @markdown.text@.
     markdownBlockText :: Text,
-    -- | Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @block_id@.
+    -- | Slack ignores this field on markdown blocks and does not retain it. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @block_id@.
     markdownBlockBlockId :: Maybe (Text),
     -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
     markdownBlockExtensions :: Map Text Value
@@ -2001,7 +2001,7 @@ instance FromSlackJSON SectionBlock where
 
 instance FromJSON SectionBlock where parseJSON = checkedParser
 
--- | A simple table of raw text, numeric and rich text cells. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.
+-- | A simple table for messages, modals and App Home. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.
 --
 -- <https://docs.slack.dev/reference/block-kit/blocks/table-block>
 newtype TableBlock = CheckedTableBlock TableBlockFields deriving (Eq, Show)
@@ -2010,7 +2010,7 @@ newtype TableBlock = CheckedTableBlock TableBlockFields deriving (Eq, Show)
 data TableBlockFields = TableBlockFields
   { -- | Adds complete table rows in display order. Required. Shared limit: @table.rows@.
     tableBlockRows :: [[TableCell]],
-    -- | Optional settings for leading columns, up to 20 entries. Use null to retain a column’s default settings without shifting later entries. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @table.column_settings@.
+    -- | Optional settings for leading columns, up to 20 entries. Native null slots serialize as empty default-setting objects without shifting later entries. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @table.column_settings@.
     tableBlockColumnSettings :: Maybe ([Maybe ColumnSettings]),
     -- | Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @block_id@.
     tableBlockBlockId :: Maybe (Text),
@@ -2039,7 +2039,7 @@ buildTableBlock fields = do
 wireTableBlock :: TableBlockFields -> Value
 wireTableBlock fields =
   object $
-    ["type" .= ("table" :: Text)] <> ["rows" .= (tableBlockRows fields)] <> optional "column_settings" (tableBlockColumnSettings fields) <> optional "block_id" (tableBlockBlockId fields) <> extensionPairs (tableBlockExtensions fields)
+    ["type" .= ("table" :: Text)] <> ["rows" .= (tableBlockRows fields)] <> optional "column_settings" (fmap (map (maybe (object []) toJSON)) (tableBlockColumnSettings fields)) <> optional "block_id" (tableBlockBlockId fields) <> extensionPairs (tableBlockExtensions fields)
 
 instance ToJSON TableBlock where toJSON (CheckedTableBlock fields) = wireTableBlock fields
 
@@ -5653,6 +5653,7 @@ instance FromJSON Attachment where parseJSON = checkedParser
 --
 -- <https://docs.slack.dev/surfaces/app-home>
 -- Only blocks supported on the App Home tab are accepted.
+-- Markdown block text totals at most 12,000 Unicode code points across the view.
 newtype HomeTabView = CheckedHomeTabView HomeTabViewFields deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildHomeTabView' before encoding.
@@ -5844,6 +5845,7 @@ instance FromJSON MessageResponse where parseJSON = checkedParser
 -- <https://docs.slack.dev/surfaces/modals>
 -- Only blocks supported in modals are accepted.
 -- A modal that contains an input block must have a submit label.
+-- Markdown block text totals at most 12,000 Unicode code points across the view.
 newtype ModalView = CheckedModalView ModalViewFields deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildModalView' before encoding.

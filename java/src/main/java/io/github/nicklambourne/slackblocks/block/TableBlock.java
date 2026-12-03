@@ -14,8 +14,8 @@ import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 /**
- * A simple table of raw text, numeric and rich text cells. Cell text is limited to 10,000 Unicode
- * code points per table and across tables in a message.
+ * A simple table for messages, modals and App Home. Cell text is limited to 10,000 Unicode code
+ * points per table and across tables in a message.
  *
  * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
  * Builder#build()} to validate and create an immutable value.
@@ -116,8 +116,8 @@ public final class TableBlock implements Block, LayoutChild, LayoutFallback {
     }
 
     /**
-     * Optional settings for leading columns, up to 20 entries. Use null to retain a column’s
-     * default settings without shifting later entries.
+     * Optional settings for leading columns, up to 20 entries. Native null slots serialize as empty
+     * default-setting objects without shifting later entries.
      *
      * <p>Slack allows at most 20 items. Each call appends to any values already added.
      *
@@ -173,7 +173,7 @@ public final class TableBlock implements Block, LayoutChild, LayoutFallback {
      */
     @Override
     public TableBlock build() {
-      return state.build(TableBlock::new);
+      return state.build(TableBlock::new, WireObjects::withDefaultColumnSettings);
     }
   }
 }
