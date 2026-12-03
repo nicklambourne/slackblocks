@@ -25,6 +25,7 @@ defmodule Slackblocks.Types do
           | Slackblocks.Blocks.TaskCard.t()
           | Slackblocks.Blocks.Video.t()
           | Slackblocks.Blocks.Layout.t()
+          | Slackblocks.Blocks.AuthProvider.t()
   @type context_element ::
           Slackblocks.Elements.Image.t()
           | Slackblocks.Objects.MarkdownText.t()
@@ -131,6 +132,14 @@ defmodule Slackblocks.Types do
           | Slackblocks.Blocks.Header.t()
           | Slackblocks.Blocks.Image.t()
           | Slackblocks.Blocks.RichText.t()
+          | Slackblocks.Blocks.Section.t()
+          | Slackblocks.Blocks.Table.t()
+          | Slackblocks.Blocks.Video.t()
+  @type auth_provider_fallback ::
+          Slackblocks.Blocks.Context.t()
+          | Slackblocks.Blocks.Divider.t()
+          | Slackblocks.Blocks.Header.t()
+          | Slackblocks.Blocks.Image.t()
           | Slackblocks.Blocks.Section.t()
           | Slackblocks.Blocks.Table.t()
           | Slackblocks.Blocks.Video.t()

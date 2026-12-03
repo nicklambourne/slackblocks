@@ -41,7 +41,13 @@ defmodule Slackblocks.RulesTest do
         key = String.to_existing_atom(field["wire"])
         # ASCII and astral text both count as one code point per repetition.
         for char <- ["x", "🦀"] do
-          assert {:ok, _} = value.__struct__.change(value, [{key, String.duplicate(char, max)}])
+          bounded =
+            if model["name"] == "AuthProviderBlock" and
+                 field["wire"] in ["icon_url", "auth_url", "disconnect_url"],
+               do: "https://example.com/" <> String.duplicate(char, max - 20),
+               else: String.duplicate(char, max)
+
+          assert {:ok, _} = value.__struct__.change(value, [{key, bounded}])
 
           assert {:error, %ValidationError{category: :length_exceeded}} =
                    value.__struct__.change(value, [{key, String.duplicate(char, max + 1)}])
@@ -82,6 +88,10 @@ defmodule Slackblocks.RulesTest do
 
   defp cases do
     [
+      {"AuthProviderBlock", 0, fn -> invalid_layout("auth-provider-auth-url-http") end,
+       :invalid_usage},
+      {"AuthProviderBlock", 1, fn -> invalid_layout("auth-provider-reserved-connect") end,
+       :invalid_usage},
       {"HomeTabView", 1, fn -> invalid_layout("home-markdown-total-too-long") end,
        :length_exceeded},
       {"ModalView", 2, fn -> invalid_layout("modal-markdown-total-too-long") end,

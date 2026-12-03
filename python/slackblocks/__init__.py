@@ -5,6 +5,8 @@ from .blocks import (
     ActionsBlock,
     AlertBlock,
     AlertLevel,
+    AuthProviderBlock,
+    AuthProviderFallback,
     Block,
     CardBlock,
     CarouselBlock,
@@ -137,6 +139,8 @@ SPEC_VERSION: str = "1.7.0"
 __all__ = [
     "ActionsBlock",
     "AlertBlock",
+    "AuthProviderBlock",
+    "AuthProviderFallback",
     "AlertLevel",
     "AreaChart",
     "Attachment",

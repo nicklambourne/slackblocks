@@ -19,7 +19,8 @@ import java.util.Map;
  *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
-public final class DividerBlock implements Block, LayoutChild, LayoutFallback {
+public final class DividerBlock
+    implements Block, LayoutChild, LayoutFallback, AuthProviderFallback {
   private final Map<String, Object> values;
   private final int hash;
 

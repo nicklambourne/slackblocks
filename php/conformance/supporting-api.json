@@ -33,5 +33,6 @@
   "Text": "Native role interface; concrete values have capabilities.",
   "ValidationError": "Categorized exception, not a payload.",
   "Value": "Abstract immutable base; concrete subclasses are capability producers.",
-  "Version": "Package/spec metadata, not a payload."
+  "Version": "Package/spec metadata, not a payload.",
+  "AuthProviderFallback": "Native closed older-client auth-provider fallback role; checked ingress and typed native child constructors reject unsupported blocks."
 }

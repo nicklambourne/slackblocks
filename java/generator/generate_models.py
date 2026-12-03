@@ -716,7 +716,7 @@ def interface_source(model: Model, spec: dict) -> str:
 """
         declaration = "public interface Block extends com.slack.api.model.block.LayoutBlock, SlackObject {" + body + "}"
     else:
-        parent = "Block" if name in {"LayoutChild", "LayoutFallback"} else "Element" if name == "InputElement" else "SlackObject"
+        parent = "Block" if name in {"LayoutChild", "LayoutFallback", "AuthProviderFallback"} else "Element" if name == "InputElement" else "SlackObject"
         if parent == "SlackObject":
             imports.add(f"{BASE_PACKAGE}.SlackObject")
         declaration = f"public interface {name} extends {parent} {{}}"

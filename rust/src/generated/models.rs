@@ -697,6 +697,8 @@ pub enum Block {
     Video(Box<VideoBlock>),
     /// A visual grid of one to five rows on messages, modals, and App Home. Supply fallback content for older clients.
     Layout(Box<LayoutBlock>),
+    /// An authentication-provider connection card for modals and App Home tabs. App configuration, URL host registration and recipient eligibility are verified by Slack.
+    AuthProvider(Box<AuthProviderBlock>),
 }
 impl Serialize for Block {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
@@ -723,6 +725,7 @@ impl Serialize for Block {
             Self::TaskCard(v) => v.serialize(s),
             Self::Video(v) => v.serialize(s),
             Self::Layout(v) => v.serialize(s),
+            Self::AuthProvider(v) => v.serialize(s),
         }
     }
 }
@@ -753,6 +756,7 @@ impl FromWire for Block {
             Some("task_card") => TaskCardBlock::from_wire(value, path).map(Into::into),
             Some("video") => VideoBlock::from_wire(value, path).map(Into::into),
             Some("layout") => LayoutBlock::from_wire(value, path).map(Into::into),
+            Some("auth_provider") => AuthProviderBlock::from_wire(value, path).map(Into::into),
             _ => Err(wire::mismatch(
                 &format!("{path}.type"),
                 "a Block discriminator",
@@ -797,6 +801,7 @@ impl Block {
             Self::TaskCard(_) => "task_card",
             Self::Video(_) => "video",
             Self::Layout(_) => "layout",
+            Self::AuthProvider(_) => "auth_provider",
         }
     }
 }
@@ -908,6 +913,11 @@ impl From<VideoBlock> for Block {
 impl From<LayoutBlock> for Block {
     fn from(value: LayoutBlock) -> Self {
         Self::Layout(Box::new(value))
+    }
+}
+impl From<AuthProviderBlock> for Block {
+    fn from(value: AuthProviderBlock) -> Self {
+        Self::AuthProvider(Box::new(value))
     }
 }
 /// A value that can appear in a context block: an image element or a text object.
@@ -2281,6 +2291,102 @@ impl From<TableBlock> for LayoutFallback {
     }
 }
 impl From<VideoBlock> for LayoutFallback {
+    fn from(value: VideoBlock) -> Self {
+        Self::VideoBlock(Box::new(value))
+    }
+}
+/// A supported stable block rendered by clients that do not recognize auth-provider blocks.
+#[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
+pub enum AuthProviderFallback {
+    /// A block of small, secondary images and text.
+    ContextBlock(Box<ContextBlock>),
+    /// A horizontal rule that separates blocks.
+    DividerBlock(Box<DividerBlock>),
+    /// Large, bold plain text that introduces a group of blocks.
+    HeaderBlock(Box<HeaderBlock>),
+    /// A standalone image with alternative text and an optional title.
+    ImageBlock(Box<ImageBlock>),
+    /// Text, a grid of fields, or both, with an optional accessory element.
+    SectionBlock(Box<SectionBlock>),
+    /// A simple table for messages, modals and App Home. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.
+    TableBlock(Box<TableBlock>),
+    /// An embedded video player.
+    VideoBlock(Box<VideoBlock>),
+}
+impl Serialize for AuthProviderFallback {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        match self {
+            Self::ContextBlock(v) => v.serialize(s),
+            Self::DividerBlock(v) => v.serialize(s),
+            Self::HeaderBlock(v) => v.serialize(s),
+            Self::ImageBlock(v) => v.serialize(s),
+            Self::SectionBlock(v) => v.serialize(s),
+            Self::TableBlock(v) => v.serialize(s),
+            Self::VideoBlock(v) => v.serialize(s),
+        }
+    }
+}
+impl FromWire for AuthProviderFallback {
+    fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {
+        match value.get("type").and_then(Value::as_str) {
+            Some("context") => ContextBlock::from_wire(value, path).map(Into::into),
+            Some("divider") => DividerBlock::from_wire(value, path).map(Into::into),
+            Some("header") => HeaderBlock::from_wire(value, path).map(Into::into),
+            Some("image") => ImageBlock::from_wire(value, path).map(Into::into),
+            Some("section") => SectionBlock::from_wire(value, path).map(Into::into),
+            Some("table") => TableBlock::from_wire(value, path).map(Into::into),
+            Some("video") => VideoBlock::from_wire(value, path).map(Into::into),
+            _ => Err(wire::mismatch(
+                &format!("{path}.type"),
+                "a AuthProviderFallback discriminator",
+            )),
+        }
+    }
+}
+impl TryFrom<Value> for AuthProviderFallback {
+    type Error = ValidationError;
+    fn try_from(value: Value) -> Result<Self, ValidationError> {
+        Self::from_wire(value, "AuthProviderFallback")
+    }
+}
+impl<'de> Deserialize<'de> for AuthProviderFallback {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        Self::try_from(Value::deserialize(deserializer)?).map_err(serde::de::Error::custom)
+    }
+}
+
+impl From<ContextBlock> for AuthProviderFallback {
+    fn from(value: ContextBlock) -> Self {
+        Self::ContextBlock(Box::new(value))
+    }
+}
+impl From<DividerBlock> for AuthProviderFallback {
+    fn from(value: DividerBlock) -> Self {
+        Self::DividerBlock(Box::new(value))
+    }
+}
+impl From<HeaderBlock> for AuthProviderFallback {
+    fn from(value: HeaderBlock) -> Self {
+        Self::HeaderBlock(Box::new(value))
+    }
+}
+impl From<ImageBlock> for AuthProviderFallback {
+    fn from(value: ImageBlock) -> Self {
+        Self::ImageBlock(Box::new(value))
+    }
+}
+impl From<SectionBlock> for AuthProviderFallback {
+    fn from(value: SectionBlock) -> Self {
+        Self::SectionBlock(Box::new(value))
+    }
+}
+impl From<TableBlock> for AuthProviderFallback {
+    fn from(value: TableBlock) -> Self {
+        Self::TableBlock(Box::new(value))
+    }
+}
+impl From<VideoBlock> for AuthProviderFallback {
     fn from(value: VideoBlock) -> Self {
         Self::VideoBlock(Box::new(value))
     }
@@ -22154,6 +22260,516 @@ impl TryFrom<Value> for LayoutItem {
     }
 }
 impl<'de> Deserialize<'de> for LayoutItem {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        Self::try_from(Value::deserialize(deserializer)?).map_err(serde::de::Error::custom)
+    }
+}
+
+/// An authentication-provider connection card for modals and App Home tabs. App configuration, URL host registration and recipient eligibility are verified by Slack.
+///
+/// [Slack reference](https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block).
+/// Icon URLs require HTTPS; auth and disconnect URLs require HTTPS or HTTP localhost/127.0.0.1 development URLs. Accessory action IDs cannot use auth_provider_connect or auth_provider_disconnect.
+#[derive(Clone, Debug, PartialEq)]
+pub struct AuthProviderBlock {
+    value: String,
+    name: PlainText,
+    is_connected: bool,
+    description: Option<PlainText>,
+    icon_url: Option<String>,
+    auth_url: Option<String>,
+    disconnect_url: Option<String>,
+    connected_identity: Option<PlainText>,
+    connected_context: Option<PlainText>,
+    accessory: Option<OverflowElement>,
+    fallback: Option<Vec<AuthProviderFallback>>,
+    block_id: Option<String>,
+    extensions: Map<String, Value>,
+}
+/// Consuming builder for [`AuthProviderBlock`]. Validation runs in [`Self::build`].
+#[derive(Clone, Debug)]
+pub struct AuthProviderBlockBuilder {
+    value: Option<String>,
+    name: Option<PlainTextInput>,
+    is_connected: Option<bool>,
+    description: Option<PlainTextInput>,
+    icon_url: Option<String>,
+    auth_url: Option<String>,
+    disconnect_url: Option<String>,
+    connected_identity: Option<PlainTextInput>,
+    connected_context: Option<PlainTextInput>,
+    accessory: Option<OverflowElement>,
+    fallback: Option<Vec<AuthProviderFallback>>,
+    block_id: Option<String>,
+    extensions: Map<String, Value>,
+}
+impl Default for AuthProviderBlockBuilder {
+    fn default() -> Self {
+        Self {
+            value: None,
+            name: None,
+            is_connected: None,
+            description: None,
+            icon_url: None,
+            auth_url: None,
+            disconnect_url: None,
+            connected_identity: None,
+            connected_context: None,
+            accessory: None,
+            fallback: None,
+            block_id: None,
+            extensions: Map::new(),
+        }
+    }
+}
+impl AuthProviderBlock {
+    /// Starts a builder with the documented model defaults.
+    pub fn builder() -> AuthProviderBlockBuilder {
+        AuthProviderBlockBuilder::default()
+    }
+    /// Moves every field into an editable builder, preserving explicit omissions.
+    pub fn into_builder(self) -> AuthProviderBlockBuilder {
+        AuthProviderBlockBuilder {
+            value: Some(self.value),
+            name: Some(self.name.into()),
+            is_connected: Some(self.is_connected),
+            description: self.description.map(Into::into),
+            icon_url: self.icon_url,
+            auth_url: self.auth_url,
+            disconnect_url: self.disconnect_url,
+            connected_identity: self.connected_identity.map(Into::into),
+            connected_context: self.connected_context.map(Into::into),
+            accessory: self.accessory,
+            fallback: self.fallback,
+            block_id: self.block_id,
+            extensions: self.extensions,
+        }
+    }
+    /// Borrows or copies `value`. Identifies the provider in Connect and standalone Disconnect interactions.
+    pub fn value(&self) -> &str {
+        &self.value
+    }
+    /// Borrows or copies `name`. Sets the plain-text provider name.
+    pub fn name(&self) -> &PlainText {
+        &self.name
+    }
+    /// Borrows or copies `is_connected`. Sets the connection state explicitly; false is preserved.
+    pub fn is_connected(&self) -> bool {
+        self.is_connected
+    }
+    /// Borrows or copies `description`. Sets plain text shown while disconnected.
+    pub fn description(&self) -> Option<&PlainText> {
+        self.description.as_ref()
+    }
+    /// Borrows or copies `icon_url`. Sets an HTTPS icon URL; omission uses the app avatar.
+    pub fn icon_url(&self) -> Option<&str> {
+        self.icon_url.as_deref()
+    }
+    /// Borrows or copies `auth_url`. Sets the HTTPS connection URL on a registered auth host, or a permitted development localhost URL.
+    pub fn auth_url(&self) -> Option<&str> {
+        self.auth_url.as_deref()
+    }
+    /// Borrows or copies `disconnect_url`. Sets the HTTPS disconnection URL on a registered auth host, or a permitted development localhost URL.
+    pub fn disconnect_url(&self) -> Option<&str> {
+        self.disconnect_url.as_deref()
+    }
+    /// Borrows or copies `connected_identity`. Sets the connected account name. Slack retains it for up to an hour; resend on every view update.
+    pub fn connected_identity(&self) -> Option<&PlainText> {
+        self.connected_identity.as_ref()
+    }
+    /// Borrows or copies `connected_context`. Sets the connected organisation or workspace. Resend on every view update.
+    pub fn connected_context(&self) -> Option<&PlainText> {
+        self.connected_context.as_ref()
+    }
+    /// Borrows or copies `accessory`. Sets the connected-state overflow. Slack prepends Disconnect and shows at most four custom options. Use a distinct, non-reserved action ID.
+    pub fn accessory(&self) -> Option<&OverflowElement> {
+        self.accessory.as_ref()
+    }
+    /// Borrows or copies `fallback`. Sets a nonempty list of supported stable blocks for older clients; omission provides no fallback.
+    pub fn fallback(&self) -> Option<&[AuthProviderFallback]> {
+        self.fallback.as_deref()
+    }
+    /// Borrows or copies `block_id`. Sets a stable identifier for the block.
+    pub fn block_id(&self) -> Option<&str> {
+        self.block_id.as_deref()
+    }
+    /// Borrows checked, unmodeled JSON extension fields.
+    pub fn extensions(&self) -> &Map<String, Value> {
+        &self.extensions
+    }
+    fn serialize_value<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut map = serializer.serialize_map(None)?;
+        map.serialize_entry("type", "auth_provider")?;
+        map.serialize_entry("value", &self.value)?;
+        map.serialize_entry("name", &self.name)?;
+        map.serialize_entry("is_connected", &self.is_connected)?;
+        if let Some(value) = &self.description {
+            map.serialize_entry("description", value)?;
+        }
+        if let Some(value) = &self.icon_url {
+            map.serialize_entry("icon_url", value)?;
+        }
+        if let Some(value) = &self.auth_url {
+            map.serialize_entry("auth_url", value)?;
+        }
+        if let Some(value) = &self.disconnect_url {
+            map.serialize_entry("disconnect_url", value)?;
+        }
+        if let Some(value) = &self.connected_identity {
+            map.serialize_entry("connected_identity", value)?;
+        }
+        if let Some(value) = &self.connected_context {
+            map.serialize_entry("connected_context", value)?;
+        }
+        if let Some(value) = &self.accessory {
+            map.serialize_entry("accessory", value)?;
+        }
+        if let Some(value) = &self.fallback {
+            map.serialize_entry("fallback", value)?;
+        }
+        if let Some(value) = &self.block_id {
+            map.serialize_entry("block_id", value)?;
+        }
+        for (key, value) in &self.extensions {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl AuthProviderBlockBuilder {
+    /// Identifies the provider in Connect and standalone Disconnect interactions.
+    pub fn value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+    /// Sets the plain-text provider name.
+    pub fn name(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.name = Some(value.into());
+        self
+    }
+    /// Sets the connection state explicitly; false is preserved.
+    pub fn is_connected(mut self, value: bool) -> Self {
+        self.is_connected = Some(value);
+        self
+    }
+    /// Sets plain text shown while disconnected.
+    pub fn description(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.description = Some(value.into());
+        self
+    }
+    /// Omits `description`, including any model default.
+    pub fn clear_description(mut self) -> Self {
+        self.description = None;
+        self
+    }
+    /// Sets an HTTPS icon URL; omission uses the app avatar.
+    pub fn icon_url(mut self, value: impl Into<String>) -> Self {
+        self.icon_url = Some(value.into());
+        self
+    }
+    /// Omits `icon_url`, including any model default.
+    pub fn clear_icon_url(mut self) -> Self {
+        self.icon_url = None;
+        self
+    }
+    /// Sets the HTTPS connection URL on a registered auth host, or a permitted development localhost URL.
+    pub fn auth_url(mut self, value: impl Into<String>) -> Self {
+        self.auth_url = Some(value.into());
+        self
+    }
+    /// Omits `auth_url`, including any model default.
+    pub fn clear_auth_url(mut self) -> Self {
+        self.auth_url = None;
+        self
+    }
+    /// Sets the HTTPS disconnection URL on a registered auth host, or a permitted development localhost URL.
+    pub fn disconnect_url(mut self, value: impl Into<String>) -> Self {
+        self.disconnect_url = Some(value.into());
+        self
+    }
+    /// Omits `disconnect_url`, including any model default.
+    pub fn clear_disconnect_url(mut self) -> Self {
+        self.disconnect_url = None;
+        self
+    }
+    /// Sets the connected account name. Slack retains it for up to an hour; resend on every view update.
+    pub fn connected_identity(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.connected_identity = Some(value.into());
+        self
+    }
+    /// Omits `connected_identity`, including any model default.
+    pub fn clear_connected_identity(mut self) -> Self {
+        self.connected_identity = None;
+        self
+    }
+    /// Sets the connected organisation or workspace. Resend on every view update.
+    pub fn connected_context(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.connected_context = Some(value.into());
+        self
+    }
+    /// Omits `connected_context`, including any model default.
+    pub fn clear_connected_context(mut self) -> Self {
+        self.connected_context = None;
+        self
+    }
+    /// Sets the connected-state overflow. Slack prepends Disconnect and shows at most four custom options. Use a distinct, non-reserved action ID.
+    pub fn accessory(mut self, value: impl Into<OverflowElement>) -> Self {
+        self.accessory = Some(value.into());
+        self
+    }
+    /// Omits `accessory`, including any model default.
+    pub fn clear_accessory(mut self) -> Self {
+        self.accessory = None;
+        self
+    }
+    /// Sets a nonempty list of supported stable blocks for older clients; omission provides no fallback.
+    /// Replaces the collection; order is preserved.
+    pub fn fallback<I, T>(mut self, values: I) -> Self
+    where
+        I: IntoIterator<Item = T>,
+        T: Into<AuthProviderFallback>,
+    {
+        self.fallback = Some(values.into_iter().map(Into::into).collect());
+        self
+    }
+    /// Appends one item to the collection.
+    pub fn add_fallback(mut self, value: impl Into<AuthProviderFallback>) -> Self {
+        self.fallback
+            .get_or_insert_with(Vec::new)
+            .push(value.into());
+        self
+    }
+    /// Omits `fallback`, including any model default.
+    pub fn clear_fallback(mut self) -> Self {
+        self.fallback = None;
+        self
+    }
+    /// Sets a stable identifier for the block.
+    pub fn block_id(mut self, value: impl Into<String>) -> Self {
+        self.block_id = Some(value.into());
+        self
+    }
+    /// Omits `block_id`, including any model default.
+    pub fn clear_block_id(mut self) -> Self {
+        self.block_id = None;
+        self
+    }
+    /// Adds or replaces an unmodeled extension; reserved names fail at build time.
+    pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
+        self.extensions.insert(key.into(), value.into());
+        self
+    }
+    /// Validates all fields and their receiving context.
+    ///
+    /// # Errors
+    /// Returns a [`ValidationError`] for missing fields, invalid values, reserved
+    /// extension names, or unsupported field combinations and child contexts.
+    pub fn build(self) -> Result<AuthProviderBlock, ValidationError> {
+        let value = wire::required(self.value, "AuthProviderBlock.value")?;
+        let name = wire::required(
+            self.name
+                .map(|v| v.resolve().map_err(|e| e.at("AuthProviderBlock.name")))
+                .transpose()?,
+            "AuthProviderBlock.name",
+        )?;
+        let is_connected = wire::required(self.is_connected, "AuthProviderBlock.is_connected")?;
+        let description = self
+            .description
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("AuthProviderBlock.description"))
+            })
+            .transpose()?;
+        let icon_url = self.icon_url;
+        let auth_url = self.auth_url;
+        let disconnect_url = self.disconnect_url;
+        let connected_identity = self
+            .connected_identity
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("AuthProviderBlock.connected_identity"))
+            })
+            .transpose()?;
+        let connected_context = self
+            .connected_context
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("AuthProviderBlock.connected_context"))
+            })
+            .transpose()?;
+        let accessory = self.accessory;
+        let fallback = self.fallback;
+        let block_id = self.block_id;
+        wire::extensions(
+            &self.extensions,
+            &[
+                "value",
+                "name",
+                "is_connected",
+                "description",
+                "icon_url",
+                "auth_url",
+                "disconnect_url",
+                "connected_identity",
+                "connected_context",
+                "accessory",
+                "fallback",
+                "block_id",
+            ],
+            "AuthProviderBlock",
+        )?;
+        let value = AuthProviderBlock {
+            value,
+            name,
+            is_connected,
+            description,
+            icon_url,
+            auth_url,
+            disconnect_url,
+            connected_identity,
+            connected_context,
+            accessory,
+            fallback,
+            block_id,
+            extensions: self.extensions,
+        };
+        {
+            let v = &value.value;
+            crate::rules::length(
+                v.chars().count(),
+                Some(1),
+                Some(150),
+                "AuthProviderBlock.value",
+            )?;
+        }
+        {
+            let v = &value.name;
+            crate::rules::length(
+                v.text().chars().count(),
+                Some(1),
+                Some(75),
+                "AuthProviderBlock.name",
+            )?;
+        }
+        if let Some(v) = &value.description {
+            crate::rules::length(
+                v.text().chars().count(),
+                Some(1),
+                Some(150),
+                "AuthProviderBlock.description",
+            )?;
+        }
+        if let Some(v) = &value.icon_url {
+            crate::rules::length(
+                v.chars().count(),
+                Some(1),
+                Some(3000),
+                "AuthProviderBlock.icon_url",
+            )?;
+        }
+        if let Some(v) = &value.auth_url {
+            crate::rules::length(
+                v.chars().count(),
+                Some(1),
+                Some(3000),
+                "AuthProviderBlock.auth_url",
+            )?;
+        }
+        if let Some(v) = &value.disconnect_url {
+            crate::rules::length(
+                v.chars().count(),
+                Some(1),
+                Some(3000),
+                "AuthProviderBlock.disconnect_url",
+            )?;
+        }
+        if let Some(v) = &value.connected_identity {
+            crate::rules::length(
+                v.text().chars().count(),
+                Some(1),
+                Some(75),
+                "AuthProviderBlock.connected_identity",
+            )?;
+        }
+        if let Some(v) = &value.connected_context {
+            crate::rules::length(
+                v.text().chars().count(),
+                Some(1),
+                Some(75),
+                "AuthProviderBlock.connected_context",
+            )?;
+        }
+        if let Some(v) = &value.fallback {
+            crate::rules::length(v.len(), Some(1), None, "AuthProviderBlock.fallback")?;
+        }
+        if let Some(v) = &value.block_id {
+            crate::rules::length(
+                v.chars().count(),
+                None,
+                Some(255),
+                "AuthProviderBlock.block_id",
+            )?;
+        }
+        let wire = serde_json::to_value(&value).map_err(|e| {
+            ValidationError::new(
+                ErrorCategory::TypeMismatch,
+                "AuthProviderBlock",
+                e.to_string(),
+            )
+        })?;
+        crate::rules::validate("AuthProviderBlock", &wire, "AuthProviderBlock")?;
+        Ok(value)
+    }
+}
+impl Serialize for AuthProviderBlock {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        self.serialize_value(s)
+    }
+}
+impl FromWire for AuthProviderBlock {
+    fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {
+        let mut map = wire::object(value, "auth_provider", path)?;
+        let value = wire::field::<String>(&mut map, "value", path)?;
+        crate::rules::coerce_text(map.get_mut("name"), "plain_text");
+        let name = wire::field::<PlainText>(&mut map, "name", path)?;
+        let is_connected = wire::field::<bool>(&mut map, "is_connected", path)?;
+        crate::rules::coerce_text(map.get_mut("description"), "plain_text");
+        let description = wire::field::<PlainText>(&mut map, "description", path)?;
+        let icon_url = wire::field::<String>(&mut map, "icon_url", path)?;
+        let auth_url = wire::field::<String>(&mut map, "auth_url", path)?;
+        let disconnect_url = wire::field::<String>(&mut map, "disconnect_url", path)?;
+        crate::rules::coerce_text(map.get_mut("connected_identity"), "plain_text");
+        let connected_identity = wire::field::<PlainText>(&mut map, "connected_identity", path)?;
+        crate::rules::coerce_text(map.get_mut("connected_context"), "plain_text");
+        let connected_context = wire::field::<PlainText>(&mut map, "connected_context", path)?;
+        let accessory = wire::field::<OverflowElement>(&mut map, "accessory", path)?;
+        let fallback = wire::field::<Vec<AuthProviderFallback>>(&mut map, "fallback", path)?;
+        let block_id = wire::field::<String>(&mut map, "block_id", path)?;
+        AuthProviderBlockBuilder {
+            value,
+            name: name.map(Into::into),
+            is_connected,
+            description: description.map(Into::into),
+            icon_url,
+            auth_url,
+            disconnect_url,
+            connected_identity: connected_identity.map(Into::into),
+            connected_context: connected_context.map(Into::into),
+            accessory,
+            fallback,
+            block_id,
+            extensions: map,
+        }
+        .build()
+        .map_err(|e| e.at(path))
+    }
+}
+impl TryFrom<Value> for AuthProviderBlock {
+    type Error = ValidationError;
+    fn try_from(value: Value) -> Result<Self, ValidationError> {
+        Self::from_wire(value, "AuthProviderBlock")
+    }
+}
+impl<'de> Deserialize<'de> for AuthProviderBlock {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         Self::try_from(Value::deserialize(deserializer)?).map_err(serde::de::Error::custom)
     }

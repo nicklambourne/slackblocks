@@ -355,7 +355,8 @@
       "docUrl": "https://docs.slack.dev/reference/block-kit/blocks/context-block",
       "implements": [
         "LayoutChild",
-        "LayoutFallback"
+        "LayoutFallback",
+        "AuthProviderFallback"
       ],
       "defaults": {},
       "fields": [
@@ -496,7 +497,8 @@
       "docUrl": "https://docs.slack.dev/reference/block-kit/blocks/divider-block",
       "implements": [
         "LayoutChild",
-        "LayoutFallback"
+        "LayoutFallback",
+        "AuthProviderFallback"
       ],
       "defaults": {},
       "fields": [
@@ -563,7 +565,8 @@
       "docUrl": "https://docs.slack.dev/reference/block-kit/blocks/header-block",
       "implements": [
         "LayoutChild",
-        "LayoutFallback"
+        "LayoutFallback",
+        "AuthProviderFallback"
       ],
       "defaults": {},
       "fields": [
@@ -599,7 +602,8 @@
       "docUrl": "https://docs.slack.dev/reference/block-kit/blocks/image-block",
       "implements": [
         "LayoutChild",
-        "LayoutFallback"
+        "LayoutFallback",
+        "AuthProviderFallback"
       ],
       "defaults": {},
       "fields": [
@@ -838,7 +842,8 @@
       "docUrl": "https://docs.slack.dev/reference/block-kit/blocks/section-block",
       "implements": [
         "LayoutChild",
-        "LayoutFallback"
+        "LayoutFallback",
+        "AuthProviderFallback"
       ],
       "defaults": {},
       "fields": [
@@ -893,7 +898,8 @@
       "docUrl": "https://docs.slack.dev/reference/block-kit/blocks/table-block",
       "implements": [
         "LayoutChild",
-        "LayoutFallback"
+        "LayoutFallback",
+        "AuthProviderFallback"
       ],
       "defaults": {},
       "fields": [
@@ -1011,7 +1017,8 @@
       "docUrl": "https://docs.slack.dev/reference/block-kit/blocks/video-block",
       "implements": [
         "LayoutChild",
-        "LayoutFallback"
+        "LayoutFallback",
+        "AuthProviderFallback"
       ],
       "defaults": {},
       "fields": [
@@ -4646,6 +4653,130 @@
       ],
       "rules": [],
       "rustName": "LayoutItem"
+    },
+    {
+      "name": "AuthProviderBlock",
+      "package": "block",
+      "goConstructor": "NewAuthProviderBlock",
+      "wireType": "auth_provider",
+      "description": "An authentication-provider connection card for modals and App Home tabs. App configuration, URL host registration and recipient eligibility are verified by Slack.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block",
+      "implements": [],
+      "defaults": {},
+      "fields": [
+        {
+          "method": "value",
+          "goMethod": "Value",
+          "wire": "value",
+          "kind": "string",
+          "required": true,
+          "limits": "auth_provider.value",
+          "description": "Identifies the provider in Connect and standalone Disconnect interactions."
+        },
+        {
+          "method": "name",
+          "goMethod": "Name",
+          "wire": "name",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "required": true,
+          "limits": "auth_provider.name",
+          "description": "Sets the plain-text provider name."
+        },
+        {
+          "method": "isConnected",
+          "goMethod": "IsConnected",
+          "wire": "is_connected",
+          "kind": "boolean",
+          "required": true,
+          "description": "Sets the connection state explicitly; false is preserved."
+        },
+        {
+          "method": "description",
+          "goMethod": "Description",
+          "wire": "description",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "limits": "auth_provider.description",
+          "description": "Sets plain text shown while disconnected."
+        },
+        {
+          "method": "iconUrl",
+          "goMethod": "IconURL",
+          "wire": "icon_url",
+          "kind": "string",
+          "limits": "auth_provider.url",
+          "description": "Sets an HTTPS icon URL; omission uses the app avatar."
+        },
+        {
+          "method": "authUrl",
+          "goMethod": "AuthURL",
+          "wire": "auth_url",
+          "kind": "string",
+          "limits": "auth_provider.url",
+          "description": "Sets the HTTPS connection URL on a registered auth host, or a permitted development localhost URL."
+        },
+        {
+          "method": "disconnectUrl",
+          "goMethod": "DisconnectURL",
+          "wire": "disconnect_url",
+          "kind": "string",
+          "limits": "auth_provider.url",
+          "description": "Sets the HTTPS disconnection URL on a registered auth host, or a permitted development localhost URL."
+        },
+        {
+          "method": "connectedIdentity",
+          "goMethod": "ConnectedIdentity",
+          "wire": "connected_identity",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "limits": "auth_provider.connected_identity",
+          "description": "Sets the connected account name. Slack retains it for up to an hour; resend on every view update."
+        },
+        {
+          "method": "connectedContext",
+          "goMethod": "ConnectedContext",
+          "wire": "connected_context",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "limits": "auth_provider.connected_context",
+          "description": "Sets the connected organisation or workspace. Resend on every view update."
+        },
+        {
+          "method": "accessory",
+          "goMethod": "Accessory",
+          "wire": "accessory",
+          "kind": "object",
+          "type": "OverflowElement",
+          "description": "Sets the connected-state overflow. Slack prepends Disconnect and shows at most four custom options. Use a distinct, non-reserved action ID."
+        },
+        {
+          "method": "fallback",
+          "goMethod": "Fallback",
+          "wire": "fallback",
+          "kind": "list",
+          "type": "AuthProviderFallback",
+          "limits": "auth_provider.fallback",
+          "description": "Sets a nonempty list of supported stable blocks for older clients; omission provides no fallback."
+        },
+        {
+          "method": "blockId",
+          "goMethod": "BlockID",
+          "wire": "block_id",
+          "kind": "string",
+          "limits": "block_id",
+          "description": "Sets a stable identifier for the block."
+        }
+      ],
+      "rules": [
+        "Icon URLs require HTTPS; auth and disconnect URLs require HTTPS or HTTP localhost/127.0.0.1 development URLs.",
+        "Accessory action IDs cannot use auth_provider_connect or auth_provider_disconnect."
+      ],
+      "rustName": "AuthProviderBlock"
     }
   ],
   "roles": {
@@ -4671,7 +4802,8 @@
       "TableBlock",
       "TaskCardBlock",
       "VideoBlock",
-      "LayoutBlock"
+      "LayoutBlock",
+      "AuthProviderBlock"
     ],
     "ContextElement": [
       "ImageElement",
@@ -4796,6 +4928,15 @@
       "SectionBlock",
       "TableBlock",
       "VideoBlock"
+    ],
+    "AuthProviderFallback": [
+      "ContextBlock",
+      "DividerBlock",
+      "HeaderBlock",
+      "ImageBlock",
+      "SectionBlock",
+      "TableBlock",
+      "VideoBlock"
     ]
   },
   "exports": [
@@ -4823,6 +4964,7 @@
     "RichTextSectionElement",
     "LayoutChild",
     "LayoutFallback",
+    "AuthProviderFallback",
     "ActionsBlock",
     "ActionsBlockBuilder",
     "AlertBlock",
@@ -5006,7 +5148,9 @@
     "LayoutRow",
     "LayoutRowBuilder",
     "LayoutItem",
-    "LayoutItemBuilder"
+    "LayoutItemBuilder",
+    "AuthProviderBlock",
+    "AuthProviderBlockBuilder"
   ],
   "naming": {
     "Option": "SelectOption",

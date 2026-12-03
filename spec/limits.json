@@ -1,5 +1,6 @@
 {
   "rich_text": { "channel": { "tab_id": { "min_length": 1 } } },
+  "auth_provider": {"value": {"min_length": 1, "max_length": 150}, "name": {"min_length": 1, "max_length": 75}, "description": {"min_length": 1, "max_length": 150}, "url": {"min_length": 1, "max_length": 3000}, "connected_identity": {"min_length": 1, "max_length": 75}, "connected_context": {"min_length": 1, "max_length": 75}, "fallback": {"min_items": 1}},
   "text": { "min_length": 1, "max_length": 3000 },
   "action_id": { "max_length": 255 },
   "block_id": { "max_length": 255 },

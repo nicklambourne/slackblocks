@@ -131,6 +131,9 @@ final class CapabilityRegistryTest {
       Map.ofEntries(
           Map.entry(ActionsBlock.class, "blocks.actions"),
           Map.entry(AlertBlock.class, "blocks.alert"),
+          Map.entry(
+              io.github.nicklambourne.slackblocks.block.AuthProviderBlock.class,
+              "blocks.auth_provider"),
           Map.entry(AreaChart.class, "blocks.data_visualization"),
           Map.entry(Attachment.class, "messages.attachment"),
           Map.entry(AxisConfig.class, "objects.axis_config"),
@@ -232,6 +235,7 @@ final class CapabilityRegistryTest {
           Block.class,
           io.github.nicklambourne.slackblocks.block.LayoutChild.class,
           io.github.nicklambourne.slackblocks.block.LayoutFallback.class,
+          io.github.nicklambourne.slackblocks.block.AuthProviderFallback.class,
           Element.class,
           InputElement.class,
           ContextElement.class,

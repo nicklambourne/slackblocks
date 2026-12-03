@@ -17,6 +17,45 @@ internal static class SlackLimits
     /// <summary><c>alert.text.max_length</c></summary>
     public const int AlertTextMaxLength = 200;
 
+    /// <summary><c>auth_provider.connected_context.max_length</c></summary>
+    public const int AuthProviderConnectedContextMaxLength = 75;
+
+    /// <summary><c>auth_provider.connected_context.min_length</c></summary>
+    public const int AuthProviderConnectedContextMinLength = 1;
+
+    /// <summary><c>auth_provider.connected_identity.max_length</c></summary>
+    public const int AuthProviderConnectedIdentityMaxLength = 75;
+
+    /// <summary><c>auth_provider.connected_identity.min_length</c></summary>
+    public const int AuthProviderConnectedIdentityMinLength = 1;
+
+    /// <summary><c>auth_provider.description.max_length</c></summary>
+    public const int AuthProviderDescriptionMaxLength = 150;
+
+    /// <summary><c>auth_provider.description.min_length</c></summary>
+    public const int AuthProviderDescriptionMinLength = 1;
+
+    /// <summary><c>auth_provider.fallback.min_items</c></summary>
+    public const int AuthProviderFallbackMinItems = 1;
+
+    /// <summary><c>auth_provider.name.max_length</c></summary>
+    public const int AuthProviderNameMaxLength = 75;
+
+    /// <summary><c>auth_provider.name.min_length</c></summary>
+    public const int AuthProviderNameMinLength = 1;
+
+    /// <summary><c>auth_provider.url.max_length</c></summary>
+    public const int AuthProviderUrlMaxLength = 3000;
+
+    /// <summary><c>auth_provider.url.min_length</c></summary>
+    public const int AuthProviderUrlMinLength = 1;
+
+    /// <summary><c>auth_provider.value.max_length</c></summary>
+    public const int AuthProviderValueMaxLength = 150;
+
+    /// <summary><c>auth_provider.value.min_length</c></summary>
+    public const int AuthProviderValueMinLength = 1;
+
     /// <summary><c>block_id.max_length</c></summary>
     public const int BlockIdMaxLength = 255;
 

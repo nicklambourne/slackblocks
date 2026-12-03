@@ -874,7 +874,15 @@ valid112 = do
 
 validCases :: [(String, Result Value, Value -> Result Value)]
 validCases =
-  [ ("rich_text/channel_code_tab", validChannelTab0, \value -> toJSON <$> (fromValue value :: Result RichTextChannel)),
+  [ ("blocks/auth_provider_disconnected", validAuthProvider0, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
+    ("blocks/auth_provider_connected", validAuthProvider1, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
+    ("blocks/auth_provider_localhost", validAuthProvider2, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
+    ("blocks/auth_provider_limits", validAuthProvider3, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
+    ("blocks/auth_provider_five_options", validAuthProvider4, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
+    ("blocks/auth_provider_large_fallback", validAuthProvider5, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
+    ("views/home_auth_provider", validAuthProvider6, \value -> toJSON <$> (fromValue value :: Result HomeTabView)),
+    ("views/modal_auth_provider", validAuthProvider7, \value -> toJSON <$> (fromValue value :: Result ModalView)),
+    ("rich_text/channel_code_tab", validChannelTab0, \value -> toJSON <$> (fromValue value :: Result RichTextChannel)),
     ("rich_text/channel_view_tab", validChannelTab1, \value -> toJSON <$> (fromValue value :: Result RichTextChannel)),
     ("rich_text/channel_long_tab_id", validChannelTab2, \value -> toJSON <$> (fromValue value :: Result RichTextChannel)),
     ("views/home_surface_updates", validSurfaceUpdate0, \value -> toJSON <$> (fromValue value :: Result HomeTabView)),
@@ -2191,7 +2199,41 @@ invalid188 = do
 
 invalidCases :: [(String, Maybe (Result ()), Result ())]
 invalidCases =
-  [ ("channel-tab-id-empty", Just (void (buildRichTextChannel (richTextChannel "C0261C65XNY") {richTextChannelTabId = Just ""})), void (fromValue (object ["type" .= String "channel", "channel_id" .= String "C0261C65XNY", "tab_id" .= String ""]) :: Result RichTextChannel)),
+  [ ("auth-provider-value-empty", Just invalidAuthProvider0, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False]) :: Result AuthProviderBlock)),
+    ("auth-provider-value-too-long", Just invalidAuthProvider1, void (fromValue (object ["type" .= String "auth_provider", "value" .= String (T.replicate 151 "😀"), "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False]) :: Result AuthProviderBlock)),
+    ("auth-provider-name-empty", Just invalidAuthProvider2, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String ""], "is_connected" .= Bool False]) :: Result AuthProviderBlock)),
+    ("auth-provider-name-too-long", Just invalidAuthProvider3, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String (T.replicate 76 "😀")], "is_connected" .= Bool False]) :: Result AuthProviderBlock)),
+    ("auth-provider-description-empty", Just invalidAuthProvider4, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "description" .= object ["type" .= String "plain_text", "text" .= String ""]]) :: Result AuthProviderBlock)),
+    ("auth-provider-description-too-long", Just invalidAuthProvider5, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "description" .= object ["type" .= String "plain_text", "text" .= String (T.replicate 151 "😀")]]) :: Result AuthProviderBlock)),
+    ("auth-provider-connected-identity-empty", Just invalidAuthProvider6, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "connected_identity" .= object ["type" .= String "plain_text", "text" .= String ""]]) :: Result AuthProviderBlock)),
+    ("auth-provider-connected-identity-too-long", Just invalidAuthProvider7, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "connected_identity" .= object ["type" .= String "plain_text", "text" .= String (T.replicate 76 "😀")]]) :: Result AuthProviderBlock)),
+    ("auth-provider-connected-context-empty", Just invalidAuthProvider8, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "connected_context" .= object ["type" .= String "plain_text", "text" .= String ""]]) :: Result AuthProviderBlock)),
+    ("auth-provider-connected-context-too-long", Just invalidAuthProvider9, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "connected_context" .= object ["type" .= String "plain_text", "text" .= String (T.replicate 76 "😀")]]) :: Result AuthProviderBlock)),
+    ("auth-provider-icon-url-empty", Just invalidAuthProvider10, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "icon_url" .= String ""]) :: Result AuthProviderBlock)),
+    ("auth-provider-icon-url-too-long", Just invalidAuthProvider11, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "icon_url" .= String "https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]) :: Result AuthProviderBlock)),
+    ("auth-provider-icon-url-http", Just invalidAuthProvider12, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "icon_url" .= String "http://example.com/connect"]) :: Result AuthProviderBlock)),
+    ("auth-provider-icon-url-userinfo", Just invalidAuthProvider13, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "icon_url" .= String "https://user@example.com"]) :: Result AuthProviderBlock)),
+    ("auth-provider-icon-url-control", Just invalidAuthProvider14, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "icon_url" .= String "https://example.com/\n"]) :: Result AuthProviderBlock)),
+    ("auth-provider-icon-url-no-host", Just invalidAuthProvider15, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "icon_url" .= String "https:///connect"]) :: Result AuthProviderBlock)),
+    ("auth-provider-auth-url-empty", Just invalidAuthProvider16, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "auth_url" .= String ""]) :: Result AuthProviderBlock)),
+    ("auth-provider-auth-url-too-long", Just invalidAuthProvider17, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "auth_url" .= String "https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]) :: Result AuthProviderBlock)),
+    ("auth-provider-auth-url-http", Just invalidAuthProvider18, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "auth_url" .= String "http://example.com/connect"]) :: Result AuthProviderBlock)),
+    ("auth-provider-auth-url-userinfo", Just invalidAuthProvider19, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "auth_url" .= String "https://user@example.com"]) :: Result AuthProviderBlock)),
+    ("auth-provider-auth-url-control", Just invalidAuthProvider20, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "auth_url" .= String "https://example.com/\n"]) :: Result AuthProviderBlock)),
+    ("auth-provider-auth-url-no-host", Just invalidAuthProvider21, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "auth_url" .= String "https:///connect"]) :: Result AuthProviderBlock)),
+    ("auth-provider-disconnect-url-empty", Just invalidAuthProvider22, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "disconnect_url" .= String ""]) :: Result AuthProviderBlock)),
+    ("auth-provider-disconnect-url-too-long", Just invalidAuthProvider23, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "disconnect_url" .= String "https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]) :: Result AuthProviderBlock)),
+    ("auth-provider-disconnect-url-http", Just invalidAuthProvider24, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "disconnect_url" .= String "http://example.com/connect"]) :: Result AuthProviderBlock)),
+    ("auth-provider-disconnect-url-userinfo", Just invalidAuthProvider25, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "disconnect_url" .= String "https://user@example.com"]) :: Result AuthProviderBlock)),
+    ("auth-provider-disconnect-url-control", Just invalidAuthProvider26, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "disconnect_url" .= String "https://example.com/\n"]) :: Result AuthProviderBlock)),
+    ("auth-provider-disconnect-url-no-host", Just invalidAuthProvider27, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "disconnect_url" .= String "https:///connect"]) :: Result AuthProviderBlock)),
+    ("auth-provider-icon-loopback", Just invalidAuthProvider28, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "icon_url" .= String "http://localhost/icon"]) :: Result AuthProviderBlock)),
+    ("auth-provider-localhost-prefix", Just invalidAuthProvider29, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "auth_url" .= String "http://localhost.evil.example/"]) :: Result AuthProviderBlock)),
+    ("auth-provider-fallback-empty", Just invalidAuthProvider30, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "fallback" .= toJSON ([] :: [Value])]) :: Result AuthProviderBlock)),
+    ("auth-provider-reserved-connect", Just invalidAuthProvider31, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "accessory" .= object ["type" .= String "overflow", "action_id" .= String "auth_provider_connect", "options" .= toJSON ([object ["text" .= object ["type" .= String "plain_text", "text" .= String "Account"], "value" .= String "account"], object ["text" .= object ["type" .= String "plain_text", "text" .= String "Settings"], "value" .= String "settings"]] :: [Value])]]) :: Result AuthProviderBlock)),
+    ("auth-provider-reserved-disconnect", Just invalidAuthProvider32, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False, "accessory" .= object ["type" .= String "overflow", "action_id" .= String "auth_provider_disconnect", "options" .= toJSON ([object ["text" .= object ["type" .= String "plain_text", "text" .= String "Account"], "value" .= String "account"], object ["text" .= object ["type" .= String "plain_text", "text" .= String "Settings"], "value" .= String "settings"]] :: [Value])]]) :: Result AuthProviderBlock)),
+    ("auth-provider-message-surface", Just invalidAuthProvider33, void (fromValue (object ["channel" .= String "C123", "blocks" .= toJSON ([object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False]] :: [Value])]) :: Result MessagePayload)),
+    ("channel-tab-id-empty", Just (void (buildRichTextChannel (richTextChannel "C0261C65XNY") {richTextChannelTabId = Just ""})), void (fromValue (object ["type" .= String "channel", "channel_id" .= String "C0261C65XNY", "tab_id" .= String ""]) :: Result RichTextChannel)),
     ("home-invalid-block-surface", Just invalidSurfaceUpdate0, void (fromValue (object ["type" .= String "home", "blocks" .= toJSON ([object ["type" .= String "file", "external_id" .= String "synthetic", "source" .= String "remote"]] :: [Value])]) :: Result HomeTabView)),
     ("modal-invalid-block-surface", Just invalidSurfaceUpdate1, void (fromValue (object ["type" .= String "modal", "title" .= object ["type" .= String "plain_text", "text" .= String "Surface updates"], "blocks" .= toJSON ([object ["type" .= String "file", "external_id" .= String "synthetic", "source" .= String "remote"]] :: [Value])]) :: Result ModalView)),
     ("layout-home-file", Just invalidSurfaceUpdate2, void (fromValue (object ["type" .= String "home", "blocks" .= toJSON ([object ["type" .= String "layout", "label" .= String "Layout", "rows" .= toJSON ([object ["items" .= toJSON ([object ["block" .= object ["type" .= String "file", "external_id" .= String "synthetic", "source" .= String "remote"]]] :: [Value])]] :: [Value]), "block_id" .= String "layout"]] :: [Value])]) :: Result HomeTabView)),
@@ -2798,3 +2840,399 @@ validChannelTab1 = toJSON <$> buildRichTextChannel (richTextChannel "C0261C65XNY
 
 validChannelTab2 :: Result Value
 validChannelTab2 = toJSON <$> buildRichTextChannel (richTextChannel "C0261C65XNY") {richTextChannelTabId = Just (T.replicate 3001 "x")}
+
+invalidAuthProvider0 :: Result ()
+invalidAuthProvider0 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock (authProviderBlock "" v0 False)
+  v1 `seq` pure ()
+
+invalidAuthProvider1 :: Result ()
+invalidAuthProvider1 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock (authProviderBlock (T.replicate 151 "😀") v0 False)
+  v1 `seq` pure ()
+
+invalidAuthProvider2 :: Result ()
+invalidAuthProvider2 = do
+  v0 <- buildPlainText (plainText "")
+  v1 <- buildAuthProviderBlock (authProviderBlock "github" v0 False)
+  v1 `seq` pure ()
+
+invalidAuthProvider3 :: Result ()
+invalidAuthProvider3 = do
+  v0 <- buildPlainText (plainText (T.replicate 76 "😀"))
+  v1 <- buildAuthProviderBlock (authProviderBlock "github" v0 False)
+  v1 `seq` pure ()
+
+invalidAuthProvider4 :: Result ()
+invalidAuthProvider4 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildPlainText (plainText "")
+  v2 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockDescription = Just v1})
+  v2 `seq` pure ()
+
+invalidAuthProvider5 :: Result ()
+invalidAuthProvider5 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildPlainText (plainText (T.replicate 151 "😀"))
+  v2 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockDescription = Just v1})
+  v2 `seq` pure ()
+
+invalidAuthProvider6 :: Result ()
+invalidAuthProvider6 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildPlainText (plainText "")
+  v2 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockConnectedIdentity = Just v1})
+  v2 `seq` pure ()
+
+invalidAuthProvider7 :: Result ()
+invalidAuthProvider7 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildPlainText (plainText (T.replicate 76 "😀"))
+  v2 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockConnectedIdentity = Just v1})
+  v2 `seq` pure ()
+
+invalidAuthProvider8 :: Result ()
+invalidAuthProvider8 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildPlainText (plainText "")
+  v2 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockConnectedContext = Just v1})
+  v2 `seq` pure ()
+
+invalidAuthProvider9 :: Result ()
+invalidAuthProvider9 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildPlainText (plainText (T.replicate 76 "😀"))
+  v2 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockConnectedContext = Just v1})
+  v2 `seq` pure ()
+
+invalidAuthProvider10 :: Result ()
+invalidAuthProvider10 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockIconUrl = Just ""})
+  v1 `seq` pure ()
+
+invalidAuthProvider11 :: Result ()
+invalidAuthProvider11 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockIconUrl = Just "https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"})
+  v1 `seq` pure ()
+
+invalidAuthProvider12 :: Result ()
+invalidAuthProvider12 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockIconUrl = Just "http://example.com/connect"})
+  v1 `seq` pure ()
+
+invalidAuthProvider13 :: Result ()
+invalidAuthProvider13 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockIconUrl = Just "https://user@example.com"})
+  v1 `seq` pure ()
+
+invalidAuthProvider14 :: Result ()
+invalidAuthProvider14 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockIconUrl = Just "https://example.com/\n"})
+  v1 `seq` pure ()
+
+invalidAuthProvider15 :: Result ()
+invalidAuthProvider15 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockIconUrl = Just "https:///connect"})
+  v1 `seq` pure ()
+
+invalidAuthProvider16 :: Result ()
+invalidAuthProvider16 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockAuthUrl = Just ""})
+  v1 `seq` pure ()
+
+invalidAuthProvider17 :: Result ()
+invalidAuthProvider17 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockAuthUrl = Just "https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"})
+  v1 `seq` pure ()
+
+invalidAuthProvider18 :: Result ()
+invalidAuthProvider18 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockAuthUrl = Just "http://example.com/connect"})
+  v1 `seq` pure ()
+
+invalidAuthProvider19 :: Result ()
+invalidAuthProvider19 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockAuthUrl = Just "https://user@example.com"})
+  v1 `seq` pure ()
+
+invalidAuthProvider20 :: Result ()
+invalidAuthProvider20 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockAuthUrl = Just "https://example.com/\n"})
+  v1 `seq` pure ()
+
+invalidAuthProvider21 :: Result ()
+invalidAuthProvider21 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockAuthUrl = Just "https:///connect"})
+  v1 `seq` pure ()
+
+invalidAuthProvider22 :: Result ()
+invalidAuthProvider22 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockDisconnectUrl = Just ""})
+  v1 `seq` pure ()
+
+invalidAuthProvider23 :: Result ()
+invalidAuthProvider23 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockDisconnectUrl = Just "https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"})
+  v1 `seq` pure ()
+
+invalidAuthProvider24 :: Result ()
+invalidAuthProvider24 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockDisconnectUrl = Just "http://example.com/connect"})
+  v1 `seq` pure ()
+
+invalidAuthProvider25 :: Result ()
+invalidAuthProvider25 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockDisconnectUrl = Just "https://user@example.com"})
+  v1 `seq` pure ()
+
+invalidAuthProvider26 :: Result ()
+invalidAuthProvider26 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockDisconnectUrl = Just "https://example.com/\n"})
+  v1 `seq` pure ()
+
+invalidAuthProvider27 :: Result ()
+invalidAuthProvider27 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockDisconnectUrl = Just "https:///connect"})
+  v1 `seq` pure ()
+
+invalidAuthProvider28 :: Result ()
+invalidAuthProvider28 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockIconUrl = Just "http://localhost/icon"})
+  v1 `seq` pure ()
+
+invalidAuthProvider29 :: Result ()
+invalidAuthProvider29 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockAuthUrl = Just "http://localhost.evil.example/"})
+  v1 `seq` pure ()
+
+invalidAuthProvider30 :: Result ()
+invalidAuthProvider30 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockFallback = Just []})
+  v1 `seq` pure ()
+
+invalidAuthProvider31 :: Result ()
+invalidAuthProvider31 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildPlainText (plainText "Account")
+  v2 <- buildSelectOption (selectOption (plainTextAsText v1) "account")
+  v3 <- buildPlainText (plainText "Settings")
+  v4 <- buildSelectOption (selectOption (plainTextAsText v3) "settings")
+  v5 <- buildOverflowElement ((overflowElement [v2, v4]) {overflowElementActionId = Just "auth_provider_connect"})
+  v6 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockAccessory = Just v5})
+  v6 `seq` pure ()
+
+invalidAuthProvider32 :: Result ()
+invalidAuthProvider32 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildPlainText (plainText "Account")
+  v2 <- buildSelectOption (selectOption (plainTextAsText v1) "account")
+  v3 <- buildPlainText (plainText "Settings")
+  v4 <- buildSelectOption (selectOption (plainTextAsText v3) "settings")
+  v5 <- buildOverflowElement ((overflowElement [v2, v4]) {overflowElementActionId = Just "auth_provider_disconnect"})
+  v6 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockAccessory = Just v5})
+  v6 `seq` pure ()
+
+invalidAuthProvider33 :: Result ()
+invalidAuthProvider33 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock (authProviderBlock "github" v0 False)
+  v2 <- buildMessagePayload ((messagePayload "C123") {messagePayloadBlocks = Just [authProviderBlockAsBlock v1]})
+  v2 `seq` pure ()
+
+validAuthProvider0 :: Result Value
+validAuthProvider0 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockBlockId = Just "auth-0"})
+  pure (toJSON v1)
+
+validAuthProvider1 :: Result Value
+validAuthProvider1 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildPlainText (plainText "Connect your account")
+  v2 <- buildPlainText (plainText "octocat")
+  v3 <- buildPlainText (plainText "Example")
+  v4 <- buildPlainText (plainText "Account")
+  v5 <- buildSelectOption (selectOption (plainTextAsText v4) "account")
+  v6 <- buildPlainText (plainText "Settings")
+  v7 <- buildSelectOption (selectOption (plainTextAsText v6) "settings")
+  v8 <- buildOverflowElement ((overflowElement [v5, v7]) {overflowElementActionId = Just "provider-menu"})
+  v9 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-0"})
+  v10 <- buildAuthProviderBlock ((authProviderBlock "github" v0 True) {authProviderBlockDescription = Just v1, authProviderBlockIconUrl = Just "https://example.com/icon.png", authProviderBlockAuthUrl = Just "https://example.com/connect", authProviderBlockDisconnectUrl = Just "https://example.com/disconnect", authProviderBlockConnectedIdentity = Just v2, authProviderBlockConnectedContext = Just v3, authProviderBlockAccessory = Just v8, authProviderBlockFallback = Just [dividerBlockAsAuthProviderFallback v9], authProviderBlockBlockId = Just "provider"})
+  pure (toJSON v10)
+
+validAuthProvider2 :: Result Value
+validAuthProvider2 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockAuthUrl = Just "http://localhost:3000/connect", authProviderBlockDisconnectUrl = Just "http://127.0.0.1/disconnect", authProviderBlockBlockId = Just "auth-0"})
+  pure (toJSON v1)
+
+validAuthProvider3 :: Result Value
+validAuthProvider3 = do
+  v0 <- buildPlainText (plainText (T.replicate 75 "😀"))
+  v1 <- buildPlainText (plainText (T.replicate 150 "😀"))
+  v2 <- buildPlainText (plainText (T.replicate 75 "😀"))
+  v3 <- buildPlainText (plainText (T.replicate 75 "😀"))
+  v4 <- buildAuthProviderBlock ((authProviderBlock (T.replicate 150 "😀") v0 False) {authProviderBlockDescription = Just v1, authProviderBlockConnectedIdentity = Just v2, authProviderBlockConnectedContext = Just v3, authProviderBlockAuthUrl = Just "https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", authProviderBlockBlockId = Just "auth-0"})
+  pure (toJSON v4)
+
+validAuthProvider4 :: Result Value
+validAuthProvider4 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildPlainText (plainText "Option 0")
+  v2 <- buildSelectOption (selectOption (plainTextAsText v1) "opt0")
+  v3 <- buildPlainText (plainText "Option 1")
+  v4 <- buildSelectOption (selectOption (plainTextAsText v3) "opt1")
+  v5 <- buildPlainText (plainText "Option 2")
+  v6 <- buildSelectOption (selectOption (plainTextAsText v5) "opt2")
+  v7 <- buildPlainText (plainText "Option 3")
+  v8 <- buildSelectOption (selectOption (plainTextAsText v7) "opt3")
+  v9 <- buildPlainText (plainText "Option 4")
+  v10 <- buildSelectOption (selectOption (plainTextAsText v9) "opt4")
+  v11 <- buildOverflowElement ((overflowElement [v2, v4, v6, v8, v10]) {overflowElementActionId = Just "options"})
+  v12 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockAccessory = Just v11, authProviderBlockBlockId = Just "auth-0"})
+  pure (toJSON v12)
+
+validAuthProvider5 :: Result Value
+validAuthProvider5 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-1"})
+  v2 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-2"})
+  v3 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-3"})
+  v4 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-4"})
+  v5 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-5"})
+  v6 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-6"})
+  v7 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-7"})
+  v8 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-8"})
+  v9 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-9"})
+  v10 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-10"})
+  v11 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-11"})
+  v12 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-12"})
+  v13 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-13"})
+  v14 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-14"})
+  v15 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-15"})
+  v16 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-16"})
+  v17 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-17"})
+  v18 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-18"})
+  v19 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-19"})
+  v20 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-20"})
+  v21 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-21"})
+  v22 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-22"})
+  v23 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-23"})
+  v24 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-24"})
+  v25 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-25"})
+  v26 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-26"})
+  v27 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-27"})
+  v28 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-28"})
+  v29 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-29"})
+  v30 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-30"})
+  v31 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-31"})
+  v32 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-32"})
+  v33 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-33"})
+  v34 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-34"})
+  v35 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-35"})
+  v36 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-36"})
+  v37 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-37"})
+  v38 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-38"})
+  v39 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-39"})
+  v40 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-40"})
+  v41 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-41"})
+  v42 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-42"})
+  v43 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-43"})
+  v44 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-44"})
+  v45 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-45"})
+  v46 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-46"})
+  v47 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-47"})
+  v48 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-48"})
+  v49 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-49"})
+  v50 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-50"})
+  v51 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-51"})
+  v52 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-52"})
+  v53 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-53"})
+  v54 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-54"})
+  v55 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-55"})
+  v56 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-56"})
+  v57 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-57"})
+  v58 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-58"})
+  v59 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-59"})
+  v60 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-60"})
+  v61 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-61"})
+  v62 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-62"})
+  v63 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-63"})
+  v64 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-64"})
+  v65 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-65"})
+  v66 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-66"})
+  v67 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-67"})
+  v68 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-68"})
+  v69 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-69"})
+  v70 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-70"})
+  v71 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-71"})
+  v72 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-72"})
+  v73 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-73"})
+  v74 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-74"})
+  v75 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-75"})
+  v76 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-76"})
+  v77 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-77"})
+  v78 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-78"})
+  v79 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-79"})
+  v80 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-80"})
+  v81 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-81"})
+  v82 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-82"})
+  v83 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-83"})
+  v84 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-84"})
+  v85 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-85"})
+  v86 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-86"})
+  v87 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-87"})
+  v88 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-88"})
+  v89 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-89"})
+  v90 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-90"})
+  v91 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-91"})
+  v92 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-92"})
+  v93 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-93"})
+  v94 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-94"})
+  v95 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-95"})
+  v96 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-96"})
+  v97 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-97"})
+  v98 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-98"})
+  v99 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-99"})
+  v100 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-100"})
+  v101 <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "auth-101"})
+  v102 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockFallback = Just [dividerBlockAsAuthProviderFallback v1, dividerBlockAsAuthProviderFallback v2, dividerBlockAsAuthProviderFallback v3, dividerBlockAsAuthProviderFallback v4, dividerBlockAsAuthProviderFallback v5, dividerBlockAsAuthProviderFallback v6, dividerBlockAsAuthProviderFallback v7, dividerBlockAsAuthProviderFallback v8, dividerBlockAsAuthProviderFallback v9, dividerBlockAsAuthProviderFallback v10, dividerBlockAsAuthProviderFallback v11, dividerBlockAsAuthProviderFallback v12, dividerBlockAsAuthProviderFallback v13, dividerBlockAsAuthProviderFallback v14, dividerBlockAsAuthProviderFallback v15, dividerBlockAsAuthProviderFallback v16, dividerBlockAsAuthProviderFallback v17, dividerBlockAsAuthProviderFallback v18, dividerBlockAsAuthProviderFallback v19, dividerBlockAsAuthProviderFallback v20, dividerBlockAsAuthProviderFallback v21, dividerBlockAsAuthProviderFallback v22, dividerBlockAsAuthProviderFallback v23, dividerBlockAsAuthProviderFallback v24, dividerBlockAsAuthProviderFallback v25, dividerBlockAsAuthProviderFallback v26, dividerBlockAsAuthProviderFallback v27, dividerBlockAsAuthProviderFallback v28, dividerBlockAsAuthProviderFallback v29, dividerBlockAsAuthProviderFallback v30, dividerBlockAsAuthProviderFallback v31, dividerBlockAsAuthProviderFallback v32, dividerBlockAsAuthProviderFallback v33, dividerBlockAsAuthProviderFallback v34, dividerBlockAsAuthProviderFallback v35, dividerBlockAsAuthProviderFallback v36, dividerBlockAsAuthProviderFallback v37, dividerBlockAsAuthProviderFallback v38, dividerBlockAsAuthProviderFallback v39, dividerBlockAsAuthProviderFallback v40, dividerBlockAsAuthProviderFallback v41, dividerBlockAsAuthProviderFallback v42, dividerBlockAsAuthProviderFallback v43, dividerBlockAsAuthProviderFallback v44, dividerBlockAsAuthProviderFallback v45, dividerBlockAsAuthProviderFallback v46, dividerBlockAsAuthProviderFallback v47, dividerBlockAsAuthProviderFallback v48, dividerBlockAsAuthProviderFallback v49, dividerBlockAsAuthProviderFallback v50, dividerBlockAsAuthProviderFallback v51, dividerBlockAsAuthProviderFallback v52, dividerBlockAsAuthProviderFallback v53, dividerBlockAsAuthProviderFallback v54, dividerBlockAsAuthProviderFallback v55, dividerBlockAsAuthProviderFallback v56, dividerBlockAsAuthProviderFallback v57, dividerBlockAsAuthProviderFallback v58, dividerBlockAsAuthProviderFallback v59, dividerBlockAsAuthProviderFallback v60, dividerBlockAsAuthProviderFallback v61, dividerBlockAsAuthProviderFallback v62, dividerBlockAsAuthProviderFallback v63, dividerBlockAsAuthProviderFallback v64, dividerBlockAsAuthProviderFallback v65, dividerBlockAsAuthProviderFallback v66, dividerBlockAsAuthProviderFallback v67, dividerBlockAsAuthProviderFallback v68, dividerBlockAsAuthProviderFallback v69, dividerBlockAsAuthProviderFallback v70, dividerBlockAsAuthProviderFallback v71, dividerBlockAsAuthProviderFallback v72, dividerBlockAsAuthProviderFallback v73, dividerBlockAsAuthProviderFallback v74, dividerBlockAsAuthProviderFallback v75, dividerBlockAsAuthProviderFallback v76, dividerBlockAsAuthProviderFallback v77, dividerBlockAsAuthProviderFallback v78, dividerBlockAsAuthProviderFallback v79, dividerBlockAsAuthProviderFallback v80, dividerBlockAsAuthProviderFallback v81, dividerBlockAsAuthProviderFallback v82, dividerBlockAsAuthProviderFallback v83, dividerBlockAsAuthProviderFallback v84, dividerBlockAsAuthProviderFallback v85, dividerBlockAsAuthProviderFallback v86, dividerBlockAsAuthProviderFallback v87, dividerBlockAsAuthProviderFallback v88, dividerBlockAsAuthProviderFallback v89, dividerBlockAsAuthProviderFallback v90, dividerBlockAsAuthProviderFallback v91, dividerBlockAsAuthProviderFallback v92, dividerBlockAsAuthProviderFallback v93, dividerBlockAsAuthProviderFallback v94, dividerBlockAsAuthProviderFallback v95, dividerBlockAsAuthProviderFallback v96, dividerBlockAsAuthProviderFallback v97, dividerBlockAsAuthProviderFallback v98, dividerBlockAsAuthProviderFallback v99, dividerBlockAsAuthProviderFallback v100, dividerBlockAsAuthProviderFallback v101], authProviderBlockBlockId = Just "auth-0"})
+  pure (toJSON v102)
+
+validAuthProvider6 :: Result Value
+validAuthProvider6 = do
+  v0 <- buildPlainText (plainText "GitHub")
+  v1 <- buildAuthProviderBlock ((authProviderBlock "github" v0 False) {authProviderBlockBlockId = Just "auth-0"})
+  v2 <- buildHomeTabView (homeTabView [authProviderBlockAsBlock v1])
+  pure (toJSON v2)
+
+validAuthProvider7 :: Result Value
+validAuthProvider7 = do
+  v0 <- buildPlainText (plainText "Surface updates")
+  v1 <- buildPlainText (plainText "GitHub")
+  v2 <- buildAuthProviderBlock ((authProviderBlock "github" v1 False) {authProviderBlockBlockId = Just "auth-0"})
+  v3 <- buildModalView (modalView v0 [authProviderBlockAsBlock v2])
+  pure (toJSON v3)

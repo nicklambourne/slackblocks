@@ -10,7 +10,7 @@ namespace Slackblocks;
  * A simple table for messages, modals and App Home. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.
  * @see https://docs.slack.dev/reference/block-kit/blocks/table-block
  */
-final readonly class TableBlock extends Value implements Block, LayoutChild, LayoutFallback
+final readonly class TableBlock extends Value implements Block, LayoutChild, LayoutFallback, AuthProviderFallback
 {
     /** Adds complete table rows in display order.
      * @var list<list<TableCell>>

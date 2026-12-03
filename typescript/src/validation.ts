@@ -250,6 +250,7 @@ const INPUT_ELEMENT_TYPES = new Set([
 const REQUIRED_FIELDS: Record<string, readonly string[]> = {
   actions: ["elements"],
   alert: ["text"],
+  auth_provider: ["value", "name", "is_connected"],
   area: ["series", "axis_config"],
   bar: ["series", "axis_config"],
   button: ["text"],
@@ -862,6 +863,39 @@ function validateKnownObject(
         length(object.elements, child(path, "elements"), undefined, limits.actions.elements.max_items);
       }
       break;
+    case "auth_provider": {
+      if (typeof object.value !== "string") throw new TypeMismatchError(child(path, "value"), "expected a string");
+      length(object.value, child(path, "value"), limits.auth_provider.value.min_length, limits.auth_provider.value.max_length);
+      if (typeof object.is_connected !== "boolean") throw new TypeMismatchError(child(path, "is_connected"), "expected a boolean");
+      for (const field of ["name", "description", "connected_identity", "connected_context"] as const) {
+        if (object[field] === undefined) continue;
+        const text = objectAt(object[field], child(path, field));
+        if (text.type !== "plain_text" || typeof text.text !== "string") throw new TypeMismatchError(child(path, field), "expected plain text");
+        const bounds = limits.auth_provider[field];
+        length(text.text, child(path, `${field}.text`), bounds.min_length, bounds.max_length);
+      }
+      for (const field of ["icon_url", "auth_url", "disconnect_url"] as const) {
+        const url = object[field];
+        if (url === undefined) continue;
+        if (typeof url !== "string") throw new TypeMismatchError(child(path, field), "expected a string");
+        length(url, child(path, field), limits.auth_provider.url.min_length, limits.auth_provider.url.max_length);
+        if (/[\x00-\x20\x7f]/.test(url) || !(field === "icon_url" ? /^https:\/\/[^\/?#@\x00-\x20\x7f]+(?:[\/?#][^\x00-\x20\x7f]*)?$/ : /^(https:\/\/[^\/?#@\x00-\x20\x7f]+|http:\/\/(?:localhost|127\.0\.0\.1)(?::[0-9]+)?)(?:[\/?#][^\x00-\x20\x7f]*)?$/).test(url)) throw new InvalidUsageError(child(path, field), "expected HTTPS or permitted development loopback URL");
+      }
+      if (object.accessory !== undefined) {
+        const accessory = objectAt(object.accessory, child(path, "accessory"));
+        if (accessory.type !== "overflow") throw new TypeMismatchError(child(path, "accessory"), "expected overflow");
+        if (["auth_provider_connect", "auth_provider_disconnect"].includes(String(accessory.action_id))) throw new InvalidUsageError(child(path, "accessory.action_id"), "reserved action ID");
+      }
+      if (object.fallback !== undefined) {
+        if (!Array.isArray(object.fallback)) throw new TypeMismatchError(child(path, "fallback"), "expected an array");
+        length(object.fallback, child(path, "fallback"), limits.auth_provider.fallback.min_items);
+        object.fallback.forEach((block, index) => {
+          const p = `${child(path, "fallback")}[${index}]`;
+          if (!["context", "divider", "header", "image", "section", "table", "video"].includes(String(objectAt(block, p).type))) throw new TypeMismatchError(p, "unsupported auth-provider fallback block");
+        });
+      }
+      break;
+    }
     case "alert":
       length(
         textValue(object.text),

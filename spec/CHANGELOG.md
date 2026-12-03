@@ -2,6 +2,8 @@
 
 ## 1.7.0 — unreleased
 
+- Add `auth_provider` blocks and a distinct stable fallback role, with documented field bounds and URL/interaction rules.
+
 - Add optional nonempty `RichTextChannel.tab_id`, with no undocumented maximum length. Slack checks tab availability and access.
 
 - Extend MarkdownBlock to modal/Home surfaces and TableBlock to modals; live schema checks and current official surface metadata agree. Add AlertBlock to Home after actual `views.publish` acceptance for direct and nested layout alerts in the isolated test app. Slack's modal-only alert prose conflicts with its Home metadata and receiving endpoint. Keep the confirmed/documented 200-character bound.

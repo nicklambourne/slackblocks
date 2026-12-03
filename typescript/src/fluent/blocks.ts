@@ -9,6 +9,7 @@ import {
   layoutItem as createLayoutItem,
   actionsBlock as createActionsBlock,
   alertBlock as createAlertBlock,
+  authProviderBlock as createAuthProviderBlock,
   cardBlock as createCardBlock,
   carouselBlock as createCarouselBlock,
   containerBlock as createContainerBlock,
@@ -378,4 +379,13 @@ export function LayoutRow(): FluentBuilder<FirstInput<typeof createLayoutRow>, O
  */
 export function LayoutItem(): FluentBuilder<FirstInput<typeof createLayoutItem>, Output<typeof createLayoutItem>> {
   return createFluentBuilder(createLayoutItem);
+}
+
+/**
+ * Creates an authentication-provider card for modals and App Home. Set the provider
+ * value, plain-text name and explicit connection state; optional fallback blocks
+ * support older clients. Slack checks registered hosts and authentication eligibility.
+ */
+export function AuthProviderBlock(): FluentBuilder<FirstInput<typeof createAuthProviderBlock>, Output<typeof createAuthProviderBlock>> {
+  return createFluentBuilder(createAuthProviderBlock, { collections: { fallback: "flat" } });
 }

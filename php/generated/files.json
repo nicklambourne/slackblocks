@@ -6,6 +6,8 @@
   "src/AlertLevel.php",
   "src/AreaChart.php",
   "src/Attachment.php",
+  "src/AuthProviderBlock.php",
+  "src/AuthProviderFallback.php",
   "src/AxisConfig.php",
   "src/BarChart.php",
   "src/Block.php",

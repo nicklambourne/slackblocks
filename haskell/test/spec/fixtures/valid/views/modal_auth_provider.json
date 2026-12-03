@@ -1,0 +1,19 @@
+{
+  "type": "modal",
+  "title": {
+    "type": "plain_text",
+    "text": "Surface updates"
+  },
+  "blocks": [
+    {
+      "type": "auth_provider",
+      "value": "github",
+      "name": {
+        "type": "plain_text",
+        "text": "GitHub"
+      },
+      "is_connected": false,
+      "block_id": "auth-0"
+    }
+  ]
+}

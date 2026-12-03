@@ -217,6 +217,8 @@ func fixtureBuilder(object map[string]any, fixtureID string) fixtureBuilderValue
 	switch typeName {
 	case "actions":
 		return slackblocks.NewActionsBlock()
+	case "auth_provider":
+		return slackblocks.NewAuthProviderBlock()
 	case "alert":
 		return slackblocks.NewAlertBlock()
 	case "area":

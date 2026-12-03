@@ -9,7 +9,7 @@ This page documents the Ruby API for blocks. Values use keyword-only constructio
 
 import ReferenceIndex from '@site/src/components/ReferenceIndex';
 
-<ReferenceIndex entries={[{"name":"ActionsBlock","href":"#actionsblock"},{"name":"AlertBlock","href":"#alertblock"},{"name":"AlertLevel","href":"#alertlevel"},{"name":"Block","href":"#block"},{"name":"CardBlock","href":"#cardblock"},{"name":"CarouselBlock","href":"#carouselblock"},{"name":"ContainerBlock","href":"#containerblock"},{"name":"ContainerWidth","href":"#containerwidth"},{"name":"ContextActionsBlock","href":"#contextactionsblock"},{"name":"ContextActionsElement","href":"#contextactionselement"},{"name":"ContextBlock","href":"#contextblock"},{"name":"ContextElement","href":"#contextelement"},{"name":"DataTableBlock","href":"#datatableblock"},{"name":"DataTableCell","href":"#datatablecell"},{"name":"DataVisualizationBlock","href":"#datavisualizationblock"},{"name":"DividerBlock","href":"#dividerblock"},{"name":"FileBlock","href":"#fileblock"},{"name":"HeaderBlock","href":"#headerblock"},{"name":"ImageBlock","href":"#imageblock"},{"name":"InputBlock","href":"#inputblock"},{"name":"LayoutAlignment","href":"#layoutalignment"},{"name":"LayoutBlock","href":"#layoutblock"},{"name":"LayoutChild","href":"#layoutchild"},{"name":"LayoutFallback","href":"#layoutfallback"},{"name":"LayoutGridLines","href":"#layoutgridlines"},{"name":"LayoutWidth","href":"#layoutwidth"},{"name":"MarkdownBlock","href":"#markdownblock"},{"name":"PlanBlock","href":"#planblock"},{"name":"RichTextBlock","href":"#richtextblock"},{"name":"SectionBlock","href":"#sectionblock"},{"name":"TableBlock","href":"#tableblock"},{"name":"TableCell","href":"#tablecell"},{"name":"TaskCardBlock","href":"#taskcardblock"},{"name":"TaskStatus","href":"#taskstatus"},{"name":"VideoBlock","href":"#videoblock"}]} />
+<ReferenceIndex entries={[{"name":"ActionsBlock","href":"#actionsblock"},{"name":"AlertBlock","href":"#alertblock"},{"name":"AlertLevel","href":"#alertlevel"},{"name":"AuthProviderBlock","href":"#authproviderblock"},{"name":"AuthProviderFallback","href":"#authproviderfallback"},{"name":"Block","href":"#block"},{"name":"CardBlock","href":"#cardblock"},{"name":"CarouselBlock","href":"#carouselblock"},{"name":"ContainerBlock","href":"#containerblock"},{"name":"ContainerWidth","href":"#containerwidth"},{"name":"ContextActionsBlock","href":"#contextactionsblock"},{"name":"ContextActionsElement","href":"#contextactionselement"},{"name":"ContextBlock","href":"#contextblock"},{"name":"ContextElement","href":"#contextelement"},{"name":"DataTableBlock","href":"#datatableblock"},{"name":"DataTableCell","href":"#datatablecell"},{"name":"DataVisualizationBlock","href":"#datavisualizationblock"},{"name":"DividerBlock","href":"#dividerblock"},{"name":"FileBlock","href":"#fileblock"},{"name":"HeaderBlock","href":"#headerblock"},{"name":"ImageBlock","href":"#imageblock"},{"name":"InputBlock","href":"#inputblock"},{"name":"LayoutAlignment","href":"#layoutalignment"},{"name":"LayoutBlock","href":"#layoutblock"},{"name":"LayoutChild","href":"#layoutchild"},{"name":"LayoutFallback","href":"#layoutfallback"},{"name":"LayoutGridLines","href":"#layoutgridlines"},{"name":"LayoutWidth","href":"#layoutwidth"},{"name":"MarkdownBlock","href":"#markdownblock"},{"name":"PlanBlock","href":"#planblock"},{"name":"RichTextBlock","href":"#richtextblock"},{"name":"SectionBlock","href":"#sectionblock"},{"name":"TableBlock","href":"#tableblock"},{"name":"TableCell","href":"#tablecell"},{"name":"TaskCardBlock","href":"#taskcardblock"},{"name":"TaskStatus","href":"#taskstatus"},{"name":"VideoBlock","href":"#videoblock"}]} />
 
 ## ActionsBlock
 
@@ -245,6 +245,236 @@ Severity levels supported by alert blocks. Pass the wire symbol to constructor k
 | `WARNING` | `:warning` | Warning styling. |
 | `ERROR` | `:error` | Error styling. |
 | `SUCCESS` | `:success` | Success styling. |
+
+## AuthProviderBlock
+
+An authentication-provider connection card for modals and App Home tabs. App configuration, URL host registration and recipient eligibility are verified by Slack.
+
+See the [Slack reference](https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block).
+
+### .new
+
+Construct an immutable, validated value with keyword arguments. Required keywords: value, name, is_connected.
+
+```ruby
+def self.new: (value: String, name: String | PlainText, is_connected: bool, ?description: (String | PlainText)?, ?icon_url: (String)?, ?auth_url: (String)?, ?disconnect_url: (String)?, ?connected_identity: (String | PlainText)?, ?connected_context: (String | PlainText)?, ?accessory: (OverflowElement)?, ?fallback: (Array[AuthProviderFallback])?, ?block_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> AuthProviderBlock
+```
+
+| Parameter | Description |
+| --- | --- |
+| `value` | Identifies the provider in Connect and standalone Disconnect interactions. |
+| `name` | Sets the plain-text provider name. |
+| `is_connected` | Sets the connection state explicitly; false is preserved. |
+| `description` | Sets plain text shown while disconnected. |
+| `icon_url` | Sets an HTTPS icon URL; omission uses the app avatar. |
+| `auth_url` | Sets the HTTPS connection URL on a registered auth host, or a permitted development localhost URL. |
+| `disconnect_url` | Sets the HTTPS disconnection URL on a registered auth host, or a permitted development localhost URL. |
+| `connected_identity` | Sets the connected account name. Slack retains it for up to an hour; resend on every view update. |
+| `connected_context` | Sets the connected organisation or workspace. Resend on every view update. |
+| `accessory` | Sets the connected-state overflow. Slack prepends Disconnect and shows at most four custom options. Use a distinct, non-reserved action ID. |
+| `fallback` | Sets a nonempty list of supported stable blocks for older clients; omission provides no fallback. |
+| `block_id` | Sets a stable identifier for the block. |
+| `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
+
+**Returns:** AuthProviderBlock
+
+| Throws | When |
+| --- | --- |
+| [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
+
+**Related types:** [`AuthProviderBlock`](/reference/ruby/blocks#authproviderblock), [`AuthProviderFallback`](/reference/ruby/blocks#authproviderfallback), [`OverflowElement`](/reference/ruby/elements#overflowelement), [`PlainText`](/reference/ruby/objects#plaintext)
+
+### .[]
+
+Keyword-only alias for .new.
+
+```ruby
+def self.[]: (value: String, name: String | PlainText, is_connected: bool, ?description: (String | PlainText)?, ?icon_url: (String)?, ?auth_url: (String)?, ?disconnect_url: (String)?, ?connected_identity: (String | PlainText)?, ?connected_context: (String | PlainText)?, ?accessory: (OverflowElement)?, ?fallback: (Array[AuthProviderFallback])?, ?block_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> AuthProviderBlock
+```
+
+**Returns:** AuthProviderBlock
+
+**Related types:** [`AuthProviderBlock`](/reference/ruby/blocks#authproviderblock), [`AuthProviderFallback`](/reference/ruby/blocks#authproviderfallback), [`OverflowElement`](/reference/ruby/elements#overflowelement), [`PlainText`](/reference/ruby/objects#plaintext)
+
+### value
+
+Identifies the provider in Connect and standalone Disconnect interactions. Wire key: value.
+
+```ruby
+def value: () -> String
+```
+
+**Returns:** String
+
+### name
+
+Sets the plain-text provider name. Wire key: name.
+
+```ruby
+def name: () -> PlainText
+```
+
+**Returns:** PlainText
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
+### is_connected
+
+Sets the connection state explicitly; false is preserved. Wire key: is_connected.
+
+```ruby
+def is_connected: () -> bool
+```
+
+**Returns:** bool
+
+### description
+
+Sets plain text shown while disconnected. Wire key: description.
+
+```ruby
+def description: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
+### icon_url
+
+Sets an HTTPS icon URL; omission uses the app avatar. Wire key: icon_url.
+
+```ruby
+def icon_url: () -> (String)?
+```
+
+**Returns:** (String)?
+
+### auth_url
+
+Sets the HTTPS connection URL on a registered auth host, or a permitted development localhost URL. Wire key: auth_url.
+
+```ruby
+def auth_url: () -> (String)?
+```
+
+**Returns:** (String)?
+
+### disconnect_url
+
+Sets the HTTPS disconnection URL on a registered auth host, or a permitted development localhost URL. Wire key: disconnect_url.
+
+```ruby
+def disconnect_url: () -> (String)?
+```
+
+**Returns:** (String)?
+
+### connected_identity
+
+Sets the connected account name. Slack retains it for up to an hour; resend on every view update. Wire key: connected_identity.
+
+```ruby
+def connected_identity: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
+### connected_context
+
+Sets the connected organisation or workspace. Resend on every view update. Wire key: connected_context.
+
+```ruby
+def connected_context: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
+### accessory
+
+Sets the connected-state overflow. Slack prepends Disconnect and shows at most four custom options. Use a distinct, non-reserved action ID. Wire key: accessory.
+
+```ruby
+def accessory: () -> (OverflowElement)?
+```
+
+**Returns:** (OverflowElement)?
+
+**Related types:** [`OverflowElement`](/reference/ruby/elements#overflowelement)
+
+### fallback
+
+Sets a nonempty list of supported stable blocks for older clients; omission provides no fallback. Wire key: fallback.
+
+```ruby
+def fallback: () -> (Array[AuthProviderFallback])?
+```
+
+**Returns:** (Array[AuthProviderFallback])?
+
+**Related types:** [`AuthProviderFallback`](/reference/ruby/blocks#authproviderfallback)
+
+### block_id
+
+Sets a stable identifier for the block. Wire key: block_id.
+
+```ruby
+def block_id: () -> (String)?
+```
+
+**Returns:** (String)?
+
+### additional_fields
+
+Return frozen extension fields with normalized string keys.
+
+```ruby
+def additional_fields: () -> Hash[String, untyped]
+```
+
+### with
+
+Return a newly validated value with changed keywords.
+
+```ruby
+def with: (**untyped changes) -> AuthProviderBlock
+```
+
+**Returns:** AuthProviderBlock
+
+**Related types:** [`AuthProviderBlock`](/reference/ruby/blocks#authproviderblock)
+
+### to_h
+
+Return structural Ruby members, including additional_fields. Nested members remain frozen.
+
+```ruby
+def to_h: () -> Hash[Symbol, untyped]
+```
+
+### as_json
+
+Return a fresh, detached Slack wire Hash.
+
+```ruby
+def as_json: (?untyped options) -> Hash[String, untyped]
+```
+
+### to_json
+
+Encode the Slack wire payload as JSON.
+
+```ruby
+def to_json: (?untyped options) -> String
+```
+
+## AuthProviderFallback
+
+A supported stable block rendered by clients that do not recognize auth-provider blocks.
 
 ## Block
 

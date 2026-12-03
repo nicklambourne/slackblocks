@@ -1,0 +1,212 @@
+import LanguageContent, { Python, TypeScript, Go, Java, CSharp, Ruby, Rust, PHP, Elixir, Haskell } from '@site/src/components/LanguageContent';
+
+# Authentication provider blocks
+
+This native block is unreleased and is not available in 4.0.0.
+
+Use an [`auth_provider` block](https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block/)
+in a modal or App Home tab to show an account's connection state and connect or
+disconnect controls. It is not a message block or a layout child. The library
+constructs and validates the payload; your app still implements authentication
+and follows Slack's [standardized auth flow](https://docs.slack.dev/authentication/standardized-auth/).
+
+`value`, a plain-text `name`, and explicit `is_connected` are required. `false`
+is a meaningful state and stays in the serialized payload. The provider value
+is 1–150 characters and the name 1–75. Optional plain-text `description` is
+1–150 characters and appears only while disconnected. Optional
+`connected_identity` and `connected_context` are each 1–75 characters and
+appear while connected. Counts use Unicode code points in all ten languages.
+
+Connected identity and context are **not persisted with the view**. Slack retains
+them for at most one hour; send them again on every update or Home republish.
+Do not rely on a previous view's account labels still being present.
+
+Each example creates the same block. Register your own connection host and replace
+the illustrative URL before sending it to Slack. Add the block to your native
+modal or Home view, then use the appropriate Slack SDK/API to deliver the view.
+
+<LanguageContent>
+<Python>
+
+```python
+from slackblocks import AuthProviderBlock
+
+print(AuthProviderBlock("github", "GitHub", False, auth_url="https://example.com/connect", block_id="provider"))
+```
+
+</Python>
+<TypeScript>
+
+```typescript
+import { AuthProviderBlock } from "@nicklambourne/slackblocks";
+
+console.log(JSON.stringify(AuthProviderBlock().value("github").name("GitHub").isConnected(false).authUrl("https://example.com/connect").blockId("provider").build()));
+```
+
+</TypeScript>
+<Go>
+
+```go
+package main
+
+import (
+ "encoding/json"
+ "fmt"
+ slackblocks "github.com/nicklambourne/slackblocks/go/v4"
+)
+
+func main() {
+ provider, err := slackblocks.NewAuthProviderBlock().Value("github").Name("GitHub").IsConnected(false).AuthURL("https://example.com/connect").BlockID("provider").Build()
+ if err != nil { panic(err) }
+ wire, err := json.Marshal(provider)
+ if err != nil { panic(err) }
+ fmt.Println(string(wire))
+}
+```
+
+</Go>
+<Java>
+
+```java
+import io.github.nicklambourne.slackblocks.block.AuthProviderBlock;
+
+class Example {
+ public static void main(String[] args) {
+  System.out.println(AuthProviderBlock.builder().value("github").name("GitHub").isConnected(false).authUrl("https://example.com/connect").blockId("provider").build().toJson());
+ }
+}
+```
+
+</Java>
+<CSharp>
+
+```csharp
+using Slackblocks.Blocks;
+
+System.Console.WriteLine(new AuthProviderBlock("github", "GitHub", false, authUrl: "https://example.com/connect", blockId: "provider").ToJson());
+```
+
+</CSharp>
+<Ruby>
+
+```ruby
+require "slackblocks"
+
+puts Slackblocks::AuthProviderBlock.new(value: "github", name: "GitHub", is_connected: false, auth_url: "https://example.com/connect", block_id: "provider").to_json
+```
+
+</Ruby>
+<Rust>
+
+```rust
+use slackblocks::AuthProviderBlock;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+ let provider = AuthProviderBlock::builder().value("github").name("GitHub").is_connected(false).auth_url("https://example.com/connect").block_id("provider").build()?;
+ println!("{}", serde_json::to_string(&provider)?);
+ Ok(())
+}
+```
+
+</Rust>
+<PHP>
+
+```php
+<?php
+require "vendor/autoload.php";
+
+echo (new Slackblocks\AuthProviderBlock(value: "github", name: "GitHub", isConnected: false, authUrl: "https://example.com/connect", blockId: "provider"))->toJson(), "\n";
+```
+
+</PHP>
+<Elixir>
+
+```elixir
+provider = Slackblocks.Blocks.AuthProvider.new!(value: "github", name: "GitHub", is_connected: false, auth_url: "https://example.com/connect", block_id: "provider")
+IO.puts(Slackblocks.encode!(provider))
+```
+
+</Elixir>
+<Haskell>
+
+```haskell
+{-# LANGUAGE OverloadedStrings #-}
+import Slackblocks
+import Data.Aeson (encode)
+import qualified Data.ByteString.Lazy.Char8 as BL
+
+main :: IO ()
+main = case do
+ name <- buildPlainText (plainText "GitHub")
+ buildAuthProviderBlock (authProviderBlock "github" name False) {authProviderBlockAuthUrl = Just "https://example.com/connect", authProviderBlockBlockId = Just "provider"}
+ of
+  Left err -> fail (show err)
+  Right provider -> BL.putStrLn (encode provider)
+```
+
+</Haskell>
+</LanguageContent>
+
+```json
+{"type":"auth_provider","value":"github","name":{"type":"plain_text","text":"GitHub"},"is_connected":false,"auth_url":"https://example.com/connect","block_id":"provider"}
+```
+
+## URLs and development restrictions
+
+All three optional URLs are 1–3,000 characters. `icon_url` requires HTTPS;
+omitting it uses the app avatar. `auth_url` and `disconnect_url` require HTTPS
+on a host registered in your app's auth configuration. Local construction cannot
+verify that registration, the endpoint's behavior, or the recipient's eligibility.
+
+Slack also permits development URLs using `http://localhost` or
+`http://127.0.0.1`, with an optional port; HTTPS loopback URLs are also accepted.
+These are restricted to app collaborators, undistributed/unlisted apps, and the
+app-owning workspace on Enterprise Grid. They work with `views.open`,
+`views.publish` and `requestAuth`. Slack rejects localhost URLs in `views.push`
+and `views.update`, where it cannot determine the recipient. The library accepts
+the URL shape; choose a delivery method that satisfies Slack's restrictions.
+
+## Overflow actions and disconnect events
+
+The optional accessory is a native overflow element. Slack displays it only when
+connected and prepends its own Disconnect option. At most **four custom options
+are displayed**, although the overflow schema accepts five; prefer two to four
+custom options. The library retains the existing overflow limit of five.
+
+Do not use `auth_provider_connect` or `auth_provider_disconnect` as the overflow's
+action ID. Those IDs are reserved for built-in actions. A custom option whose
+value is `auth_provider_disconnect` is dropped by Slack; avoid that value too.
+
+Built-in Connect and standalone Disconnect events use their fixed action IDs and
+the provider `value`. Disconnect chosen from an overflow instead uses **your
+overflow action ID** and `selected_option.value == "auth_provider_disconnect"`;
+it does **not** carry the provider value. Route that event using your overflow
+action ID and block/view context. Acknowledge and verify interaction requests using
+your Slack integration's normal request-verification flow.
+
+## Older clients and parsing
+
+`fallback`, when present, must be nonempty. Use native context, divider, header,
+image, section, table or video blocks. Rich text, actions, markdown, alerts and
+nested auth-provider blocks are not supported fallback children. The fallback role
+is deliberately distinct from layout fallbacks. No undocumented maximum count is
+imposed; the receiving view's own limits and Slack validation still apply.
+
+Slack's schema also lists `contact_card`, which has no published block contract
+or maintained Slackblocks type. It is not exposed as a native fallback type.
+
+All ten implementations construct and serialize the supported fallback types.
+Python's existing `Block.from_dict` parser still has limitations for tables and
+some nested elements; `AuthProviderBlock.from_dict` reports those unsupported
+nested parses explicitly. Build these fallback values through their native
+constructors instead of treating raw dictionaries as validated values.
+
+## Verification scope
+
+The shared tests exercise true/false state, omitted optional fields, Unicode
+boundaries, URL rules, reserved action IDs, view placement and fallback roles.
+Slack schema probes verify field bounds and accepted shapes. On 2026-12-03,
+`views.publish` accepted both connected and disconnected synthetic providers in
+App Home; no live modal trigger or client rendering was verified. Schema validation
+alone is not proof of rendering or successful authentication; the underlying
+endpoint, app configuration and client behavior require integration testing.

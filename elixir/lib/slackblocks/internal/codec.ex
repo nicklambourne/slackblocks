@@ -11,6 +11,7 @@ defmodule Slackblocks.Internal.Codec do
     input_element: "InputElement",
     layout_child: "LayoutChild",
     layout_fallback: "LayoutFallback",
+    auth_provider_fallback: "AuthProviderFallback",
     context_element: "ContextElement",
     context_actions_element: "ContextActionsElement",
     table_cell: "TableCell",

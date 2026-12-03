@@ -1,5 +1,6 @@
 from slackblocks import (
     Attachment,
+    AuthProviderBlock,
     Button,
     ConfirmationDialogue,
     LayoutBlock,
@@ -11,6 +12,7 @@ from slackblocks import (
     RichText,
     RichTextEmoji,
     SectionBlock,
+    Text,
     WebhookMessage,
     Workflow,
     WorkflowButton,
@@ -36,3 +38,8 @@ layout = LayoutBlock(
     is_label_visible=False,
 )
 Message("C123", blocks=[layout])
+
+provider = AuthProviderBlock("github", "GitHub", False)
+
+provider_name: Text = provider.name
+provider_state: bool = provider.is_connected

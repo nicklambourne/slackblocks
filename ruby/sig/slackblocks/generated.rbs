@@ -39,6 +39,9 @@ module Slackblocks
   module LayoutFallback
   end
 
+  module AuthProviderFallback
+  end
+
   module AlertLevel
     DEFAULT: :default
     INFO: :info
@@ -193,6 +196,7 @@ module Slackblocks
 
   class ContextBlock
     include Value
+    include AuthProviderFallback
     include Block
     include LayoutChild
     include LayoutFallback
@@ -234,6 +238,7 @@ module Slackblocks
 
   class DividerBlock
     include Value
+    include AuthProviderFallback
     include Block
     include LayoutChild
     include LayoutFallback
@@ -259,6 +264,7 @@ module Slackblocks
 
   class HeaderBlock
     include Value
+    include AuthProviderFallback
     include Block
     include LayoutChild
     include LayoutFallback
@@ -272,6 +278,7 @@ module Slackblocks
 
   class ImageBlock
     include Value
+    include AuthProviderFallback
     include Block
     include LayoutChild
     include LayoutFallback
@@ -342,6 +349,7 @@ module Slackblocks
 
   class SectionBlock
     include Value
+    include AuthProviderFallback
     include Block
     include LayoutChild
     include LayoutFallback
@@ -357,6 +365,7 @@ module Slackblocks
 
   class TableBlock
     include Value
+    include AuthProviderFallback
     include Block
     include LayoutChild
     include LayoutFallback
@@ -387,6 +396,7 @@ module Slackblocks
 
   class VideoBlock
     include Value
+    include AuthProviderFallback
     include Block
     include LayoutChild
     include LayoutFallback
@@ -1333,6 +1343,27 @@ module Slackblocks
     def initialize: (block: LayoutChild, ?width: (:narrow | :standard | :wide)?, ?horizontal_alignment: (:start | :center | :end)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
     def self.new: (block: LayoutChild, ?width: (:narrow | :standard | :wide)?, ?horizontal_alignment: (:start | :center | :end)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> LayoutItem
     def self.[]: (block: LayoutChild, ?width: (:narrow | :standard | :wide)?, ?horizontal_alignment: (:start | :center | :end)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> LayoutItem
+  end
+
+  class AuthProviderBlock
+    include Value
+    include Block
+    attr_reader value: String
+    attr_reader name: PlainText
+    attr_reader is_connected: bool
+    attr_reader description: (PlainText)?
+    attr_reader icon_url: (String)?
+    attr_reader auth_url: (String)?
+    attr_reader disconnect_url: (String)?
+    attr_reader connected_identity: (PlainText)?
+    attr_reader connected_context: (PlainText)?
+    attr_reader accessory: (OverflowElement)?
+    attr_reader fallback: (Array[AuthProviderFallback])?
+    attr_reader block_id: (String)?
+    attr_reader additional_fields: Hash[String, untyped]
+    def initialize: (value: String, name: String | PlainText, is_connected: bool, ?description: (String | PlainText)?, ?icon_url: (String)?, ?auth_url: (String)?, ?disconnect_url: (String)?, ?connected_identity: (String | PlainText)?, ?connected_context: (String | PlainText)?, ?accessory: (OverflowElement)?, ?fallback: (Array[AuthProviderFallback])?, ?block_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (value: String, name: String | PlainText, is_connected: bool, ?description: (String | PlainText)?, ?icon_url: (String)?, ?auth_url: (String)?, ?disconnect_url: (String)?, ?connected_identity: (String | PlainText)?, ?connected_context: (String | PlainText)?, ?accessory: (OverflowElement)?, ?fallback: (Array[AuthProviderFallback])?, ?block_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> AuthProviderBlock
+    def self.[]: (value: String, name: String | PlainText, is_connected: bool, ?description: (String | PlainText)?, ?icon_url: (String)?, ?auth_url: (String)?, ?disconnect_url: (String)?, ?connected_identity: (String | PlainText)?, ?connected_context: (String | PlainText)?, ?accessory: (OverflowElement)?, ?fallback: (Array[AuthProviderFallback])?, ?block_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> AuthProviderBlock
   end
 
   module StyleFlags

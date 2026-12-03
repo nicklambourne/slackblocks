@@ -2,15 +2,32 @@
 
 package slackblocks
 
+// AuthProviderFallback is a supported stable older-client auth-provider fallback block.
+// Implemented by *ContextBlockBuilder, *DividerBlockBuilder, *HeaderBlockBuilder,
+// *ImageBlockBuilder, *SectionBlockBuilder, *TableBlockBuilder, and *VideoBlockBuilder.
+type AuthProviderFallback interface {
+	Block
+	slackblocksAuthProviderFallback()
+}
+
+func (*ContextBlockBuilder) slackblocksAuthProviderFallback() {}
+func (*DividerBlockBuilder) slackblocksAuthProviderFallback() {}
+func (*HeaderBlockBuilder) slackblocksAuthProviderFallback()  {}
+func (*ImageBlockBuilder) slackblocksAuthProviderFallback()   {}
+func (*SectionBlockBuilder) slackblocksAuthProviderFallback() {}
+func (*TableBlockBuilder) slackblocksAuthProviderFallback()   {}
+func (*VideoBlockBuilder) slackblocksAuthProviderFallback()   {}
+
 // Block is a layout block, or a component that expands to layout blocks, accepted by message,
 // modal, App Home, attachment, and container block collections.
 // Implemented by *AccordionBuilder, *AccordionSectionBuilder, *ActionsBlockBuilder,
-// *AlertBlockBuilder, *CardBlockBuilder, *CarouselBlockBuilder, *ContainerBlockBuilder,
-// *ContextActionsBlockBuilder, *ContextBlockBuilder, *DataTableBlockBuilder,
-// *DataVisualizationBlockBuilder, *DividerBlockBuilder, *FileBlockBuilder, *HeaderBlockBuilder,
-// *ImageBlockBuilder, *InputBlockBuilder, *LayoutBlockBuilder, *MarkdownBlockBuilder,
-// *PaginatorBuilder, *PlanBlockBuilder, *RichTextBlockBuilder, *SectionBlockBuilder,
-// *TableBlockBuilder, *TaskCardBlockBuilder, and *VideoBlockBuilder.
+// *AlertBlockBuilder, *AuthProviderBlockBuilder, *CardBlockBuilder, *CarouselBlockBuilder,
+// *ContainerBlockBuilder, *ContextActionsBlockBuilder, *ContextBlockBuilder,
+// *DataTableBlockBuilder, *DataVisualizationBlockBuilder, *DividerBlockBuilder,
+// *FileBlockBuilder, *HeaderBlockBuilder, *ImageBlockBuilder, *InputBlockBuilder,
+// *LayoutBlockBuilder, *MarkdownBlockBuilder, *PaginatorBuilder, *PlanBlockBuilder,
+// *RichTextBlockBuilder, *SectionBlockBuilder, *TableBlockBuilder, *TaskCardBlockBuilder, and
+// *VideoBlockBuilder.
 type Block interface {
 	slackblocksBlock()
 }
@@ -19,6 +36,7 @@ func (*AccordionBuilder) slackblocksBlock()              {}
 func (*AccordionSectionBuilder) slackblocksBlock()       {}
 func (*ActionsBlockBuilder) slackblocksBlock()           {}
 func (*AlertBlockBuilder) slackblocksBlock()             {}
+func (*AuthProviderBlockBuilder) slackblocksBlock()      {}
 func (*CardBlockBuilder) slackblocksBlock()              {}
 func (*CarouselBlockBuilder) slackblocksBlock()          {}
 func (*ContainerBlockBuilder) slackblocksBlock()         {}
@@ -608,6 +626,137 @@ func (b *AttachmentBuilder) Color(value string) *AttachmentBuilder {
 // Fallback sets plain-text summary shown in clients that cannot display attachments.
 func (b *AttachmentBuilder) Fallback(value string) *AttachmentBuilder {
 	b.core.Fallback(value)
+	return b
+}
+
+// AuthProviderBlockBuilder is the concrete fluent builder returned by NewAuthProviderBlock.
+//
+// An authentication-provider connection card for modals and App Home tabs. App configuration, URL host registration and recipient eligibility are verified by Slack.
+//
+//   - Required: Value, Name, and IsConnected.
+//   - Icon URLs require HTTPS; auth and disconnect URLs require HTTPS or HTTP localhost/127.0.0.1 development URLs.
+//   - Accessory action IDs cannot use auth_provider_connect or auth_provider_disconnect.
+//
+// See https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block for Slack's reference.
+type AuthProviderBlockBuilder struct{ *slackBlockBuilder }
+
+func newAuthProviderBlockBuilder(core *builder) *AuthProviderBlockBuilder {
+	return &AuthProviderBlockBuilder{slackBlockBuilder: newSlackBlockBuilder(core)}
+}
+
+// Value Identifies the provider in Connect and standalone Disconnect interactions. Required.
+// Must be between 1 and 150 characters.
+func (b *AuthProviderBlockBuilder) Value(value string) *AuthProviderBlockBuilder {
+	b.core.Value(value)
+	return b
+}
+
+// Name sets the plain-text provider name. Required. Must be between 1 and 75 characters. The
+// string is sent as a plain_text text object; use NameObject to pass a text object instead.
+func (b *AuthProviderBlockBuilder) Name(value string) *AuthProviderBlockBuilder {
+	b.core.Name(value)
+	return b
+}
+
+// NameObject is Name for a text object, such as NewPlainText().Text("...").Emoji(true).
+func (b *AuthProviderBlockBuilder) NameObject(value *PlainTextBuilder) *AuthProviderBlockBuilder {
+	b.core.Name(value)
+	return b
+}
+
+// IsConnected sets the connection state explicitly; false is preserved. Required.
+func (b *AuthProviderBlockBuilder) IsConnected(value bool) *AuthProviderBlockBuilder {
+	b.core.IsConnected(value)
+	return b
+}
+
+// Description sets plain text shown while disconnected. Must be between 1 and 150 characters.
+// The string is sent as a plain_text text object; use DescriptionObject to pass a text object
+// instead.
+func (b *AuthProviderBlockBuilder) Description(value string) *AuthProviderBlockBuilder {
+	b.core.Description(value)
+	return b
+}
+
+// DescriptionObject is Description for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *AuthProviderBlockBuilder) DescriptionObject(value *PlainTextBuilder) *AuthProviderBlockBuilder {
+	b.core.Description(value)
+	return b
+}
+
+// IconURL sets an HTTPS icon URL; omission uses the app avatar. Must be between 1 and 3000
+// characters.
+func (b *AuthProviderBlockBuilder) IconURL(value string) *AuthProviderBlockBuilder {
+	b.core.IconURL(value)
+	return b
+}
+
+// AuthURL sets the HTTPS connection URL on a registered auth host, or a permitted development
+// localhost URL. Must be between 1 and 3000 characters.
+func (b *AuthProviderBlockBuilder) AuthURL(value string) *AuthProviderBlockBuilder {
+	b.core.AuthURL(value)
+	return b
+}
+
+// DisconnectURL sets the HTTPS disconnection URL on a registered auth host, or a permitted
+// development localhost URL. Must be between 1 and 3000 characters.
+func (b *AuthProviderBlockBuilder) DisconnectURL(value string) *AuthProviderBlockBuilder {
+	b.core.DisconnectURL(value)
+	return b
+}
+
+// ConnectedIdentity sets the connected account name. Slack retains it for up to an hour; resend
+// on every view update. Must be between 1 and 75 characters. The string is sent as a plain_text
+// text object; use ConnectedIdentityObject to pass a text object instead.
+func (b *AuthProviderBlockBuilder) ConnectedIdentity(value string) *AuthProviderBlockBuilder {
+	b.core.ConnectedIdentity(value)
+	return b
+}
+
+// ConnectedIdentityObject is ConnectedIdentity for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *AuthProviderBlockBuilder) ConnectedIdentityObject(value *PlainTextBuilder) *AuthProviderBlockBuilder {
+	b.core.ConnectedIdentity(value)
+	return b
+}
+
+// ConnectedContext sets the connected organisation or workspace. Resend on every view update.
+// Must be between 1 and 75 characters. The string is sent as a plain_text text object; use
+// ConnectedContextObject to pass a text object instead.
+func (b *AuthProviderBlockBuilder) ConnectedContext(value string) *AuthProviderBlockBuilder {
+	b.core.ConnectedContext(value)
+	return b
+}
+
+// ConnectedContextObject is ConnectedContext for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *AuthProviderBlockBuilder) ConnectedContextObject(value *PlainTextBuilder) *AuthProviderBlockBuilder {
+	b.core.ConnectedContext(value)
+	return b
+}
+
+// Accessory sets the connected-state overflow. Slack prepends Disconnect and shows at most four
+// custom options. Use a distinct, non-reserved action ID.
+func (b *AuthProviderBlockBuilder) Accessory(value *OverflowBuilder) *AuthProviderBlockBuilder {
+	b.core.Accessory(value)
+	return b
+}
+
+// Fallback sets a nonempty list of supported stable blocks for older clients; omission provides
+// no fallback. Must not be empty. Each call appends to any values already added.
+func (b *AuthProviderBlockBuilder) Fallback(values ...AuthProviderFallback) *AuthProviderBlockBuilder {
+	items := make([]any, len(values))
+	for index, value := range values {
+		items[index] = value
+	}
+	b.core.Fallback(items...)
+	return b
+}
+
+// BlockID sets a stable identifier for the block. Slack allows at most 255 characters.
+func (b *AuthProviderBlockBuilder) BlockID(value string) *AuthProviderBlockBuilder {
+	b.core.BlockID(value)
 	return b
 }
 

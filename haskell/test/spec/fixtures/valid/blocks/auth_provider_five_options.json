@@ -1,0 +1,51 @@
+{
+  "type": "auth_provider",
+  "value": "github",
+  "name": {
+    "type": "plain_text",
+    "text": "GitHub"
+  },
+  "is_connected": false,
+  "accessory": {
+    "type": "overflow",
+    "action_id": "options",
+    "options": [
+      {
+        "text": {
+          "type": "plain_text",
+          "text": "Option 0"
+        },
+        "value": "opt0"
+      },
+      {
+        "text": {
+          "type": "plain_text",
+          "text": "Option 1"
+        },
+        "value": "opt1"
+      },
+      {
+        "text": {
+          "type": "plain_text",
+          "text": "Option 2"
+        },
+        "value": "opt2"
+      },
+      {
+        "text": {
+          "type": "plain_text",
+          "text": "Option 3"
+        },
+        "value": "opt3"
+      },
+      {
+        "text": {
+          "type": "plain_text",
+          "text": "Option 4"
+        },
+        "value": "opt4"
+      }
+    ]
+  },
+  "block_id": "auth-0"
+}

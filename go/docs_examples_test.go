@@ -124,3 +124,33 @@ func TestChannelTabDocumentation(t *testing.T) {
 		t.Fatalf("channel tab example differs: %s", output)
 	}
 }
+
+func TestAuthProviderDocumentation(t *testing.T) {
+	source, err := os.ReadFile(filepath.Join("..", "docs", "docs", "usage", "auth-provider.mdx"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	snippet := goFencePattern.FindSubmatch(source)
+	if len(snippet) != 2 {
+		t.Fatal("missing Go prompt recipe")
+	}
+	directory, err := os.MkdirTemp("internal", "authdocs-")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { os.RemoveAll(directory) })
+	if err := os.WriteFile(filepath.Join(directory, "main.go"), snippet[1], 0o644); err != nil {
+		t.Fatal(err)
+	}
+	output, err := exec.Command("go", "run", "./"+directory).CombinedOutput()
+	if err != nil {
+		t.Fatalf("auth provider example failed: %v %s", err, output)
+	}
+	var wire map[string]any
+	if err := json.Unmarshal(output, &wire); err != nil {
+		t.Fatal(err)
+	}
+	if wire["is_connected"] != false || wire["value"] != "github" || wire["type"] != "auth_provider" {
+		t.Fatalf("auth provider example differs: %s", output)
+	}
+}

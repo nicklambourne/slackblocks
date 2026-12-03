@@ -83,7 +83,7 @@ func (b *builder) TriggerActionsOn(values ...string) *builder {
 }
 
 // Name sets a named Slack value.
-func (b *builder) Name(value string) *builder { return b.set("name", value) }
+func (b *builder) Name(value any) *builder { return b.set("name", value) }
 
 // Trigger sets a workflow trigger.
 func (b *builder) Trigger(value any) *builder { return b.set("trigger", value) }
@@ -278,7 +278,7 @@ func (b *builder) ExternalID(value string) *builder { return b.set("external_id"
 
 // Fallback sets attachment fallback text.
 func (b *builder) Fallback(values ...any) *builder {
-	if b.name == "LayoutBlock" {
+	if b.name == "LayoutBlock" || b.name == "AuthProviderBlock" {
 		return b.append("fallback", values...)
 	}
 	return b.set("fallback", values[0])
@@ -613,3 +613,21 @@ func (b *builder) GridLines(value string) *builder { return b.set("grid_lines", 
 func (b *builder) HorizontalAlignment(value string) *builder {
 	return b.set("horizontal_alignment", value)
 }
+
+// IsConnected configures an authentication provider.
+func (b *builder) IsConnected(value bool) *builder { return b.set("is_connected", value) }
+
+// IconURL configures an authentication provider.
+func (b *builder) IconURL(value string) *builder { return b.set("icon_url", value) }
+
+// AuthURL configures an authentication provider.
+func (b *builder) AuthURL(value string) *builder { return b.set("auth_url", value) }
+
+// DisconnectURL configures an authentication provider.
+func (b *builder) DisconnectURL(value string) *builder { return b.set("disconnect_url", value) }
+
+// ConnectedIdentity configures an authentication provider.
+func (b *builder) ConnectedIdentity(value any) *builder { return b.set("connected_identity", value) }
+
+// ConnectedContext configures an authentication provider.
+func (b *builder) ConnectedContext(value any) *builder { return b.set("connected_context", value) }

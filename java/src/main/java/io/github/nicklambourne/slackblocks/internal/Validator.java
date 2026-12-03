@@ -16,6 +16,7 @@ public final class Validator {
       Map.ofEntries(
           entry("actions", "elements"),
           entry("alert", "text"),
+          entry("auth_provider", "value", "name", "is_connected"),
           entry("area", "series", "axis_config"),
           entry("bar", "series", "axis_config"),
           entry("button", "text"),
@@ -455,6 +456,7 @@ public final class Validator {
               child(path, "elements"),
               0,
               SlackLimits.ACTIONS_ELEMENTS_MAX_ITEMS);
+      case "auth_provider" -> validateAuthProvider(value, path);
       case "alert" -> {
         textLength(
             value.get("text"), child(path, "text.text"), 0, SlackLimits.ALERT_TEXT_MAX_LENGTH);
@@ -1594,4 +1596,72 @@ public final class Validator {
       if (containsInput(objectAt(child, "block"))) return true;
     return false;
   }
+
+  private static void validateAuthProvider(Map<String, Object> value, String path) {
+    stringLength(
+        stringAt(value.get("value"), child(path, "value")),
+        child(path, "value"),
+        SlackLimits.AUTH_PROVIDER_VALUE_MIN_LENGTH,
+        SlackLimits.AUTH_PROVIDER_VALUE_MAX_LENGTH);
+    if (!(value.get("is_connected") instanceof Boolean))
+      fail(ErrorCategory.TYPE_MISMATCH, child(path, "is_connected"), "expected a boolean");
+    Map<String, Integer> bounds =
+        Map.of(
+            "name",
+            SlackLimits.AUTH_PROVIDER_NAME_MAX_LENGTH,
+            "description",
+            SlackLimits.AUTH_PROVIDER_DESCRIPTION_MAX_LENGTH,
+            "connected_identity",
+            SlackLimits.AUTH_PROVIDER_CONNECTED_IDENTITY_MAX_LENGTH,
+            "connected_context",
+            SlackLimits.AUTH_PROVIDER_CONNECTED_CONTEXT_MAX_LENGTH);
+    for (var entry : bounds.entrySet()) {
+      String key = entry.getKey();
+      if (!value.containsKey(key)) continue;
+      var text = objectAt(value.get(key), child(path, key));
+      if (!"plain_text".equals(text.get("type")))
+        fail(ErrorCategory.TYPE_MISMATCH, child(path, key), "expected plain text");
+      textLength(text, child(path, key), 1, entry.getValue());
+    }
+    for (String key : List.of("icon_url", "auth_url", "disconnect_url")) {
+      if (!value.containsKey(key)) continue;
+      String url = stringAt(value.get(key), child(path, key));
+      stringLength(
+          url,
+          child(path, key),
+          SlackLimits.AUTH_PROVIDER_URL_MIN_LENGTH,
+          SlackLimits.AUTH_PROVIDER_URL_MAX_LENGTH);
+      if (!(key.equals("icon_url") ? AUTH_PROVIDER_ICON_URL : AUTH_PROVIDER_URL)
+          .matcher(url)
+          .matches())
+        fail(
+            ErrorCategory.INVALID_USAGE,
+            child(path, key),
+            "expected HTTPS or permitted development loopback URL");
+    }
+    if (value.containsKey("accessory")) {
+      var accessory = objectAt(value.get("accessory"), child(path, "accessory"));
+      if (!"overflow".equals(accessory.get("type")))
+        fail(ErrorCategory.TYPE_MISMATCH, child(path, "accessory"), "expected overflow");
+      if ("auth_provider_connect".equals(accessory.get("action_id"))
+          || "auth_provider_disconnect".equals(accessory.get("action_id")))
+        fail(ErrorCategory.INVALID_USAGE, child(path, "accessory.action_id"), "reserved action ID");
+    }
+    if (value.containsKey("fallback")) {
+      var blocks = listAt(value.get("fallback"), child(path, "fallback"));
+      sliceLength(blocks, child(path, "fallback"), SlackLimits.AUTH_PROVIDER_FALLBACK_MIN_ITEMS, 0);
+      for (int i = 0; i < blocks.size(); i++) {
+        String p = child(path, "fallback") + "[" + i + "]";
+        if (!Set.of("context", "divider", "header", "image", "section", "table", "video")
+            .contains(objectType(objectAt(blocks.get(i), p))))
+          fail(ErrorCategory.TYPE_MISMATCH, p, "unsupported auth-provider fallback block");
+      }
+    }
+  }
+
+  private static final Pattern AUTH_PROVIDER_URL =
+      Pattern.compile(
+          "\\A(https://[^/?#@\\x00-\\x20\\x7f]+|http://(?:localhost|127\\.0\\.0\\.1)(?::[0-9]+)?)(?:[/?#][^\\x00-\\x20\\x7f]*)?\\z");
+  private static final Pattern AUTH_PROVIDER_ICON_URL =
+      Pattern.compile("\\Ahttps://[^/?#@\\x00-\\x20\\x7f]+(?:[/?#][^\\x00-\\x20\\x7f]*)?\\z");
 }

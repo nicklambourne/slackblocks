@@ -22,5 +22,6 @@
   "docs/docs/usage/layouts.mdx": 1,
   "docs/docs/usage/sending_messages.mdx": 1,
   "docs/docs/usage/using_blocks.mdx": 22,
-  "haskell/README.md": 1
+  "haskell/README.md": 1,
+  "docs/docs/usage/auth-provider.mdx": 1
 }

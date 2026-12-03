@@ -90,5 +90,6 @@
   "VideoBlock": "blocks.video",
   "WebhookMessage": "messages.webhook_message",
   "Workflow": "objects.workflow",
-  "WorkflowButtonElement": "elements.workflow_button"
+  "WorkflowButtonElement": "elements.workflow_button",
+  "AuthProviderBlock": "blocks.auth_provider"
 }

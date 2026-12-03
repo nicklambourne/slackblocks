@@ -39,6 +39,7 @@ BOXED = {
     "ContextActionsElement",
     "LayoutChild",
     "LayoutFallback",
+    "AuthProviderFallback",
 }
 SINGULAR = {
     "series": "series_entry",
@@ -585,6 +586,7 @@ def emit_model(t, registry):
     elif n in typed_rules:
         s.append(typed_rules[n])
     elif n in {
+        "AuthProviderBlock",
         "ButtonElement",
         "SlackIcon",
         "ExternalMultiSelectElement",

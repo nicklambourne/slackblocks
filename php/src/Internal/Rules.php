@@ -49,6 +49,20 @@ final class Rules
     public static function validate(S\Value $value, \stdClass $wire): void
     {
         $path = Codec::name($value);
+        if ($value instanceof S\AuthProviderBlock) {
+            foreach (['icon_url', 'auth_url', 'disconnect_url'] as $key) {
+                if (!isset($wire->$key)) {
+                    continue;
+                }
+                $pattern = $key === 'icon_url' ? '~^https://[^/?#@\x00-\x20\x7f]+(?:[/?#][^\x00-\x20\x7f]*)?$~D' : '~^(https://[^/?#@\x00-\x20\x7f]+|http://(?:localhost|127\.0\.0\.1)(?::[0-9]+)?)(?:[/?#][^\x00-\x20\x7f]*)?$~D';
+                if (preg_match($pattern, $wire->$key) !== 1) {
+                    Validator::fail(C::InvalidUsage, $path . '.' . $key, 'expected HTTPS or permitted development loopback URL');
+                }
+            }
+            if (in_array($wire->accessory->action_id ?? null, ['auth_provider_connect', 'auth_provider_disconnect'], true)) {
+                Validator::fail(C::InvalidUsage, $path . '.accessory.action_id', 'reserved action ID');
+            }
+        }
         if ($value instanceof S\RawNumber && $value->text === '') {
             Validator::fail(C::LengthExceeded, $path . '.text', 'numeric display text must not be empty');
         }

@@ -13,6 +13,7 @@ public sealed class CapabilityTests
     {
         ["ActionsBlock"] = "blocks.actions",
         ["AlertBlock"] = "blocks.alert",
+        ["AuthProviderBlock"] = "blocks.auth_provider",
         ["AreaChart"] = "blocks.data_visualization",
         ["Attachment"] = "messages.attachment",
         ["AxisConfig"] = "objects.axis_config",

@@ -31,7 +31,7 @@ const BLOCK_TYPES_BY_SURFACE: Record<BlockSurface, ReadonlySet<string>> = {
   ]),
   modal: new Set([
     "actions",
-    "alert",
+    "alert", "auth_provider",
     "card",
     "context",
     "divider",
@@ -62,7 +62,7 @@ const BLOCK_TYPES_BY_SURFACE: Record<BlockSurface, ReadonlySet<string>> = {
     "section",
     "table",
     "video",
-    "alert",
+    "alert", "auth_provider",
     "markdown",
   ]),
 };

@@ -1,0 +1,51 @@
+{
+  "type": "auth_provider",
+  "value": "github",
+  "name": {
+    "type": "plain_text",
+    "text": "GitHub"
+  },
+  "is_connected": true,
+  "description": {
+    "type": "plain_text",
+    "text": "Connect your account"
+  },
+  "icon_url": "https://example.com/icon.png",
+  "auth_url": "https://example.com/connect",
+  "disconnect_url": "https://example.com/disconnect",
+  "connected_identity": {
+    "type": "plain_text",
+    "text": "octocat"
+  },
+  "connected_context": {
+    "type": "plain_text",
+    "text": "Example"
+  },
+  "accessory": {
+    "type": "overflow",
+    "action_id": "provider-menu",
+    "options": [
+      {
+        "text": {
+          "type": "plain_text",
+          "text": "Account"
+        },
+        "value": "account"
+      },
+      {
+        "text": {
+          "type": "plain_text",
+          "text": "Settings"
+        },
+        "value": "settings"
+      }
+    ]
+  },
+  "fallback": [
+    {
+      "type": "divider",
+      "block_id": "auth-0"
+    }
+  ],
+  "block_id": "provider"
+}
