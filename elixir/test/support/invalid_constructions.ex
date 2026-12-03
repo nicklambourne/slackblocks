@@ -4,8 +4,18 @@ defmodule Slackblocks.Test.InvalidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
-      {"raw-number-empty-text", fn -> Objects.RawNumber.new!(value: 0, text: "") end},
-      {"layout-home-alert",
+      {"home-invalid-block-surface",
+       fn ->
+         Views.Home.new!(blocks: [Blocks.File.new!(external_id: "synthetic", source: "remote")])
+       end},
+      {"modal-invalid-block-surface",
+       fn ->
+         Views.Modal.new!(
+           title: Objects.PlainText.new!(text: "Surface updates"),
+           blocks: [Blocks.File.new!(external_id: "synthetic", source: "remote")]
+         )
+       end},
+      {"layout-home-file",
        fn ->
          Views.Home.new!(
            blocks: [
@@ -15,32 +25,36 @@ defmodule Slackblocks.Test.InvalidConstructions do
                  Objects.LayoutRow.new!(
                    items: [
                      Objects.LayoutItem.new!(
-                       block: Blocks.Alert.new!(text: Objects.PlainText.new!(text: "Modal only"))
+                       block: Blocks.File.new!(external_id: "synthetic", source: "remote")
                      )
                    ]
                  )
-               ]
+               ],
+               block_id: "layout"
              )
            ]
          )
        end},
-      {"layout-modal-fallback-table",
+      {"home-markdown-total-too-long",
+       fn ->
+         Views.Home.new!(
+           blocks: [
+             Blocks.Markdown.new!(text: String.duplicate("😀", 6000), block_id: "first"),
+             Blocks.Markdown.new!(text: String.duplicate("😀", 6001), block_id: "second")
+           ]
+         )
+       end},
+      {"modal-markdown-total-too-long",
        fn ->
          Views.Modal.new!(
-           title: Objects.PlainText.new!(text: "Grid"),
+           title: Objects.PlainText.new!(text: "Surface updates"),
            blocks: [
-             Blocks.Layout.new!(
-               label: "Layout",
-               rows: [
-                 Objects.LayoutRow.new!(
-                   items: [Objects.LayoutItem.new!(block: Blocks.Divider.new!())]
-                 )
-               ],
-               fallback: [Blocks.Table.new!(rows: [[Objects.RawText.new!(text: "Cell")]])]
-             )
+             Blocks.Markdown.new!(text: String.duplicate("😀", 6000), block_id: "first"),
+             Blocks.Markdown.new!(text: String.duplicate("😀", 6001), block_id: "second")
            ]
          )
        end},
+      {"raw-number-empty-text", fn -> Objects.RawNumber.new!(value: 0, text: "") end},
       {"layout-chart-three-items",
        fn ->
          Objects.LayoutRow.new!(
@@ -872,21 +886,6 @@ defmodule Slackblocks.Test.InvalidConstructions do
        fn ->
          Slackblocks.Message.new!(
            channel: "C123",
-           blocks: [
-             Blocks.Alert.new!(text: Objects.PlainText.new!(text: "Modal only"))
-           ]
-         )
-       end},
-      {"modal-invalid-block-surface",
-       fn ->
-         Views.Modal.new!(
-           title: Objects.PlainText.new!(text: "Invalid"),
-           blocks: [Blocks.Markdown.new!(text: "Message only")]
-         )
-       end},
-      {"home-invalid-block-surface",
-       fn ->
-         Views.Home.new!(
            blocks: [
              Blocks.Alert.new!(text: Objects.PlainText.new!(text: "Modal only"))
            ]

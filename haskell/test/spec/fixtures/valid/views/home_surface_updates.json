@@ -1,0 +1,41 @@
+{
+  "type": "home",
+  "blocks": [
+    {
+      "type": "alert",
+      "text": {
+        "type": "plain_text",
+        "text": "Home alert"
+      },
+      "level": "info",
+      "block_id": "alert"
+    },
+    {
+      "type": "markdown",
+      "text": "**Home markdown**",
+      "block_id": "markdown"
+    },
+    {
+      "type": "layout",
+      "label": "Layout",
+      "rows": [
+        {
+          "items": [
+            {
+              "block": {
+                "type": "alert",
+                "text": {
+                  "type": "plain_text",
+                  "text": "Home alert"
+                },
+                "level": "info",
+                "block_id": "nested-alert"
+              }
+            }
+          ]
+        }
+      ],
+      "block_id": "layout"
+    }
+  ]
+}

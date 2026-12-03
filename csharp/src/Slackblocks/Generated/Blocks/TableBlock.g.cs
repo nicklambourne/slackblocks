@@ -6,7 +6,7 @@
 
 namespace Slackblocks.Blocks;
 
-/// <summary>A simple table of raw text, numeric and rich text cells. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.</summary>
+/// <summary>A simple table for messages, modals and App Home. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.</summary>
 /// <remarks>
 /// <list type="bullet">
 /// <item><description>Required: <c>rows</c>.</description></item>

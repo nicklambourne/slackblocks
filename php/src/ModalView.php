@@ -11,6 +11,7 @@ namespace Slackblocks;
  * @see https://docs.slack.dev/surfaces/modals
  * Only blocks supported in modals are accepted.
  * A modal that contains an input block must have a submit label.
+ * Markdown block text totals at most 12,000 Unicode code points across the view.
  */
 final readonly class ModalView extends Value
 {

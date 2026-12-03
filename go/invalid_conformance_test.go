@@ -98,10 +98,17 @@ func copies[T any](count int, factory func(int) T) []T {
 
 func invalidConstruction(id string) error {
 	switch id {
-	case "layout-home-alert":
-		return buildError(slackblocks.NewHomeTab().Blocks(slackblocks.NewLayoutBlock().Label("Layout").Rows(slackblocks.NewLayoutRow().Items(slackblocks.NewLayoutItem().Block(slackblocks.NewAlertBlock().Text("Modal only"))))))
-	case "layout-modal-fallback-table":
-		return buildError(slackblocks.NewModal().Title("Grid").Blocks(layoutGrid().Fallback(slackblocks.NewTableBlock().Rows([]slackblocks.TableCell{rawText("Cell")}))))
+	case "home-invalid-block-surface":
+		return buildError(slackblocks.NewHomeTab().Blocks([]slackblocks.Block{slackblocks.NewFileBlock().ExternalID("synthetic").Source("remote")}...))
+	case "modal-invalid-block-surface":
+		return buildError(slackblocks.NewModal().Title("Surface updates").Blocks([]slackblocks.Block{slackblocks.NewFileBlock().ExternalID("synthetic").Source("remote")}...))
+	case "layout-home-file":
+		return buildError(slackblocks.NewHomeTab().Blocks([]slackblocks.Block{slackblocks.NewLayoutBlock().Label("Layout").Rows([]*slackblocks.LayoutRowBuilder{slackblocks.NewLayoutRow().Items([]*slackblocks.LayoutItemBuilder{slackblocks.NewLayoutItem().Block(slackblocks.NewFileBlock().ExternalID("synthetic").Source("remote"))}...)}...).BlockID("layout")}...))
+	case "home-markdown-total-too-long":
+		return buildError(slackblocks.NewHomeTab().Blocks([]slackblocks.Block{slackblocks.NewMarkdownBlock().Text(strings.Repeat("😀", 6000)).BlockID("first"), slackblocks.NewMarkdownBlock().Text(strings.Repeat("😀", 6001)).BlockID("second")}...))
+	case "modal-markdown-total-too-long":
+		return buildError(slackblocks.NewModal().Title("Surface updates").Blocks([]slackblocks.Block{slackblocks.NewMarkdownBlock().Text(strings.Repeat("😀", 6000)).BlockID("first"), slackblocks.NewMarkdownBlock().Text(strings.Repeat("😀", 6001)).BlockID("second")}...))
+
 	case "layout-chart-three-items":
 		return buildError(slackblocks.NewLayoutRow().Items(
 			slackblocks.NewLayoutItem().Block(slackblocks.NewDividerBlock()),
@@ -287,10 +294,6 @@ func invalidConstruction(id string) error {
 		})...))
 	case "message-invalid-block-surface":
 		return buildError(slackblocks.NewMessage().Channel("C123").Blocks(slackblocks.NewAlertBlock().Text("Modal only")))
-	case "modal-invalid-block-surface":
-		return buildError(slackblocks.NewModal().Title("Invalid").Blocks(slackblocks.NewMarkdownBlock().Text("Message only")))
-	case "home-invalid-block-surface":
-		return buildError(slackblocks.NewHomeTab().Blocks(slackblocks.NewAlertBlock().Text("Modal only")))
 	case "modal-input-requires-submit":
 		return buildError(slackblocks.NewModal().Title("Missing submit").Blocks(slackblocks.NewInputBlock().Label("Name").Element(slackblocks.NewPlainTextInput().ActionID("name"))))
 	case "view-too-many-blocks":

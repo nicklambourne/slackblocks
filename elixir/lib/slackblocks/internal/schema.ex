@@ -5505,6 +5505,7 @@ defmodule Slackblocks.Internal.Schema do
     "surface_block_types" => %{
       "home" => [
         "actions",
+        "alert",
         "card",
         "carousel",
         "container",
@@ -5516,6 +5517,7 @@ defmodule Slackblocks.Internal.Schema do
         "image",
         "input",
         "layout",
+        "markdown",
         "rich_text",
         "section",
         "table",
@@ -5554,8 +5556,10 @@ defmodule Slackblocks.Internal.Schema do
         "image",
         "input",
         "layout",
+        "markdown",
         "rich_text",
         "section",
+        "table",
         "video"
       ]
     }

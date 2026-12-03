@@ -14,8 +14,8 @@ import java.util.Map;
 import org.jspecify.annotations.Nullable;
 
 /**
- * A simple table of raw text, numeric and rich text cells. Cell text is limited to 10,000 Unicode
- * code points per table and across tables in a message.
+ * A simple table for messages, modals and App Home. Cell text is limited to 10,000 Unicode code
+ * points per table and across tables in a message.
  *
  * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
  * Builder#build()} to validate and create an immutable value.

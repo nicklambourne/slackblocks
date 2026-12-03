@@ -40,7 +40,7 @@ void rejectedRoles;
 
 describe("layout surface error paths", () => {
   it.each(["message", "home"] as const)("retains nested paths on %s", (surface) => {
-    const bad = s.alertBlock({text: "Modal only"});
+    const bad = surface === "message" ? s.alertBlock({text: "View only"}) : s.fileBlock({externalId: "synthetic"});
     const nested = s.layoutBlock({label: "Grid", rows: [
       s.layoutRow({items: [s.layoutItem({block: s.dividerBlock()})]}),
       s.layoutRow({items: [s.layoutItem({block: s.dividerBlock()}), s.layoutItem({block: bad})]}),
@@ -63,14 +63,10 @@ describe("layout surface error paths", () => {
       }
     }
   });
-  it("retains fallback paths on modal surfaces", () => {
-    const blocks = [s.dividerBlock(), s.layoutBlock({label: "Grid", rows: [s.layoutRow({items: [s.layoutItem({block: s.dividerBlock()})]})], fallback: [s.dividerBlock(), s.tableBlock({rows: [[s.rawText("Cell")]]})]})];
-    for (const build of [() => s.modal({title: "Test", blocks}), () => s.Modal().title("Test").blocks(blocks).build()]) {
-      expect(build).toThrow(s.TypeMismatchError);
-      try { build(); } catch (error) {
-        expect((error as s.TypeMismatchError).path).toMatch(/(?:^|\.)blocks\[1\]\.fallback\[1\]\.type$/);
-      }
-    }
+  it("accepts table fallback on modal surfaces", () => {
+    const blocks = [s.layoutBlock({label: "Grid", rows: [s.layoutRow({items: [s.layoutItem({block: s.dividerBlock()})]})], fallback: [s.tableBlock({rows: [[s.rawText("Cell")]]})]})];
+    expect(s.modal({title: "Test", blocks}).blocks).toEqual(blocks);
+    expect(s.Modal().title("Test").blocks(blocks).build().blocks).toEqual(blocks);
   });
 });
 

@@ -33,6 +33,7 @@ from slackblocks import (
     ExternalMultiSelectMenu,
     FeedbackButton,
     FeedbackButtons,
+    FileBlock,
     FileInput,
     HeaderBlock,
     HomeTabView,
@@ -204,29 +205,42 @@ def data_table_with_content(length: int) -> DataTableBlock:
 
 
 INVALID_CASES: dict[str, Callable[[], object]] = {
-    "raw-number-empty-text": lambda: RawNumber(0, ""),
-    "layout-home-alert": lambda: HomeTabView(
+    "home-invalid-block-surface": lambda: HomeTabView(
+        blocks=[FileBlock(external_id="synthetic", source="remote")]
+    ),
+    "modal-invalid-block-surface": lambda: ModalView(
+        title=PlainText(text="Surface updates"),
+        blocks=[FileBlock(external_id="synthetic", source="remote")],
+    ),
+    "layout-home-file": lambda: HomeTabView(
         blocks=[
             LayoutBlock(
                 label="Layout",
                 rows=[
                     LayoutRow(
-                        items=[LayoutItem(block=AlertBlock(text=PlainText(text="Modal only")))]
+                        items=[
+                            LayoutItem(block=FileBlock(external_id="synthetic", source="remote"))
+                        ]
                     )
                 ],
+                block_id="layout",
             )
         ]
     ),
-    "layout-modal-fallback-table": lambda: ModalView(
-        title=PlainText(text="Grid"),
+    "home-markdown-total-too-long": lambda: HomeTabView(
         blocks=[
-            LayoutBlock(
-                label="Layout",
-                rows=[LayoutRow(items=[LayoutItem(block=DividerBlock())])],
-                fallback=[TableBlock(rows=[[RawText(text="Cell")]])],
-            )
+            MarkdownBlock(text="😀" * 6000, block_id="first"),
+            MarkdownBlock(text="😀" * 6001, block_id="second"),
+        ]
+    ),
+    "modal-markdown-total-too-long": lambda: ModalView(
+        title=PlainText(text="Surface updates"),
+        blocks=[
+            MarkdownBlock(text="😀" * 6000, block_id="first"),
+            MarkdownBlock(text="😀" * 6001, block_id="second"),
         ],
     ),
+    "raw-number-empty-text": lambda: RawNumber(0, ""),
     "layout-chart-three-items": lambda: LayoutRow(
         items=[
             LayoutItem(block=DividerBlock()),
@@ -663,10 +677,6 @@ INVALID_CASES: dict[str, Callable[[], object]] = {
     "message-invalid-block-surface": lambda: Message(
         channel="C123", blocks=[AlertBlock("Modal only")]
     ),
-    "modal-invalid-block-surface": lambda: ModalView(
-        title="Invalid", blocks=[MarkdownBlock("Message only")]
-    ),
-    "home-invalid-block-surface": lambda: HomeTabView(blocks=[AlertBlock("Modal only")]),
     "modal-input-requires-submit": lambda: ModalView(
         title="Missing submit",
         blocks=[InputBlock(label="Name", element=PlainTextInput(action_id="name"))],

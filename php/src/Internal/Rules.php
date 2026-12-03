@@ -226,6 +226,10 @@ final class Rules
             }
         }
         if ($value instanceof S\ModalView || $value instanceof S\HomeTabView) {
+            [$markdown] = self::totals($value->blocks);
+            if ($markdown > Schema::LIMITS['markdown.total_text.max_length']) {
+                Validator::fail(C::LengthExceeded, $path, 'view markdown total exceeded');
+            }
             self::surface($value->blocks, $value instanceof S\ModalView ? 'modal' : 'home', $path . '.blocks');
             if ($value instanceof S\ModalView && $value->submit === null) {
                 foreach (self::descendants($value->blocks) as $block) {

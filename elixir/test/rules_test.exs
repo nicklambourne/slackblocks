@@ -82,6 +82,10 @@ defmodule Slackblocks.RulesTest do
 
   defp cases do
     [
+      {"HomeTabView", 1, fn -> invalid_layout("home-markdown-total-too-long") end,
+       :length_exceeded},
+      {"ModalView", 2, fn -> invalid_layout("modal-markdown-total-too-long") end,
+       :length_exceeded},
       {"ContainerBlock", 1, fn -> invalid_layout("layout-depth-three") end, :invalid_usage},
       {"LayoutBlock", 0, fn -> invalid_layout("layout-message-alert") end, :type_mismatch},
       {"LayoutBlock", 1, fn -> invalid_layout("layout-depth-three") end, :invalid_usage},
@@ -180,7 +184,7 @@ defmodule Slackblocks.RulesTest do
       {"SlackFile", 1, fn -> change("SlackFile", id: "invalid", url: nil) end, :type_mismatch},
       {"Attachment", 0, fn -> change("Attachment", blocks: [Alert.new!(text: "x")]) end,
        :type_mismatch},
-      {"HomeTabView", 0, fn -> change("HomeTabView", blocks: [Alert.new!(text: "x")]) end,
+      {"HomeTabView", 0, fn -> change("HomeTabView", blocks: [sample("FileBlock")]) end,
        :type_mismatch},
       {"MessagePayload", 2,
        fn ->

@@ -1240,6 +1240,10 @@ function validateKnownObject(
         limits.view.blocks.max_items,
       );
       validateSurfaceBlocks(object.blocks, type, child(path, "blocks"));
+      if (compositeDescendants(object.blocks).reduce((total, block) => total +
+          (block.type === "markdown" && typeof block.text === "string" ? Array.from(block.text).length : 0), 0) > limits.markdown.total_text.max_length) {
+        throw new LengthError(path, "view markdown total exceeds 12,000 characters");
+      }
       length(
         typeof object.private_metadata === "string" ? object.private_metadata : undefined,
         child(path, "private_metadata"),

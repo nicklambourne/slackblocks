@@ -164,6 +164,9 @@ module Slackblocks
       when "MessagePayload", "MessageResponse", "WebhookMessage"
         message(wire, path)
       when "ModalView", "HomeTabView"
+        totals = {"markdown" => 0, "data_table" => 0, "table" => 0, "data_visualization" => 0}
+        tally(wire.fetch("blocks"), totals)
+        fail!("length-exceeded", path, "view markdown total exceeded") if totals["markdown"] > limit("markdown.total_text.max_length")
         surface(wire.fetch("blocks"), (klass == ModalView) ? "modal" : "home", "#{path}.blocks")
         if klass == ModalView && !wire.key?("submit") && descendants(wire.fetch("blocks")).any? { |block| block["type"] == "input" }
           fail!("missing-required", "#{path}.submit", "required when modal contains an input")

@@ -6,7 +6,7 @@
 
 namespace Slackblocks.Blocks;
 
-/// <summary>Standard markdown rendered by Slack, intended for AI-generated content.</summary>
+/// <summary>Standard markdown rendered by Slack in messages, modals and App Home. Markdown text totals at most 12,000 Unicode code points per payload.</summary>
 /// <remarks>
 /// <list type="bullet">
 /// <item><description>Required: <c>text</c>.</description></item>
@@ -18,7 +18,7 @@ public sealed partial class MarkdownBlock : global::Slackblocks.SlackObject, glo
 {
     /// <summary>Creates and validates a <see cref="MarkdownBlock"/>.</summary>
     /// <param name="text">Standard markdown content, which Slack renders directly. Required. Slack allows at most 12000 characters.</param>
-    /// <param name="blockId">A unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again. Slack allows at most 255 characters.</param>
+    /// <param name="blockId">Slack ignores this field on markdown blocks and does not retain it. Slack allows at most 255 characters.</param>
     /// <param name="additionalFields">Slack fields that have no named parameter yet, such as a field Slack introduced after this release. Values must be strings, numbers, booleans, lists, dictionaries, JSON nodes, or slackblocks values, and are validated with the rest of the object. Typed properties do not reflect them, and a field cannot be set both here and through its named parameter.</param>
     /// <exception cref="global::Slackblocks.ValidationException">The value breaks a Block Kit rule, such as a missing required field or an exceeded length limit.</exception>
     /// <exception cref="global::System.ArgumentException">A collection contains <see langword="null"/>, or an additional field cannot be written as JSON or repeats a named parameter.</exception>
@@ -36,7 +36,7 @@ public sealed partial class MarkdownBlock : global::Slackblocks.SlackObject, glo
     /// <summary>Gets standard markdown content, which Slack renders directly.</summary>
     public string Text { get; }
 
-    /// <summary>Gets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.</summary>
+    /// <summary>Gets the <c>block_id</c> field.</summary>
     /// <value>The value, or <see langword="null"/> when it was not set.</value>
     public string? BlockId { get; }
 }

@@ -489,6 +489,14 @@ pub(crate) fn view(
     path: &str,
 ) -> Result<(), ValidationError> {
     surface(blocks, name, &format!("{path}.blocks"))?;
+    let markdown: usize = blocks.iter().map(|block| totals(block).0).sum();
+    if markdown > limit("markdown.total_text.max_length") as usize {
+        return Err(fail(
+            C::LengthExceeded,
+            path,
+            "view markdown total exceeded",
+        ));
+    }
     if name == "modal" && !has_submit && blocks.iter().any(contains_input) {
         return Err(fail(
             C::MissingRequired,

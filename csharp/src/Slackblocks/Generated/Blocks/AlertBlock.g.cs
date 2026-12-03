@@ -6,7 +6,7 @@
 
 namespace Slackblocks.Blocks;
 
-/// <summary>A severity-labelled alert, available in modals.</summary>
+/// <summary>A severity-labelled alert, available in modals and App Home tabs.</summary>
 /// <remarks>
 /// <list type="bullet">
 /// <item><description>Required: <c>text</c>.</description></item>

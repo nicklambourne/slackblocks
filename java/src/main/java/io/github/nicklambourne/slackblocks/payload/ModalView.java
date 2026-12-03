@@ -26,6 +26,7 @@ import java.util.Optional;
  *   <li>Required: {@code title}, {@code blocks}.
  *   <li>Only blocks supported in modals are accepted.
  *   <li>A modal that contains an input block must have a submit label.
+ *   <li>Markdown block text totals at most 12,000 Unicode code points across the view.
  * </ul>
  *
  * @see <a href="https://docs.slack.dev/surfaces/modals">Slack reference</a>

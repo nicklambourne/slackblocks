@@ -107,7 +107,7 @@ icons = ["archive", "book", "bookmark", "bot", "bug", "calendar", "call", "caret
 
 surfaceBlocks :: Text -> [Text]
 surfaceBlocks surface = case surface of
-  "home" -> ["actions", "card", "carousel", "container", "context", "data_table", "data_visualization", "divider", "header", "image", "input", "layout", "rich_text", "section", "table", "video"]
+  "home" -> ["actions", "alert", "card", "carousel", "container", "context", "data_table", "data_visualization", "divider", "header", "image", "input", "layout", "markdown", "rich_text", "section", "table", "video"]
   "message" -> ["actions", "card", "carousel", "container", "context", "context_actions", "data_table", "data_visualization", "divider", "file", "header", "image", "input", "layout", "markdown", "plan", "rich_text", "section", "table", "task_card", "video"]
-  "modal" -> ["actions", "alert", "card", "context", "divider", "header", "image", "input", "layout", "rich_text", "section", "video"]
+  "modal" -> ["actions", "alert", "card", "context", "divider", "header", "image", "input", "layout", "markdown", "rich_text", "section", "table", "video"]
   _ -> []

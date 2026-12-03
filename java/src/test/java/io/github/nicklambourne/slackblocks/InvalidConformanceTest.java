@@ -73,7 +73,25 @@ final class InvalidConformanceTest {
 
   private static InvalidValue invalidValue(String id) {
     return switch (id) {
-      case "layout-home-alert" ->
+      case "home-invalid-block-surface" ->
+          invalid(
+              "HomeTabView",
+              map(
+                  "type",
+                  "home",
+                  "blocks",
+                  List.of(map("type", "file", "external_id", "synthetic", "source", "remote"))));
+      case "modal-invalid-block-surface" ->
+          invalid(
+              "ModalView",
+              map(
+                  "type",
+                  "modal",
+                  "title",
+                  map("type", "plain_text", "text", "Surface updates"),
+                  "blocks",
+                  List.of(map("type", "file", "external_id", "synthetic", "source", "remote"))));
+      case "layout-home-file" ->
           invalid(
               "HomeTabView",
               map(
@@ -95,37 +113,48 @@ final class InvalidConformanceTest {
                                           "block",
                                           map(
                                               "type",
-                                              "alert",
-                                              "text",
-                                              map(
-                                                  "type",
-                                                  "plain_text",
-                                                  "text",
-                                                  "Modal only"))))))))));
-      case "layout-modal-fallback-table" ->
+                                              "file",
+                                              "external_id",
+                                              "synthetic",
+                                              "source",
+                                              "remote"))))),
+                          "block_id",
+                          "layout"))));
+      case "home-markdown-total-too-long" ->
+          invalid(
+              "HomeTabView",
+              map(
+                  "type",
+                  "home",
+                  "blocks",
+                  List.of(
+                      map("type", "markdown", "text", repeated("😀", 6000), "block_id", "first"),
+                      map(
+                          "type",
+                          "markdown",
+                          "text",
+                          repeated("😀", 6001),
+                          "block_id",
+                          "second"))));
+      case "modal-markdown-total-too-long" ->
           invalid(
               "ModalView",
               map(
                   "type",
                   "modal",
                   "title",
-                  map("type", "plain_text", "text", "Grid"),
+                  map("type", "plain_text", "text", "Surface updates"),
                   "blocks",
                   List.of(
+                      map("type", "markdown", "text", repeated("😀", 6000), "block_id", "first"),
                       map(
                           "type",
-                          "layout",
-                          "label",
-                          "Layout",
-                          "rows",
-                          List.of(map("items", List.of(map("block", map("type", "divider"))))),
-                          "fallback",
-                          List.of(
-                              map(
-                                  "type",
-                                  "table",
-                                  "rows",
-                                  List.of(List.of(map("type", "raw_text", "text", "Cell")))))))));
+                          "markdown",
+                          "text",
+                          repeated("😀", 6001),
+                          "block_id",
+                          "second"))));
+
       case "layout-chart-three-items" ->
           invalid(
               "LayoutRow",
@@ -791,16 +820,6 @@ final class InvalidConformanceTest {
           invalid(
               "Message",
               map("channel", "C123", "blocks", List.of(obj("alert", "text", plain("Modal only")))));
-      case "modal-invalid-block-surface" ->
-          typed(
-              "Modal",
-              "modal",
-              "title",
-              plain("Invalid"),
-              "blocks",
-              List.of(obj("markdown", "text", "Message only")));
-      case "home-invalid-block-surface" ->
-          typed("HomeTab", "home", "blocks", List.of(obj("alert", "text", plain("Modal only"))));
       case "modal-input-requires-submit" ->
           typed(
               "Modal", "modal", "title", plain("Missing submit"), "blocks", List.of(inputBlock()));

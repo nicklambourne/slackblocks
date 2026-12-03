@@ -13,6 +13,7 @@ from typing import Any
 from slackblocks._core import resolve
 from slackblocks._layout import descendants
 from slackblocks._limits import (
+    MARKDOWN_TOTAL_TEXT_MAX_LENGTH,
     VIEW_BLOCKS_MAX_ITEMS,
     VIEW_CALLBACK_ID_MAX_LENGTH,
     VIEW_CLOSE_MAX_LENGTH,
@@ -23,7 +24,7 @@ from slackblocks._limits import (
 )
 from slackblocks._surfaces import block_type, validate_surface_blocks
 from slackblocks.blocks import Block
-from slackblocks.errors import MissingRequiredError
+from slackblocks.errors import LengthError, MissingRequiredError
 from slackblocks.objects import Text, TextLike
 from slackblocks.utils import coerce_to_list, validate_string
 
@@ -75,6 +76,13 @@ class View:
         assert blocks_list is not None
         self.blocks = blocks_list
         validate_surface_blocks(self.blocks, type.value)
+        markdown = sum(
+            len(block["text"])
+            for block in descendants([resolve(block) for block in self.blocks])
+            if block.get("type") == "markdown"
+        )
+        if markdown > MARKDOWN_TOTAL_TEXT_MAX_LENGTH:
+            raise LengthError("Markdown text exceeds the view-wide 12,000-character limit.")
         self.private_metadata = validate_string(
             private_metadata,
             field_name="private_metadata",

@@ -11,6 +11,7 @@ namespace Slackblocks.Payloads;
 /// <list type="bullet">
 /// <item><description>Required: <c>blocks</c>.</description></item>
 /// <item><description>Only blocks supported on the App Home tab are accepted.</description></item>
+/// <item><description>Markdown block text totals at most 12,000 Unicode code points across the view.</description></item>
 /// </list>
 /// <para>See the <see href="https://docs.slack.dev/surfaces/app-home">Slack reference</see>.</para>
 /// </remarks>

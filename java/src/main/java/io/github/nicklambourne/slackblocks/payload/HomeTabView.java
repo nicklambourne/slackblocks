@@ -23,6 +23,7 @@ import java.util.Optional;
  * <ul>
  *   <li>Required: {@code blocks}.
  *   <li>Only blocks supported on the App Home tab are accepted.
+ *   <li>Markdown block text totals at most 12,000 Unicode code points across the view.
  * </ul>
  *
  * @see <a href="https://docs.slack.dev/surfaces/app-home">Slack reference</a>

@@ -10,6 +10,7 @@ namespace Slackblocks;
  * The payload for publishing an App Home tab with views.publish.
  * @see https://docs.slack.dev/surfaces/app-home
  * Only blocks supported on the App Home tab are accepted.
+ * Markdown block text totals at most 12,000 Unicode code points across the view.
  */
 final readonly class HomeTabView extends Value
 {

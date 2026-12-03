@@ -5605,3 +5605,34 @@ Helpers return ordinary checked blocks. The application owns interaction state a
 Component helpers compose blocks and controls. They do not store pagination state,
 process callbacks, schedule work or grant Slack permissions. Recompose each payload
 from application state and validate its receiving surface after expanding helpers.
+
+## Choosing a receiving surface
+
+The upcoming release extends these native block types in all ten languages:
+
+| Block | Messages | Modals | App Home |
+| --- | --- | --- | --- |
+| Markdown | Yes | Yes | Yes |
+| Table | Yes | Yes | Yes |
+| Alert | No | Yes | Yes |
+
+These additions are unreleased; published 4.0.0 keeps its earlier surface rules.
+Use the same native block constructors inside your modal or Home view's block
+collection. A table is also valid in a modal layout child or fallback. An alert
+can be a Home layout child; Markdown remains invalid as a layout child.
+
+Markdown blocks use standard Markdown, distinct from a `mrkdwn` text object.
+Across all Markdown blocks in one message or view, text may total at most 12,000
+Unicode code points. Slack ignores their `block_id`. Tables retain their
+10,000-code-point per-table bound and message-wide aggregate bound; this change
+does not invent an aggregate table limit for views. Alerts still allow at most
+200 characters and plain-text or `mrkdwn` content.
+
+Slack's [alert reference](https://docs.slack.dev/reference/block-kit/blocks/alert-block/)
+currently has conflicting surface metadata and modal-only prose. On December 3,
+2026, the actual `views.publish` endpoint accepted direct alerts and alerts inside
+layouts in the test user's Home tab. That establishes API acceptance, not visual
+verification on every client. The [Markdown reference](https://docs.slack.dev/reference/block-kit/blocks/markdown-block/)
+and [table reference](https://docs.slack.dev/reference/block-kit/blocks/table-block/)
+now list modals. Sanitized probes and the documented-limit discrepancies are in
+the [surface evidence](https://github.com/nicklambourne/slackblocks/blob/master/spec/evidence/view-surfaces-20261203.json).

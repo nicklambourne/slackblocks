@@ -1,0 +1,57 @@
+{
+  "type": "modal",
+  "title": {
+    "type": "plain_text",
+    "text": "Surface updates"
+  },
+  "blocks": [
+    {
+      "type": "markdown",
+      "text": "**Modal markdown**",
+      "block_id": "markdown"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          {
+            "type": "raw_text",
+            "text": "Cell"
+          }
+        ]
+      ],
+      "block_id": "table"
+    },
+    {
+      "type": "layout",
+      "label": "Layout",
+      "rows": [
+        {
+          "items": [
+            {
+              "block": {
+                "type": "divider",
+                "block_id": "divider"
+              }
+            }
+          ]
+        }
+      ],
+      "block_id": "layout",
+      "fallback": [
+        {
+          "type": "table",
+          "rows": [
+            [
+              {
+                "type": "raw_text",
+                "text": "Cell"
+              }
+            ]
+          ],
+          "block_id": "fallback-table"
+        }
+      ]
+    }
+  ]
+}

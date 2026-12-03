@@ -13,9 +13,13 @@ final class InvalidConstructions
     public static function all(): array
     {
         return [
+            "home-invalid-block-surface" => static fn(): S\Value => new S\HomeTabView(blocks: [new S\FileBlock(externalId: "synthetic", source: "remote")]),
+            "modal-invalid-block-surface" => static fn(): S\Value => new S\ModalView(title: new S\PlainText(text: "Surface updates"), blocks: [new S\FileBlock(externalId: "synthetic", source: "remote")]),
+            "layout-home-file" => static fn(): S\Value => new S\HomeTabView(blocks: [new S\LayoutBlock(label: "Layout", rows: [new S\LayoutRow(items: [new S\LayoutItem(block: new S\FileBlock(externalId: "synthetic", source: "remote"))])], blockId: "layout")]),
+            "home-markdown-total-too-long" => static fn(): S\Value => new S\HomeTabView(blocks: [new S\MarkdownBlock(text: str_repeat("😀", 6000), blockId: "first"), new S\MarkdownBlock(text: str_repeat("😀", 6001), blockId: "second")]),
+            "modal-markdown-total-too-long" => static fn(): S\Value => new S\ModalView(title: new S\PlainText(text: "Surface updates"), blocks: [new S\MarkdownBlock(text: str_repeat("😀", 6000), blockId: "first"), new S\MarkdownBlock(text: str_repeat("😀", 6001), blockId: "second")]),
+
             "raw-number-empty-text" => static fn(): S\Value => new S\RawNumber(value: 0, text: ""),
-            "layout-home-alert" => static fn(): S\Value => new S\HomeTabView(blocks: [new S\LayoutBlock(label: "Layout", rows: [new S\LayoutRow(items: [new S\LayoutItem(block: new S\AlertBlock(text: new S\PlainText(text: "Modal only")))])])]),
-            "layout-modal-fallback-table" => static fn(): S\Value => new S\ModalView(title: new S\PlainText(text: "Grid"), blocks: [new S\LayoutBlock(label: "Layout", rows: [new S\LayoutRow(items: [new S\LayoutItem(block: new S\DividerBlock())])], fallback: [new S\TableBlock(rows: [[new S\RawText(text: "Cell")]])])]),
             "layout-chart-three-items" => static fn(): S\Value => new S\LayoutRow(items: [new S\LayoutItem(block: new S\DividerBlock()), new S\LayoutItem(block: new S\DataVisualizationBlock(title: "Chart", chart: new S\PieChart(segments: [new S\ChartSegment(label: "One", value: 1)]))), new S\LayoutItem(block: new S\DividerBlock())]),
             "layout-nested-table-total" => static fn(): S\Value => new S\MessagePayload(channel: "C123", blocks: [new S\ContainerBlock(title: new S\PlainText(text: "Group"), childBlocks: [new S\LayoutBlock(label: "Layout", rows: [new S\LayoutRow(items: [new S\LayoutItem(block: new S\DataTableBlock(rows: [[new S\RawText(text: "H")], [new S\RawText(text: str_repeat("x", 10000))]], caption: "Data"))])]), new S\LayoutBlock(label: "Layout", rows: [new S\LayoutRow(items: [new S\LayoutItem(block: new S\DataTableBlock(rows: [[new S\RawText(text: "H")], [new S\RawText(text: str_repeat("x", 10000))]], caption: "Data"))])])])]),
 
@@ -100,8 +104,6 @@ final class InvalidConstructions
             'message-too-many-blocks' => static fn(): S\Value => new S\MessagePayload(channel: 'C123', blocks: array_fill(0, 51, new S\DividerBlock())),
             'message-too-many-attachments' => static fn(): S\Value => new S\MessagePayload(channel: 'C123', attachments: array_fill(0, 101, new S\Attachment(blocks: [new S\DividerBlock()]))),
             'message-invalid-block-surface' => static fn(): S\Value => new S\MessagePayload(channel: 'C123', blocks: [new S\AlertBlock(text: new S\PlainText(text: 'Modal only'))]),
-            'modal-invalid-block-surface' => static fn(): S\Value => new S\ModalView(title: new S\PlainText(text: 'Invalid'), blocks: [new S\MarkdownBlock(text: 'Message only')]),
-            'home-invalid-block-surface' => static fn(): S\Value => new S\HomeTabView(blocks: [new S\AlertBlock(text: new S\PlainText(text: 'Modal only'))]),
             'modal-input-requires-submit' => static fn(): S\Value => new S\ModalView(title: new S\PlainText(text: 'Missing submit'), blocks: [new S\InputBlock(label: new S\PlainText(text: 'Name'), element: new S\PlainTextInputElement(actionId: 'a'))]),
             'view-too-many-blocks' => static fn(): S\Value => new S\HomeTabView(blocks: array_fill(0, 101, new S\DividerBlock())),
             'view-private-metadata-too-long' => static fn(): S\Value => new S\HomeTabView(blocks: [new S\DividerBlock()], privateMetadata: str_repeat('x', 3001)),

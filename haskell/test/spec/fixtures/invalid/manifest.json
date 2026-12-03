@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.6.0",
+  "spec_version": "1.7.0",
   "cases": [
     {
       "id": "text-empty",
@@ -366,18 +366,6 @@
       "category": "type-mismatch",
       "constraint": "message.blocks.surface",
       "description": "A message cannot contain a modal-only alert block"
-    },
-    {
-      "id": "modal-invalid-block-surface",
-      "category": "type-mismatch",
-      "constraint": "view.modal.blocks.surface",
-      "description": "A modal cannot contain a message-only markdown block"
-    },
-    {
-      "id": "home-invalid-block-surface",
-      "category": "type-mismatch",
-      "constraint": "view.home.blocks.surface",
-      "description": "An App Home tab cannot contain a modal-only alert block"
     },
     {
       "id": "modal-input-requires-submit",
@@ -1244,18 +1232,6 @@
       "description": "A view rejects 101 top-level layout blocks."
     },
     {
-      "id": "layout-home-alert",
-      "category": "type-mismatch",
-      "constraint": "layout.home.child_surface",
-      "description": "A layout must not hide a modal-only alert on Home."
-    },
-    {
-      "id": "layout-modal-fallback-table",
-      "category": "type-mismatch",
-      "constraint": "layout.fallback.surface",
-      "description": "A layout fallback preserves the receiving modal surface restriction on tables."
-    },
-    {
       "id": "layout-chart-three-items",
       "category": "invalid-usage",
       "constraint": "layout.row.three_item_chart_weight",
@@ -1290,6 +1266,36 @@
       "category": "length-exceeded",
       "constraint": "raw_number.text.nonempty",
       "description": "Numeric display text must be non-empty in both plain and data tables"
+    },
+    {
+      "id": "home-invalid-block-surface",
+      "category": "type-mismatch",
+      "constraint": "surface.home-invalid-block-surface",
+      "description": "Remote file blocks remain unsupported on this view surface, including nested layout children."
+    },
+    {
+      "id": "modal-invalid-block-surface",
+      "category": "type-mismatch",
+      "constraint": "surface.modal-invalid-block-surface",
+      "description": "Remote file blocks remain unsupported on this view surface, including nested layout children."
+    },
+    {
+      "id": "layout-home-file",
+      "category": "type-mismatch",
+      "constraint": "surface.layout-home-file",
+      "description": "Remote file blocks remain unsupported on this view surface, including nested layout children."
+    },
+    {
+      "id": "home-markdown-total-too-long",
+      "category": "length-exceeded",
+      "constraint": "markdown.home.total_text",
+      "description": "Views reject more than 12000 Unicode code points of Markdown."
+    },
+    {
+      "id": "modal-markdown-total-too-long",
+      "category": "length-exceeded",
+      "constraint": "markdown.modal.total_text",
+      "description": "Views reject more than 12000 Unicode code points of Markdown."
     }
   ]
 }
