@@ -1,6 +1,6 @@
 package slackblocks
 
-// NewAlertBlock creates a severity-labelled notice for a modal.
+// NewAlertBlock creates a severity-labelled notice for a modal or App Home tab.
 func NewAlertBlock() *AlertBlockBuilder {
 	return newAlertBlockBuilder(newBuilder("AlertBlock", "alert").coerce("text", markdownLike))
 }

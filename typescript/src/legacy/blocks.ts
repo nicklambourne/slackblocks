@@ -37,7 +37,7 @@ export type ContainerWidth = "narrow" | "standard" | "wide" | "full";
 export type TaskStatus = "pending" | "in_progress" | "complete" | "error";
 
 /**
- * Creates a severity-labelled notice for a modal.
+ * Creates a severity-labelled notice for a modal or App Home tab.
  *
  * @param input - Alert content, severity, and optional block identifier.
  * @param settings - Per-call validation settings.
