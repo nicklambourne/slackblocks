@@ -51,6 +51,7 @@ import {
   richTextUser as createRichTextUser,
   richTextUserGroup as createRichTextUserGroup,
   type RichTextStyle,
+  type RichTextChannelStyle,
 } from "../legacy/rich-text.js";
 import type { FactorySettings, JsonObject, SlackObject } from "../types.js";
 import { createFluentBuilder, type FluentBuilder } from "./core.js";
@@ -408,10 +409,12 @@ interface RichTextMentionBuilderInput {
  *
  * See: <https://docs.slack.dev/reference/block-kit/blocks/rich-text-block#channel-element-type>.
  */
-export function RichTextChannel(): FluentBuilder<RichTextMentionBuilderInput & {
+export function RichTextChannel(): FluentBuilder<Omit<RichTextMentionBuilderInput, "style"> & {
+  /** Optional channel-mention formatting. */
+  style?: RichTextChannelStyle;
   /** Returned channel view_id, or code for the built-in Code tab. */
   tabId?: string;
-}, JsonObject> {
+}, ReturnType<typeof createRichTextChannel>> {
   return createFluentBuilder(({ id, style, tabId }, settings) =>
     createRichTextChannel(id, style, settings, tabId),
   );
