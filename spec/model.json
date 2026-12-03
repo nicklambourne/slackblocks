@@ -1201,7 +1201,7 @@
           "wire": "column_settings",
           "kind": "list",
           "type": "ColumnSettings",
-          "description": "Optional settings for leading columns, up to 20 entries. Use null to retain a column’s default settings without shifting later entries.",
+          "description": "Optional settings for leading columns, up to 20 entries. Native null slots serialize as empty default-setting objects without shifting later entries.",
           "limits": "table.column_settings",
           "nullableItems": true
         },

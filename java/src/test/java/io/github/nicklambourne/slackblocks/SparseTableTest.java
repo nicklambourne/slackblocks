@@ -23,6 +23,22 @@ final class SparseTableTest {
             .build();
     settings[0] = right;
     assertEquals(Arrays.asList(null, right, null), table.getColumnSettings());
+    assertEquals(
+        List.of(Map.of(), Map.of("align", "right"), Map.of()),
+        table.toMap().get("column_settings"));
+    var defaults =
+        TableBlock.builder()
+            .rows(List.of(RawText.builder().text("A").build()))
+            .columnSettings(
+                null,
+                ColumnSettings.builder().isWrapped(false).build(),
+                null,
+                ColumnSettings.builder().build(),
+                null)
+            .build();
+    assertEquals(
+        List.of(Map.of(), Map.of("is_wrapped", false), Map.of(), Map.of(), Map.of()),
+        defaults.toMap().get("column_settings"));
     assertThrows(UnsupportedOperationException.class, () -> table.getColumnSettings().add(right));
   }
 

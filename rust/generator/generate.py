@@ -516,6 +516,11 @@ def emit_model(t, registry):
             expr = "&crate::rules::PlanTasks(&self.tasks)"
         if f.get("required"):
             s.append(f'map.serialize_entry("{f["wire"]}", {expr})?;')
+        elif n == "TableBlock" and id == "column_settings":
+            s.append('if let Some(value) = &self.column_settings {')
+            s.append('let defaults = ColumnSettings::builder().build().map_err(serde::ser::Error::custom)?;')
+            s.append('let settings: Vec<_> = value.iter().map(|setting| setting.as_ref().unwrap_or(&defaults)).collect();')
+            s.append('map.serialize_entry("column_settings", &settings)?; }')
         else:
             s.append(
                 f'if let Some(value) = &self.{id} {{ map.serialize_entry("{f["wire"]}", value)?; }}'

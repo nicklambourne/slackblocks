@@ -2521,7 +2521,7 @@ def self.new: (rows: Array[Array[TableCell]], ?column_settings: (Array[ColumnSet
 | Parameter | Description |
 | --- | --- |
 | `rows` | Adds complete table rows in display order. |
-| `column_settings` | Optional settings for leading columns, up to 20 entries. Use null to retain a column’s default settings without shifting later entries. |
+| `column_settings` | Optional settings for leading columns, up to 20 entries. Native null slots serialize as empty default-setting objects without shifting later entries. |
 | `block_id` | Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
@@ -2559,7 +2559,7 @@ def rows: () -> Array[Array[TableCell]]
 
 ### column_settings
 
-Optional settings for leading columns, up to 20 entries. Use null to retain a column’s default settings without shifting later entries. Wire key: column_settings.
+Optional settings for leading columns, up to 20 entries. Native null slots serialize as empty default-setting objects without shifting later entries. Wire key: column_settings.
 
 ```ruby
 def column_settings: () -> (Array[ColumnSettings?])?

@@ -5,6 +5,22 @@ import LanguageContent, { Haskell, Elixir, CSharp, Go, Java, Python, Ruby, Rust,
 
 # Migration
 
+## Unreleased: sparse table delivery compatibility
+
+Native nullable column settings remain supported across all ten languages. Their
+serialized form changes from `[null, {"align":"right"}]` to
+`[{}, {"align":"right"}]`, which Slack accepts without shifting column positions.
+Explicit alignment and wrapping flags, including `false`, are unchanged. Update
+JSON snapshots and wire-level comparisons that expected literal nulls. Native
+getters still retain nullable slots; decoding the new object form produces default
+setting objects instead of nulls, with stable serialized output.
+
+The 4.0.0 release does not contain this fix. On 4.0.0, use native default
+`ColumnSettings` objects for skipped positions in eight languages. Java and C#
+4.0.0 reject empty settings too: supply explicit settings such as left alignment
+for those columns until upgrading. See [Table Block](using_blocks#table-block)
+for the current development examples and the live evidence limitations.
+
 ## Upgrading to 4.0.0
 
 All ten implementations move to 4.0.0 together. Supported language and runtime
@@ -55,11 +71,12 @@ For example, Haskell's old `Just [settings]` becomes `Just [Just settings]`;
 preserve the outer omission distinction and match each inner option rather than
 flattening the list, which would change column positions.
 
-Slack's reference permits null entries, but the stress workspace's
-`blocks.validate` endpoint rejected them on 14 November 2026. It accepted default
-objects such as `[{}, {"align": "right"}]`. Use native default `ColumnSettings`
-objects in place of nulls when the receiving path rejects the documented sparse
-form. These structural probes do not establish message delivery or rendering.
+Slack's reference permits null entries, but the stress workspace rejected them
+in message/modal validation and actual message delivery on 4 December 2026.
+Default objects such as `[{}, {"align": "right"}]` were accepted. The unreleased
+fix above applies that normalization automatically; 4.0.0 callers must supply
+native setting objects themselves (explicit settings in Java and C#). These probes do not establish visual
+rendering or actual modal publication.
 See [Table Block](using_blocks#table-block) for all ten native examples.
 
 ### Numeric cells and stricter validation

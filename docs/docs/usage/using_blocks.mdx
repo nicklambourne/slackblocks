@@ -2350,11 +2350,15 @@ main = either (fail . show) (LBS.putStrLn . encode) $ do
 
 A table block lays out raw text, numeric and rich text cells in rows and columns. Optional `column_settings` control each column's alignment and whether its text wraps.
 
-Required: `rows`. Plain tables allow rows of different lengths. `column_settings` may describe only the leading columns; remaining columns use Slack’s defaults. Use `null` entries to skip individual columns without shifting later settings. These entries count toward the 20-setting limit. Data tables have separate rectangular-row rules.
+Required: `rows`. Plain tables allow rows of different lengths. `column_settings` may describe only the leading columns; remaining columns use Slack’s defaults. Use native null entries to skip individual columns without shifting later settings; they serialize as empty default-setting objects (`{}`). These entries count toward the 20-setting limit. Data tables have separate rectangular-row rules.
 
-For example, `[null, {"align": "left"}]` leaves the first column at Slack’s defaults and aligns the second to the left. The native examples below produce that sparse list.
+For example, a native null slot followed by a left-aligned setting produces `[{},{"align":"left"}]`: the first column uses Slack’s defaults and the second is left-aligned. The native examples below retain their nullable inputs and produce this wire form.
 
-Slack documents null entries, but the stress workspace’s `blocks.validate` endpoint rejected them on 2026-11-14. Slackblocks preserves the documented wire form consistently across all ten languages. Until the receiving path supports it, use `{}` (a default `ColumnSettings` value) instead of `null` to retain a skipped position; live rendering of sparse settings has not been verified.
+:::note Unreleased compatibility fix
+Slack’s [table reference](https://docs.slack.dev/reference/block-kit/blocks/table-block/) still permits null entries, but isolated checks on 4 December 2026 rejected them in both message/modal validation and actual message delivery. Equivalent default objects were accepted. Current development code therefore normalizes native null slots to `{}` in all ten languages, preserving their positions and explicit `false` values. Native readers remain nullable; supported checked parsers accept both forms and emit the canonical object form. Decoding canonical output gives default setting objects in those positions, so native object equality with the original nullable input is not guaranteed; the serialized payload is stable. Other null values are unaffected.
+
+Released 4.0.0 still emits null slots. Until upgrading, supply native default `ColumnSettings` objects in the other eight languages; Java and C# 4.0.0 also reject empty settings, so use explicit settings (for example, left alignment) for those columns. The development fix also allows empty default settings in Java and C#. This evidence confirms message delivery and modal schema acceptance, not visual rendering or actual modal publication. See `spec/evidence/table-sparse-defaults-20261204.json` for the sanitized controls.
+:::
 
 :::note Shared contract 1.6.0 (Slackblocks 4.0.0)
 All ten native APIs accept `RawNumber` cells with both a numeric `value` and displayed `text`. The example below displays `42 items` while preserving the numeric value `42`. Numeric display labels must be non-empty in both plain and data tables. Numeric values must be finite JSON numbers.
@@ -2863,7 +2867,7 @@ main = either (fail . show) (LBS.putStrLn . encode) $ do
         ]
     ],
     "column_settings": [
-        null,
+        {},
         {
             "align": "left"
         }
