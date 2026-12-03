@@ -593,14 +593,18 @@ export function tableBlock(
   input: {
     /** Up to 100 rows of raw-text, raw-number or rich-text cells. */
     rows: JsonObject[][];
-    /** Optional leading-column settings; null preserves the default at that position. */
+    /** Optional leading-column settings; null serializes as an empty default object at that position. */
     columnSettings?: (JsonObject | null)[];
     /** Deterministic identifier, up to 255 characters. */
     blockId?: string;
   },
   settings: FactorySettings = {},
 ): SlackWire<TableBlock> {
-  return create("table", input, settings) as SlackWire<TableBlock>;
+  const output = create("table", input, settings);
+  if (Array.isArray(output.column_settings)) {
+    output.column_settings = output.column_settings.map((setting) => setting === null ? {} : setting);
+  }
+  return output as SlackWire<TableBlock>;
 }
 
 /**

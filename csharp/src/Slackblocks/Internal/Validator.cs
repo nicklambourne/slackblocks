@@ -131,7 +131,7 @@ internal static partial class Validator
     /// <param name="value">The wire object.</param>
     public static void Validate(string name, JsonObject value)
     {
-        if (value.Count == 0)
+        if (value.Count == 0 && name != "ColumnSettings")
         {
             Fail(ErrorCategory.MissingRequired, name, "expected at least one field");
         }

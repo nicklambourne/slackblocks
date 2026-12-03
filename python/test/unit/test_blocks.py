@@ -724,7 +724,9 @@ def test_url_source() -> None:
 @pytest.mark.parametrize("settings", [[], [None], [None] * 20])
 def test_table_accepts_default_column_settings(settings):
     block = TableBlock(rows=[[RawNumber(0, "0")]], column_settings=settings)
-    assert block._resolve().get("column_settings", []) == settings
+    assert block._resolve().get("column_settings", []) == [
+        {} if setting is None else setting for setting in settings
+    ]
 
 
 def test_table_rejects_too_many_skipped_columns():

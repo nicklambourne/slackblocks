@@ -2032,7 +2032,7 @@ newtype TableBlock = CheckedTableBlock TableBlockFields deriving (Eq, Show)
 data TableBlockFields = TableBlockFields
   { -- | Adds complete table rows in display order. Required. Shared limit: @table.rows@.
     tableBlockRows :: [[TableCell]],
-    -- | Optional settings for leading columns, up to 20 entries. Use null to retain a column’s default settings without shifting later entries. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @table.column_settings@.
+    -- | Optional settings for leading columns, up to 20 entries. Native null slots serialize as empty default-setting objects without shifting later entries. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @table.column_settings@.
     tableBlockColumnSettings :: Maybe ([Maybe ColumnSettings]),
     -- | Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @block_id@.
     tableBlockBlockId :: Maybe (Text),
@@ -2061,7 +2061,7 @@ buildTableBlock fields = do
 wireTableBlock :: TableBlockFields -> Value
 wireTableBlock fields =
   object $
-    ["type" .= ("table" :: Text)] <> ["rows" .= (tableBlockRows fields)] <> optional "column_settings" (tableBlockColumnSettings fields) <> optional "block_id" (tableBlockBlockId fields) <> extensionPairs (tableBlockExtensions fields)
+    ["type" .= ("table" :: Text)] <> ["rows" .= (tableBlockRows fields)] <> optional "column_settings" (fmap (map (maybe (object []) toJSON)) (tableBlockColumnSettings fields)) <> optional "block_id" (tableBlockBlockId fields) <> extensionPairs (tableBlockExtensions fields)
 
 instance ToJSON TableBlock where toJSON (CheckedTableBlock fields) = wireTableBlock fields
 

@@ -143,7 +143,7 @@ public final class Validator {
     if (name.isEmpty()) {
       throw new IllegalArgumentException("builder name must not be empty");
     }
-    if (value.isEmpty()) {
+    if (value.isEmpty() && !name.equals("ColumnSettings")) {
       fail(ErrorCategory.MISSING_REQUIRED, name, "expected at least one field");
     }
     validateBuilder(name, value);

@@ -882,7 +882,11 @@ class TableBlock(Block):
             {
                 **self._attributes(),
                 "rows": [[self._resolve_cell(cell) for cell in row] for row in self.rows],
-                "column_settings": self.column_settings if self.column_settings else None,
+                "column_settings": [
+                    setting if setting is not None else {} for setting in self.column_settings
+                ]
+                if self.column_settings
+                else None,
             }
         )
 

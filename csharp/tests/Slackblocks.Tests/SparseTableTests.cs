@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text.Json.Nodes;
 using Slackblocks.Blocks;
 using Slackblocks.Objects;
 namespace Slackblocks.Tests;
@@ -14,6 +15,9 @@ public sealed class SparseTableTests
         var table = new TableBlock(rows: [[new RawText("A")]], columnSettings: settings);
         settings[0] = right;
         Assert.Equal(new ColumnSettings?[] { null, right, null }, table.ColumnSettings);
+        Assert.True(JsonNode.DeepEquals(JsonNode.Parse("[{}, {\"align\":\"right\"}, {}]"), table.ToJsonNode()["column_settings"]));
+        var defaults = new TableBlock(rows: [[new RawText("A")]], columnSettings: [null, new ColumnSettings(isWrapped: false), null, new ColumnSettings(), null]);
+        Assert.True(JsonNode.DeepEquals(JsonNode.Parse("[{}, {\"is_wrapped\":false}, {}, {}, {}]"), defaults.ToJsonNode()["column_settings"]));
     }
     [Fact]
     public void RejectsInvalidNonNullSettings()

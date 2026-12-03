@@ -18,7 +18,7 @@ public sealed partial class TableBlock : global::Slackblocks.SlackObject, global
 {
     /// <summary>Creates and validates a <see cref="TableBlock"/>.</summary>
     /// <param name="rows">Complete table rows in display order. Required. Slack allows at most 100 items.</param>
-    /// <param name="columnSettings">Optional settings for leading columns, up to 20 entries. Use null to retain a column’s default settings without shifting later entries. Slack allows at most 20 items.</param>
+    /// <param name="columnSettings">Optional settings for leading columns, up to 20 entries. Native null slots serialize as empty default-setting objects without shifting later entries. Slack allows at most 20 items.</param>
     /// <param name="blockId">A unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again. Slack allows at most 255 characters.</param>
     /// <param name="additionalFields">Slack fields that have no named parameter yet, such as a field Slack introduced after this release. Values must be strings, numbers, booleans, lists, dictionaries, JSON nodes, or slackblocks values, and are validated with the rest of the object. Typed properties do not reflect them, and a field cannot be set both here and through its named parameter.</param>
     /// <exception cref="global::Slackblocks.ValidationException">The value breaks a Block Kit rule, such as a missing required field or an exceeded length limit.</exception>

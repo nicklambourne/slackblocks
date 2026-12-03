@@ -325,3 +325,53 @@ fn plain_table_text_boundaries_include_each_modeled_rich_text_kind() -> Result<(
     assert_eq!(error.path(), "TableBlock.rows");
     Ok(())
 }
+
+#[test]
+fn sparse_column_slots_normalize_only_the_wire_form() -> Result<(), ValidationError> {
+    let right = ColumnSettings::builder()
+        .align(ColumnAlign::Right)
+        .is_wrapped(false)
+        .build()?;
+    let slots = vec![
+        None,
+        Some(right),
+        None,
+        Some(ColumnSettings::builder().build()?),
+        None,
+    ];
+    let table = TableBlock::builder()
+        .row([RawText::new("A")?])
+        .column_settings(slots.clone())
+        .build()?;
+    let expected = json!([{}, {"align":"right", "is_wrapped":false}, {}, {}, {}]);
+    assert_eq!(
+        serde_json::to_value(&table).unwrap()["column_settings"],
+        expected
+    );
+    assert_eq!(table.column_settings(), Some(slots.as_slice()));
+    let legacy = json!({"type":"table", "rows":[[{"type":"raw_text","text":"A"}]], "column_settings":[null,{"align":"right","is_wrapped":false},null,{},null]});
+    let parsed = TableBlock::try_from(legacy)?;
+    assert!(parsed.column_settings().unwrap()[0].is_none());
+    assert_eq!(
+        serde_json::to_value(&parsed).unwrap()["column_settings"],
+        expected
+    );
+    roundtrip(&table);
+    let message = MessagePayload::builder("C1")
+        .block(table)
+        .metadata(
+            json!({"event_type":"test","event_payload":{"type":"table","column_settings":[null]}})
+                .as_object()
+                .unwrap()
+                .clone(),
+        )
+        .build()?;
+    let wire = serde_json::to_value(&message).unwrap();
+    assert_eq!(wire["blocks"][0]["column_settings"], expected);
+    assert_eq!(
+        wire["metadata"]["event_payload"]["column_settings"],
+        json!([null])
+    );
+    roundtrip(&message);
+    Ok(())
+}

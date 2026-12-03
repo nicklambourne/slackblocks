@@ -126,6 +126,7 @@ def generate(model):
         for f in fs:
             value = fieldname(t,f)+' fields'
             if t['name']=='PlanBlock' and f['wire']=='tasks': value='map (stripTag . toJSON) ('+value+')'
+            if t['name']=='TableBlock' and f['wire']=='column_settings': value='fmap (map (maybe (object []) toJSON)) ('+value+')'
             if f.get('required'): piece='['+string(f['wire'])+' .= ('+value+')]'
             else: piece='optional '+string(f['wire'])+' ('+value+')'
             pieces.append(piece)

@@ -221,6 +221,15 @@ func (b *builder) Build() (Object, error) {
 	if err := Validate(object); err != nil {
 		return nil, err
 	}
+	if b.name == "TableBlock" {
+		if settings, ok := object["column_settings"].([]any); ok {
+			for i, setting := range settings {
+				if setting == nil {
+					settings[i] = Object{}
+				}
+			}
+		}
+	}
 	return object, nil
 }
 

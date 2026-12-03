@@ -552,6 +552,8 @@ def class_source(model: Model, spec: dict) -> str:
     build_call = (
         f'state.build({factory}, wire -> WireObjects.withoutItemTypes(wire, "tasks"))'
         if name == "PlanBlock"
+        else f"state.build({factory}, WireObjects::withDefaultColumnSettings)"
+        if name == "TableBlock"
         else f"state.build({factory})"
     )
     if getters:

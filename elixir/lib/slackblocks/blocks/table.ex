@@ -8,7 +8,7 @@ defmodule Slackblocks.Blocks.Table do
   ## Fields
 
   * `rows` — Adds complete table rows in display order. Required.
-  * `column_settings` — Optional settings for leading columns, up to 20 entries. Use null to retain a column’s default settings without shifting later entries. Optional; `nil` omits the field.
+  * `column_settings` — Optional settings for leading columns, up to 20 entries. Native null slots serialize as empty default-setting objects without shifting later entries. Optional; `nil` omits the field.
   * `block_id` — Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again. Optional; `nil` omits the field.
   """
   alias Slackblocks.Internal.Value

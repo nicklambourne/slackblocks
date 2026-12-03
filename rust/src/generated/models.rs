@@ -6123,7 +6123,7 @@ impl TableBlock {
     pub fn rows(&self) -> &[Vec<TableCell>] {
         &self.rows
     }
-    /// Borrows or copies `column_settings`. Optional settings for leading columns, up to 20 entries. Use null to retain a column’s default settings without shifting later entries.
+    /// Borrows or copies `column_settings`. Optional settings for leading columns, up to 20 entries. Native null slots serialize as empty default-setting objects without shifting later entries.
     pub fn column_settings(&self) -> Option<&[Option<ColumnSettings>]> {
         self.column_settings.as_deref()
     }
@@ -6140,7 +6140,14 @@ impl TableBlock {
         map.serialize_entry("type", "table")?;
         map.serialize_entry("rows", &self.rows)?;
         if let Some(value) = &self.column_settings {
-            map.serialize_entry("column_settings", value)?;
+            let defaults = ColumnSettings::builder()
+                .build()
+                .map_err(serde::ser::Error::custom)?;
+            let settings: Vec<_> = value
+                .iter()
+                .map(|setting| setting.as_ref().unwrap_or(&defaults))
+                .collect();
+            map.serialize_entry("column_settings", &settings)?;
         }
         if let Some(value) = &self.block_id {
             map.serialize_entry("block_id", value)?;
@@ -6178,7 +6185,7 @@ impl TableBlockBuilder {
             .push(row.into_iter().map(Into::into).collect());
         self
     }
-    /// Optional settings for leading columns, up to 20 entries. Use null to retain a column’s default settings without shifting later entries.
+    /// Optional settings for leading columns, up to 20 entries. Native null slots serialize as empty default-setting objects without shifting later entries.
     /// Replaces the collection; order is preserved.
     pub fn column_settings<I, T>(mut self, values: I) -> Self
     where
