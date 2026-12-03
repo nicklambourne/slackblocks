@@ -6,8 +6,14 @@ from slackblocks import (
     AuthProviderBlock,
     Block,
     DividerBlock,
+    InvalidUsageError,
+    LengthError,
     MarkdownBlock,
     MissingRequiredError,
+    Option,
+    OverflowMenu,
+    Text,
+    TextType,
     TypeMismatchError,
 )
 
@@ -44,3 +50,49 @@ def test_parser_requires_all_three_fields(field):
 def test_auth_fallback_rejects_unsupported_block_types():
     with pytest.raises(TypeMismatchError):
         AuthProviderBlock("github", "GitHub", False, fallback=[MarkdownBlock("No")])
+
+
+@pytest.mark.parametrize(
+    "field, value, error",
+    [
+        ("is_connected", None, MissingRequiredError),
+        ("is_connected", "false", TypeMismatchError),
+        ("value", "", LengthError),
+        ("auth_url", "http://example.com/connect", InvalidUsageError),
+        ("fallback", [], LengthError),
+        ("fallback", [MarkdownBlock("No")], TypeMismatchError),
+    ],
+)
+def test_mutations_are_revalidated_on_serialization(field, value, error):
+    provider = AuthProviderBlock("github", "GitHub", False)
+    setattr(provider, field, value)
+    with pytest.raises(error):
+        json.loads(str(provider))
+
+
+def test_nested_mutations_and_valid_connection_updates():
+    name = Text("GitHub", type_=TextType.PLAINTEXT)
+    menu = OverflowMenu("provider-menu", [Option("Account", "account")])
+    provider = AuthProviderBlock("github", name, False, accessory=menu)
+    provider.name.text = "x" * 76
+    with pytest.raises(LengthError):
+        json.loads(str(provider))
+    provider.name.text = "GitHub"
+    menu.action_id = "auth_provider_disconnect"
+    with pytest.raises(InvalidUsageError):
+        json.loads(str(provider))
+    menu.action_id = "provider-menu"
+    provider.is_connected = True
+    provider.connected_identity = Text("octocat", type_=TextType.PLAINTEXT)
+    wire = json.loads(str(provider))
+    assert wire["is_connected"] is True
+    assert wire["connected_identity"]["text"] == "octocat"
+    assert json.loads(str(AuthProviderBlock.from_dict(wire))) == wire
+
+
+@pytest.mark.parametrize("kind", [None, [], {}, "unknown", "auth_provider", "rich_text"])
+def test_parser_rejects_invalid_fallback_discriminators(kind):
+    wire = json.loads(str(AuthProviderBlock("github", "GitHub", False)))
+    wire["fallback"] = [{"type": kind}]
+    with pytest.raises(TypeMismatchError):
+        AuthProviderBlock.from_dict(wire)

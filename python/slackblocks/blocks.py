@@ -237,6 +237,7 @@ class Block(RenderableMixin, ABC):
         ``from_dict``.
 
         Block types that currently round-trip: ``AlertBlock``,
+        ``AuthProviderBlock`` (subject to its fallback children's parser support),
         ``ContextBlock`` (text elements only), ``DividerBlock``,
         ``FileBlock``, ``HeaderBlock``, ``ImageBlock``, ``MarkdownBlock``,
         ``SectionBlock`` (without an accessory), and ``VideoBlock``.
@@ -1893,7 +1894,7 @@ class AuthProviderBlock(Block):
         from slackblocks._auth_provider import plain, url
 
         super().__init__(BlockType.AUTH_PROVIDER, block_id)
-        self.value = validate_string(
+        self.value = validate_string_nonnull(
             validate_type(value, str, "value"),
             "value",
             min_length=limits.AUTH_PROVIDER_VALUE_MIN_LENGTH,
@@ -1941,20 +1942,35 @@ class AuthProviderBlock(Block):
         )
 
     def _resolve(self) -> dict[str, Any]:
+        # Public Python fields are mutable; validate the current snapshot before sending it.
+        checked = AuthProviderBlock(
+            self.value,
+            self.name,
+            self.is_connected,
+            description=self.description,
+            icon_url=self.icon_url,
+            auth_url=self.auth_url,
+            disconnect_url=self.disconnect_url,
+            connected_identity=self.connected_identity,
+            connected_context=self.connected_context,
+            accessory=self.accessory,
+            fallback=self.fallback,
+            block_id=self.block_id,
+        )
         return resolve(
             {
                 **self._attributes(),
-                "value": self.value,
-                "name": self.name,
-                "is_connected": self.is_connected,
-                "description": self.description,
-                "icon_url": self.icon_url,
-                "auth_url": self.auth_url,
-                "disconnect_url": self.disconnect_url,
-                "connected_identity": self.connected_identity,
-                "connected_context": self.connected_context,
-                "accessory": self.accessory,
-                "fallback": self.fallback,
+                "value": checked.value,
+                "name": checked.name,
+                "is_connected": checked.is_connected,
+                "description": checked.description,
+                "icon_url": checked.icon_url,
+                "auth_url": checked.auth_url,
+                "disconnect_url": checked.disconnect_url,
+                "connected_identity": checked.connected_identity,
+                "connected_context": checked.connected_context,
+                "accessory": checked.accessory,
+                "fallback": checked.fallback,
             }
         )
 
@@ -1992,8 +2008,19 @@ class AuthProviderBlock(Block):
                 else None,
             )
         if "fallback" in data:
-            kwargs["fallback"] = [
-                Block.from_dict(validate_type(v, dict, "fallback block"))
-                for v in validate_type(data["fallback"], list, "fallback")
-            ]
+            fallback = []
+            for child in validate_type(data["fallback"], list, "fallback"):
+                child = validate_type(child, dict, "fallback block")
+                if child.get("type") not in (
+                    "context",
+                    "divider",
+                    "header",
+                    "image",
+                    "section",
+                    "table",
+                    "video",
+                ):
+                    raise TypeMismatchError("Unsupported auth provider fallback block type.")
+                fallback.append(Block.from_dict(child))
+            kwargs["fallback"] = fallback
         return cls(value=data["value"], is_connected=data["is_connected"], **kwargs)

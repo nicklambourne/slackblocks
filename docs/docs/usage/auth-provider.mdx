@@ -158,6 +158,14 @@ omitting it uses the app avatar. `auth_url` and `disconnect_url` require HTTPS
 on a host registered in your app's auth configuration. Local construction cannot
 verify that registration, the endpoint's behavior, or the recipient's eligibility.
 
+Before supplying `auth_url` or `disconnect_url`, enable
+`features.user_connections.is_enabled` and register the host in
+`features.user_connections.auth_hosts` in your app manifest. Slack's standardized
+auth setup also requires a bot user, the `user_connection` and
+`user_connection_status_requested` event subscriptions, and interactivity (or
+Socket Mode). Follow the [setup guide](https://docs.slack.dev/authentication/standardized-auth/)
+for request handling and authorization; constructing a block does not configure these.
+
 Slack also permits development URLs using `http://localhost` or
 `http://127.0.0.1`, with an optional port; HTTPS loopback URLs are also accepted.
 These are restricted to app collaborators, undistributed/unlisted apps, and the
@@ -181,8 +189,10 @@ Built-in Connect and standalone Disconnect events use their fixed action IDs and
 the provider `value`. Disconnect chosen from an overflow instead uses **your
 overflow action ID** and `selected_option.value == "auth_provider_disconnect"`;
 it does **not** carry the provider value. Route that event using your overflow
-action ID and block/view context. Acknowledge and verify interaction requests using
-your Slack integration's normal request-verification flow.
+action ID and block/view context. Use a distinct overflow action ID for each
+provider so the disconnect handler can identify the correct connection. Acknowledge
+and verify interaction requests using your Slack integration's normal
+request-verification flow.
 
 ## Older clients and parsing
 

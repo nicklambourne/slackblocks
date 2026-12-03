@@ -9,6 +9,7 @@
 import type {
   ActionsBlock,
   AlertBlock as SlackAlertBlock,
+  AuthProviderBlock as SlackAuthProviderBlock,
   ContextBlock,
   DividerBlock,
   FileBlock,
@@ -729,11 +730,11 @@ export interface AuthProviderBlockInput {
   blockId?: string;
 }
 /** Creates a provider card; Slack checks app configuration and recipient eligibility. */
-export function authProviderBlock(input: AuthProviderBlockInput, settings: FactorySettings = {}): SlackObject<"auth_provider"> {
+export function authProviderBlock(input: AuthProviderBlockInput, settings: FactorySettings = {}): SlackWire<SlackAuthProviderBlock> {
   return create("auth_provider", { ...input,
     name: asText(input.name, "plain_text", settings),
     description: input.description === undefined ? undefined : asText(input.description, "plain_text", settings),
     connectedIdentity: input.connectedIdentity === undefined ? undefined : asText(input.connectedIdentity, "plain_text", settings),
     connectedContext: input.connectedContext === undefined ? undefined : asText(input.connectedContext, "plain_text", settings),
-  }, settings);
+  }, settings) as SlackWire<SlackAuthProviderBlock>;
 }

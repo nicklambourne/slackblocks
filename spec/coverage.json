@@ -328,7 +328,8 @@
       "blocks/auth_provider_five_options",
       "blocks/auth_provider_large_fallback",
       "views/home_auth_provider",
-      "views/modal_auth_provider"
+      "views/modal_auth_provider",
+      "blocks/auth_provider_all_fallbacks"
     ]
   }
 }

@@ -1,0 +1,71 @@
+{
+  "type": "auth_provider",
+  "value": "github",
+  "name": {
+    "type": "plain_text",
+    "text": "GitHub"
+  },
+  "is_connected": false,
+  "fallback": [
+    {
+      "type": "context",
+      "elements": [
+        {
+          "type": "plain_text",
+          "text": "Account status"
+        }
+      ],
+      "block_id": "context"
+    },
+    {
+      "type": "divider",
+      "block_id": "divider"
+    },
+    {
+      "type": "header",
+      "text": {
+        "type": "plain_text",
+        "text": "GitHub"
+      },
+      "block_id": "header"
+    },
+    {
+      "type": "image",
+      "image_url": "https://example.com/icon.png",
+      "alt_text": "GitHub icon",
+      "block_id": "image"
+    },
+    {
+      "type": "section",
+      "text": {
+        "type": "plain_text",
+        "text": "Connect your account"
+      },
+      "block_id": "section"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          {
+            "type": "raw_text",
+            "text": "Account"
+          }
+        ]
+      ],
+      "block_id": "table"
+    },
+    {
+      "type": "video",
+      "alt_text": "Connection guide",
+      "thumbnail_url": "https://example.com/thumb.png",
+      "title": {
+        "type": "plain_text",
+        "text": "Connection guide"
+      },
+      "video_url": "https://example.com/guide",
+      "block_id": "video"
+    }
+  ],
+  "block_id": "provider"
+}

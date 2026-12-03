@@ -26,6 +26,12 @@
       "since": "1.0.0"
     },
     {
+      "id": "blocks/auth_provider_all_fallbacks",
+      "description": "Auth provider with all seven stable native fallback roles",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block/",
+      "since": "1.7.0"
+    },
+    {
       "id": "blocks/auth_provider_connected",
       "description": "Auth Provider Connected",
       "slack_docs": "https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block/",

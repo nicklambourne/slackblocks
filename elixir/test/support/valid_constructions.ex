@@ -4,6 +4,43 @@ defmodule Slackblocks.Test.ValidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"blocks/auth_provider_all_fallbacks",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           fallback: [
+             Blocks.Context.new!(
+               elements: [Objects.PlainText.new!(text: "Account status")],
+               block_id: "context"
+             ),
+             Blocks.Divider.new!(block_id: "divider"),
+             Blocks.Header.new!(text: Objects.PlainText.new!(text: "GitHub"), block_id: "header"),
+             Blocks.Image.new!(
+               image_url: "https://example.com/icon.png",
+               alt_text: "GitHub icon",
+               block_id: "image"
+             ),
+             Blocks.Section.new!(
+               text: Objects.PlainText.new!(text: "Connect your account"),
+               block_id: "section"
+             ),
+             Blocks.Table.new!(
+               rows: [[Objects.RawText.new!(text: "Account")]],
+               block_id: "table"
+             ),
+             Blocks.Video.new!(
+               alt_text: "Connection guide",
+               thumbnail_url: "https://example.com/thumb.png",
+               title: Objects.PlainText.new!(text: "Connection guide"),
+               video_url: "https://example.com/guide",
+               block_id: "video"
+             )
+           ],
+           block_id: "provider"
+         )
+       end},
       {"blocks/auth_provider_disconnected",
        fn ->
          Blocks.AuthProvider.new!(

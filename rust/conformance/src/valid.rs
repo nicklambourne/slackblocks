@@ -10,6 +10,72 @@ pub struct ValidCase {
 
 pub const VALID: &[ValidCase] = &[
     ValidCase {
+        id: "blocks/auth_provider_all_fallbacks",
+        build: || {
+            Ok(serde_json::to_value(
+                AuthProviderBlock::builder()
+                    .value("github")
+                    .name(PlainText::builder().text("GitHub").build()?)
+                    .is_connected(false)
+                    .fallback(vec![
+                        AuthProviderFallback::from(
+                            ContextBlock::builder()
+                                .elements(vec![ContextElement::from(
+                                    PlainText::builder().text("Account status").build()?,
+                                )])
+                                .block_id("context")
+                                .build()?,
+                        ),
+                        AuthProviderFallback::from(
+                            DividerBlock::builder().block_id("divider").build()?,
+                        ),
+                        AuthProviderFallback::from(
+                            HeaderBlock::builder()
+                                .text(PlainText::builder().text("GitHub").build()?)
+                                .block_id("header")
+                                .build()?,
+                        ),
+                        AuthProviderFallback::from(
+                            ImageBlock::builder()
+                                .image_url("https://example.com/icon.png")
+                                .alt_text("GitHub icon")
+                                .block_id("image")
+                                .build()?,
+                        ),
+                        AuthProviderFallback::from(
+                            SectionBlock::builder()
+                                .text(Text::from(
+                                    PlainText::builder().text("Connect your account").build()?,
+                                ))
+                                .block_id("section")
+                                .build()?,
+                        ),
+                        AuthProviderFallback::from(
+                            TableBlock::builder()
+                                .rows(vec![vec![TableCell::from(
+                                    RawText::builder().text("Account").build()?,
+                                )]])
+                                .block_id("table")
+                                .build()?,
+                        ),
+                        AuthProviderFallback::from(
+                            VideoBlock::builder()
+                                .alt_text("Connection guide")
+                                .thumbnail_url("https://example.com/thumb.png")
+                                .title(PlainText::builder().text("Connection guide").build()?)
+                                .video_url("https://example.com/guide")
+                                .block_id("video")
+                                .build()?,
+                        ),
+                    ])
+                    .block_id("provider")
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| AuthProviderBlock::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
         id: "blocks/auth_provider_disconnected",
         build: || {
             Ok(serde_json::to_value(

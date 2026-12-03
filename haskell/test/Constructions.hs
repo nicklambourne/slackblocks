@@ -874,7 +874,8 @@ valid112 = do
 
 validCases :: [(String, Result Value, Value -> Result Value)]
 validCases =
-  [ ("blocks/auth_provider_disconnected", validAuthProvider0, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
+  [ ("blocks/auth_provider_all_fallbacks", validAuthProviderAllFallbacks, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
+    ("blocks/auth_provider_disconnected", validAuthProvider0, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
     ("blocks/auth_provider_connected", validAuthProvider1, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
     ("blocks/auth_provider_localhost", validAuthProvider2, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
     ("blocks/auth_provider_limits", validAuthProvider3, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
@@ -3236,3 +3237,20 @@ validAuthProvider7 = do
   v2 <- buildAuthProviderBlock ((authProviderBlock "github" v1 False) {authProviderBlockBlockId = Just "auth-0"})
   v3 <- buildModalView (modalView v0 [authProviderBlockAsBlock v2])
   pure (toJSON v3)
+
+validAuthProviderAllFallbacks :: Result Value
+validAuthProviderAllFallbacks = do
+  name <- buildPlainText (plainText "GitHub")
+  status <- buildPlainText (plainText "Account status")
+  context <- buildContextBlock ((contextBlock [plainTextAsContextElement status]) {contextBlockBlockId = Just "context"})
+  divider <- buildDividerBlock (dividerBlock {dividerBlockBlockId = Just "divider"})
+  header <- buildHeaderBlock ((headerBlock name) {headerBlockBlockId = Just "header"})
+  image <- buildImageBlock ((imageBlock "GitHub icon") {imageBlockImageUrl = Just "https://example.com/icon.png", imageBlockBlockId = Just "image"})
+  instruction <- buildPlainText (plainText "Connect your account")
+  section <- buildSectionBlock (sectionBlock {sectionBlockText = Just (plainTextAsText instruction), sectionBlockBlockId = Just "section"})
+  cell <- buildRawText (rawText "Account")
+  table <- buildTableBlock ((tableBlock [[rawTextAsTableCell cell]]) {tableBlockBlockId = Just "table"})
+  title <- buildPlainText (plainText "Connection guide")
+  video <- buildVideoBlock ((videoBlock "Connection guide" "https://example.com/thumb.png" title "https://example.com/guide") {videoBlockBlockId = Just "video"})
+  provider <- buildAuthProviderBlock ((authProviderBlock "github" name False) {authProviderBlockFallback = Just [contextBlockAsAuthProviderFallback context, dividerBlockAsAuthProviderFallback divider, headerBlockAsAuthProviderFallback header, imageBlockAsAuthProviderFallback image, sectionBlockAsAuthProviderFallback section, tableBlockAsAuthProviderFallback table, videoBlockAsAuthProviderFallback video], authProviderBlockBlockId = Just "provider"})
+  pure (toJSON provider)

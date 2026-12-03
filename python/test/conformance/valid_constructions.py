@@ -1242,3 +1242,33 @@ CONSTRUCTIONS.update(
         ),
     }
 )
+
+CONSTRUCTIONS.update(
+    {
+        "blocks/auth_provider_all_fallbacks": lambda: AuthProviderBlock(
+            value="github",
+            name=PlainText(text="GitHub"),
+            is_connected=False,
+            fallback=[
+                ContextBlock(elements=[PlainText(text="Account status")], block_id="context"),
+                DividerBlock(block_id="divider"),
+                HeaderBlock(text=PlainText(text="GitHub"), block_id="header"),
+                ImageBlock(
+                    image_url="https://example.com/icon.png",
+                    alt_text="GitHub icon",
+                    block_id="image",
+                ),
+                SectionBlock(text=PlainText(text="Connect your account"), block_id="section"),
+                TableBlock(rows=[[RawText(text="Account")]], block_id="table"),
+                VideoBlock(
+                    alt_text="Connection guide",
+                    thumbnail_url="https://example.com/thumb.png",
+                    title=PlainText(text="Connection guide"),
+                    video_url="https://example.com/guide",
+                    block_id="video",
+                ),
+            ],
+            block_id="provider",
+        ),
+    }
+)
