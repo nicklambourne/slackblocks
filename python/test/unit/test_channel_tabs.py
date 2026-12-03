@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from slackblocks import LengthError, RichTextChannel, TypeMismatchError
@@ -21,8 +23,8 @@ def test_mutated_tab_id_is_checked_at_serialization(value, error):
     channel = RichTextChannel("C_TEST", tab_id="code")
     channel.tab_id = value
     with pytest.raises(error):
-        channel.to_dict()
+        json.loads(str(channel))
     channel.tab_id = "opaque-id"
-    assert channel.to_dict()["tab_id"] == "opaque-id"
+    assert json.loads(str(channel))["tab_id"] == "opaque-id"
     channel.tab_id = None
-    assert "tab_id" not in channel.to_dict()
+    assert "tab_id" not in json.loads(str(channel))
