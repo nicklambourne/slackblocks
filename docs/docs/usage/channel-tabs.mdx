@@ -12,8 +12,9 @@ are rejected; Slack documents no general maximum length.
 
 The same linking mechanism covers supported HTML, diff, Block Kit, canvas, list
 and pull-request tabs. Use the returned view ID, not a file, canvas or list ID.
-Slack says PR view IDs starting with `pr-` cannot be linked; use another returned
-view ID. The local field does not attempt to infer the kind or accessibility of
+Slack says PR view IDs starting with `pr-` cannot be linked. For those tabs,
+link to the original GitHub pull-request URL instead; do not transform or invent
+a view ID. The local field does not attempt to infer the kind or accessibility of
 an opaque tab ID.
 
 Pull-request tabs are rolling out to some Enterprise organisations from mid-December

@@ -8,6 +8,7 @@
  */
 import type {
   ActionsBlock,
+  AlertBlock as SlackAlertBlock,
   ContextBlock,
   DividerBlock,
   FileBlock,
@@ -54,12 +55,12 @@ export function alertBlock(
     blockId?: string;
   },
   settings: FactorySettings = {},
-): SlackObject<"alert"> {
+): SlackWire<SlackAlertBlock> {
   return create(
     "alert",
     { ...input, text: asText(input.text, "mrkdwn", settings) },
     settings,
-  );
+  ) as SlackWire<SlackAlertBlock>;
 }
 
 /**
