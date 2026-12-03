@@ -1041,3 +1041,11 @@ CONSTRUCTIONS.update(
         ),
     }
 )
+
+CONSTRUCTIONS.update(
+    {
+        "rich_text/channel_code_tab": lambda: RichTextChannel("C0261C65XNY", tab_id="code"),
+        "rich_text/channel_view_tab": lambda: RichTextChannel("C0261C65XNY", tab_id="V12345678"),
+        "rich_text/channel_long_tab_id": lambda: RichTextChannel("C0261C65XNY", tab_id="x" * 3001),
+    }
+)

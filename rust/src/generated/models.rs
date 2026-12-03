@@ -1872,7 +1872,7 @@ impl From<RichTextSection> for RichTextBlockElement {
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub enum RichTextSectionElement {
-    /// A channel mention inside rich text.
+    /// A channel mention inside rich text, optionally linking to a channel tab.
     Channel(RichTextChannel),
     /// An emoji inside rich text.
     Emoji(RichTextEmoji),
@@ -17529,7 +17529,7 @@ impl<'de> Deserialize<'de> for RawText {
     }
 }
 
-/// A channel mention inside rich text.
+/// A channel mention inside rich text, optionally linking to a channel tab.
 ///
 /// [Slack reference](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block).
 
@@ -17537,6 +17537,7 @@ impl<'de> Deserialize<'de> for RawText {
 pub struct RichTextChannel {
     channel_id: String,
     style: Option<RichTextStyle>,
+    tab_id: Option<String>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`RichTextChannel`]. Validation runs in [`Self::build`].
@@ -17544,6 +17545,7 @@ pub struct RichTextChannel {
 pub struct RichTextChannelBuilder {
     channel_id: Option<String>,
     style: Option<RichTextStyle>,
+    tab_id: Option<String>,
     extensions: Map<String, Value>,
 }
 impl Default for RichTextChannelBuilder {
@@ -17551,6 +17553,7 @@ impl Default for RichTextChannelBuilder {
         Self {
             channel_id: None,
             style: None,
+            tab_id: None,
             extensions: Map::new(),
         }
     }
@@ -17565,6 +17568,7 @@ impl RichTextChannel {
         RichTextChannelBuilder {
             channel_id: Some(self.channel_id),
             style: self.style,
+            tab_id: self.tab_id,
             extensions: self.extensions,
         }
     }
@@ -17576,6 +17580,10 @@ impl RichTextChannel {
     pub fn style(&self) -> Option<&RichTextStyle> {
         self.style.as_ref()
     }
+    /// Borrows or copies `tab_id`. Sets the returned channel view_id, or code for the built-in Code tab. Availability and access are checked by Slack.
+    pub fn tab_id(&self) -> Option<&str> {
+        self.tab_id.as_deref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -17586,6 +17594,9 @@ impl RichTextChannel {
         map.serialize_entry("channel_id", &self.channel_id)?;
         if let Some(value) = &self.style {
             map.serialize_entry("style", value)?;
+        }
+        if let Some(value) = &self.tab_id {
+            map.serialize_entry("tab_id", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -17609,6 +17620,16 @@ impl RichTextChannelBuilder {
         self.style = None;
         self
     }
+    /// Sets the returned channel view_id, or code for the built-in Code tab. Availability and access are checked by Slack.
+    pub fn tab_id(mut self, value: impl Into<String>) -> Self {
+        self.tab_id = Some(value.into());
+        self
+    }
+    /// Omits `tab_id`, including any model default.
+    pub fn clear_tab_id(mut self) -> Self {
+        self.tab_id = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -17622,14 +17643,16 @@ impl RichTextChannelBuilder {
     pub fn build(self) -> Result<RichTextChannel, ValidationError> {
         let channel_id = wire::required(self.channel_id, "RichTextChannel.channel_id")?;
         let style = self.style;
+        let tab_id = self.tab_id;
         wire::extensions(
             &self.extensions,
-            &["channel_id", "style"],
+            &["channel_id", "style", "tab_id"],
             "RichTextChannel",
         )?;
         let value = RichTextChannel {
             channel_id,
             style,
+            tab_id,
             extensions: self.extensions,
         };
         if let Some(v) = &value.style {
@@ -17646,6 +17669,9 @@ impl RichTextChannelBuilder {
                 "RichTextChannel.style",
             )?;
         }
+        if let Some(v) = &value.tab_id {
+            crate::rules::length(v.chars().count(), Some(1), None, "RichTextChannel.tab_id")?;
+        }
         Ok(value)
     }
 }
@@ -17659,9 +17685,11 @@ impl FromWire for RichTextChannel {
         let mut map = wire::object(value, "channel", path)?;
         let channel_id = wire::field::<String>(&mut map, "channel_id", path)?;
         let style = wire::field::<RichTextStyle>(&mut map, "style", path)?;
+        let tab_id = wire::field::<String>(&mut map, "tab_id", path)?;
         RichTextChannelBuilder {
             channel_id,
             style,
+            tab_id,
             extensions: map,
         }
         .build()

@@ -830,10 +830,10 @@ module Slackblocks
   class RichTextChannel
     include Value
     include RichTextSectionElement
-    attr_reader :channel_id, :style, :additional_fields
+    attr_reader :channel_id, :style, :tab_id, :additional_fields
   end
   RichTextChannel.const_set(:WIRE_TYPE, "channel")
-  RichTextChannel.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "channel_id", "wire" => "channel_id", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => true}, {"name" => "style", "wire" => "style", "kind" => "style", "target" => nil, "coerce" => nil, "flags" => ["bold", "italic", "strike", "highlight", "client_highlight", "unlink"], "limits" => nil, "required" => false}]))
+  RichTextChannel.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "channel_id", "wire" => "channel_id", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => true}, {"name" => "style", "wire" => "style", "kind" => "style", "target" => nil, "coerce" => nil, "flags" => ["bold", "italic", "strike", "highlight", "client_highlight", "unlink"], "limits" => nil, "required" => false}, {"name" => "tab_id", "wire" => "tab_id", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.channel.tab_id", "required" => false}]))
   RichTextChannel.const_set(:DEFAULTS, Value.deep_freeze({}))
   RichTextChannel.singleton_class.prepend(KeywordOnly)
 

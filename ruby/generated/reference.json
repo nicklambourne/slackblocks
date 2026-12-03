@@ -2935,7 +2935,7 @@
     {
       "name": "RichTextChannel",
       "package": "object",
-      "description": "A channel mention inside rich text.",
+      "description": "A channel mention inside rich text, optionally linking to a channel tab.",
       "docUrl": "https://docs.slack.dev/reference/block-kit/blocks/rich-text-block",
       "wireType": "channel",
       "fields": [
@@ -2954,6 +2954,14 @@
           "readerType": "RichTextStyle",
           "required": false,
           "description": "Sets the mention style."
+        },
+        {
+          "name": "tab_id",
+          "wire": "tab_id",
+          "type": "String",
+          "readerType": "String",
+          "required": false,
+          "description": "Sets the returned channel view_id, or code for the built-in Code tab. Availability and access are checked by Slack."
         }
       ]
     },

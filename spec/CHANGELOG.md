@@ -2,6 +2,8 @@
 
 ## 1.7.0 — unreleased
 
+- Add optional nonempty `RichTextChannel.tab_id`, with no undocumented maximum length. Slack checks tab availability and access.
+
 - Extend MarkdownBlock to modal/Home surfaces and TableBlock to modals; live schema checks and current official surface metadata agree. Add AlertBlock to Home after actual `views.publish` acceptance for direct and nested layout alerts in the isolated test app. Slack's modal-only alert prose conflicts with its Home metadata and receiving endpoint. Keep the confirmed/documented 200-character bound.
 - Apply Markdown's documented cumulative 12,000 Unicode-code-point limit to views. The Home receiving endpoint currently accepts 12,002 characters; retain the stricter documented payload rule, separately from message-only table/chart totals. Do not infer rendering, old-client behavior, or modal publication from schema success. See `evidence/view-surfaces-20261203.json`.
 

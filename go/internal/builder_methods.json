@@ -397,7 +397,8 @@
 	],
 	"NewRichTextChannel": [
 		"ChannelID",
-		"Style"
+		"Style",
+		"TabID"
 	],
 	"NewRichTextCodeBlock": [
 		"Elements",

@@ -1,4 +1,5 @@
 {
+  "rich_text": { "channel": { "tab_id": { "min_length": 1 } } },
   "text": { "min_length": 1, "max_length": 3000 },
   "action_id": { "max_length": 255 },
   "block_id": { "max_length": 255 },

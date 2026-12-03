@@ -156,6 +156,9 @@ func (b *builder) SkinTone(value int) *builder { return b.set("skin_tone", value
 // ChannelID sets a Slack channel ID.
 func (b *builder) ChannelID(value string) *builder { return b.set("channel_id", value) }
 
+// TabID links a rich-text channel mention to a channel tab.
+func (b *builder) TabID(value string) *builder { return b.set("tab_id", value) }
+
 // UserID sets a Slack user ID.
 func (b *builder) UserID(value string) *builder { return b.set("user_id", value) }
 

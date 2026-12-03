@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Add optional rich-text channel tab links through native APIs. Existing channel mentions and positional arguments remain compatible.
+
 - Accept Markdown blocks in modals and App Home, ordinary tables in modals, and alerts in App Home (shared contract 1.7.0). Preserve nested surface validation and the 200-character alert bound; enforce the documented 12,000-code-point Markdown total per view. Runtime floors and package version are unchanged.
 
 ## [4.0.0] — 2026-11-14

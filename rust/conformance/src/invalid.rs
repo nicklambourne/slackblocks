@@ -9,6 +9,22 @@ pub struct InvalidCase {
 }
 pub const INVALID: &[InvalidCase] = &[
     InvalidCase {
+        id: "channel-tab-id-empty",
+        build: || {
+            RichTextChannel::builder()
+                .channel_id("C0261C65XNY")
+                .tab_id("")
+                .build()
+                .map(|_| ())
+        },
+        parse: || {
+            RichTextChannel::try_from(
+                serde_json::json!({"type":"channel","channel_id":"C0261C65XNY","tab_id":""}),
+            )
+            .map(|_| ())
+        },
+    },
+    InvalidCase {
         id: "home-invalid-block-surface",
         build: || {
             HomeTabView::builder()

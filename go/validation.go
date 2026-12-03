@@ -328,6 +328,16 @@ func validateObject(object Object, path string) error {
 		}
 	}
 	switch typeName {
+	case "channel":
+		if raw, present := object["tab_id"]; present {
+			value, ok := raw.(string)
+			if !ok {
+				return validationError(TypeMismatch, child(path, "tab_id"), "expected a string")
+			}
+			if err := stringLength(value, child(path, "tab_id"), 1, 0); err != nil {
+				return err
+			}
+		}
 	case "button", "workflow_button":
 		if err := validateEnumField(object, "style", path, "primary", "danger"); err != nil {
 			return err

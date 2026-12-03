@@ -10,6 +10,45 @@ pub struct ValidCase {
 
 pub const VALID: &[ValidCase] = &[
     ValidCase {
+        id: "rich_text/channel_code_tab",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextChannel::builder()
+                    .channel_id("C0261C65XNY")
+                    .tab_id("code")
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextChannel::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/channel_view_tab",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextChannel::builder()
+                    .channel_id("C0261C65XNY")
+                    .tab_id("V12345678")
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextChannel::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/channel_long_tab_id",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextChannel::builder()
+                    .channel_id("C0261C65XNY")
+                    .tab_id("x".repeat(3001))
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextChannel::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
         id: "views/home_surface_updates",
         build: || {
             Ok(serde_json::to_value(

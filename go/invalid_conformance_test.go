@@ -98,6 +98,8 @@ func copies[T any](count int, factory func(int) T) []T {
 
 func invalidConstruction(id string) error {
 	switch id {
+	case "channel-tab-id-empty":
+		return buildError(slackblocks.NewRichTextChannel().ChannelID("C0261C65XNY").TabID(""))
 	case "home-invalid-block-surface":
 		return buildError(slackblocks.NewHomeTab().Blocks([]slackblocks.Block{slackblocks.NewFileBlock().ExternalID("synthetic").Source("remote")}...))
 	case "modal-invalid-block-surface":

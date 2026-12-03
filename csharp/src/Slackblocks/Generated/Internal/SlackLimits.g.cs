@@ -323,6 +323,9 @@ internal static class SlackLimits
     /// <summary><c>radio_buttons.options.min_items</c></summary>
     public const int RadioButtonsOptionsMinItems = 1;
 
+    /// <summary><c>rich_text.channel.tab_id.min_length</c></summary>
+    public const int RichTextChannelTabIdMinLength = 1;
+
     /// <summary><c>rich_text_input.max_lines.max</c></summary>
     public const int RichTextInputMaxLinesMax = 100;
 

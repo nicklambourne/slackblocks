@@ -408,9 +408,12 @@ interface RichTextMentionBuilderInput {
  *
  * See: <https://docs.slack.dev/reference/block-kit/blocks/rich-text-block#channel-element-type>.
  */
-export function RichTextChannel(): FluentBuilder<RichTextMentionBuilderInput, JsonObject> {
-  return createFluentBuilder(({ id, style }, settings) =>
-    createRichTextChannel(id, style, settings),
+export function RichTextChannel(): FluentBuilder<RichTextMentionBuilderInput & {
+  /** Returned channel view_id, or code for the built-in Code tab. */
+  tabId?: string;
+}, JsonObject> {
+  return createFluentBuilder(({ id, style, tabId }, settings) =>
+    createRichTextChannel(id, style, settings, tabId),
   );
 }
 

@@ -43,14 +43,16 @@ export function richText(
  * @param channelId - Slack channel identifier.
  * @param style - Optional inline formatting.
  * @param settings - Per-call validation settings.
+ * @param tabId - Returned channel view_id, or code for the built-in Code tab.
  * @returns A validated Slack rich-text `channel` element.
  */
 export function richTextChannel(
   channelId: string,
   style?: RichTextStyle,
   settings: FactorySettings = {},
+  tabId?: string,
 ) {
-  return create("channel", { channelId, style }, settings);
+  return create("channel", { channelId, style, tabId }, settings);
 }
 
 /**

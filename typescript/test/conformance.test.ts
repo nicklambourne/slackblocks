@@ -331,7 +331,7 @@ function constructObject(id: string, input: FixtureInput): unknown {
 function constructRichText(input: FixtureInput): unknown {
   const value = withoutType(input);
   switch (input.type) {
-    case "channel": return richTextChannel(value.channelId, value.style);
+    case "channel": return richTextChannel(value.channelId, value.style, {}, value.tabId);
     case "emoji": return richTextEmoji(value.name);
     case "link": return richTextLink(value);
     case "rich_text_list": return richTextList(value);
@@ -483,6 +483,7 @@ const invalidCases: Record<string, () => unknown> = {
   "layout-home-file": () => homeTab({blocks: [layoutBlock({label: "Layout", rows: [layoutRow({items: [layoutItem({block: fileBlock({externalId: "synthetic", source: "remote"})})]})], blockId: "layout"})]}),
   "home-markdown-total-too-long": () => homeTab({blocks: [markdownBlock({text: "😀".repeat(6000), blockId: "first"}), markdownBlock({text: "😀".repeat(6001), blockId: "second"})]}),
   "modal-markdown-total-too-long": () => modal({title: plainText("Surface updates"), blocks: [markdownBlock({text: "😀".repeat(6000), blockId: "first"}), markdownBlock({text: "😀".repeat(6001), blockId: "second"})]}),
+  "channel-tab-id-empty": () => richTextChannel("C0261C65XNY", undefined, {}, ""),
   "text-empty": () => plainText(""),
   "text-too-long": () => plainText("x".repeat(3001)),
   "button-agent-prompt-too-long": () => api.Button().text("A").agentPrompt("😀".repeat(4001)).build(),

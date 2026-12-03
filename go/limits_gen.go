@@ -109,6 +109,7 @@ const (
 	limitPlanTasksMaxItems                                   = 50    // plan.tasks.max_items
 	limitRadioButtonsOptionsMaxItems                         = 10    // radio_buttons.options.max_items
 	limitRadioButtonsOptionsMinItems                         = 1     // radio_buttons.options.min_items
+	limitRichTextChannelTabIDMinLength                       = 1     // rich_text.channel.tab_id.min_length
 	limitRichTextInputMaxLinesMax                            = 100   // rich_text_input.max_lines.max
 	limitRichTextInputMaxLinesMin                            = 1     // rich_text_input.max_lines.min
 	limitRichTextInputMinLinesMax                            = 100   // rich_text_input.min_lines.max

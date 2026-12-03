@@ -11,7 +11,7 @@ from enum import Enum
 from typing import Any
 
 from slackblocks._core import RenderableMixin, omit_none
-from slackblocks.utils import validate_string
+from slackblocks.utils import validate_string, validate_type
 
 
 class RichTextElementType(Enum):
@@ -116,6 +116,8 @@ class RichTextChannel(RichTextElement):
             mention-style elements. Rarely needed by app developers; pass
             ``None`` (the default) unless you have a specific reason to set
             it.
+        tab_id: optional channel view_id returned by Slack, or ``code`` for its
+            built-in Code tab. Slack checks availability and access.
         unlink: whether to remove the link to the channel from the channel when
             rendered.
     """
@@ -129,9 +131,17 @@ class RichTextChannel(RichTextElement):
         highlight: bool | None = None,
         client_highlight: bool | None = None,
         unlink: bool | None = None,
+        *,
+        tab_id: str | None = None,
     ) -> None:
         super().__init__(RichTextElementType.CHANNEL)
         self.channel_id = channel_id
+        self.tab_id = validate_string(
+            validate_type(tab_id, str, field_name="tab_id", allow_none=True),
+            field_name="tab_id",
+            min_length=1,
+            allow_none=True,
+        )
         self.bold = bold
         self.italic = italic
         self.strike = strike
@@ -144,6 +154,7 @@ class RichTextChannel(RichTextElement):
             {
                 **super()._resolve(),
                 "channel_id": self.channel_id,
+                "tab_id": self.tab_id,
                 "style": _style_dict(
                     bold=self.bold,
                     italic=self.italic,

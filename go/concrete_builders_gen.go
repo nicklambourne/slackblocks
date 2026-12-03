@@ -3458,7 +3458,7 @@ func (b *RichTextBlockBuilder) BlockID(value string) *RichTextBlockBuilder {
 
 // RichTextChannelBuilder is the concrete fluent builder returned by NewRichTextChannel.
 //
-// A channel mention inside rich text.
+// A channel mention inside rich text, optionally linking to a channel tab.
 //
 //   - Required: ChannelID.
 //
@@ -3480,6 +3480,13 @@ func (b *RichTextChannelBuilder) ChannelID(value string) *RichTextChannelBuilder
 // "unlink".
 func (b *RichTextChannelBuilder) Style(value RichTextStyle) *RichTextChannelBuilder {
 	b.core.Style(value.object())
+	return b
+}
+
+// TabID sets the returned channel view_id, or code for the built-in Code tab. Availability and
+// access are checked by Slack. Must not be empty.
+func (b *RichTextChannelBuilder) TabID(value string) *RichTextChannelBuilder {
+	b.core.TabID(value)
 	return b
 }
 

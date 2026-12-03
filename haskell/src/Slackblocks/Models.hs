@@ -4850,7 +4850,7 @@ instance FromSlackJSON RawText where
 
 instance FromJSON RawText where parseJSON = checkedParser
 
--- | A channel mention inside rich text.
+-- | A channel mention inside rich text, optionally linking to a channel tab.
 --
 -- <https://docs.slack.dev/reference/block-kit/blocks/rich-text-block>
 newtype RichTextChannel = CheckedRichTextChannel RichTextChannelFields deriving (Eq, Show)
@@ -4861,6 +4861,8 @@ data RichTextChannelFields = RichTextChannelFields
     richTextChannelChannelId :: Text,
     -- | Sets the mention style. Optional; Nothing omits the field. Factory default: @Nothing@.
     richTextChannelStyle :: Maybe (RichTextStyle),
+    -- | Sets the returned channel view_id, or code for the built-in Code tab. Availability and access are checked by Slack. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text.channel.tab_id@.
+    richTextChannelTabId :: Maybe (Text),
     -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
     richTextChannelExtensions :: Map Text Value
   }
@@ -4870,7 +4872,7 @@ data RichTextChannelFields = RichTextChannelFields
 -- Optional fields start absent except the explicit shared defaults; no block ID is invented.
 -- Finish with 'buildRichTextChannel' to validate before JSON encoding.
 richTextChannel :: Text -> RichTextChannelFields
-richTextChannel arg0 = RichTextChannelFields (arg0) (Nothing) (Map.empty)
+richTextChannel arg0 = RichTextChannelFields (arg0) (Nothing) (Nothing) (Map.empty)
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildRichTextChannel' to revalidate.
 inspectRichTextChannel :: RichTextChannel -> RichTextChannelFields
@@ -4879,14 +4881,14 @@ inspectRichTextChannel (CheckedRichTextChannel fields) = fields
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked RichTextChannel.
 buildRichTextChannel :: RichTextChannelFields -> Result RichTextChannel
 buildRichTextChannel fields = do
-  checkExtensions ["channel_id", "style"] (richTextChannelExtensions fields)
+  checkExtensions ["channel_id", "style", "tab_id"] (richTextChannelExtensions fields)
   validateFields "RichTextChannel" (wireRichTextChannel fields)
   pure (CheckedRichTextChannel fields)
 
 wireRichTextChannel :: RichTextChannelFields -> Value
 wireRichTextChannel fields =
   object $
-    ["type" .= ("channel" :: Text)] <> ["channel_id" .= (richTextChannelChannelId fields)] <> optional "style" (richTextChannelStyle fields) <> extensionPairs (richTextChannelExtensions fields)
+    ["type" .= ("channel" :: Text)] <> ["channel_id" .= (richTextChannelChannelId fields)] <> optional "style" (richTextChannelStyle fields) <> optional "tab_id" (richTextChannelTabId fields) <> extensionPairs (richTextChannelExtensions fields)
 
 instance ToJSON RichTextChannel where toJSON (CheckedRichTextChannel fields) = wireRichTextChannel fields
 
@@ -4895,7 +4897,8 @@ instance FromSlackJSON RichTextChannel where
     fields <- wireObject "channel" value
     parsedChannelId <- required "channel_id" fields
     parsedStyle <- optionalField "style" fields
-    buildRichTextChannel (RichTextChannelFields parsedChannelId parsedStyle (remaining ["channel_id", "style"] fields))
+    parsedTabId <- optionalField "tab_id" fields
+    buildRichTextChannel (RichTextChannelFields parsedChannelId parsedStyle parsedTabId (remaining ["channel_id", "style", "tab_id"] fields))
 
 instance FromJSON RichTextChannel where parseJSON = checkedParser
 

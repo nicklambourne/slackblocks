@@ -7,7 +7,7 @@ declare(strict_types=1);
 namespace Slackblocks;
 
 /**
- * A channel mention inside rich text.
+ * A channel mention inside rich text, optionally linking to a channel tab.
  * @see https://docs.slack.dev/reference/block-kit/blocks/rich-text-block
  */
 final readonly class RichTextChannel extends Value implements RichTextSectionElement
@@ -22,18 +22,26 @@ final readonly class RichTextChannel extends Value implements RichTextSectionEle
      */
     public RichTextStyle|null $style;
 
+    /** Sets the returned channel view_id, or code for the built-in Code tab. Availability and access are checked by Slack.
+     * @var string|null
+     */
+    public string|null $tabId;
+
     /**
      * @param string $channelId Sets the ID of the mentioned channel.
      * @param RichTextStyle|null $style Sets the mention style.
+     * @param string|null $tabId Sets the returned channel view_id, or code for the built-in Code tab. Availability and access are checked by Slack.
      * @param JsonObject|null $extensions Additional JSON fields; modeled names and type are reserved.
      */
     public function __construct(
         string $channelId,
         RichTextStyle|null $style = null,
         ?JsonObject $extensions = null,
+        string|null $tabId = null,
     ) {
         $this->channelId = $channelId;
         $this->style = $style;
+        $this->tabId = $tabId;
         parent::__construct($extensions);
     }
 }

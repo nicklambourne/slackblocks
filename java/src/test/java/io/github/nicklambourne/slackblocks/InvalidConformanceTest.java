@@ -73,6 +73,9 @@ final class InvalidConformanceTest {
 
   private static InvalidValue invalidValue(String id) {
     return switch (id) {
+      case "channel-tab-id-empty" ->
+          invalid(
+              "RichTextChannel", map("type", "channel", "channel_id", "C0261C65XNY", "tab_id", ""));
       case "home-invalid-block-surface" ->
           invalid(
               "HomeTabView",

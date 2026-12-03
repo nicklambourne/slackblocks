@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * A channel mention inside rich text.
+ * A channel mention inside rich text, optionally linking to a channel tab.
  *
  * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
  * Builder#build()} to validate and create an immutable value.
@@ -65,6 +65,18 @@ public final class RichTextChannel implements RichTextSectionElement {
    */
   public Optional<RichTextStyle> getStyle() {
     return TypedFields.optionalStyle(fields, "RichTextChannel", "style");
+  }
+
+  /**
+   * Returns the returned channel view_id, or code for the built-in Code tab. Availability and
+   * access are checked by Slack.
+   *
+   * @return the value, or an empty optional when it was not set
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
+   */
+  public Optional<String> getTabId() {
+    return TypedFields.optional(fields, "RichTextChannel", "tab_id", String.class);
   }
 
   @Override
@@ -187,6 +199,20 @@ public final class RichTextChannel implements RichTextSectionElement {
      */
     public Builder unlink(boolean value) {
       state.merge("style", "unlink", value);
+      return this;
+    }
+
+    /**
+     * Sets the returned channel view_id, or code for the built-in Code tab. Availability and access
+     * are checked by Slack.
+     *
+     * <p>Must not be empty.
+     *
+     * @param value value for Slack's {@code tab_id} field
+     * @return this builder
+     */
+    public Builder tabId(String value) {
+      state.set("tab_id", value);
       return this;
     }
 
