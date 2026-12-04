@@ -5972,6 +5972,10 @@
             "style": {
                 "type": "?Slackblocks\\RichTextStyle",
                 "readonly": true
+            },
+            "tabId": {
+                "type": "?string",
+                "readonly": true
             }
         },
         "methods": {
@@ -5997,6 +6001,14 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "tabId": {
+                        "type": "?string",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,

@@ -13,6 +13,9 @@ final class ValidConstructions
     public static function all(): array
     {
         return [
+            "rich_text/channel_code_tab" => static fn(): S\Value => new S\RichTextChannel(channelId: "C0261C65XNY", tabId: "code"),
+            "rich_text/channel_view_tab" => static fn(): S\Value => new S\RichTextChannel(channelId: "C0261C65XNY", tabId: "V12345678"),
+            "rich_text/channel_long_tab_id" => static fn(): S\Value => new S\RichTextChannel(channelId: "C0261C65XNY", tabId: str_repeat("x", 3001)),
             "views/home_surface_updates" => static fn(): S\Value => new S\HomeTabView(blocks: [new S\AlertBlock(text: new S\PlainText(text: "Home alert"), level: S\AlertLevel::Info, blockId: "alert"), new S\MarkdownBlock(text: "**Home markdown**", blockId: "markdown"), new S\LayoutBlock(label: "Layout", rows: [new S\LayoutRow(items: [new S\LayoutItem(block: new S\AlertBlock(text: new S\PlainText(text: "Home alert"), level: S\AlertLevel::Info, blockId: "nested-alert"))])], blockId: "layout")]),
             "views/modal_surface_updates" => static fn(): S\Value => new S\ModalView(title: new S\PlainText(text: "Surface updates"), blocks: [new S\MarkdownBlock(text: "**Modal markdown**", blockId: "markdown"), new S\TableBlock(rows: [[new S\RawText(text: "Cell")]], blockId: "table"), new S\LayoutBlock(label: "Layout", rows: [new S\LayoutRow(items: [new S\LayoutItem(block: new S\DividerBlock(blockId: "divider"))])], blockId: "layout", fallback: [new S\TableBlock(rows: [[new S\RawText(text: "Cell")]], blockId: "fallback-table")])]),
             "views/home_markdown_at_limit" => static fn(): S\Value => new S\HomeTabView(blocks: [new S\MarkdownBlock(text: str_repeat("😀", 6000), blockId: "first"), new S\MarkdownBlock(text: str_repeat("😀", 6000), blockId: "second")]),

@@ -95,7 +95,7 @@
     ],
     "objects.trigger": ["objects/trigger_basic"],
     "objects.workflow": ["objects/workflow_basic"],
-    "rich_text.channel": ["rich_text/rich_text_channel_basic"],
+    "rich_text.channel": ["rich_text/rich_text_channel_basic", "rich_text/channel_code_tab", "rich_text/channel_view_tab", "rich_text/channel_long_tab_id"],
     "rich_text.code_block": ["rich_text/rich_text_code_block_basic"],
     "rich_text.emoji": ["rich_text/rich_text_emoji_basic"],
     "rich_text.link": ["rich_text/rich_text_link_basic"],

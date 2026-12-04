@@ -3986,6 +3986,18 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => nil,
           :limits => nil,
           :flags => ["bold", "italic", "strike", "highlight", "client_highlight", "unlink"]
+        },
+        %{
+          :key => :tab_id,
+          :wire => "tab_id",
+          :kind => :string,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.channel.tab_id",
+          :flags => []
         }
       ],
       :roles => ["RichTextSectionElement"]
@@ -5289,6 +5301,7 @@ defmodule Slackblocks.Internal.Schema do
     "LayoutGridLines" => %{:none => "none", :rows => "rows", :outer => "outer"}
   }
   @limits %{
+    "rich_text.channel.tab_id.min_length" => 1,
     "text.min_length" => 1,
     "text.max_length" => 3_000,
     "action_id.max_length" => 255,

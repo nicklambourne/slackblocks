@@ -2,6 +2,7 @@
 # Each case is constructed through the public Ruby API by FixtureDriver.
 module InvalidCases
   IDS = %w[
+    channel-tab-id-empty
     home-invalid-block-surface
     modal-invalid-block-surface
     layout-home-file
@@ -229,6 +230,7 @@ module InvalidCases
 
   def for(id)
     case id
+    when "channel-tab-id-empty" then invalid_case("RichTextChannel", {"type" => "channel", "channel_id" => "C0261C65XNY", "tab_id" => ""})
     when "home-invalid-block-surface" then invalid_case("HomeTabView", map("type", "home", "blocks", items(map("type", "file", "external_id", "synthetic", "source", "remote"))))
     when "modal-invalid-block-surface" then invalid_case("ModalView", map("type", "modal", "title", map("type", "plain_text", "text", "Surface updates"), "blocks", items(map("type", "file", "external_id", "synthetic", "source", "remote"))))
     when "layout-home-file" then invalid_case("HomeTabView", map("type", "home", "blocks", items(map("type", "layout", "label", "Layout", "rows", items(map("items", items(map("block", map("type", "file", "external_id", "synthetic", "source", "remote"))))), "block_id", "layout"))))

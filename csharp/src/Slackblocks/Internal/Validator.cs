@@ -289,6 +289,10 @@ internal static partial class Validator
 
         switch (type)
         {
+            case "channel":
+                if (value.ContainsKey("tab_id"))
+                    StringLength(StringAt(value["tab_id"], Child(path, "tab_id")), Child(path, "tab_id"), SlackLimits.RichTextChannelTabIdMinLength, 0);
+                break;
             case "raw_number":
                 TextLength(value, Child(path, "text"), 1, 0);
                 break;

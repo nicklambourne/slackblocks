@@ -100,3 +100,15 @@ def test_button_prompt_example(capsys) -> None:
     assert wire["agent_prompt"] == "Summarize this incident."
     assert wire["agent_prompt_display"] == "Incident summary"
     assert wire["action_id"] == "summarize_incident"
+
+
+def test_channel_tab_example(capsys) -> None:
+    source = (REPO_ROOT / "docs/docs/usage/channel-tabs.mdx").read_text(encoding="utf-8")
+    code = PYTHON_FENCE.search(source)
+    assert code is not None
+    exec(compile(code.group(1), "<channel-tab-docs>", "exec"), {})
+    assert json.loads(capsys.readouterr().out) == {
+        "type": "channel",
+        "channel_id": "C0261C65XNY",
+        "tab_id": "code",
+    }

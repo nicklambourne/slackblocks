@@ -874,7 +874,10 @@ valid112 = do
 
 validCases :: [(String, Result Value, Value -> Result Value)]
 validCases =
-  [ ("views/home_surface_updates", validSurfaceUpdate0, \value -> toJSON <$> (fromValue value :: Result HomeTabView)),
+  [ ("rich_text/channel_code_tab", validChannelTab0, \value -> toJSON <$> (fromValue value :: Result RichTextChannel)),
+    ("rich_text/channel_view_tab", validChannelTab1, \value -> toJSON <$> (fromValue value :: Result RichTextChannel)),
+    ("rich_text/channel_long_tab_id", validChannelTab2, \value -> toJSON <$> (fromValue value :: Result RichTextChannel)),
+    ("views/home_surface_updates", validSurfaceUpdate0, \value -> toJSON <$> (fromValue value :: Result HomeTabView)),
     ("views/modal_surface_updates", validSurfaceUpdate1, \value -> toJSON <$> (fromValue value :: Result ModalView)),
     ("views/home_markdown_at_limit", validSurfaceUpdate2, \value -> toJSON <$> (fromValue value :: Result HomeTabView)),
     ("views/modal_markdown_at_limit", validSurfaceUpdate3, \value -> toJSON <$> (fromValue value :: Result ModalView)),
@@ -2188,7 +2191,8 @@ invalid188 = do
 
 invalidCases :: [(String, Maybe (Result ()), Result ())]
 invalidCases =
-  [ ("home-invalid-block-surface", Just invalidSurfaceUpdate0, void (fromValue (object ["type" .= String "home", "blocks" .= toJSON ([object ["type" .= String "file", "external_id" .= String "synthetic", "source" .= String "remote"]] :: [Value])]) :: Result HomeTabView)),
+  [ ("channel-tab-id-empty", Just (void (buildRichTextChannel (richTextChannel "C0261C65XNY") {richTextChannelTabId = Just ""})), void (fromValue (object ["type" .= String "channel", "channel_id" .= String "C0261C65XNY", "tab_id" .= String ""]) :: Result RichTextChannel)),
+    ("home-invalid-block-surface", Just invalidSurfaceUpdate0, void (fromValue (object ["type" .= String "home", "blocks" .= toJSON ([object ["type" .= String "file", "external_id" .= String "synthetic", "source" .= String "remote"]] :: [Value])]) :: Result HomeTabView)),
     ("modal-invalid-block-surface", Just invalidSurfaceUpdate1, void (fromValue (object ["type" .= String "modal", "title" .= object ["type" .= String "plain_text", "text" .= String "Surface updates"], "blocks" .= toJSON ([object ["type" .= String "file", "external_id" .= String "synthetic", "source" .= String "remote"]] :: [Value])]) :: Result ModalView)),
     ("layout-home-file", Just invalidSurfaceUpdate2, void (fromValue (object ["type" .= String "home", "blocks" .= toJSON ([object ["type" .= String "layout", "label" .= String "Layout", "rows" .= toJSON ([object ["items" .= toJSON ([object ["block" .= object ["type" .= String "file", "external_id" .= String "synthetic", "source" .= String "remote"]]] :: [Value])]] :: [Value]), "block_id" .= String "layout"]] :: [Value])]) :: Result HomeTabView)),
     ("home-markdown-total-too-long", Just invalidSurfaceUpdate3, void (fromValue (object ["type" .= String "home", "blocks" .= toJSON ([object ["type" .= String "markdown", "text" .= String (T.replicate 6000 "😀"), "block_id" .= String "first"], object ["type" .= String "markdown", "text" .= String (T.replicate 6001 "😀"), "block_id" .= String "second"]] :: [Value])]) :: Result HomeTabView)),
@@ -2785,3 +2789,12 @@ validSurfaceUpdate3 = do
   v2 <- buildMarkdownBlock ((markdownBlock (T.replicate 6000 "😀")) {markdownBlockBlockId = Just "second"})
   v3 <- buildModalView (modalView v0 [markdownBlockAsBlock v1, markdownBlockAsBlock v2])
   pure (toJSON v3)
+
+validChannelTab0 :: Result Value
+validChannelTab0 = toJSON <$> buildRichTextChannel (richTextChannel "C0261C65XNY") {richTextChannelTabId = Just "code"}
+
+validChannelTab1 :: Result Value
+validChannelTab1 = toJSON <$> buildRichTextChannel (richTextChannel "C0261C65XNY") {richTextChannelTabId = Just "V12345678"}
+
+validChannelTab2 :: Result Value
+validChannelTab2 = toJSON <$> buildRichTextChannel (richTextChannel "C0261C65XNY") {richTextChannelTabId = Just (T.replicate 3001 "x")}

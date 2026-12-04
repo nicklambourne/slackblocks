@@ -72,10 +72,12 @@ internal sealed class FixtureDriver
         var spec = types[typeName];
         var type = Type(typeName);
         var wireType = spec["wireType"]!.GetValue<string>();
-        // Button keeps its old CLR overload; exercise the complete native field API.
+        // Legacy CLR overloads coexist with the complete native field API.
         var constructor = type == typeof(Slackblocks.Elements.ButtonElement)
             ? type.GetConstructors().Single(item => item.GetParameters().Length == 10)
-            : type.GetConstructors().Single();
+            : type == typeof(Slackblocks.Objects.RichTextChannel)
+                ? type.GetConstructors().Single(item => item.GetParameters().Length == 4)
+                : type.GetConstructors().Single();
         var fieldsByParameter = spec["fields"]!.AsArray()
             .Select(field => field!.AsObject())
             .ToDictionary(field => field["method"]!.GetValue<string>(), StringComparer.Ordinal);

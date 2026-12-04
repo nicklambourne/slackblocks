@@ -768,6 +768,24 @@
       "description": "Modal Surface Updates",
       "slack_docs": "https://docs.slack.dev/reference/block-kit/blocks/markdown-block/",
       "since": "1.7.0"
+    },
+    {
+      "id": "rich_text/channel_code_tab",
+      "description": "Channel tab link: channel_code_tab",
+      "slack_docs": "https://docs.slack.dev/reference/methods/agents.conversations.setView/#linking",
+      "since": "1.7.0"
+    },
+    {
+      "id": "rich_text/channel_view_tab",
+      "description": "Channel tab link: channel_view_tab",
+      "slack_docs": "https://docs.slack.dev/reference/methods/agents.conversations.setView/#linking",
+      "since": "1.7.0"
+    },
+    {
+      "id": "rich_text/channel_long_tab_id",
+      "description": "Channel tab link: channel_long_tab_id",
+      "slack_docs": "https://docs.slack.dev/reference/methods/agents.conversations.setView/#linking",
+      "since": "1.7.0"
     }
   ]
 }

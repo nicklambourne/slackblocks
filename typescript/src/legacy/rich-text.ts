@@ -6,10 +6,11 @@
  *
  * @module rich-text
  */
+import type { RichTextChannelMention } from "@slack/types";
 import { create } from "../internal.js";
-import type { FactorySettings, JsonObject } from "../types.js";
+import type { FactorySettings, JsonObject, SlackWire } from "../types.js";
 
-/** Inline formatting supported by rich-text text, links, users, and channels. */
+/** Inline formatting supported by rich-text text, links, and users. */
 export interface RichTextStyle {
   /** Render the inline content in bold. */
   bold?: boolean;
@@ -37,20 +38,40 @@ export function richText(
   return create("text", { text, style }, settings);
 }
 
+/** Formatting supported by a rich-text channel mention. */
+export interface RichTextChannelStyle extends Pick<RichTextStyle, "bold" | "italic" | "strike"> {
+  /** Highlight the channel mention. */
+  highlight?: boolean;
+  /** Slack client rendering hint. */
+  clientHighlight?: boolean;
+  /** Render the mention without a channel link. */
+  unlink?: boolean;
+}
+
+/** SDK-compatible channel payload, including Slack's channel-tab extension. */
+export type RichTextChannelWire = SlackWire<Omit<RichTextChannelMention, "style"> & {
+  /** Returned channel view_id, or code for the built-in Code tab. */
+  tab_id?: string;
+  /** Wire-format channel styling. */
+  style?: Omit<RichTextChannelStyle, "clientHighlight"> & { client_highlight?: boolean };
+}>;
+
 /**
  * Creates a rich-text channel mention.
  *
  * @param channelId - Slack channel identifier.
  * @param style - Optional inline formatting.
  * @param settings - Per-call validation settings.
+ * @param tabId - Returned channel view_id, or code for the built-in Code tab.
  * @returns A validated Slack rich-text `channel` element.
  */
 export function richTextChannel(
   channelId: string,
-  style?: RichTextStyle,
+  style?: RichTextChannelStyle,
   settings: FactorySettings = {},
-) {
-  return create("channel", { channelId, style }, settings);
+  tabId?: string,
+): RichTextChannelWire {
+  return create("channel", { channelId, style, tabId }, settings) as RichTextChannelWire;
 }
 
 /**

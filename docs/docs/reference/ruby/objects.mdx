@@ -2412,7 +2412,7 @@ A top-level element of a rich text block: a section, list, preformatted block, o
 
 ## RichTextChannel
 
-A channel mention inside rich text.
+A channel mention inside rich text, optionally linking to a channel tab.
 
 See the [Slack reference](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block).
 
@@ -2421,13 +2421,14 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/blocks/rich
 Construct an immutable, validated value with keyword arguments. Required keywords: channel_id.
 
 ```ruby
-def self.new: (channel_id: String, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextChannel
+def self.new: (channel_id: String, ?style: (RichTextStyle)?, ?tab_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextChannel
 ```
 
 | Parameter | Description |
 | --- | --- |
 | `channel_id` | Sets the ID of the mentioned channel. |
 | `style` | Sets the mention style. |
+| `tab_id` | Sets the returned channel view_id, or code for the built-in Code tab. Availability and access are checked by Slack. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** RichTextChannel
@@ -2443,7 +2444,7 @@ def self.new: (channel_id: String, ?style: (RichTextStyle)?, ?additional_fields:
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (channel_id: String, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextChannel
+def self.[]: (channel_id: String, ?style: (RichTextStyle)?, ?tab_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextChannel
 ```
 
 **Returns:** RichTextChannel
@@ -2471,6 +2472,16 @@ def style: () -> (RichTextStyle)?
 **Returns:** (RichTextStyle)?
 
 **Related types:** [`RichTextStyle`](/reference/ruby/objects#richtextstyle)
+
+### tab_id
+
+Sets the returned channel view_id, or code for the built-in Code tab. Availability and access are checked by Slack. Wire key: tab_id.
+
+```ruby
+def tab_id: () -> (String)?
+```
+
+**Returns:** (String)?
 
 ### additional_fields
 

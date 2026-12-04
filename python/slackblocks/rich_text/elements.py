@@ -11,7 +11,8 @@ from enum import Enum
 from typing import Any
 
 from slackblocks._core import RenderableMixin, omit_none
-from slackblocks.utils import validate_string
+from slackblocks._limits import RICH_TEXT_CHANNEL_TAB_ID_MIN_LENGTH
+from slackblocks.utils import validate_string, validate_type
 
 
 class RichTextElementType(Enum):
@@ -116,6 +117,8 @@ class RichTextChannel(RichTextElement):
             mention-style elements. Rarely needed by app developers; pass
             ``None`` (the default) unless you have a specific reason to set
             it.
+        tab_id: optional channel view_id returned by Slack, or ``code`` for its
+            built-in Code tab. Slack checks availability and access.
         unlink: whether to remove the link to the channel from the channel when
             rendered.
     """
@@ -129,9 +132,12 @@ class RichTextChannel(RichTextElement):
         highlight: bool | None = None,
         client_highlight: bool | None = None,
         unlink: bool | None = None,
+        *,
+        tab_id: str | None = None,
     ) -> None:
         super().__init__(RichTextElementType.CHANNEL)
         self.channel_id = channel_id
+        self.tab_id = self._validate_tab_id(tab_id)
         self.bold = bold
         self.italic = italic
         self.strike = strike
@@ -139,11 +145,21 @@ class RichTextChannel(RichTextElement):
         self.client_highlight = client_highlight
         self.unlink = unlink
 
+    @staticmethod
+    def _validate_tab_id(tab_id: str | None) -> str | None:
+        return validate_string(
+            validate_type(tab_id, str, field_name="tab_id", allow_none=True),
+            field_name="tab_id",
+            min_length=RICH_TEXT_CHANNEL_TAB_ID_MIN_LENGTH,
+            allow_none=True,
+        )
+
     def _resolve(self) -> dict[str, Any]:
         return omit_none(
             {
                 **super()._resolve(),
                 "channel_id": self.channel_id,
+                "tab_id": self._validate_tab_id(self.tab_id),
                 "style": _style_dict(
                     bold=self.bold,
                     italic=self.italic,

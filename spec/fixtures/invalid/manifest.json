@@ -1296,6 +1296,12 @@
       "category": "length-exceeded",
       "constraint": "markdown.modal.total_text",
       "description": "Views reject more than 12000 Unicode code points of Markdown."
+    },
+    {
+      "id": "channel-tab-id-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.channel.tab_id.min_length",
+      "description": "An explicitly empty channel tab ID is rejected; omission keeps a plain channel mention."
     }
   ]
 }

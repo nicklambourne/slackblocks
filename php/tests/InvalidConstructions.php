@@ -13,6 +13,7 @@ final class InvalidConstructions
     public static function all(): array
     {
         return [
+            "channel-tab-id-empty" => static fn() => new S\RichTextChannel(channelId: "C0261C65XNY", tabId: ""),
             "home-invalid-block-surface" => static fn(): S\Value => new S\HomeTabView(blocks: [new S\FileBlock(externalId: "synthetic", source: "remote")]),
             "modal-invalid-block-surface" => static fn(): S\Value => new S\ModalView(title: new S\PlainText(text: "Surface updates"), blocks: [new S\FileBlock(externalId: "synthetic", source: "remote")]),
             "layout-home-file" => static fn(): S\Value => new S\HomeTabView(blocks: [new S\LayoutBlock(label: "Layout", rows: [new S\LayoutRow(items: [new S\LayoutItem(block: new S\FileBlock(externalId: "synthetic", source: "remote"))])], blockId: "layout")]),

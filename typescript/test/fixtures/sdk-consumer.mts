@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { WebClient } from '@slack/web-api';
-import { Message, SectionBlock, message, Confirmation, RichTextEmoji, Button, LayoutBlock, LayoutRow, LayoutItem, AlertBlock } from '@nicklambourne/slackblocks';
+import { Message, SectionBlock, message, Confirmation, RichTextEmoji, Button, LayoutBlock, LayoutRow, LayoutItem, AlertBlock, RichTextChannel } from '@nicklambourne/slackblocks';
 
 const payload = Message().channel('C_TEST').text('SDK fallback').blocks(SectionBlock().text('SDK body').accessory(Button().text('Ask').agentPrompt('Ask Slackbot').agentPromptDisplay('Summary'))).build();
 assert.equal(Confirmation().title('Confirm').text('Proceed?').confirm('Yes').deny('No').style('danger').build().style, 'danger');
@@ -38,7 +38,11 @@ try {
   const homeAlert = AlertBlock().text('Home notice').level('info').build();
   await client.views.publish({ user_id: 'U_TEST', view: { type: 'home', blocks: [homeAlert] } });
   assert.deepEqual(JSON.parse(received[3]?.get('view') ?? 'null'), { type: 'home', blocks: [homeAlert] });
-  assert.equal(received.length, 4);
+  const tab = RichTextChannel().id('C_TEST').tabId('code').style({ highlight: false, clientHighlight: false }).build();
+  const tabBlocks = [{ type: 'rich_text' as const, elements: [{ type: 'rich_text_section' as const, elements: [tab] }] }];
+  await client.chat.postMessage({ channel: 'C_TEST', text: 'Code tab', blocks: tabBlocks });
+  assert.deepEqual(JSON.parse(received[4]?.get('blocks') ?? 'null'), tabBlocks);
+  assert.equal(received.length, 5);
   assert.deepEqual(JSON.parse(received[2]?.get('blocks') ?? 'null'), [layout]);
   const blocks = JSON.parse(received[0]?.get('blocks') ?? 'null');
   assert.equal(blocks[0].accessory.agent_prompt, 'Ask Slackbot');
@@ -46,7 +50,7 @@ try {
   assert.equal(received[0]?.get('channel'), 'C_TEST');
   assert.equal(received[0]?.get('text'), 'SDK fallback');
   assert.deepEqual(JSON.parse(received[0]?.get('blocks') ?? 'null'), payload.blocks);
-  console.log('Installed package: strict SDK types and four loopback HTTP requests passed');
+  console.log('Installed package: strict SDK types and five loopback HTTP requests passed');
 } finally {
   server.close();
   await once(server, 'close');

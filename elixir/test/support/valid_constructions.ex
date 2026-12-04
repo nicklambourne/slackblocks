@@ -4,6 +4,14 @@ defmodule Slackblocks.Test.ValidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"rich_text/channel_code_tab",
+       fn -> RichText.Channel.new!(channel_id: "C0261C65XNY", tab_id: "code") end},
+      {"rich_text/channel_view_tab",
+       fn -> RichText.Channel.new!(channel_id: "C0261C65XNY", tab_id: "V12345678") end},
+      {"rich_text/channel_long_tab_id",
+       fn ->
+         RichText.Channel.new!(channel_id: "C0261C65XNY", tab_id: String.duplicate("x", 3001))
+       end},
       {"views/home_surface_updates",
        fn ->
          Views.Home.new!(

@@ -2,6 +2,9 @@
 # Keep one entry for every ID in spec/manifest.json.
 module ValidConstructions
   CONSTRUCTIONS = {
+    "rich_text/channel_code_tab" => -> { Slackblocks::RichTextChannel.new(channel_id: "C0261C65XNY", tab_id: "code") },
+    "rich_text/channel_view_tab" => -> { Slackblocks::RichTextChannel.new(channel_id: "C0261C65XNY", tab_id: "V12345678") },
+    "rich_text/channel_long_tab_id" => -> { Slackblocks::RichTextChannel.new(channel_id: "C0261C65XNY", tab_id: "x" * 3001) },
     "views/home_surface_updates" => -> { Slackblocks::HomeTabView.new(blocks: [Slackblocks::AlertBlock.new(text: Slackblocks::PlainText.new(text: "Home alert"), level: :info, block_id: "alert"), Slackblocks::MarkdownBlock.new(text: "**Home markdown**", block_id: "markdown"), Slackblocks::LayoutBlock.new(label: "Layout", rows: [Slackblocks::LayoutRow.new(items: [Slackblocks::LayoutItem.new(block: Slackblocks::AlertBlock.new(text: Slackblocks::PlainText.new(text: "Home alert"), level: :info, block_id: "nested-alert"))])], block_id: "layout")]) },
     "views/modal_surface_updates" => -> { Slackblocks::ModalView.new(title: Slackblocks::PlainText.new(text: "Surface updates"), blocks: [Slackblocks::MarkdownBlock.new(text: "**Modal markdown**", block_id: "markdown"), Slackblocks::TableBlock.new(rows: [[Slackblocks::RawText.new(text: "Cell")]], block_id: "table"), Slackblocks::LayoutBlock.new(label: "Layout", rows: [Slackblocks::LayoutRow.new(items: [Slackblocks::LayoutItem.new(block: Slackblocks::DividerBlock.new(block_id: "divider"))])], block_id: "layout", fallback: [Slackblocks::TableBlock.new(rows: [[Slackblocks::RawText.new(text: "Cell")]], block_id: "fallback-table")])]) },
     "views/home_markdown_at_limit" => -> { Slackblocks::HomeTabView.new(blocks: [Slackblocks::MarkdownBlock.new(text: "😀" * 6000, block_id: "first"), Slackblocks::MarkdownBlock.new(text: "😀" * 6000, block_id: "second")]) },

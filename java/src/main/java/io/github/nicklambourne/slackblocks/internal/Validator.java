@@ -271,6 +271,15 @@ public final class Validator {
     }
 
     switch (type) {
+      case "channel" -> {
+        if (value.containsKey("tab_id")) {
+          stringLength(
+              stringAt(value.get("tab_id"), child(path, "tab_id")),
+              child(path, "tab_id"),
+              SlackLimits.RICH_TEXT_CHANNEL_TAB_ID_MIN_LENGTH,
+              0);
+        }
+      }
       case "raw_number" -> textLength(value, child(path, "text"), 1, 0);
       case "plain_text", "mrkdwn" ->
           textLength(

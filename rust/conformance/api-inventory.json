@@ -2093,6 +2093,7 @@
     "fn extensions (& self) -> & Map < String , Value >",
     "fn into_builder (self) -> RichTextChannelBuilder",
     "fn style (& self) -> Option < & RichTextStyle >",
+    "fn tab_id (& self) -> Option < & str >",
     "impl Deserialize < 'de >",
     "impl FromWire",
     "impl Serialize",
@@ -2102,8 +2103,10 @@
     "fn build (self) -> Result < RichTextChannel , ValidationError >",
     "fn channel_id (mut self , value : impl Into < String >) -> Self",
     "fn clear_style (mut self) -> Self",
+    "fn clear_tab_id (mut self) -> Self",
     "fn extension (mut self , key : impl Into < String > , value : impl Into < Value >) -> Self",
     "fn style (mut self , value : RichTextStyle) -> Self",
+    "fn tab_id (mut self , value : impl Into < String >) -> Self",
     "impl Default"
   ],
   "RichTextCodeBlock": [

@@ -1054,10 +1054,11 @@ module Slackblocks
     include RichTextSectionElement
     attr_reader channel_id: String
     attr_reader style: (RichTextStyle)?
+    attr_reader tab_id: (String)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (channel_id: String, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (channel_id: String, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextChannel
-    def self.[]: (channel_id: String, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextChannel
+    def initialize: (channel_id: String, ?style: (RichTextStyle)?, ?tab_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (channel_id: String, ?style: (RichTextStyle)?, ?tab_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextChannel
+    def self.[]: (channel_id: String, ?style: (RichTextStyle)?, ?tab_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextChannel
   end
 
   class RichTextCodeBlock

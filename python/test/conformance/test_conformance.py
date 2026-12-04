@@ -81,6 +81,7 @@ from slackblocks import (
 from slackblocks.errors import InvalidUsageError
 from slackblocks.rich_text import (
     RichText,
+    RichTextChannel,
     RichTextCodeBlock,
     RichTextList,
     RichTextQuote,
@@ -205,6 +206,7 @@ def data_table_with_content(length: int) -> DataTableBlock:
 
 
 INVALID_CASES: dict[str, Callable[[], object]] = {
+    "channel-tab-id-empty": lambda: RichTextChannel("C0261C65XNY", tab_id=""),
     "home-invalid-block-surface": lambda: HomeTabView(
         blocks=[FileBlock(external_id="synthetic", source="remote")]
     ),

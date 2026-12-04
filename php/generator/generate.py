@@ -164,8 +164,11 @@ def generate(model, limits, vocab, spec_version):
             ]
         )
         for f in ordered:
-            # Preserve the pre-prompt positional extensions argument on buttons.
-            if name == "ButtonElement" and f["wire"] == "agent_prompt":
+            # Preserve existing positional extensions arguments when adding fields.
+            if (name, f["wire"]) in {
+                ("ButtonElement", "agent_prompt"),
+                ("RichTextChannel", "tab_id"),
+            }:
                 lines.append("        ?JsonObject $extensions = null,")
             default = ""
             if f["wire"] in defaults:
@@ -186,7 +189,7 @@ def generate(model, limits, vocab, spec_version):
             elif not f.get("required"):
                 default = " = null"
             lines.append(f"        {signature(f, True)} ${f['method']}{default},")
-        if name != "ButtonElement":
+        if name not in {"ButtonElement", "RichTextChannel"}:
             lines.append("        ?JsonObject $extensions = null,")
         lines.append("    ) {")
         for f in fields:

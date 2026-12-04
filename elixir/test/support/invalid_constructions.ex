@@ -4,6 +4,8 @@ defmodule Slackblocks.Test.InvalidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"channel-tab-id-empty",
+       fn -> RichText.Channel.new!(channel_id: "C0261C65XNY", tab_id: "") end},
       {"home-invalid-block-surface",
        fn ->
          Views.Home.new!(blocks: [Blocks.File.new!(external_id: "synthetic", source: "remote")])

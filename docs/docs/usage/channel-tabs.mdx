@@ -1,0 +1,152 @@
+import LanguageContent, { Python, TypeScript, Go, Java, CSharp, Ruby, Rust, PHP, Elixir, Haskell } from '@site/src/components/LanguageContent';
+
+# Linking to channel tabs
+
+This native field is unreleased and is not available in 4.0.0.
+
+Set a rich-text channel element’s `tab_id` to the `view_id` returned by
+[`agents.conversations.setView`](https://docs.slack.dev/reference/methods/agents.conversations.setView/#linking),
+using the same channel’s ID as `channel_id`. Use `code` for the built-in Code tab.
+Without `tab_id`, the element remains an ordinary channel mention. Empty tab IDs
+are rejected; Slack documents no general maximum length.
+
+The same linking mechanism covers supported HTML, diff, Block Kit, canvas, list
+and pull-request tabs. Use the returned view ID, not a file, canvas or list ID.
+Slack says PR view IDs starting with `pr-` cannot be linked. For those tabs,
+link to the original GitHub pull-request URL instead; do not transform or invent
+a view ID. The local field does not attempt to infer the kind or accessibility of
+an opaque tab ID.
+
+Pull-request tabs are rolling out to some Enterprise organisations from mid-December
+2026 into early January 2027. Their creation requires the GitHub integration and
+appropriate user access; `invalid_view_type` can mean the workspace is not enabled.
+Constructing a link does not prove that the tab exists, that the user can access it,
+or that a client will render it. The evidence below verifies payload shape only.
+
+Put the resulting channel element inside a rich-text section, then a rich-text
+block. Each example produces the same inline element:
+
+<LanguageContent>
+<Python>
+
+```python
+from slackblocks import RichTextChannel
+
+print(RichTextChannel("C0261C65XNY", tab_id="code"))
+```
+
+</Python>
+<TypeScript>
+
+```typescript
+import { RichTextChannel } from "@nicklambourne/slackblocks";
+
+console.log(JSON.stringify(RichTextChannel().id("C0261C65XNY").tabId("code").build()));
+```
+
+</TypeScript>
+<Go>
+
+```go
+package main
+
+import (
+ "encoding/json"
+ "fmt"
+ slackblocks "github.com/nicklambourne/slackblocks/go/v4"
+)
+
+func main() {
+ channel, err := slackblocks.NewRichTextChannel().ChannelID("C0261C65XNY").TabID("code").Build()
+ if err != nil { panic(err) }
+ wire, err := json.Marshal(channel)
+ if err != nil { panic(err) }
+ fmt.Println(string(wire))
+}
+```
+
+</Go>
+<Java>
+
+```java
+import io.github.nicklambourne.slackblocks.object.RichTextChannel;
+
+class Example {
+ public static void main(String[] args) {
+  System.out.println(RichTextChannel.builder().channelId("C0261C65XNY").tabId("code").build().toJson());
+ }
+}
+```
+
+</Java>
+<CSharp>
+
+```csharp
+using Slackblocks.Objects;
+
+System.Console.WriteLine(new RichTextChannel("C0261C65XNY", tabId: "code").ToJson());
+```
+
+</CSharp>
+<Ruby>
+
+```ruby
+require "slackblocks"
+
+puts Slackblocks::RichTextChannel.new(channel_id: "C0261C65XNY", tab_id: "code").to_json
+```
+
+</Ruby>
+<Rust>
+
+```rust
+use slackblocks::RichTextChannel;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+ let channel = RichTextChannel::builder().channel_id("C0261C65XNY").tab_id("code").build()?;
+ println!("{}", serde_json::to_string(&channel)?);
+ Ok(())
+}
+```
+
+</Rust>
+<PHP>
+
+```php
+<?php
+require "vendor/autoload.php";
+
+echo (new Slackblocks\RichTextChannel(channelId: "C0261C65XNY", tabId: "code"))->toJson(), "\n";
+```
+
+</PHP>
+<Elixir>
+
+```elixir
+channel = Slackblocks.RichText.Channel.new!(channel_id: "C0261C65XNY", tab_id: "code")
+IO.puts(Slackblocks.encode!(channel))
+```
+
+</Elixir>
+<Haskell>
+
+```haskell
+{-# LANGUAGE OverloadedStrings #-}
+import Slackblocks
+import Data.Aeson (encode)
+import qualified Data.ByteString.Lazy.Char8 as BL
+
+main :: IO ()
+main = case buildRichTextChannel (richTextChannel "C0261C65XNY") {richTextChannelTabId = Just "code"} of
+ Left err -> fail (show err)
+ Right channel -> BL.putStrLn (encode channel)
+```
+
+</Haskell>
+</LanguageContent>
+
+```json
+{"type":"channel","channel_id":"C0261C65XNY","tab_id":"code"}
+```
+
+Slack `blocks.validate` accepted `code`, a synthetic view ID and a 3,001-character ID, and rejected empty, null and boolean IDs on 2026-12-03. Those schema results do not establish receiving-path or rendering support.

@@ -2,6 +2,8 @@
 
 ## 1.7.0 — unreleased
 
+- Add optional nonempty `RichTextChannel.tab_id`, with no undocumented maximum length. Slack checks tab availability and access.
+
 - Serialize native null slots in table `column_settings` as empty default-setting objects (`{}`), preserving column positions, nullable native readers and explicit wrapping/alignment values. Slack rejects literal null slots during message delivery. Supported checked parsers accept legacy nulls and emit canonical objects; native equality may differ after decoding, while wire round trips remain stable. Runtime floors and package versions are unchanged.
   This supersedes the historical 1.6.0 literal-null exception below; see `evidence/table-sparse-defaults-20261204.json`.
 

@@ -318,6 +318,9 @@ public final class SlackLimits {
   /** {@code radio_buttons.options.min_items} */
   public static final int RADIO_BUTTONS_OPTIONS_MIN_ITEMS = 1;
 
+  /** {@code rich_text.channel.tab_id.min_length} */
+  public static final int RICH_TEXT_CHANNEL_TAB_ID_MIN_LENGTH = 1;
+
   /** {@code rich_text_input.max_lines.max} */
   public static final int RICH_TEXT_INPUT_MAX_LINES_MAX = 100;
 

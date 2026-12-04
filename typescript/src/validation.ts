@@ -542,6 +542,12 @@ function validateKnownObject(
   }
 
   switch (type) {
+    case "channel":
+      if (object.tab_id !== undefined) {
+        if (typeof object.tab_id !== "string") throw new TypeMismatchError(child(path, "tab_id"), "expected a string");
+        length(object.tab_id, child(path, "tab_id"), limits.rich_text.channel.tab_id.min_length);
+      }
+      break;
     case "raw_number":
       length(object.text as string, child(path, "text"), 1, undefined);
       break;

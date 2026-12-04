@@ -91,6 +91,7 @@ public sealed class InvalidConformanceTests
             "layout-home-file" => Case("HomeTabView", Map("type", "home", "blocks", Items(Map("type", "layout", "label", "Layout", "rows", Items(Map("items", Items(Map("block", Map("type", "file", "external_id", "synthetic", "source", "remote"))))), "block_id", "layout")))),
             "home-markdown-total-too-long" => Case("HomeTabView", Map("type", "home", "blocks", Items(Map("type", "markdown", "text", Repeated("😀", 6000), "block_id", "first"), Map("type", "markdown", "text", Repeated("😀", 6001), "block_id", "second")))),
             "modal-markdown-total-too-long" => Case("ModalView", Map("type", "modal", "title", Map("type", "plain_text", "text", "Surface updates"), "blocks", Items(Map("type", "markdown", "text", Repeated("😀", 6000), "block_id", "first"), Map("type", "markdown", "text", Repeated("😀", 6001), "block_id", "second")))),
+            "channel-tab-id-empty" => Case("RichTextChannel", Map("type", "channel", "channel_id", "C0261C65XNY", "tab_id", "")),
             "text-empty" => Case("PlainText", TextObject("plain_text", "")),
             "text-too-long" => Case("PlainText", TextObject("plain_text", Repeated("x", 3001))),
             "button-agent-prompt-too-long" => Typed("Button", "button", "text", Plain("A"), "agent_prompt", Repeated("😀", 4001)),
