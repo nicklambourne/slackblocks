@@ -3,7 +3,7 @@ module example.com/slackblocks-sdk-compatibility
 go 1.25
 
 require (
-	github.com/nicklambourne/slackblocks/go/v4 v4.0.0
+	github.com/nicklambourne/slackblocks/go/v4 v4.0.1
 	github.com/slack-go/slack v0.23.1
 )
 

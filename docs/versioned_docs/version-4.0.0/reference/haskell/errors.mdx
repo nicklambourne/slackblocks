@@ -1,0 +1,214 @@
+---
+sidebar_position: 7
+---
+
+# Validation errors
+
+Signatures come from GHC; descriptions come from compiled Haddock comments. Import `Slackblocks` or the defining public module. Checked values encode with Aeson; field records must be built first.
+
+import ReferenceIndex from '@site/src/components/ReferenceIndex';
+
+<ReferenceIndex entries={[{"name": "atField", "href": "#slackblocks-validation-atfield"}, {"name": "atIndex", "href": "#slackblocks-validation-atindex"}, {"name": "categoryName", "href": "#slackblocks-validation-categoryname"}, {"name": "ErrorCategory", "href": "#slackblocks-validation-errorcategory"}, {"name": "errorCategory", "href": "#slackblocks-validation-errorcategory-value"}, {"name": "errorConstraint", "href": "#slackblocks-validation-errorconstraint"}, {"name": "errorMessage", "href": "#slackblocks-validation-errormessage"}, {"name": "errorPath", "href": "#slackblocks-validation-errorpath"}, {"name": "failure", "href": "#slackblocks-validation-failure"}, {"name": "Field", "href": "#slackblocks-validation-field"}, {"name": "Index", "href": "#slackblocks-validation-index"}, {"name": "InvalidUsage", "href": "#slackblocks-validation-invalidusage"}, {"name": "LengthExceeded", "href": "#slackblocks-validation-lengthexceeded"}, {"name": "MissingRequired", "href": "#slackblocks-validation-missingrequired"}, {"name": "MutuallyExclusive", "href": "#slackblocks-validation-mutuallyexclusive"}, {"name": "OutOfRange", "href": "#slackblocks-validation-outofrange"}, {"name": "PathPiece", "href": "#slackblocks-validation-pathpiece"}, {"name": "renderPath", "href": "#slackblocks-validation-renderpath"}, {"name": "Result", "href": "#slackblocks-validation-result"}, {"name": "TypeMismatch", "href": "#slackblocks-validation-typemismatch"}, {"name": "ValidationError", "href": "#slackblocks-validation-validationerror"}]} />
+
+## atField {#slackblocks-validation-atfield}
+
+Prefix every error path with a field; preserve successful values.
+
+```haskell
+Slackblocks.Validation.atField ::
+  Data.Text.Text
+  -> Slackblocks.Validation.Result a
+  -> Slackblocks.Validation.Result a
+```
+
+## atIndex {#slackblocks-validation-atindex}
+
+Prefix every error path with a zero-based index; preserve successful values.
+
+```haskell
+Slackblocks.Validation.atIndex ::
+  Int
+  -> Slackblocks.Validation.Result a
+  -> Slackblocks.Validation.Result a
+```
+
+## categoryName {#slackblocks-validation-categoryname}
+
+Stable shared category spelling suitable for logging and matching.
+
+```haskell
+Slackblocks.Validation.categoryName ::
+  Slackblocks.Validation.ErrorCategory -> Data.Text.Text
+```
+
+## ErrorCategory {#slackblocks-validation-errorcategory}
+
+Normative shared categories; categoryName returns the stable wire spelling.
+
+```haskell
+type Slackblocks.Validation.ErrorCategory :: *
+```
+
+## errorCategory {#slackblocks-validation-errorcategory-value}
+
+Normative shared category.
+
+```haskell
+Slackblocks.Validation.errorCategory ::
+  Slackblocks.Validation.ValidationError
+  -> Slackblocks.Validation.ErrorCategory
+```
+
+## errorConstraint {#slackblocks-validation-errorconstraint}
+
+Stable constraint identifier.
+
+```haskell
+Slackblocks.Validation.errorConstraint ::
+  Slackblocks.Validation.ValidationError -> Data.Text.Text
+```
+
+## errorMessage {#slackblocks-validation-errormessage}
+
+Human-readable explanation; do not use prose as a compatibility key.
+
+```haskell
+Slackblocks.Validation.errorMessage ::
+  Slackblocks.Validation.ValidationError -> Data.Text.Text
+```
+
+## errorPath {#slackblocks-validation-errorpath}
+
+Structured path from the root payload.
+
+```haskell
+Slackblocks.Validation.errorPath ::
+  Slackblocks.Validation.ValidationError
+  -> [Slackblocks.Validation.PathPiece]
+```
+
+## failure {#slackblocks-validation-failure}
+
+Create one failure without throwing an exception.
+
+```haskell
+Slackblocks.Validation.failure ::
+  Slackblocks.Validation.ErrorCategory
+  -> [Slackblocks.Validation.PathPiece]
+  -> Data.Text.Text
+  -> Data.Text.Text
+  -> Slackblocks.Validation.Result a
+```
+
+## Field {#slackblocks-validation-field}
+
+Object field name.
+
+```haskell
+Slackblocks.Validation.Field ::
+  Data.Text.Text -> Slackblocks.Validation.PathPiece
+```
+
+## Index {#slackblocks-validation-index}
+
+Zero-based array position.
+
+```haskell
+Slackblocks.Validation.Index ::
+  Int -> Slackblocks.Validation.PathPiece
+```
+
+## InvalidUsage {#slackblocks-validation-invalidusage}
+
+A combination or receiving context is unsupported.
+
+```haskell
+Slackblocks.Validation.InvalidUsage ::
+  Slackblocks.Validation.ErrorCategory
+```
+
+## LengthExceeded {#slackblocks-validation-lengthexceeded}
+
+Text or collection exceeds a shared limit.
+
+```haskell
+Slackblocks.Validation.LengthExceeded ::
+  Slackblocks.Validation.ErrorCategory
+```
+
+## MissingRequired {#slackblocks-validation-missingrequired}
+
+A required value is absent.
+
+```haskell
+Slackblocks.Validation.MissingRequired ::
+  Slackblocks.Validation.ErrorCategory
+```
+
+## MutuallyExclusive {#slackblocks-validation-mutuallyexclusive}
+
+Fields cannot be supplied together.
+
+```haskell
+Slackblocks.Validation.MutuallyExclusive ::
+  Slackblocks.Validation.ErrorCategory
+```
+
+## OutOfRange {#slackblocks-validation-outofrange}
+
+A number or count is outside the accepted range.
+
+```haskell
+Slackblocks.Validation.OutOfRange ::
+  Slackblocks.Validation.ErrorCategory
+```
+
+## PathPiece {#slackblocks-validation-pathpiece}
+
+A field or zero-based array index in a validation path.
+
+```haskell
+type Slackblocks.Validation.PathPiece :: *
+```
+
+## renderPath {#slackblocks-validation-renderpath}
+
+Format a path starting at $, with dot fields and zero-based bracket indexes.
+
+```haskell
+Slackblocks.Validation.renderPath ::
+  [Slackblocks.Validation.PathPiece] -> Data.Text.Text
+```
+
+## Result {#slackblocks-validation-result}
+
+Checked construction result. Failure contains at least one validation error.
+
+```haskell
+type Slackblocks.Validation.Result :: * -> *
+```
+
+## TypeMismatch {#slackblocks-validation-typemismatch}
+
+The value has an unsupported type or vocabulary.
+
+```haskell
+Slackblocks.Validation.TypeMismatch ::
+  Slackblocks.Validation.ErrorCategory
+```
+
+## ValidationError {#slackblocks-validation-validationerror}
+
+One validation failure with a machine-readable category, path and constraint.
+
+```haskell
+Slackblocks.Validation.ValidationError ::
+  Slackblocks.Validation.ErrorCategory
+  -> [Slackblocks.Validation.PathPiece]
+  -> Data.Text.Text
+  -> Data.Text.Text
+  -> Slackblocks.Validation.ValidationError
+
+type Slackblocks.Validation.ValidationError :: *
+```
+

@@ -4,7 +4,7 @@ defmodule Slackblocks.MixProject do
   def project do
     [
       app: :slackblocks,
-      version: "4.0.0",
+      version: "4.0.1",
       elixir: ">= 1.16.3 and < 2.0.0",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
