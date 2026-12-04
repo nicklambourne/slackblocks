@@ -12,6 +12,45 @@ public final class SlackLimits {
   /** {@code alert.text.max_length} */
   public static final int ALERT_TEXT_MAX_LENGTH = 200;
 
+  /** {@code auth_provider.connected_context.max_length} */
+  public static final int AUTH_PROVIDER_CONNECTED_CONTEXT_MAX_LENGTH = 75;
+
+  /** {@code auth_provider.connected_context.min_length} */
+  public static final int AUTH_PROVIDER_CONNECTED_CONTEXT_MIN_LENGTH = 1;
+
+  /** {@code auth_provider.connected_identity.max_length} */
+  public static final int AUTH_PROVIDER_CONNECTED_IDENTITY_MAX_LENGTH = 75;
+
+  /** {@code auth_provider.connected_identity.min_length} */
+  public static final int AUTH_PROVIDER_CONNECTED_IDENTITY_MIN_LENGTH = 1;
+
+  /** {@code auth_provider.description.max_length} */
+  public static final int AUTH_PROVIDER_DESCRIPTION_MAX_LENGTH = 150;
+
+  /** {@code auth_provider.description.min_length} */
+  public static final int AUTH_PROVIDER_DESCRIPTION_MIN_LENGTH = 1;
+
+  /** {@code auth_provider.fallback.min_items} */
+  public static final int AUTH_PROVIDER_FALLBACK_MIN_ITEMS = 1;
+
+  /** {@code auth_provider.name.max_length} */
+  public static final int AUTH_PROVIDER_NAME_MAX_LENGTH = 75;
+
+  /** {@code auth_provider.name.min_length} */
+  public static final int AUTH_PROVIDER_NAME_MIN_LENGTH = 1;
+
+  /** {@code auth_provider.url.max_length} */
+  public static final int AUTH_PROVIDER_URL_MAX_LENGTH = 3000;
+
+  /** {@code auth_provider.url.min_length} */
+  public static final int AUTH_PROVIDER_URL_MIN_LENGTH = 1;
+
+  /** {@code auth_provider.value.max_length} */
+  public static final int AUTH_PROVIDER_VALUE_MAX_LENGTH = 150;
+
+  /** {@code auth_provider.value.min_length} */
+  public static final int AUTH_PROVIDER_VALUE_MIN_LENGTH = 1;
+
   /** {@code block_id.max_length} */
   public static final int BLOCK_ID_MAX_LENGTH = 255;
 

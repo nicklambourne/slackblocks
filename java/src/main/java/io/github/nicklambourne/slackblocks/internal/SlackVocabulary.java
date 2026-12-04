@@ -71,6 +71,7 @@ public final class SlackVocabulary {
               Set.of(
                   "actions",
                   "alert",
+                  "auth_provider",
                   "card",
                   "carousel",
                   "container",
@@ -114,6 +115,7 @@ public final class SlackVocabulary {
               Set.of(
                   "actions",
                   "alert",
+                  "auth_provider",
                   "card",
                   "context",
                   "divider",

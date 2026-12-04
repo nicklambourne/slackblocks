@@ -29,7 +29,8 @@ import java.util.Optional;
  *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
-public final class SectionBlock implements Block, LayoutChild, LayoutFallback {
+public final class SectionBlock
+    implements Block, LayoutChild, LayoutFallback, AuthProviderFallback {
   private final Map<String, Object> values;
   private final Map<String, Object> fields;
   private final int hash;

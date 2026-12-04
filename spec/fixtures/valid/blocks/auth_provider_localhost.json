@@ -1,0 +1,12 @@
+{
+  "type": "auth_provider",
+  "value": "github",
+  "name": {
+    "type": "plain_text",
+    "text": "GitHub"
+  },
+  "is_connected": false,
+  "auth_url": "http://localhost:3000/connect",
+  "disconnect_url": "http://127.0.0.1/disconnect",
+  "block_id": "auth-0"
+}

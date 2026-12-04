@@ -100,6 +100,9 @@ validateFields owner value = do
 
 rules :: Text -> Value -> Result ()
 rules owner value = case owner of
+  "AuthProviderBlock" -> do
+    mapM_ (\key -> when (present key) $ check InvalidUsage [Field key] "auth_provider.url.scheme" (authProviderURL (key /= "icon_url") (text (get key)))) ["icon_url", "auth_url", "disconnect_url"]
+    check InvalidUsage [Field "accessory", Field "action_id"] "auth_provider.accessory.action_id" (text (at "action_id" (get "accessory")) `notElem` ["auth_provider_connect", "auth_provider_disconnect"])
   "RawNumber" -> check LengthExceeded [Field "text"] "raw_number.text.nonempty" (count (get "text") > 0)
   "ButtonElement" -> check MissingRequired [Field "agent_prompt"] "button.agent_prompt_display.requires_agent_prompt" (not (present "agent_prompt_display") || present "agent_prompt")
   "SlackIcon" -> check TypeMismatch [Field "name"] "slack_icon_names" (text (get "name") `elem` icons)
@@ -299,3 +302,16 @@ viewMarkdown blocks =
     []
     "markdown.total_text.max_length"
     (sum [count (at "text" b) | b <- concatMap descendants blocks, at "type" b == String "markdown"] <= limit "markdown.total_text.max_length")
+
+authProviderURL :: Bool -> Text -> Bool
+authProviderURL localhost url
+  | T.any (\c -> c <= '\x20' || c == '\x7f') url = False
+  | Just rest <- T.stripPrefix "https://" url = validAuthority (authority rest)
+  | localhost,
+    Just rest <- T.stripPrefix "http://" url =
+      let (host, port) = T.breakOn ":" (authority rest)
+       in host `elem` ["localhost", "127.0.0.1"] && (T.null port || (T.length port > 1 && T.all isDigit (T.drop 1 port)))
+  | otherwise = False
+  where
+    authority = T.takeWhile (`notElem` ['/', '?', '#'])
+    validAuthority a = not (T.null a) && not (T.any (== '@') a)

@@ -19,6 +19,7 @@ const guides = [
   "usage/cookbook.mdx",
   "usage/agent-prompts.mdx",
   "usage/channel-tabs.mdx",
+  "usage/auth-provider.mdx",
   "usage/troubleshooting.mdx",
 ];
 const prelude = [
@@ -71,5 +72,5 @@ for (const guide of guides) {
     checked += runOtherSnippets(source);
   }
 }
-assert.equal(checked, 45, `only ${checked} Ruby guide snippets were exercised`);
+assert.equal(checked, 46, `only ${checked} Ruby guide snippets were exercised`);
 console.log(`Executed ${checked} Ruby guide snippets; block payloads match the documented JSON.`);

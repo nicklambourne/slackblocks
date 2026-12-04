@@ -24,6 +24,20 @@
 		"Color",
 		"Fallback"
 	],
+	"NewAuthProviderBlock": [
+		"Value",
+		"Name",
+		"IsConnected",
+		"Description",
+		"IconURL",
+		"AuthURL",
+		"DisconnectURL",
+		"ConnectedIdentity",
+		"ConnectedContext",
+		"Accessory",
+		"Fallback",
+		"BlockID"
+	],
 	"NewAxisConfig": [
 		"Categories",
 		"XLabel",

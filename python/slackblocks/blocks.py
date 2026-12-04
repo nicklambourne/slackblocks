@@ -90,6 +90,7 @@ from slackblocks.elements import (
     IconButton,
     Image,
     NumberInput,
+    OverflowMenu,
     PlainTextInput,
     RadioButtonGroup,
     RichTextInput,
@@ -113,6 +114,8 @@ from slackblocks.objects import (
     ColumnSettings,
     CompositionObject,
     CompositionObjectType,
+    ConfirmationDialogue,
+    Option,
     RawNumber,
     RawText,
     SlackFile,
@@ -180,6 +183,7 @@ class BlockType(Enum):
 
     ACTIONS = "actions"
     ALERT = "alert"
+    AUTH_PROVIDER = "auth_provider"
     CARD = "card"
     CAROUSEL = "carousel"
     CONTAINER = "container"
@@ -233,6 +237,7 @@ class Block(RenderableMixin, ABC):
         ``from_dict``.
 
         Block types that currently round-trip: ``AlertBlock``,
+        ``AuthProviderBlock`` (subject to its fallback children's parser support),
         ``ContextBlock`` (text elements only), ``DividerBlock``,
         ``FileBlock``, ``HeaderBlock``, ``ImageBlock``, ``MarkdownBlock``,
         ``SectionBlock`` (without an accessory), and ``VideoBlock``.
@@ -276,6 +281,7 @@ def _block_from_dict_registry() -> dict[str, Any]:
     return {
         BlockType.ACTIONS.value: ActionsBlock.from_dict,
         BlockType.ALERT.value: AlertBlock.from_dict,
+        BlockType.AUTH_PROVIDER.value: AuthProviderBlock.from_dict,
         BlockType.CARD.value: CardBlock.from_dict,
         BlockType.CAROUSEL.value: CarouselBlock.from_dict,
         BlockType.CONTAINER.value: ContainerBlock.from_dict,
@@ -1831,3 +1837,194 @@ class LayoutBlock(Block):
         raise NotImplementedError(
             "LayoutBlock.from_dict requires nested block parsing, which is not implemented."
         )
+
+
+AuthProviderFallback: TypeAlias = (
+    ContextBlock | DividerBlock | HeaderBlock | ImageBlock | SectionBlock | TableBlock | VideoBlock
+)
+
+
+class AuthProviderBlock(Block):
+    """An authentication provider in a modal or App Home tab.
+
+    See: <https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block>.
+
+    Args:
+        value: provider identifier, 1–150 characters.
+        name: plain-text provider name, 1–75 characters; strings become plain text.
+        is_connected: required connection state; explicit False is preserved.
+        description: optional plain text, 1–150 characters, shown while disconnected.
+        icon_url: optional HTTPS image URL, up to 3000 characters.
+        auth_url: optional HTTPS registered-host URL, or development localhost URL.
+        disconnect_url: optional URL with the same rules as auth_url.
+        connected_identity: connected account name, plain text up to 75 characters.
+        connected_context: connected organisation, plain text up to 75 characters.
+        accessory: optional overflow; Slack prepends Disconnect and shows four custom options.
+        fallback: nonempty stable block list for older clients, or None to omit.
+        block_id: stable block identifier, up to 255 characters.
+
+    Slack checks app configuration, registered auth hosts, recipient eligibility and
+    delivery-method restrictions. Resend connected identity/context on every view
+    update; Slack retains them for at most an hour. Overflow Disconnect interactions
+    use the overflow action ID and selected_option.value, without a provider value.
+    """
+
+    def __init__(
+        self,
+        value: str,
+        name: TextLike,
+        is_connected: bool,
+        *,
+        description: TextLike | None = None,
+        icon_url: str | None = None,
+        auth_url: str | None = None,
+        disconnect_url: str | None = None,
+        connected_identity: TextLike | None = None,
+        connected_context: TextLike | None = None,
+        accessory: OverflowMenu | None = None,
+        fallback: list[
+            ContextBlock
+            | DividerBlock
+            | HeaderBlock
+            | ImageBlock
+            | SectionBlock
+            | TableBlock
+            | VideoBlock
+        ]
+        | None = None,
+        block_id: str | None = None,
+    ) -> None:
+        from slackblocks import _limits as limits
+        from slackblocks._auth_provider import plain, url
+
+        super().__init__(BlockType.AUTH_PROVIDER, block_id)
+        self.value = validate_string_nonnull(
+            validate_type(value, str, "value"),
+            "value",
+            min_length=limits.AUTH_PROVIDER_VALUE_MIN_LENGTH,
+            max_length=limits.AUTH_PROVIDER_VALUE_MAX_LENGTH,
+        )
+        self.name = plain(name, "name", limits.AUTH_PROVIDER_NAME_MAX_LENGTH)
+        self.is_connected = validate_type(is_connected, bool, "is_connected")
+        self.description = plain(
+            description, "description", limits.AUTH_PROVIDER_DESCRIPTION_MAX_LENGTH, optional=True
+        )
+        self.icon_url = url(icon_url, "icon_url", localhost=False)
+        self.auth_url = url(auth_url, "auth_url", localhost=True)
+        self.disconnect_url = url(disconnect_url, "disconnect_url", localhost=True)
+        self.connected_identity = plain(
+            connected_identity,
+            "connected_identity",
+            limits.AUTH_PROVIDER_CONNECTED_IDENTITY_MAX_LENGTH,
+            optional=True,
+        )
+        self.connected_context = plain(
+            connected_context,
+            "connected_context",
+            limits.AUTH_PROVIDER_CONNECTED_CONTEXT_MAX_LENGTH,
+            optional=True,
+        )
+        self.accessory = validate_type(accessory, OverflowMenu, "accessory", allow_none=True)
+        if self.accessory and self.accessory.action_id in {
+            "auth_provider_connect",
+            "auth_provider_disconnect",
+        }:
+            raise InvalidUsageError("Auth provider overflow must use a non-reserved action_id.")
+        self.fallback: list[AuthProviderFallback] | None = coerce_to_list(
+            fallback,
+            (
+                ContextBlock,
+                DividerBlock,
+                HeaderBlock,
+                ImageBlock,
+                SectionBlock,
+                TableBlock,
+                VideoBlock,
+            ),
+            min_size=limits.AUTH_PROVIDER_FALLBACK_MIN_ITEMS,
+            allow_none=True,
+        )
+
+    def _resolve(self) -> dict[str, Any]:
+        # Public Python fields are mutable; validate the current snapshot before sending it.
+        checked = AuthProviderBlock(
+            self.value,
+            self.name,
+            self.is_connected,
+            description=self.description,
+            icon_url=self.icon_url,
+            auth_url=self.auth_url,
+            disconnect_url=self.disconnect_url,
+            connected_identity=self.connected_identity,
+            connected_context=self.connected_context,
+            accessory=self.accessory,
+            fallback=self.fallback,
+            block_id=self.block_id,
+        )
+        return resolve(
+            {
+                **self._attributes(),
+                "value": checked.value,
+                "name": checked.name,
+                "is_connected": checked.is_connected,
+                "description": checked.description,
+                "icon_url": checked.icon_url,
+                "auth_url": checked.auth_url,
+                "disconnect_url": checked.disconnect_url,
+                "connected_identity": checked.connected_identity,
+                "connected_context": checked.connected_context,
+                "accessory": checked.accessory,
+                "fallback": checked.fallback,
+            }
+        )
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> AuthProviderBlock:
+        """Parse a provider; fallback children use the existing Block.from_dict parsers.
+
+        Those parsers still reject unsupported nested elements and table/rich-text
+        inputs explicitly; native construction and serialization support these children.
+        """
+        _require_block_type(data, "auth_provider")
+        for field in ("value", "name", "is_connected"):
+            if field not in data:
+                raise MissingRequiredError(f"AuthProviderBlock requires {field}.")
+        kwargs: dict[str, Any] = {
+            key: data[key]
+            for key in ("icon_url", "auth_url", "disconnect_url", "block_id")
+            if key in data
+        }
+        for key in ("name", "description", "connected_identity", "connected_context"):
+            if key in data:
+                kwargs[key] = Text.from_dict(validate_type(data[key], dict, key))
+        if "accessory" in data:
+            accessory = validate_type(data["accessory"], dict, "accessory")
+            if accessory.get("type") != "overflow":
+                raise TypeMismatchError("Auth provider accessory must be an overflow menu.")
+            if "options" not in accessory:
+                raise MissingRequiredError("Overflow requires options.")
+            options = validate_type(accessory["options"], list, "accessory.options")
+            kwargs["accessory"] = OverflowMenu(
+                accessory.get("action_id"),
+                [Option.from_dict(validate_type(o, dict, "option")) for o in options],
+                ConfirmationDialogue.from_dict(accessory["confirm"])
+                if "confirm" in accessory
+                else None,
+            )
+        if "fallback" in data:
+            fallback = []
+            for child in validate_type(data["fallback"], list, "fallback"):
+                child = validate_type(child, dict, "fallback block")
+                if child.get("type") not in (
+                    "context",
+                    "divider",
+                    "header",
+                    "image",
+                    "section",
+                    "table",
+                    "video",
+                ):
+                    raise TypeMismatchError("Unsupported auth provider fallback block type.")
+                fallback.append(Block.from_dict(child))
+            kwargs["fallback"] = fallback
+        return cls(value=data["value"], is_connected=data["is_connected"], **kwargs)

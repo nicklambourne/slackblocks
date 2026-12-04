@@ -34,5 +34,9 @@
   "layout_width": {
     "code": "E0308",
     "contains": "LayoutWidth"
+  },
+  "auth_provider_fallback": {
+    "code": "E0277",
+    "contains": "AuthProviderFallback"
   }
 }

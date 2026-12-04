@@ -17,6 +17,7 @@ base = [
 ]
 subprocess.run(base + [str(ROOT / "typecheck/positive.php")], cwd=ROOT, check=True)
 expected = {
+    "auth-provider-fallback.php": "argument.type",
     "layout-child.php": "argument.type",
     "layout-markdown.php": "argument.type",
     "layout-fallback.php": "argument.type",

@@ -1302,6 +1302,210 @@
       "category": "length-exceeded",
       "constraint": "rich_text.channel.tab_id.min_length",
       "description": "An explicitly empty channel tab ID is rejected; omission keeps a plain channel mention."
+    },
+    {
+      "id": "auth-provider-value-empty",
+      "category": "length-exceeded",
+      "constraint": "auth_provider.value.min_length",
+      "description": "Auth-provider native construction rejects value empty."
+    },
+    {
+      "id": "auth-provider-value-too-long",
+      "category": "length-exceeded",
+      "constraint": "auth_provider.value.max_length",
+      "description": "Auth-provider native construction rejects value too long."
+    },
+    {
+      "id": "auth-provider-name-empty",
+      "category": "length-exceeded",
+      "constraint": "auth_provider.name.min_length",
+      "description": "Auth-provider native construction rejects name empty."
+    },
+    {
+      "id": "auth-provider-name-too-long",
+      "category": "length-exceeded",
+      "constraint": "auth_provider.name.max_length",
+      "description": "Auth-provider native construction rejects name too long."
+    },
+    {
+      "id": "auth-provider-description-empty",
+      "category": "length-exceeded",
+      "constraint": "auth_provider.description.min_length",
+      "description": "Auth-provider native construction rejects description empty."
+    },
+    {
+      "id": "auth-provider-description-too-long",
+      "category": "length-exceeded",
+      "constraint": "auth_provider.description.max_length",
+      "description": "Auth-provider native construction rejects description too long."
+    },
+    {
+      "id": "auth-provider-connected-identity-empty",
+      "category": "length-exceeded",
+      "constraint": "auth_provider.connected_identity.min_length",
+      "description": "Auth-provider native construction rejects connected identity empty."
+    },
+    {
+      "id": "auth-provider-connected-identity-too-long",
+      "category": "length-exceeded",
+      "constraint": "auth_provider.connected_identity.max_length",
+      "description": "Auth-provider native construction rejects connected identity too long."
+    },
+    {
+      "id": "auth-provider-connected-context-empty",
+      "category": "length-exceeded",
+      "constraint": "auth_provider.connected_context.min_length",
+      "description": "Auth-provider native construction rejects connected context empty."
+    },
+    {
+      "id": "auth-provider-connected-context-too-long",
+      "category": "length-exceeded",
+      "constraint": "auth_provider.connected_context.max_length",
+      "description": "Auth-provider native construction rejects connected context too long."
+    },
+    {
+      "id": "auth-provider-icon-url-empty",
+      "category": "length-exceeded",
+      "constraint": "auth_provider.url.min_length",
+      "description": "Auth-provider native construction rejects icon url empty."
+    },
+    {
+      "id": "auth-provider-icon-url-too-long",
+      "category": "length-exceeded",
+      "constraint": "auth_provider.url.max_length",
+      "description": "Auth-provider native construction rejects icon url too long."
+    },
+    {
+      "id": "auth-provider-icon-url-http",
+      "category": "invalid-usage",
+      "constraint": "auth.provider.icon.url.http",
+      "description": "Auth-provider native construction rejects icon url http."
+    },
+    {
+      "id": "auth-provider-icon-url-userinfo",
+      "category": "invalid-usage",
+      "constraint": "auth.provider.icon.url.userinfo",
+      "description": "Auth-provider native construction rejects icon url userinfo."
+    },
+    {
+      "id": "auth-provider-icon-url-control",
+      "category": "invalid-usage",
+      "constraint": "auth.provider.icon.url.control",
+      "description": "Auth-provider native construction rejects icon url control."
+    },
+    {
+      "id": "auth-provider-icon-url-no-host",
+      "category": "invalid-usage",
+      "constraint": "auth.provider.icon.url.no.host",
+      "description": "Auth-provider native construction rejects icon url no host."
+    },
+    {
+      "id": "auth-provider-auth-url-empty",
+      "category": "length-exceeded",
+      "constraint": "auth.provider.auth.url.empty",
+      "description": "Auth-provider native construction rejects auth url empty."
+    },
+    {
+      "id": "auth-provider-auth-url-too-long",
+      "category": "length-exceeded",
+      "constraint": "auth.provider.auth.url.too.long",
+      "description": "Auth-provider native construction rejects auth url too long."
+    },
+    {
+      "id": "auth-provider-auth-url-http",
+      "category": "invalid-usage",
+      "constraint": "auth.provider.auth.url.http",
+      "description": "Auth-provider native construction rejects auth url http."
+    },
+    {
+      "id": "auth-provider-auth-url-userinfo",
+      "category": "invalid-usage",
+      "constraint": "auth.provider.auth.url.userinfo",
+      "description": "Auth-provider native construction rejects auth url userinfo."
+    },
+    {
+      "id": "auth-provider-auth-url-control",
+      "category": "invalid-usage",
+      "constraint": "auth.provider.auth.url.control",
+      "description": "Auth-provider native construction rejects auth url control."
+    },
+    {
+      "id": "auth-provider-auth-url-no-host",
+      "category": "invalid-usage",
+      "constraint": "auth.provider.auth.url.no.host",
+      "description": "Auth-provider native construction rejects auth url no host."
+    },
+    {
+      "id": "auth-provider-disconnect-url-empty",
+      "category": "length-exceeded",
+      "constraint": "auth.provider.disconnect.url.empty",
+      "description": "Auth-provider native construction rejects disconnect url empty."
+    },
+    {
+      "id": "auth-provider-disconnect-url-too-long",
+      "category": "length-exceeded",
+      "constraint": "auth.provider.disconnect.url.too.long",
+      "description": "Auth-provider native construction rejects disconnect url too long."
+    },
+    {
+      "id": "auth-provider-disconnect-url-http",
+      "category": "invalid-usage",
+      "constraint": "auth.provider.disconnect.url.http",
+      "description": "Auth-provider native construction rejects disconnect url http."
+    },
+    {
+      "id": "auth-provider-disconnect-url-userinfo",
+      "category": "invalid-usage",
+      "constraint": "auth.provider.disconnect.url.userinfo",
+      "description": "Auth-provider native construction rejects disconnect url userinfo."
+    },
+    {
+      "id": "auth-provider-disconnect-url-control",
+      "category": "invalid-usage",
+      "constraint": "auth.provider.disconnect.url.control",
+      "description": "Auth-provider native construction rejects disconnect url control."
+    },
+    {
+      "id": "auth-provider-disconnect-url-no-host",
+      "category": "invalid-usage",
+      "constraint": "auth.provider.disconnect.url.no.host",
+      "description": "Auth-provider native construction rejects disconnect url no host."
+    },
+    {
+      "id": "auth-provider-icon-loopback",
+      "category": "invalid-usage",
+      "constraint": "auth.provider.icon.loopback",
+      "description": "Auth-provider native construction rejects icon loopback."
+    },
+    {
+      "id": "auth-provider-localhost-prefix",
+      "category": "invalid-usage",
+      "constraint": "auth.provider.localhost.prefix",
+      "description": "Auth-provider native construction rejects localhost prefix."
+    },
+    {
+      "id": "auth-provider-fallback-empty",
+      "category": "length-exceeded",
+      "constraint": "auth_provider.fallback.min_items",
+      "description": "Auth-provider native construction rejects fallback empty."
+    },
+    {
+      "id": "auth-provider-reserved-connect",
+      "category": "invalid-usage",
+      "constraint": "auth.provider.reserved.connect",
+      "description": "Auth-provider native construction rejects reserved connect."
+    },
+    {
+      "id": "auth-provider-reserved-disconnect",
+      "category": "invalid-usage",
+      "constraint": "auth.provider.reserved.disconnect",
+      "description": "Auth-provider native construction rejects reserved disconnect."
+    },
+    {
+      "id": "auth-provider-message-surface",
+      "category": "type-mismatch",
+      "constraint": "auth.provider.message.surface",
+      "description": "Auth-provider native construction rejects message surface."
     }
   ]
 }

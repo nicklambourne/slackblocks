@@ -12,6 +12,26 @@ defmodule Slackblocks.Internal.Rules do
     :ok
   end
 
+  defp local("AuthProviderBlock", w, p) do
+    for key <- ["icon_url", "auth_url", "disconnect_url"], Map.has_key?(w, key) do
+      pattern =
+        if key == "icon_url",
+          do: ~r{\Ahttps://[^/?#@\x00-\x20\x7f]+(?:[/?#][^\x00-\x20\x7f]*)?\z},
+          else:
+            ~r{\A(https://[^/?#@\x00-\x20\x7f]+|http://(?:localhost|127\.0\.0\.1)(?::[0-9]+)?)(?:[/?#][^\x00-\x20\x7f]*)?\z}
+
+      unless Regex.match?(pattern, w[key]),
+        do:
+          fail(:invalid_usage, p ++ [key], "expected HTTPS or permitted development loopback URL")
+    end
+
+    if get_in(w, ["accessory", "action_id"]) in [
+         "auth_provider_connect",
+         "auth_provider_disconnect"
+       ],
+       do: fail(:invalid_usage, p ++ ["accessory", "action_id"], "reserved action ID")
+  end
+
   defp local("RawNumber", w, p) do
     if w["text"] == "",
       do: fail(:length_exceeded, p ++ ["text"], "numeric display text must not be empty")

@@ -222,5 +222,8 @@
   "WorkflowBuilder": "Consuming construction/editing API for Workflow; shared contract and native editing tests",
   "WorkflowButtonElement": "Shared capability elements.workflow_button: independent native constructors and checked ingress",
   "WorkflowButtonElementBuilder": "Consuming construction/editing API for WorkflowButtonElement; shared contract and native editing tests",
-  "block_kit_builder_url": "Handwritten helper: helper and property tests, archive consumer, native examples and compile-time role gates"
+  "block_kit_builder_url": "Handwritten helper: helper and property tests, archive consumer, native examples and compile-time role gates",
+  "AuthProviderBlock": "Auth provider contract: explicit native construction, checked JSON ingress, Unicode bounds, required boolean, receiving surface and URL/overflow/fallback constraints; SDK and docs consumers.",
+  "AuthProviderBlockBuilder": "Auth provider contract: explicit native construction, checked JSON ingress, Unicode bounds, required boolean, receiving surface and URL/overflow/fallback constraints; SDK and docs consumers.",
+  "AuthProviderFallback": "Auth provider contract: explicit native construction, checked JSON ingress, Unicode bounds, required boolean, receiving surface and URL/overflow/fallback constraints; SDK and docs consumers."
 }

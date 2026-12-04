@@ -92,7 +92,8 @@ defimpl Jason.Encoder,
     Slackblocks.WebhookMessage,
     Slackblocks.Blocks.Layout,
     Slackblocks.Objects.LayoutRow,
-    Slackblocks.Objects.LayoutItem
+    Slackblocks.Objects.LayoutItem,
+    Slackblocks.Blocks.AuthProvider
   ] do
   def encode(value, opts), do: Jason.Encode.map(Slackblocks.to_map!(value), opts)
 end

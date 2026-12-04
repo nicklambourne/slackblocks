@@ -2,6 +2,8 @@
 
 ## 1.7.0 — unreleased
 
+- Add `auth_provider` blocks and a distinct stable fallback role, with documented field bounds and URL/interaction rules.
+
 - Add optional nonempty `RichTextChannel.tab_id`, with no undocumented maximum length. Slack checks tab availability and access.
 
 - Serialize native null slots in table `column_settings` as empty default-setting objects (`{}`), preserving column positions, nullable native readers and explicit wrapping/alignment values. Slack rejects literal null slots during message delivery. Supported checked parsers accept legacy nulls and emit canonical objects; native equality may differ after decoding, while wire round trips remain stable. Runtime floors and package versions are unchanged.

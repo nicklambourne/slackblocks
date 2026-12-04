@@ -475,6 +475,11 @@ module Slackblocks.Models
     layoutItem,
     buildLayoutItem,
     inspectLayoutItem,
+    AuthProviderBlock,
+    AuthProviderBlockFields (..),
+    authProviderBlock,
+    buildAuthProviderBlock,
+    inspectAuthProviderBlock,
     PlanTask,
     buildPlanTask,
     inspectPlanTask,
@@ -523,6 +528,8 @@ module Slackblocks.Models
     matchBlockVideoBlock,
     layoutBlockAsBlock,
     matchBlockLayoutBlock,
+    authProviderBlockAsBlock,
+    matchBlockAuthProviderBlock,
     ContextElement,
     imageElementAsContextElement,
     matchContextElementImageElement,
@@ -735,6 +742,21 @@ module Slackblocks.Models
     matchLayoutFallbackTableBlock,
     videoBlockAsLayoutFallback,
     matchLayoutFallbackVideoBlock,
+    AuthProviderFallback,
+    contextBlockAsAuthProviderFallback,
+    matchAuthProviderFallbackContextBlock,
+    dividerBlockAsAuthProviderFallback,
+    matchAuthProviderFallbackDividerBlock,
+    headerBlockAsAuthProviderFallback,
+    matchAuthProviderFallbackHeaderBlock,
+    imageBlockAsAuthProviderFallback,
+    matchAuthProviderFallbackImageBlock,
+    sectionBlockAsAuthProviderFallback,
+    matchAuthProviderFallbackSectionBlock,
+    tableBlockAsAuthProviderFallback,
+    matchAuthProviderFallbackTableBlock,
+    videoBlockAsAuthProviderFallback,
+    matchAuthProviderFallbackVideoBlock,
   )
 where
 
@@ -6156,6 +6178,87 @@ instance FromSlackJSON LayoutItem where
 
 instance FromJSON LayoutItem where parseJSON = checkedParser
 
+-- | An authentication-provider connection card for modals and App Home tabs. App configuration, URL host registration and recipient eligibility are verified by Slack.
+--
+-- <https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block>
+-- Icon URLs require HTTPS; auth and disconnect URLs require HTTPS or HTTP localhost/127.0.0.1 development URLs.
+-- Accessory action IDs cannot use auth_provider_connect or auth_provider_disconnect.
+newtype AuthProviderBlock = CheckedAuthProviderBlock AuthProviderBlockFields deriving (Eq, Show)
+
+-- | Editable construction input. Call 'buildAuthProviderBlock' before encoding.
+data AuthProviderBlockFields = AuthProviderBlockFields
+  { -- | Identifies the provider in Connect and standalone Disconnect interactions. Required. Shared limit: @auth_provider.value@.
+    authProviderBlockValue :: Text,
+    -- | Sets the plain-text provider name. Required. Shared limit: @auth_provider.name@.
+    authProviderBlockName :: PlainText,
+    -- | Sets the connection state explicitly; false is preserved. Required.
+    authProviderBlockIsConnected :: Bool,
+    -- | Sets plain text shown while disconnected. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @auth_provider.description@.
+    authProviderBlockDescription :: Maybe (PlainText),
+    -- | Sets an HTTPS icon URL; omission uses the app avatar. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @auth_provider.url@.
+    authProviderBlockIconUrl :: Maybe (Text),
+    -- | Sets the HTTPS connection URL on a registered auth host, or a permitted development localhost URL. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @auth_provider.url@.
+    authProviderBlockAuthUrl :: Maybe (Text),
+    -- | Sets the HTTPS disconnection URL on a registered auth host, or a permitted development localhost URL. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @auth_provider.url@.
+    authProviderBlockDisconnectUrl :: Maybe (Text),
+    -- | Sets the connected account name. Slack retains it for up to an hour; resend on every view update. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @auth_provider.connected_identity@.
+    authProviderBlockConnectedIdentity :: Maybe (PlainText),
+    -- | Sets the connected organisation or workspace. Resend on every view update. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @auth_provider.connected_context@.
+    authProviderBlockConnectedContext :: Maybe (PlainText),
+    -- | Sets the connected-state overflow. Slack prepends Disconnect and shows at most four custom options. Use a distinct, non-reserved action ID. Optional; Nothing omits the field. Factory default: @Nothing@.
+    authProviderBlockAccessory :: Maybe (OverflowElement),
+    -- | Sets a nonempty list of supported stable blocks for older clients; omission provides no fallback. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @auth_provider.fallback@.
+    authProviderBlockFallback :: Maybe ([AuthProviderFallback]),
+    -- | Sets a stable identifier for the block. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @block_id@.
+    authProviderBlockBlockId :: Maybe (Text),
+    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    authProviderBlockExtensions :: Map Text Value
+  }
+  deriving (Eq, Show)
+
+-- | Start editable fields for AuthProviderBlock; required arguments follow the signature.
+-- Optional fields start absent except the explicit shared defaults; no block ID is invented.
+-- Finish with 'buildAuthProviderBlock' to validate before JSON encoding.
+authProviderBlock :: Text -> PlainText -> Bool -> AuthProviderBlockFields
+authProviderBlock arg0 arg1 arg2 = AuthProviderBlockFields (arg0) (arg1) (arg2) (Nothing) (Nothing) (Nothing) (Nothing) (Nothing) (Nothing) (Nothing) (Nothing) (Nothing) (Map.empty)
+
+-- | Inspect immutable construction fields. Rebuild edits with 'buildAuthProviderBlock' to revalidate.
+inspectAuthProviderBlock :: AuthProviderBlock -> AuthProviderBlockFields
+inspectAuthProviderBlock (CheckedAuthProviderBlock fields) = fields
+
+-- | Validate fields, extensions and receiving context. Return structured errors or a checked AuthProviderBlock.
+buildAuthProviderBlock :: AuthProviderBlockFields -> Result AuthProviderBlock
+buildAuthProviderBlock fields = do
+  checkExtensions ["value", "name", "is_connected", "description", "icon_url", "auth_url", "disconnect_url", "connected_identity", "connected_context", "accessory", "fallback", "block_id"] (authProviderBlockExtensions fields)
+  validateFields "AuthProviderBlock" (wireAuthProviderBlock fields)
+  pure (CheckedAuthProviderBlock fields)
+
+wireAuthProviderBlock :: AuthProviderBlockFields -> Value
+wireAuthProviderBlock fields =
+  object $
+    ["type" .= ("auth_provider" :: Text)] <> ["value" .= (authProviderBlockValue fields)] <> ["name" .= (authProviderBlockName fields)] <> ["is_connected" .= (authProviderBlockIsConnected fields)] <> optional "description" (authProviderBlockDescription fields) <> optional "icon_url" (authProviderBlockIconUrl fields) <> optional "auth_url" (authProviderBlockAuthUrl fields) <> optional "disconnect_url" (authProviderBlockDisconnectUrl fields) <> optional "connected_identity" (authProviderBlockConnectedIdentity fields) <> optional "connected_context" (authProviderBlockConnectedContext fields) <> optional "accessory" (authProviderBlockAccessory fields) <> optional "fallback" (authProviderBlockFallback fields) <> optional "block_id" (authProviderBlockBlockId fields) <> extensionPairs (authProviderBlockExtensions fields)
+
+instance ToJSON AuthProviderBlock where toJSON (CheckedAuthProviderBlock fields) = wireAuthProviderBlock fields
+
+instance FromSlackJSON AuthProviderBlock where
+  fromSlackJSON value = do
+    fields <- wireObject "auth_provider" value
+    parsedValue <- required "value" fields
+    parsedName <- required "name" (coerceField "name" "plain_text" fields)
+    parsedIsConnected <- required "is_connected" fields
+    parsedDescription <- optionalField "description" (coerceField "description" "plain_text" fields)
+    parsedIconUrl <- optionalField "icon_url" fields
+    parsedAuthUrl <- optionalField "auth_url" fields
+    parsedDisconnectUrl <- optionalField "disconnect_url" fields
+    parsedConnectedIdentity <- optionalField "connected_identity" (coerceField "connected_identity" "plain_text" fields)
+    parsedConnectedContext <- optionalField "connected_context" (coerceField "connected_context" "plain_text" fields)
+    parsedAccessory <- optionalField "accessory" fields
+    parsedFallback <- optionalField "fallback" fields
+    parsedBlockId <- optionalField "block_id" fields
+    buildAuthProviderBlock (AuthProviderBlockFields parsedValue parsedName parsedIsConnected parsedDescription parsedIconUrl parsedAuthUrl parsedDisconnectUrl parsedConnectedIdentity parsedConnectedContext parsedAccessory parsedFallback parsedBlockId (remaining ["value", "name", "is_connected", "description", "icon_url", "auth_url", "disconnect_url", "connected_identity", "connected_context", "accessory", "fallback", "block_id"] fields))
+
+instance FromJSON AuthProviderBlock where parseJSON = checkedParser
+
 -- | A task in a plan. Unlike a standalone task card, it may be pending.
 newtype PlanTask = CheckedPlanTask TaskCardBlock deriving (Eq, Show)
 
@@ -6177,7 +6280,7 @@ instance FromSlackJSON PlanTask where fromSlackJSON = decodeTaskCard buildPlanTa
 instance FromJSON PlanTask where parseJSON = checkedParser
 
 -- | Closed role: only checked members may enter this position.
-data Block = BlockActionsBlock ActionsBlock | BlockAlertBlock AlertBlock | BlockCardBlock CardBlock | BlockCarouselBlock CarouselBlock | BlockContainerBlock ContainerBlock | BlockContextActionsBlock ContextActionsBlock | BlockContextBlock ContextBlock | BlockDataTableBlock DataTableBlock | BlockDataVisualizationBlock DataVisualizationBlock | BlockDividerBlock DividerBlock | BlockFileBlock FileBlock | BlockHeaderBlock HeaderBlock | BlockImageBlock ImageBlock | BlockInputBlock InputBlock | BlockMarkdownBlock MarkdownBlock | BlockPlanBlock PlanBlock | BlockRichTextBlock RichTextBlock | BlockSectionBlock SectionBlock | BlockTableBlock TableBlock | BlockTaskCardBlock TaskCardBlock | BlockVideoBlock VideoBlock | BlockLayoutBlock LayoutBlock deriving (Eq, Show)
+data Block = BlockActionsBlock ActionsBlock | BlockAlertBlock AlertBlock | BlockCardBlock CardBlock | BlockCarouselBlock CarouselBlock | BlockContainerBlock ContainerBlock | BlockContextActionsBlock ContextActionsBlock | BlockContextBlock ContextBlock | BlockDataTableBlock DataTableBlock | BlockDataVisualizationBlock DataVisualizationBlock | BlockDividerBlock DividerBlock | BlockFileBlock FileBlock | BlockHeaderBlock HeaderBlock | BlockImageBlock ImageBlock | BlockInputBlock InputBlock | BlockMarkdownBlock MarkdownBlock | BlockPlanBlock PlanBlock | BlockRichTextBlock RichTextBlock | BlockSectionBlock SectionBlock | BlockTableBlock TableBlock | BlockTaskCardBlock TaskCardBlock | BlockVideoBlock VideoBlock | BlockLayoutBlock LayoutBlock | BlockAuthProviderBlock AuthProviderBlock deriving (Eq, Show)
 
 instance ToJSON Block where
   toJSON (BlockActionsBlock value) = toJSON value
@@ -6202,6 +6305,7 @@ instance ToJSON Block where
   toJSON (BlockTaskCardBlock value) = toJSON value
   toJSON (BlockVideoBlock value) = toJSON value
   toJSON (BlockLayoutBlock value) = toJSON value
+  toJSON (BlockAuthProviderBlock value) = toJSON value
 
 instance FromSlackJSON Block where
   fromSlackJSON value = do
@@ -6229,6 +6333,7 @@ instance FromSlackJSON Block where
       "task_card" -> fromSlackJSON value >>= taskCardBlockAsBlock
       "video" -> BlockVideoBlock <$> fromSlackJSON value
       "layout" -> BlockLayoutBlock <$> fromSlackJSON value
+      "auth_provider" -> BlockAuthProviderBlock <$> fromSlackJSON value
       _ -> failure TypeMismatch [Field "type"] "role" "unsupported child type"
 
 instance FromJSON Block where parseJSON = checkedParser
@@ -6432,6 +6537,15 @@ layoutBlockAsBlock = BlockLayoutBlock
 matchBlockLayoutBlock :: Block -> Maybe LayoutBlock
 matchBlockLayoutBlock (BlockLayoutBlock value) = Just value
 matchBlockLayoutBlock _ = Nothing
+
+-- | Place a checked AuthProviderBlock in the Block role. The receiving parent retains its contextual validation.
+authProviderBlockAsBlock :: AuthProviderBlock -> Block
+authProviderBlockAsBlock = BlockAuthProviderBlock
+
+-- | Return the AuthProviderBlock member when present, otherwise Nothing; no unchecked cast.
+matchBlockAuthProviderBlock :: Block -> Maybe AuthProviderBlock
+matchBlockAuthProviderBlock (BlockAuthProviderBlock value) = Just value
+matchBlockAuthProviderBlock _ = Nothing
 
 -- | Closed role: only checked members may enter this position.
 data ContextElement = ContextElementImageElement ImageElement | ContextElementMarkdownText MarkdownText | ContextElementPlainText PlainText deriving (Eq, Show)
@@ -7688,3 +7802,93 @@ videoBlockAsLayoutFallback = LayoutFallbackVideoBlock
 matchLayoutFallbackVideoBlock :: LayoutFallback -> Maybe VideoBlock
 matchLayoutFallbackVideoBlock (LayoutFallbackVideoBlock value) = Just value
 matchLayoutFallbackVideoBlock _ = Nothing
+
+-- | Closed role: only checked members may enter this position.
+data AuthProviderFallback = AuthProviderFallbackContextBlock ContextBlock | AuthProviderFallbackDividerBlock DividerBlock | AuthProviderFallbackHeaderBlock HeaderBlock | AuthProviderFallbackImageBlock ImageBlock | AuthProviderFallbackSectionBlock SectionBlock | AuthProviderFallbackTableBlock TableBlock | AuthProviderFallbackVideoBlock VideoBlock deriving (Eq, Show)
+
+instance ToJSON AuthProviderFallback where
+  toJSON (AuthProviderFallbackContextBlock value) = toJSON value
+  toJSON (AuthProviderFallbackDividerBlock value) = toJSON value
+  toJSON (AuthProviderFallbackHeaderBlock value) = toJSON value
+  toJSON (AuthProviderFallbackImageBlock value) = toJSON value
+  toJSON (AuthProviderFallbackSectionBlock value) = toJSON value
+  toJSON (AuthProviderFallbackTableBlock value) = toJSON value
+  toJSON (AuthProviderFallbackVideoBlock value) = toJSON value
+
+instance FromSlackJSON AuthProviderFallback where
+  fromSlackJSON value = do
+    tag <- wireTag value
+    case tag of
+      "context" -> AuthProviderFallbackContextBlock <$> fromSlackJSON value
+      "divider" -> AuthProviderFallbackDividerBlock <$> fromSlackJSON value
+      "header" -> AuthProviderFallbackHeaderBlock <$> fromSlackJSON value
+      "image" -> AuthProviderFallbackImageBlock <$> fromSlackJSON value
+      "section" -> AuthProviderFallbackSectionBlock <$> fromSlackJSON value
+      "table" -> AuthProviderFallbackTableBlock <$> fromSlackJSON value
+      "video" -> AuthProviderFallbackVideoBlock <$> fromSlackJSON value
+      _ -> failure TypeMismatch [Field "type"] "role" "unsupported child type"
+
+instance FromJSON AuthProviderFallback where parseJSON = checkedParser
+
+-- | Place a checked ContextBlock in the AuthProviderFallback role. The receiving parent retains its contextual validation.
+contextBlockAsAuthProviderFallback :: ContextBlock -> AuthProviderFallback
+contextBlockAsAuthProviderFallback = AuthProviderFallbackContextBlock
+
+-- | Return the ContextBlock member when present, otherwise Nothing; no unchecked cast.
+matchAuthProviderFallbackContextBlock :: AuthProviderFallback -> Maybe ContextBlock
+matchAuthProviderFallbackContextBlock (AuthProviderFallbackContextBlock value) = Just value
+matchAuthProviderFallbackContextBlock _ = Nothing
+
+-- | Place a checked DividerBlock in the AuthProviderFallback role. The receiving parent retains its contextual validation.
+dividerBlockAsAuthProviderFallback :: DividerBlock -> AuthProviderFallback
+dividerBlockAsAuthProviderFallback = AuthProviderFallbackDividerBlock
+
+-- | Return the DividerBlock member when present, otherwise Nothing; no unchecked cast.
+matchAuthProviderFallbackDividerBlock :: AuthProviderFallback -> Maybe DividerBlock
+matchAuthProviderFallbackDividerBlock (AuthProviderFallbackDividerBlock value) = Just value
+matchAuthProviderFallbackDividerBlock _ = Nothing
+
+-- | Place a checked HeaderBlock in the AuthProviderFallback role. The receiving parent retains its contextual validation.
+headerBlockAsAuthProviderFallback :: HeaderBlock -> AuthProviderFallback
+headerBlockAsAuthProviderFallback = AuthProviderFallbackHeaderBlock
+
+-- | Return the HeaderBlock member when present, otherwise Nothing; no unchecked cast.
+matchAuthProviderFallbackHeaderBlock :: AuthProviderFallback -> Maybe HeaderBlock
+matchAuthProviderFallbackHeaderBlock (AuthProviderFallbackHeaderBlock value) = Just value
+matchAuthProviderFallbackHeaderBlock _ = Nothing
+
+-- | Place a checked ImageBlock in the AuthProviderFallback role. The receiving parent retains its contextual validation.
+imageBlockAsAuthProviderFallback :: ImageBlock -> AuthProviderFallback
+imageBlockAsAuthProviderFallback = AuthProviderFallbackImageBlock
+
+-- | Return the ImageBlock member when present, otherwise Nothing; no unchecked cast.
+matchAuthProviderFallbackImageBlock :: AuthProviderFallback -> Maybe ImageBlock
+matchAuthProviderFallbackImageBlock (AuthProviderFallbackImageBlock value) = Just value
+matchAuthProviderFallbackImageBlock _ = Nothing
+
+-- | Place a checked SectionBlock in the AuthProviderFallback role. The receiving parent retains its contextual validation.
+sectionBlockAsAuthProviderFallback :: SectionBlock -> AuthProviderFallback
+sectionBlockAsAuthProviderFallback = AuthProviderFallbackSectionBlock
+
+-- | Return the SectionBlock member when present, otherwise Nothing; no unchecked cast.
+matchAuthProviderFallbackSectionBlock :: AuthProviderFallback -> Maybe SectionBlock
+matchAuthProviderFallbackSectionBlock (AuthProviderFallbackSectionBlock value) = Just value
+matchAuthProviderFallbackSectionBlock _ = Nothing
+
+-- | Place a checked TableBlock in the AuthProviderFallback role. The receiving parent retains its contextual validation.
+tableBlockAsAuthProviderFallback :: TableBlock -> AuthProviderFallback
+tableBlockAsAuthProviderFallback = AuthProviderFallbackTableBlock
+
+-- | Return the TableBlock member when present, otherwise Nothing; no unchecked cast.
+matchAuthProviderFallbackTableBlock :: AuthProviderFallback -> Maybe TableBlock
+matchAuthProviderFallbackTableBlock (AuthProviderFallbackTableBlock value) = Just value
+matchAuthProviderFallbackTableBlock _ = Nothing
+
+-- | Place a checked VideoBlock in the AuthProviderFallback role. The receiving parent retains its contextual validation.
+videoBlockAsAuthProviderFallback :: VideoBlock -> AuthProviderFallback
+videoBlockAsAuthProviderFallback = AuthProviderFallbackVideoBlock
+
+-- | Return the VideoBlock member when present, otherwise Nothing; no unchecked cast.
+matchAuthProviderFallbackVideoBlock :: AuthProviderFallback -> Maybe VideoBlock
+matchAuthProviderFallbackVideoBlock (AuthProviderFallbackVideoBlock value) = Just value
+matchAuthProviderFallbackVideoBlock _ = Nothing

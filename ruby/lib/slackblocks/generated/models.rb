@@ -39,6 +39,9 @@ module Slackblocks
   module LayoutFallback
   end
 
+  module AuthProviderFallback
+  end
+
   module AlertLevel
     DEFAULT = :default
     INFO = :info
@@ -171,6 +174,7 @@ module Slackblocks
 
   class ContextBlock
     include Value
+    include AuthProviderFallback
     include Block
     include LayoutChild
     include LayoutFallback
@@ -205,6 +209,7 @@ module Slackblocks
 
   class DividerBlock
     include Value
+    include AuthProviderFallback
     include Block
     include LayoutChild
     include LayoutFallback
@@ -228,6 +233,7 @@ module Slackblocks
 
   class HeaderBlock
     include Value
+    include AuthProviderFallback
     include Block
     include LayoutChild
     include LayoutFallback
@@ -240,6 +246,7 @@ module Slackblocks
 
   class ImageBlock
     include Value
+    include AuthProviderFallback
     include Block
     include LayoutChild
     include LayoutFallback
@@ -297,6 +304,7 @@ module Slackblocks
 
   class SectionBlock
     include Value
+    include AuthProviderFallback
     include Block
     include LayoutChild
     include LayoutFallback
@@ -309,6 +317,7 @@ module Slackblocks
 
   class TableBlock
     include Value
+    include AuthProviderFallback
     include Block
     include LayoutChild
     include LayoutFallback
@@ -331,6 +340,7 @@ module Slackblocks
 
   class VideoBlock
     include Value
+    include AuthProviderFallback
     include Block
     include LayoutChild
     include LayoutFallback
@@ -1053,5 +1063,15 @@ module Slackblocks
   LayoutItem.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "block", "wire" => "block", "kind" => "object", "target" => "LayoutChild", "coerce" => nil, "flags" => nil, "limits" => nil, "required" => true}, {"name" => "width", "wire" => "width", "kind" => "enum", "target" => "LayoutWidth", "coerce" => nil, "flags" => nil, "limits" => nil, "required" => false}, {"name" => "horizontal_alignment", "wire" => "horizontal_alignment", "kind" => "enum", "target" => "LayoutAlignment", "coerce" => nil, "flags" => nil, "limits" => nil, "required" => false}]))
   LayoutItem.const_set(:DEFAULTS, Value.deep_freeze({}))
   LayoutItem.singleton_class.prepend(KeywordOnly)
+
+  class AuthProviderBlock
+    include Value
+    include Block
+    attr_reader :value, :name, :is_connected, :description, :icon_url, :auth_url, :disconnect_url, :connected_identity, :connected_context, :accessory, :fallback, :block_id, :additional_fields
+  end
+  AuthProviderBlock.const_set(:WIRE_TYPE, "auth_provider")
+  AuthProviderBlock.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "value", "wire" => "value", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "auth_provider.value", "required" => true}, {"name" => "name", "wire" => "name", "kind" => "text", "target" => "PlainText", "coerce" => "plain_text", "flags" => nil, "limits" => "auth_provider.name", "required" => true}, {"name" => "is_connected", "wire" => "is_connected", "kind" => "boolean", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => true}, {"name" => "description", "wire" => "description", "kind" => "text", "target" => "PlainText", "coerce" => "plain_text", "flags" => nil, "limits" => "auth_provider.description", "required" => false}, {"name" => "icon_url", "wire" => "icon_url", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "auth_provider.url", "required" => false}, {"name" => "auth_url", "wire" => "auth_url", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "auth_provider.url", "required" => false}, {"name" => "disconnect_url", "wire" => "disconnect_url", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "auth_provider.url", "required" => false}, {"name" => "connected_identity", "wire" => "connected_identity", "kind" => "text", "target" => "PlainText", "coerce" => "plain_text", "flags" => nil, "limits" => "auth_provider.connected_identity", "required" => false}, {"name" => "connected_context", "wire" => "connected_context", "kind" => "text", "target" => "PlainText", "coerce" => "plain_text", "flags" => nil, "limits" => "auth_provider.connected_context", "required" => false}, {"name" => "accessory", "wire" => "accessory", "kind" => "object", "target" => "OverflowElement", "coerce" => nil, "flags" => nil, "limits" => nil, "required" => false}, {"name" => "fallback", "wire" => "fallback", "kind" => "list", "target" => "AuthProviderFallback", "coerce" => nil, "flags" => nil, "limits" => "auth_provider.fallback", "required" => false}, {"name" => "block_id", "wire" => "block_id", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "block_id", "required" => false}]))
+  AuthProviderBlock.const_set(:DEFAULTS, Value.deep_freeze({}))
+  AuthProviderBlock.singleton_class.prepend(KeywordOnly)
 
 end

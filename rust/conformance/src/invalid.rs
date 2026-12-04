@@ -9,6 +9,528 @@ pub struct InvalidCase {
 }
 pub const INVALID: &[InvalidCase] = &[
     InvalidCase {
+        id: "auth-provider-value-empty",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-value-too-long",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("😀".repeat(151))
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-name-empty",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("").build()?)
+                .is_connected(false)
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": ""}, "is_connected": false})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-name-too-long",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("😀".repeat(76)).build()?)
+                .is_connected(false)
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"}, "is_connected": false})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-description-empty",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .description(PlainText::builder().text("").build()?)
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "description": {"type": "plain_text", "text": ""}})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-description-too-long",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .description(PlainText::builder().text("😀".repeat(151)).build()?)
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "description": {"type": "plain_text", "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"}})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-connected-identity-empty",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .connected_identity(PlainText::builder().text("").build()?)
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "connected_identity": {"type": "plain_text", "text": ""}})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-connected-identity-too-long",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .connected_identity(PlainText::builder().text("😀".repeat(76)).build()?)
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "connected_identity": {"type": "plain_text", "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"}})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-connected-context-empty",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .connected_context(PlainText::builder().text("").build()?)
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "connected_context": {"type": "plain_text", "text": ""}})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-connected-context-too-long",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .connected_context(PlainText::builder().text("😀".repeat(76)).build()?)
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "connected_context": {"type": "plain_text", "text": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"}})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-icon-url-empty",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .icon_url("")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "icon_url": ""})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-icon-url-too-long",
+        build: || {
+            AuthProviderBlock::builder().value("github").name(PlainText::builder().text("GitHub").build()?).is_connected(false).icon_url("https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "icon_url": "https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-icon-url-http",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .icon_url("http://example.com/connect")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "icon_url": "http://example.com/connect"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-icon-url-userinfo",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .icon_url("https://user@example.com")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "icon_url": "https://user@example.com"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-icon-url-control",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .icon_url("https://example.com/\n")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "icon_url": "https://example.com/\n"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-icon-url-no-host",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .icon_url("https:///connect")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "icon_url": "https:///connect"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-auth-url-empty",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .auth_url("")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "auth_url": ""})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-auth-url-too-long",
+        build: || {
+            AuthProviderBlock::builder().value("github").name(PlainText::builder().text("GitHub").build()?).is_connected(false).auth_url("https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "auth_url": "https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-auth-url-http",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .auth_url("http://example.com/connect")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "auth_url": "http://example.com/connect"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-auth-url-userinfo",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .auth_url("https://user@example.com")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "auth_url": "https://user@example.com"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-auth-url-control",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .auth_url("https://example.com/\n")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "auth_url": "https://example.com/\n"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-auth-url-no-host",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .auth_url("https:///connect")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "auth_url": "https:///connect"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-disconnect-url-empty",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .disconnect_url("")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "disconnect_url": ""})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-disconnect-url-too-long",
+        build: || {
+            AuthProviderBlock::builder().value("github").name(PlainText::builder().text("GitHub").build()?).is_connected(false).disconnect_url("https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "disconnect_url": "https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-disconnect-url-http",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .disconnect_url("http://example.com/connect")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "disconnect_url": "http://example.com/connect"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-disconnect-url-userinfo",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .disconnect_url("https://user@example.com")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "disconnect_url": "https://user@example.com"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-disconnect-url-control",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .disconnect_url("https://example.com/\n")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "disconnect_url": "https://example.com/\n"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-disconnect-url-no-host",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .disconnect_url("https:///connect")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "disconnect_url": "https:///connect"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-icon-loopback",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .icon_url("http://localhost/icon")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "icon_url": "http://localhost/icon"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-localhost-prefix",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .auth_url("http://localhost.evil.example/")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "auth_url": "http://localhost.evil.example/"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-fallback-empty",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .fallback(Vec::<AuthProviderFallback>::new())
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "fallback": []})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-reserved-connect",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .accessory(
+                    OverflowElement::builder()
+                        .action_id("auth_provider_connect")
+                        .options(vec![
+                            SelectOption::builder()
+                                .text(Text::from(PlainText::builder().text("Account").build()?))
+                                .value("account")
+                                .build()?,
+                            SelectOption::builder()
+                                .text(Text::from(PlainText::builder().text("Settings").build()?))
+                                .value("settings")
+                                .build()?,
+                        ])
+                        .build()?,
+                )
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "accessory": {"type": "overflow", "action_id": "auth_provider_connect", "options": [{"text": {"type": "plain_text", "text": "Account"}, "value": "account"}, {"text": {"type": "plain_text", "text": "Settings"}, "value": "settings"}]}})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-reserved-disconnect",
+        build: || {
+            AuthProviderBlock::builder()
+                .value("github")
+                .name(PlainText::builder().text("GitHub").build()?)
+                .is_connected(false)
+                .accessory(
+                    OverflowElement::builder()
+                        .action_id("auth_provider_disconnect")
+                        .options(vec![
+                            SelectOption::builder()
+                                .text(Text::from(PlainText::builder().text("Account").build()?))
+                                .value("account")
+                                .build()?,
+                            SelectOption::builder()
+                                .text(Text::from(PlainText::builder().text("Settings").build()?))
+                                .value("settings")
+                                .build()?,
+                        ])
+                        .build()?,
+                )
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            AuthProviderBlock::try_from(serde_json::json!({"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false, "accessory": {"type": "overflow", "action_id": "auth_provider_disconnect", "options": [{"text": {"type": "plain_text", "text": "Account"}, "value": "account"}, {"text": {"type": "plain_text", "text": "Settings"}, "value": "settings"}]}})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "auth-provider-message-surface",
+        build: || {
+            MessagePayload::builder("C123")
+                .blocks(vec![Block::from(
+                    AuthProviderBlock::builder()
+                        .value("github")
+                        .name(PlainText::builder().text("GitHub").build()?)
+                        .is_connected(false)
+                        .build()?,
+                )])
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            MessagePayload::try_from(serde_json::json!({"channel": "C123", "blocks": [{"type": "auth_provider", "value": "github", "name": {"type": "plain_text", "text": "GitHub"}, "is_connected": false}]})).map(|_| ())
+        },
+    },
+    InvalidCase {
         id: "channel-tab-id-empty",
         build: || {
             RichTextChannel::builder()

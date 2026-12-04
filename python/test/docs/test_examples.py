@@ -112,3 +112,14 @@ def test_channel_tab_example(capsys) -> None:
         "channel_id": "C0261C65XNY",
         "tab_id": "code",
     }
+
+
+def test_auth_provider_example(capsys) -> None:
+    source = (REPO_ROOT / "docs/docs/usage/auth-provider.mdx").read_text(encoding="utf-8")
+    code = PYTHON_FENCE.search(source)
+    assert code is not None
+    exec(compile(code.group(1), "<auth-provider-docs>", "exec"), {})
+    wire = json.loads(capsys.readouterr().out)
+    assert wire["type"] == "auth_provider"
+    assert wire["is_connected"] is False
+    assert wire["name"] == {"type": "plain_text", "text": "GitHub"}

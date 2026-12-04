@@ -12,6 +12,7 @@ import (
 var requiredFields = map[string][]string{
 	"actions":                {"elements"},
 	"alert":                  {"text"},
+	"auth_provider":          {"value", "name", "is_connected"},
 	"area":                   {"series", "axis_config"},
 	"bar":                    {"series", "axis_config"},
 	"button":                 {"text"},
@@ -125,8 +126,8 @@ var (
 
 var surfaceBlocks = map[string]map[string]bool{
 	"message": stringSet("layout", "actions", "card", "carousel", "container", "context", "context_actions", "data_table", "data_visualization", "divider", "file", "header", "image", "input", "markdown", "plan", "rich_text", "section", "table", "task_card", "video"),
-	"modal":   stringSet("actions", "alert", "card", "context", "divider", "header", "image", "input", "layout", "markdown", "rich_text", "section", "table", "video"),
-	"home":    stringSet("actions", "alert", "card", "carousel", "container", "context", "data_table", "data_visualization", "divider", "header", "image", "input", "layout", "markdown", "rich_text", "section", "table", "video"),
+	"modal":   stringSet("actions", "alert", "auth_provider", "card", "context", "divider", "header", "image", "input", "layout", "markdown", "rich_text", "section", "table", "video"),
+	"home":    stringSet("actions", "alert", "auth_provider", "card", "carousel", "container", "context", "data_table", "data_visualization", "divider", "header", "image", "input", "layout", "markdown", "rich_text", "section", "table", "video"),
 }
 
 func stringSet(values ...string) map[string]bool {
@@ -714,6 +715,8 @@ func validateObject(object Object, path string) error {
 			return err
 		}
 		return sliceLength(elements, child(path, "elements"), 0, limitActionsElementsMaxItems)
+	case "auth_provider":
+		return validateAuthProvider(object, path)
 	case "alert":
 		if err := textLength(object["text"], child(path, "text.text"), 0, limitAlertTextMaxLength); err != nil {
 			return err
@@ -1528,3 +1531,88 @@ func textCharacterCount(value any) int {
 	}
 	return 0
 }
+
+func validateAuthProvider(object Object, path string) error {
+	value, ok := object["value"].(string)
+	if !ok {
+		return validationError(TypeMismatch, child(path, "value"), "expected a string")
+	}
+	if err := stringLength(value, child(path, "value"), limitAuthProviderValueMinLength, limitAuthProviderValueMaxLength); err != nil {
+		return err
+	}
+	if _, ok := object["is_connected"].(bool); !ok {
+		return validationError(TypeMismatch, child(path, "is_connected"), "expected a boolean")
+	}
+	for field, maximum := range map[string]int{"name": limitAuthProviderNameMaxLength, "description": limitAuthProviderDescriptionMaxLength, "connected_identity": limitAuthProviderConnectedIdentityMaxLength, "connected_context": limitAuthProviderConnectedContextMaxLength} {
+		raw, exists := object[field]
+		if !exists {
+			continue
+		}
+		text, err := objectAt(raw, child(path, field))
+		if err != nil {
+			return err
+		}
+		if objectType(text) != "plain_text" {
+			return validationError(TypeMismatch, child(path, field), "expected plain text")
+		}
+		if err := textLength(text, child(path, field), 1, maximum); err != nil {
+			return err
+		}
+	}
+	for _, field := range []string{"icon_url", "auth_url", "disconnect_url"} {
+		raw, exists := object[field]
+		if !exists {
+			continue
+		}
+		url, ok := raw.(string)
+		if !ok {
+			return validationError(TypeMismatch, child(path, field), "expected a string")
+		}
+		if err := stringLength(url, child(path, field), limitAuthProviderURLMinLength, limitAuthProviderURLMaxLength); err != nil {
+			return err
+		}
+		allowed := authProviderURL.MatchString(url)
+		if field == "icon_url" {
+			allowed = authProviderIconURL.MatchString(url)
+		}
+		if !allowed {
+			return validationError(InvalidUsage, child(path, field), "expected HTTPS or permitted development loopback URL")
+		}
+	}
+	if raw, exists := object["accessory"]; exists {
+		accessory, err := objectAt(raw, child(path, "accessory"))
+		if err != nil {
+			return err
+		}
+		if objectType(accessory) != "overflow" {
+			return validationError(TypeMismatch, child(path, "accessory"), "expected overflow")
+		}
+		if accessory["action_id"] == "auth_provider_connect" || accessory["action_id"] == "auth_provider_disconnect" {
+			return validationError(InvalidUsage, child(path, "accessory.action_id"), "reserved action ID")
+		}
+	}
+	if raw, exists := object["fallback"]; exists {
+		blocks, err := sliceAt(raw, child(path, "fallback"))
+		if err != nil {
+			return err
+		}
+		if err := sliceLength(blocks, child(path, "fallback"), limitAuthProviderFallbackMinItems, 0); err != nil {
+			return err
+		}
+		allowed := stringSet("context", "divider", "header", "image", "section", "table", "video")
+		for i, raw := range blocks {
+			p := fmt.Sprintf("%s[%d]", child(path, "fallback"), i)
+			b, err := objectAt(raw, p)
+			if err != nil {
+				return err
+			}
+			if !allowed[objectType(b)] {
+				return validationError(TypeMismatch, p, "unsupported auth-provider fallback block")
+			}
+		}
+	}
+	return nil
+}
+
+var authProviderURL = regexp.MustCompile(`^(https://[^/?#@\x00-\x20\x7f]+|http://(?:localhost|127\.0\.0\.1)(?::[0-9]+)?)(?:[/?#][^\x00-\x20\x7f]*)?$`)
+var authProviderIconURL = regexp.MustCompile(`^https://[^/?#@\x00-\x20\x7f]+(?:[/?#][^\x00-\x20\x7f]*)?$`)

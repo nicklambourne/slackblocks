@@ -177,3 +177,10 @@ func NewVideoBlock() *VideoBlockBuilder {
 func NewLayoutBlock() *LayoutBlockBuilder {
 	return newLayoutBlockBuilder(newBuilder("LayoutBlock", "layout"))
 }
+
+// NewAuthProviderBlock creates a connection card for modals and App Home.
+func NewAuthProviderBlock() *AuthProviderBlockBuilder {
+	return newAuthProviderBlockBuilder(newBuilder("AuthProviderBlock", "auth_provider").
+		coerce("name", plainTextLike).coerce("description", plainTextLike).
+		coerce("connected_identity", plainTextLike).coerce("connected_context", plainTextLike))
+}

@@ -122,6 +122,29 @@ pub(crate) fn validate(kind: &str, v: &Value, path: &str) -> Result<(), Validati
         ));
     }
     match kind {
+        "AuthProviderBlock" => {
+            for key in ["icon_url", "auth_url", "disconnect_url"] {
+                if let Some(url) = v[key].as_str() {
+                    if !auth_provider_url(url, key != "icon_url") {
+                        return Err(fail(
+                            C::InvalidUsage,
+                            &at(key),
+                            "expected HTTPS or permitted development loopback URL",
+                        ));
+                    }
+                }
+            }
+            if matches!(
+                v["accessory"]["action_id"].as_str(),
+                Some("auth_provider_connect" | "auth_provider_disconnect")
+            ) {
+                return Err(fail(
+                    C::InvalidUsage,
+                    &at("accessory.action_id"),
+                    "reserved action ID",
+                ));
+            }
+        }
         "ButtonElement" => {
             if has("agent_prompt_display") && !has("agent_prompt") {
                 return Err(fail(
@@ -849,4 +872,30 @@ fn contains_input(block: &Block) -> bool {
             }),
         _ => false,
     }
+}
+
+fn auth_provider_url(url: &str, localhost: bool) -> bool {
+    if url.chars().any(|c| c <= '\u{20}' || c == '\u{7f}') {
+        return false;
+    }
+    let secure = url.starts_with("https://");
+    let Some(rest) = url
+        .strip_prefix("https://")
+        .or_else(|| url.strip_prefix("http://"))
+    else {
+        return false;
+    };
+    let authority = rest.split(['/', '?', '#']).next().unwrap_or("");
+    if authority.is_empty() || authority.contains('@') {
+        return false;
+    }
+    if secure {
+        return true;
+    }
+    let (host, port) = authority
+        .split_once(':')
+        .map_or((authority, None), |(h, p)| (h, Some(p)));
+    localhost
+        && matches!(host, "localhost" | "127.0.0.1")
+        && port.is_none_or(|p| !p.is_empty() && p.bytes().all(|c| c.is_ascii_digit()))
 }

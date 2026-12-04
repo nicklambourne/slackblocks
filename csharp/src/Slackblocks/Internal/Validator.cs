@@ -18,6 +18,7 @@ internal static partial class Validator
     {
         ["actions"] = ["elements"],
         ["alert"] = ["text"],
+        ["auth_provider"] = ["value", "name", "is_connected"],
         ["area"] = ["series", "axis_config"],
         ["bar"] = ["series", "axis_config"],
         ["button"] = ["text"],
@@ -443,6 +444,9 @@ internal static partial class Validator
                 break;
             case "actions":
                 SliceLength(ListAt(value["elements"], Child(path, "elements")), Child(path, "elements"), 0, SlackLimits.ActionsElementsMaxItems);
+                break;
+            case "auth_provider":
+                ValidateAuthProvider(value, path);
                 break;
             case "alert":
                 TextLength(value["text"], Child(path, "text.text"), 0, SlackLimits.AlertTextMaxLength);
@@ -1513,4 +1517,42 @@ internal static partial class Validator
 
     private static bool ContainsInput(JsonObject block) => ObjectType(block) == "input" || CompositeChildren(block, true).Any(child => ContainsInput(ObjectAt(child, "block")));
 
+
+    private static void ValidateAuthProvider(JsonObject value, string path)
+    {
+        StringLength(StringAt(value["value"], Child(path, "value")), Child(path, "value"), SlackLimits.AuthProviderValueMinLength, SlackLimits.AuthProviderValueMaxLength);
+        if (value["is_connected"] is not JsonValue state || !state.TryGetValue<bool>(out _)) Fail(ErrorCategory.TypeMismatch, Child(path, "is_connected"), "expected a boolean");
+        foreach (var (key, maximum) in new Dictionary<string, int> { ["name"] = SlackLimits.AuthProviderNameMaxLength, ["description"] = SlackLimits.AuthProviderDescriptionMaxLength, ["connected_identity"] = SlackLimits.AuthProviderConnectedIdentityMaxLength, ["connected_context"] = SlackLimits.AuthProviderConnectedContextMaxLength })
+        {
+            if (!value.ContainsKey(key)) continue;
+            var text = ObjectAt(value[key], Child(path, key));
+            if (ObjectType(text) != "plain_text") Fail(ErrorCategory.TypeMismatch, Child(path, key), "expected plain text");
+            TextLength(text, Child(path, key), 1, maximum);
+        }
+        foreach (var key in new[] { "icon_url", "auth_url", "disconnect_url" })
+        {
+            if (!value.ContainsKey(key)) continue;
+            var url = StringAt(value[key], Child(path, key));
+            StringLength(url, Child(path, key), SlackLimits.AuthProviderUrlMinLength, SlackLimits.AuthProviderUrlMaxLength);
+            if (!(key == "icon_url" ? AuthProviderIconUrl : AuthProviderUrl).IsMatch(url)) Fail(ErrorCategory.InvalidUsage, Child(path, key), "expected HTTPS or permitted development loopback URL");
+        }
+        if (value.ContainsKey("accessory"))
+        {
+            var accessory = ObjectAt(value["accessory"], Child(path, "accessory"));
+            if (ObjectType(accessory) != "overflow") Fail(ErrorCategory.TypeMismatch, Child(path, "accessory"), "expected overflow");
+            if (accessory["action_id"] is JsonValue id && id.TryGetValue<string>(out var actionId) && actionId is "auth_provider_connect" or "auth_provider_disconnect") Fail(ErrorCategory.InvalidUsage, Child(path, "accessory.action_id"), "reserved action ID");
+        }
+        if (value.ContainsKey("fallback"))
+        {
+            var blocks = ListAt(value["fallback"], Child(path, "fallback"));
+            SliceLength(blocks, Child(path, "fallback"), SlackLimits.AuthProviderFallbackMinItems, 0);
+            for (var i = 0; i < blocks.Count; i++)
+            {
+                var p = Child(path, "fallback") + "[" + i + "]";
+                if (!Set("context", "divider", "header", "image", "section", "table", "video").Contains(ObjectType(ObjectAt(blocks[i], p)))) Fail(ErrorCategory.TypeMismatch, p, "unsupported auth-provider fallback block");
+            }
+        }
+    }
+    private static readonly Regex AuthProviderUrl = new(@"\A(https://[^/?#@\x00-\x20\x7f]+|http://(?:localhost|127\.0\.0\.1)(?::[0-9]+)?)(?:[/?#][^\x00-\x20\x7f]*)?\z");
+    private static readonly Regex AuthProviderIconUrl = new(@"\Ahttps://[^/?#@\x00-\x20\x7f]+(?:[/?#][^\x00-\x20\x7f]*)?\z");
 }

@@ -1,0 +1,1282 @@
+{
+  "sources": [
+    "https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block/",
+    "https://docs.slack.dev/authentication/standardized-auth/"
+  ],
+  "scope": "Synthetic schema probes and connected/disconnected App Home receiving acceptance; no authentication flow, rendering or live modal trigger verification. Documented URL restrictions take precedence over permissive schema acceptance.",
+  "observations": [
+    {
+      "at": "2026-12-03T12:51:06.357329+00:00",
+      "id": "auth-message",
+      "method": "blocks.validate",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-03T12:51:08.698955+00:00",
+      "id": "auth-modal",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false}], \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-03T12:51:11.048207+00:00",
+      "id": "auth-home",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"home\", \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-03T12:51:13.395296+00:00",
+      "id": "auth-value-",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false}], \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "min_length",
+              "expected": 1,
+              "got": 0
+            },
+            "message": "must be more than 0 characters",
+            "pointer": "/blocks/0/value"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:51:15.765376+00:00",
+      "id": "auth-name-{'type': 'pl",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"\"}, \"is_connected\": false}], \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": "/blocks/0/name"
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "min_length",
+              "expected": 1,
+              "got": 0
+            },
+            "message": "must be more than 0 characters",
+            "pointer": "/blocks/0/name/text"
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "min_length",
+              "expected": 1,
+              "got": 0
+            },
+            "message": "must be more than 0 characters",
+            "pointer": "/blocks/0/name/text"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:51:18.124913+00:00",
+      "id": "auth-is_connected-None",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": null}], \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "invalid_type",
+            "message": "must be a boolean",
+            "pointer": "/blocks/0/is_connected"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:51:20.487405+00:00",
+      "id": "auth-fallback-[]",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"fallback\": []}], \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "min_items",
+              "expected": 1,
+              "got": 0
+            },
+            "message": "must provide at least 1 items",
+            "pointer": "/blocks/0/fallback"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:51:22.831989+00:00",
+      "id": "auth-fallback-[{'type': 'd",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"fallback\": [{\"type\": \"divider\"}]}], \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-03T12:51:25.184730+00:00",
+      "id": "auth-accessory-{'type': 'ov",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"accessory\": {\"type\": \"overflow\", \"action_id\": \"synthetic\", \"options\": [{\"text\": {\"type\": \"plain_text\", \"text\": \"Option\"}, \"value\": \"option\"}]}}], \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-03T12:51:27.544590+00:00",
+      "id": "auth-missing-connected",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}}], \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "missing_field",
+            "message": "missing required field: is_connected",
+            "field": "is_connected",
+            "pointer": "/blocks/0"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:53:22.522584+00:00",
+      "id": "description-empty",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"description\": {\"type\": \"plain_text\", \"text\": \"\"}}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": "/blocks/0/description"
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "min_length",
+              "expected": 1,
+              "got": 0
+            },
+            "message": "must be more than 0 characters",
+            "pointer": "/blocks/0/description/text"
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "min_length",
+              "expected": 1,
+              "got": 0
+            },
+            "message": "must be more than 0 characters",
+            "pointer": "/blocks/0/description/text"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:53:24.883804+00:00",
+      "id": "connected_identity-empty",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"connected_identity\": {\"type\": \"plain_text\", \"text\": \"\"}}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": "/blocks/0/connected_identity"
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "min_length",
+              "expected": 1,
+              "got": 0
+            },
+            "message": "must be more than 0 characters",
+            "pointer": "/blocks/0/connected_identity/text"
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "min_length",
+              "expected": 1,
+              "got": 0
+            },
+            "message": "must be more than 0 characters",
+            "pointer": "/blocks/0/connected_identity/text"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:53:27.253628+00:00",
+      "id": "connected_context-empty",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"connected_context\": {\"type\": \"plain_text\", \"text\": \"\"}}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": "/blocks/0/connected_context"
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "min_length",
+              "expected": 1,
+              "got": 0
+            },
+            "message": "must be more than 0 characters",
+            "pointer": "/blocks/0/connected_context/text"
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "min_length",
+              "expected": 1,
+              "got": 0
+            },
+            "message": "must be more than 0 characters",
+            "pointer": "/blocks/0/connected_context/text"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:53:29.623810+00:00",
+      "id": "value-over",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "max_length",
+              "expected": 150,
+              "got": 151
+            },
+            "message": "must be less than 151 characters",
+            "pointer": "/blocks/0/value"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:53:31.988017+00:00",
+      "id": "name-over",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}, \"is_connected\": false}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": "/blocks/0/name"
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "max_length",
+              "expected": 75,
+              "got": 76
+            },
+            "message": "must be less than 76 characters",
+            "pointer": "/blocks/0/name/text"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:53:34.351620+00:00",
+      "id": "description-over",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"description\": {\"type\": \"plain_text\", \"text\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": "/blocks/0/description"
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "max_length",
+              "expected": 150,
+              "got": 151
+            },
+            "message": "must be less than 151 characters",
+            "pointer": "/blocks/0/description/text"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:53:36.784088+00:00",
+      "id": "connected_identity-over",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"connected_identity\": {\"type\": \"plain_text\", \"text\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": "/blocks/0/connected_identity"
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "max_length",
+              "expected": 75,
+              "got": 76
+            },
+            "message": "must be less than 76 characters",
+            "pointer": "/blocks/0/connected_identity/text"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:53:39.154633+00:00",
+      "id": "connected_context-over",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"connected_context\": {\"type\": \"plain_text\", \"text\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": "/blocks/0/connected_context"
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "max_length",
+              "expected": 75,
+              "got": 76
+            },
+            "message": "must be less than 76 characters",
+            "pointer": "/blocks/0/connected_context/text"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:53:41.512378+00:00",
+      "id": "block_id-over",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"block_id\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "max_length",
+              "expected": 255,
+              "got": 256
+            },
+            "message": "must be less than 256 characters",
+            "pointer": "/blocks/0/block_id"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:53:43.881684+00:00",
+      "id": "icon_url-over",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"icon_url\": \"https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "max_length",
+              "expected": 3000,
+              "got": 3001
+            },
+            "message": "must be less than 3001 characters",
+            "pointer": "/blocks/0/icon_url"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:53:46.237956+00:00",
+      "id": "auth_url-over",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"auth_url\": \"https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "max_length",
+              "expected": 3000,
+              "got": 3001
+            },
+            "message": "must be less than 3001 characters",
+            "pointer": "/blocks/0/auth_url"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:53:48.614406+00:00",
+      "id": "disconnect_url-over",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"disconnect_url\": \"https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "max_length",
+              "expected": 3000,
+              "got": 3001
+            },
+            "message": "must be less than 3001 characters",
+            "pointer": "/blocks/0/disconnect_url"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:53:50.984360+00:00",
+      "id": "icon_url-http://example.com",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"icon_url\": \"http://example.com\"}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "pattern",
+              "expected": "^https:\\/\\/"
+            },
+            "message": "input must match regex pattern: ^https:\\/\\/",
+            "pointer": "/blocks/0/icon_url"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:53:53.340292+00:00",
+      "id": "icon_url-https://example.com",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"icon_url\": \"https://example.com\"}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-03T12:53:55.695331+00:00",
+      "id": "icon_url-http://localhost:3000/auth",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"icon_url\": \"http://localhost:3000/auth\"}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "pattern",
+              "expected": "^https:\\/\\/"
+            },
+            "message": "input must match regex pattern: ^https:\\/\\/",
+            "pointer": "/blocks/0/icon_url"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:53:58.050726+00:00",
+      "id": "icon_url-relative",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"icon_url\": \"relative\"}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "pattern",
+              "expected": "^https:\\/\\/"
+            },
+            "message": "input must match regex pattern: ^https:\\/\\/",
+            "pointer": "/blocks/0/icon_url"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:00.415470+00:00",
+      "id": "icon_url-",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"icon_url\": \"\"}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "pattern",
+              "expected": "^https:\\/\\/"
+            },
+            "message": "input must match regex pattern: ^https:\\/\\/",
+            "pointer": "/blocks/0/icon_url"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:02.758467+00:00",
+      "id": "auth_url-http://example.com",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"auth_url\": \"http://example.com\"}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:05.107406+00:00",
+      "id": "auth_url-https://example.com",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"auth_url\": \"https://example.com\"}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:07.454423+00:00",
+      "id": "auth_url-http://localhost:3000/auth",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"auth_url\": \"http://localhost:3000/auth\"}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:09.815312+00:00",
+      "id": "auth_url-relative",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"auth_url\": \"relative\"}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "pattern",
+              "expected": "^https?:\\/\\/"
+            },
+            "message": "input must match regex pattern: ^https?:\\/\\/",
+            "pointer": "/blocks/0/auth_url"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:12.165157+00:00",
+      "id": "auth_url-",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"auth_url\": \"\"}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "pattern",
+              "expected": "^https?:\\/\\/"
+            },
+            "message": "input must match regex pattern: ^https?:\\/\\/",
+            "pointer": "/blocks/0/auth_url"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:14.521565+00:00",
+      "id": "fallback-count-50",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"fallback\": [{\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}]}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:16.882995+00:00",
+      "id": "fallback-count-51",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"fallback\": [{\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}]}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:19.244854+00:00",
+      "id": "fallback-count-100",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"fallback\": [{\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}]}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:21.602022+00:00",
+      "id": "fallback-count-101",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"fallback\": [{\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}, {\"type\": \"divider\"}]}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:23.953073+00:00",
+      "id": "fallback-actions",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"fallback\": [{\"type\": \"actions\", \"elements\": [{\"type\": \"button\", \"text\": {\"type\": \"plain_text\", \"text\": \"Test\"}, \"action_id\": \"test\"}]}]}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "enum",
+              "expected": [
+                "divider",
+                "header",
+                "context",
+                "image",
+                "table",
+                "contact_card",
+                "video",
+                "section"
+              ],
+              "got": "actions"
+            },
+            "message": "unsupported type: actions",
+            "pointer": "/blocks/0/fallback/0/type"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:26.317568+00:00",
+      "id": "fallback-alert",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"fallback\": [{\"type\": \"alert\", \"text\": {\"type\": \"plain_text\", \"text\": \"Test\"}}]}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "enum",
+              "expected": [
+                "divider",
+                "header",
+                "context",
+                "image",
+                "table",
+                "contact_card",
+                "video",
+                "section"
+              ],
+              "got": "alert"
+            },
+            "message": "unsupported type: alert",
+            "pointer": "/blocks/0/fallback/0/type"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:28.674093+00:00",
+      "id": "fallback-table",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"fallback\": [{\"type\": \"table\", \"rows\": [[{\"type\": \"raw_text\", \"text\": \"Test\"}]]}]}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:31.022108+00:00",
+      "id": "fallback-markdown",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"fallback\": [{\"type\": \"markdown\", \"text\": \"Test\"}]}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "enum",
+              "expected": [
+                "divider",
+                "header",
+                "context",
+                "image",
+                "table",
+                "contact_card",
+                "video",
+                "section"
+              ],
+              "got": "markdown"
+            },
+            "message": "unsupported type: markdown",
+            "pointer": "/blocks/0/fallback/0/type"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:33.387124+00:00",
+      "id": "fallback-auth_provider",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"fallback\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false}]}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "enum",
+              "expected": [
+                "divider",
+                "header",
+                "context",
+                "image",
+                "table",
+                "contact_card",
+                "video",
+                "section"
+              ],
+              "got": "auth_provider"
+            },
+            "message": "unsupported type: auth_provider",
+            "pointer": "/blocks/0/fallback/0/type"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:36.410601+00:00",
+      "id": "accessory-count-4",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"accessory\": {\"type\": \"overflow\", \"action_id\": \"synthetic\", \"options\": [{\"text\": {\"type\": \"plain_text\", \"text\": \"0\"}, \"value\": \"0\"}, {\"text\": {\"type\": \"plain_text\", \"text\": \"1\"}, \"value\": \"1\"}, {\"text\": {\"type\": \"plain_text\", \"text\": \"2\"}, \"value\": \"2\"}, {\"text\": {\"type\": \"plain_text\", \"text\": \"3\"}, \"value\": \"3\"}]}}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:38.759986+00:00",
+      "id": "accessory-count-5",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"accessory\": {\"type\": \"overflow\", \"action_id\": \"synthetic\", \"options\": [{\"text\": {\"type\": \"plain_text\", \"text\": \"0\"}, \"value\": \"0\"}, {\"text\": {\"type\": \"plain_text\", \"text\": \"1\"}, \"value\": \"1\"}, {\"text\": {\"type\": \"plain_text\", \"text\": \"2\"}, \"value\": \"2\"}, {\"text\": {\"type\": \"plain_text\", \"text\": \"3\"}, \"value\": \"3\"}, {\"text\": {\"type\": \"plain_text\", \"text\": \"4\"}, \"value\": \"4\"}]}}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-03T12:54:41.138564+00:00",
+      "id": "accessory-count-6",
+      "method": "blocks.validate",
+      "request": {
+        "view": "{\"type\": \"modal\", \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}, \"blocks\": [{\"type\": \"auth_provider\", \"value\": \"synthetic\", \"name\": {\"type\": \"plain_text\", \"text\": \"Synthetic\"}, \"is_connected\": false, \"accessory\": {\"type\": \"overflow\", \"action_id\": \"synthetic\", \"options\": [{\"text\": {\"type\": \"plain_text\", \"text\": \"0\"}, \"value\": \"0\"}, {\"text\": {\"type\": \"plain_text\", \"text\": \"1\"}, \"value\": \"1\"}, {\"text\": {\"type\": \"plain_text\", \"text\": \"2\"}, \"value\": \"2\"}, {\"text\": {\"type\": \"plain_text\", \"text\": \"3\"}, \"value\": \"3\"}, {\"text\": {\"type\": \"plain_text\", \"text\": \"4\"}, \"value\": \"4\"}, {\"text\": {\"type\": \"plain_text\", \"text\": \"5\"}, \"value\": \"5\"}]}}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_view",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "all_of"
+            },
+            "message": "failed to match all allowed schemas",
+            "pointer": ""
+          },
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "max_items",
+              "expected": 5,
+              "got": 6
+            },
+            "message": "no more than 5 items allowed",
+            "pointer": "/blocks/0/accessory/options"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-03T14:01:17.606088+00:00",
+      "id": "auth-provider-home-false",
+      "method": "views.publish",
+      "request": {
+        "view": {
+          "type": "home",
+          "callback_id": "slackblocks-contract-20261203",
+          "blocks": [
+            {
+              "type": "auth_provider",
+              "value": "synthetic",
+              "name": {
+                "type": "plain_text",
+                "text": "Synthetic contract probe"
+              },
+              "is_connected": false,
+              "fallback": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "plain_text",
+                    "text": "Synthetic authentication provider"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-03T14:01:20.004276+00:00",
+      "id": "auth-provider-home-true",
+      "method": "views.publish",
+      "request": {
+        "view": {
+          "type": "home",
+          "callback_id": "slackblocks-contract-20261203",
+          "blocks": [
+            {
+              "type": "auth_provider",
+              "value": "synthetic",
+              "name": {
+                "type": "plain_text",
+                "text": "Synthetic contract probe"
+              },
+              "is_connected": true,
+              "fallback": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "plain_text",
+                    "text": "Synthetic authentication provider"
+                  }
+                }
+              ],
+              "connected_identity": {
+                "type": "plain_text",
+                "text": "Synthetic account"
+              },
+              "connected_context": {
+                "type": "plain_text",
+                "text": "Synthetic organisation"
+              }
+            }
+          ]
+        }
+      },
+      "result": {
+        "ok": true
+      }
+    }
+  ]
+}

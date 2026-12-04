@@ -40,6 +40,15 @@ module Slackblocks
 
     def self.special(klass, wire, path)
       case klass.name.split("::").last
+      when "AuthProviderBlock"
+        %w[icon_url auth_url disconnect_url].each do |key|
+          next unless wire.key?(key)
+          pattern = (key == "icon_url") ? /\Ahttps:\/\/[^\/?#@\x00-\x20\x7f]+(?:[\/?#][^\x00-\x20\x7f]*)?\z/ : /\A(https:\/\/[^\/?#@\x00-\x20\x7f]+|http:\/\/(?:localhost|127\.0\.0\.1)(?::[0-9]+)?)(?:[\/?#][^\x00-\x20\x7f]*)?\z/
+          fail!("invalid-usage", "#{path}.#{key}", "expected HTTPS or permitted development loopback URL") unless pattern.match?(wire[key])
+        end
+        if %w[auth_provider_connect auth_provider_disconnect].include?(wire.dig("accessory", "action_id"))
+          fail!("invalid-usage", "#{path}.accessory.action_id", "reserved action ID")
+        end
       when "RawNumber"
         fail!("length-exceeded", "#{path}.text", "numeric display text must not be empty") if wire.fetch("text").empty?
       when "ButtonElement"

@@ -96,7 +96,8 @@
     "WebhookMessage": "Slackblocks.WebhookMessage",
     "LayoutBlock": "Slackblocks.Blocks.Layout",
     "LayoutRow": "Slackblocks.Objects.LayoutRow",
-    "LayoutItem": "Slackblocks.Objects.LayoutItem"
+    "LayoutItem": "Slackblocks.Objects.LayoutItem",
+    "AuthProviderBlock": "Slackblocks.Blocks.AuthProvider"
   },
   "sources": [
     "spec/model.json",

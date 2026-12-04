@@ -8,12 +8,12 @@ import org.jspecify.annotations.Nullable;
 /**
  * A validated Slack layout block accepted directly by Slack's official Java SDK.
  *
- * <p>Implemented by {@link ActionsBlock}, {@link AlertBlock}, {@link CardBlock}, {@link
- * CarouselBlock}, {@link ContainerBlock}, {@link ContextActionsBlock}, {@link ContextBlock}, {@link
- * DataTableBlock}, {@link DataVisualizationBlock}, {@link DividerBlock}, {@link FileBlock}, {@link
- * HeaderBlock}, {@link ImageBlock}, {@link InputBlock}, {@link LayoutBlock}, {@link MarkdownBlock},
- * {@link PlanBlock}, {@link RichTextBlock}, {@link SectionBlock}, {@link TableBlock}, {@link
- * TaskCardBlock}, {@link VideoBlock}.
+ * <p>Implemented by {@link ActionsBlock}, {@link AlertBlock}, {@link AuthProviderBlock}, {@link
+ * CardBlock}, {@link CarouselBlock}, {@link ContainerBlock}, {@link ContextActionsBlock}, {@link
+ * ContextBlock}, {@link DataTableBlock}, {@link DataVisualizationBlock}, {@link DividerBlock},
+ * {@link FileBlock}, {@link HeaderBlock}, {@link ImageBlock}, {@link InputBlock}, {@link
+ * LayoutBlock}, {@link MarkdownBlock}, {@link PlanBlock}, {@link RichTextBlock}, {@link
+ * SectionBlock}, {@link TableBlock}, {@link TaskCardBlock}, {@link VideoBlock}.
  */
 public interface Block extends com.slack.api.model.block.LayoutBlock, SlackObject {
   /**

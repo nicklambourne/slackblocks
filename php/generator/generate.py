@@ -96,7 +96,7 @@ def generate(model, limits, vocab, spec_version):
         name = interface["name"]
         parent = (
             "Block"
-            if name in {"LayoutChild", "LayoutFallback"}
+            if name in {"LayoutChild", "LayoutFallback", "AuthProviderFallback"}
             else "Element"
             if name == "InputElement"
             else "\\JsonSerializable"

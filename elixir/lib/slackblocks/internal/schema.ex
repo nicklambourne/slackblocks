@@ -409,7 +409,7 @@ defmodule Slackblocks.Internal.Schema do
           :flags => []
         }
       ],
-      :roles => ["LayoutChild", "LayoutFallback", "Block"]
+      :roles => ["LayoutChild", "LayoutFallback", "AuthProviderFallback", "Block"]
     },
     Slackblocks.Blocks.DataTable => %{
       :name => "DataTableBlock",
@@ -538,7 +538,7 @@ defmodule Slackblocks.Internal.Schema do
           :flags => []
         }
       ],
-      :roles => ["LayoutChild", "LayoutFallback", "Block"]
+      :roles => ["LayoutChild", "LayoutFallback", "AuthProviderFallback", "Block"]
     },
     Slackblocks.Blocks.File => %{
       :name => "FileBlock",
@@ -612,7 +612,7 @@ defmodule Slackblocks.Internal.Schema do
           :flags => []
         }
       ],
-      :roles => ["LayoutChild", "LayoutFallback", "Block"]
+      :roles => ["LayoutChild", "LayoutFallback", "AuthProviderFallback", "Block"]
     },
     Slackblocks.Blocks.Image => %{
       :name => "ImageBlock",
@@ -679,7 +679,7 @@ defmodule Slackblocks.Internal.Schema do
           :flags => []
         }
       ],
-      :roles => ["LayoutChild", "LayoutFallback", "Block"]
+      :roles => ["LayoutChild", "LayoutFallback", "AuthProviderFallback", "Block"]
     },
     Slackblocks.Blocks.Input => %{
       :name => "InputBlock",
@@ -918,7 +918,7 @@ defmodule Slackblocks.Internal.Schema do
           :flags => []
         }
       ],
-      :roles => ["LayoutChild", "LayoutFallback", "Block"]
+      :roles => ["LayoutChild", "LayoutFallback", "AuthProviderFallback", "Block"]
     },
     Slackblocks.Blocks.Table => %{
       :name => "TableBlock",
@@ -962,7 +962,7 @@ defmodule Slackblocks.Internal.Schema do
           :flags => []
         }
       ],
-      :roles => ["LayoutChild", "LayoutFallback", "Block"]
+      :roles => ["LayoutChild", "LayoutFallback", "AuthProviderFallback", "Block"]
     },
     Slackblocks.Blocks.TaskCard => %{
       :name => "TaskCardBlock",
@@ -1180,7 +1180,7 @@ defmodule Slackblocks.Internal.Schema do
           :flags => []
         }
       ],
-      :roles => ["LayoutChild", "LayoutFallback", "Block"]
+      :roles => ["LayoutChild", "LayoutFallback", "AuthProviderFallback", "Block"]
     },
     Slackblocks.Elements.Button => %{
       :name => "ButtonElement",
@@ -5122,6 +5122,157 @@ defmodule Slackblocks.Internal.Schema do
         }
       ],
       :roles => []
+    },
+    Slackblocks.Blocks.AuthProvider => %{
+      :name => "AuthProviderBlock",
+      :wire => "auth_provider",
+      :fields => [
+        %{
+          :key => :value,
+          :wire => "value",
+          :kind => :string,
+          :type => nil,
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "auth_provider.value",
+          :flags => []
+        },
+        %{
+          :key => :name,
+          :wire => "name",
+          :kind => :text,
+          :type => "PlainText",
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "auth_provider.name",
+          :flags => []
+        },
+        %{
+          :key => :is_connected,
+          :wire => "is_connected",
+          :kind => :boolean,
+          :type => nil,
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :description,
+          :wire => "description",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "auth_provider.description",
+          :flags => []
+        },
+        %{
+          :key => :icon_url,
+          :wire => "icon_url",
+          :kind => :string,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "auth_provider.url",
+          :flags => []
+        },
+        %{
+          :key => :auth_url,
+          :wire => "auth_url",
+          :kind => :string,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "auth_provider.url",
+          :flags => []
+        },
+        %{
+          :key => :disconnect_url,
+          :wire => "disconnect_url",
+          :kind => :string,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "auth_provider.url",
+          :flags => []
+        },
+        %{
+          :key => :connected_identity,
+          :wire => "connected_identity",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "auth_provider.connected_identity",
+          :flags => []
+        },
+        %{
+          :key => :connected_context,
+          :wire => "connected_context",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "auth_provider.connected_context",
+          :flags => []
+        },
+        %{
+          :key => :accessory,
+          :wire => "accessory",
+          :kind => :object,
+          :type => "OverflowElement",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :fallback,
+          :wire => "fallback",
+          :kind => :list,
+          :type => "AuthProviderFallback",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "auth_provider.fallback",
+          :flags => []
+        },
+        %{
+          :key => :block_id,
+          :wire => "block_id",
+          :kind => :string,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "block_id",
+          :flags => []
+        }
+      ],
+      :roles => ["Block"]
     }
   }
   @roles %{
@@ -5147,7 +5298,8 @@ defmodule Slackblocks.Internal.Schema do
       Slackblocks.Blocks.Table,
       Slackblocks.Blocks.TaskCard,
       Slackblocks.Blocks.Video,
-      Slackblocks.Blocks.Layout
+      Slackblocks.Blocks.Layout,
+      Slackblocks.Blocks.AuthProvider
     ],
     "ContextElement" => [
       Slackblocks.Elements.Image,
@@ -5269,6 +5421,15 @@ defmodule Slackblocks.Internal.Schema do
       Slackblocks.Blocks.Section,
       Slackblocks.Blocks.Table,
       Slackblocks.Blocks.Video
+    ],
+    "AuthProviderFallback" => [
+      Slackblocks.Blocks.Context,
+      Slackblocks.Blocks.Divider,
+      Slackblocks.Blocks.Header,
+      Slackblocks.Blocks.Image,
+      Slackblocks.Blocks.Section,
+      Slackblocks.Blocks.Table,
+      Slackblocks.Blocks.Video
     ]
   }
   @enums %{
@@ -5302,6 +5463,19 @@ defmodule Slackblocks.Internal.Schema do
   }
   @limits %{
     "rich_text.channel.tab_id.min_length" => 1,
+    "auth_provider.value.min_length" => 1,
+    "auth_provider.value.max_length" => 150,
+    "auth_provider.name.min_length" => 1,
+    "auth_provider.name.max_length" => 75,
+    "auth_provider.description.min_length" => 1,
+    "auth_provider.description.max_length" => 150,
+    "auth_provider.url.min_length" => 1,
+    "auth_provider.url.max_length" => 3_000,
+    "auth_provider.connected_identity.min_length" => 1,
+    "auth_provider.connected_identity.max_length" => 75,
+    "auth_provider.connected_context.min_length" => 1,
+    "auth_provider.connected_context.max_length" => 75,
+    "auth_provider.fallback.min_items" => 1,
     "text.min_length" => 1,
     "text.max_length" => 3_000,
     "action_id.max_length" => 255,
@@ -5519,6 +5693,7 @@ defmodule Slackblocks.Internal.Schema do
       "home" => [
         "actions",
         "alert",
+        "auth_provider",
         "card",
         "carousel",
         "container",
@@ -5562,6 +5737,7 @@ defmodule Slackblocks.Internal.Schema do
       "modal" => [
         "actions",
         "alert",
+        "auth_provider",
         "card",
         "context",
         "divider",

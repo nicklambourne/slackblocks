@@ -4,6 +4,341 @@ defmodule Slackblocks.Test.InvalidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"auth-provider-value-empty",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false
+         )
+       end},
+      {"auth-provider-value-too-long",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: String.duplicate("😀", 151),
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false
+         )
+       end},
+      {"auth-provider-name-empty",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: ""),
+           is_connected: false
+         )
+       end},
+      {"auth-provider-name-too-long",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: String.duplicate("😀", 76)),
+           is_connected: false
+         )
+       end},
+      {"auth-provider-description-empty",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           description: Objects.PlainText.new!(text: "")
+         )
+       end},
+      {"auth-provider-description-too-long",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           description: Objects.PlainText.new!(text: String.duplicate("😀", 151))
+         )
+       end},
+      {"auth-provider-connected-identity-empty",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           connected_identity: Objects.PlainText.new!(text: "")
+         )
+       end},
+      {"auth-provider-connected-identity-too-long",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           connected_identity: Objects.PlainText.new!(text: String.duplicate("😀", 76))
+         )
+       end},
+      {"auth-provider-connected-context-empty",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           connected_context: Objects.PlainText.new!(text: "")
+         )
+       end},
+      {"auth-provider-connected-context-too-long",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           connected_context: Objects.PlainText.new!(text: String.duplicate("😀", 76))
+         )
+       end},
+      {"auth-provider-icon-url-empty",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           icon_url: ""
+         )
+       end},
+      {"auth-provider-icon-url-too-long",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           icon_url:
+             "https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+         )
+       end},
+      {"auth-provider-icon-url-http",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           icon_url: "http://example.com/connect"
+         )
+       end},
+      {"auth-provider-icon-url-userinfo",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           icon_url: "https://user@example.com"
+         )
+       end},
+      {"auth-provider-icon-url-control",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           icon_url: "https://example.com/\n"
+         )
+       end},
+      {"auth-provider-icon-url-no-host",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           icon_url: "https:///connect"
+         )
+       end},
+      {"auth-provider-auth-url-empty",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           auth_url: ""
+         )
+       end},
+      {"auth-provider-auth-url-too-long",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           auth_url:
+             "https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+         )
+       end},
+      {"auth-provider-auth-url-http",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           auth_url: "http://example.com/connect"
+         )
+       end},
+      {"auth-provider-auth-url-userinfo",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           auth_url: "https://user@example.com"
+         )
+       end},
+      {"auth-provider-auth-url-control",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           auth_url: "https://example.com/\n"
+         )
+       end},
+      {"auth-provider-auth-url-no-host",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           auth_url: "https:///connect"
+         )
+       end},
+      {"auth-provider-disconnect-url-empty",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           disconnect_url: ""
+         )
+       end},
+      {"auth-provider-disconnect-url-too-long",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           disconnect_url:
+             "https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+         )
+       end},
+      {"auth-provider-disconnect-url-http",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           disconnect_url: "http://example.com/connect"
+         )
+       end},
+      {"auth-provider-disconnect-url-userinfo",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           disconnect_url: "https://user@example.com"
+         )
+       end},
+      {"auth-provider-disconnect-url-control",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           disconnect_url: "https://example.com/\n"
+         )
+       end},
+      {"auth-provider-disconnect-url-no-host",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           disconnect_url: "https:///connect"
+         )
+       end},
+      {"auth-provider-icon-loopback",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           icon_url: "http://localhost/icon"
+         )
+       end},
+      {"auth-provider-localhost-prefix",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           auth_url: "http://localhost.evil.example/"
+         )
+       end},
+      {"auth-provider-fallback-empty",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           fallback: []
+         )
+       end},
+      {"auth-provider-reserved-connect",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           accessory:
+             Elements.Overflow.new!(
+               action_id: "auth_provider_connect",
+               options: [
+                 Objects.Option.new!(
+                   text: Objects.PlainText.new!(text: "Account"),
+                   value: "account"
+                 ),
+                 Objects.Option.new!(
+                   text: Objects.PlainText.new!(text: "Settings"),
+                   value: "settings"
+                 )
+               ]
+             )
+         )
+       end},
+      {"auth-provider-reserved-disconnect",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           accessory:
+             Elements.Overflow.new!(
+               action_id: "auth_provider_disconnect",
+               options: [
+                 Objects.Option.new!(
+                   text: Objects.PlainText.new!(text: "Account"),
+                   value: "account"
+                 ),
+                 Objects.Option.new!(
+                   text: Objects.PlainText.new!(text: "Settings"),
+                   value: "settings"
+                 )
+               ]
+             )
+         )
+       end},
+      {"auth-provider-message-surface",
+       fn ->
+         Slackblocks.Message.new!(
+           channel: "C123",
+           blocks: [
+             Blocks.AuthProvider.new!(
+               value: "github",
+               name: Objects.PlainText.new!(text: "GitHub"),
+               is_connected: false
+             )
+           ]
+         )
+       end},
       {"channel-tab-id-empty",
        fn -> RichText.Channel.new!(channel_id: "C0261C65XNY", tab_id: "") end},
       {"home-invalid-block-surface",

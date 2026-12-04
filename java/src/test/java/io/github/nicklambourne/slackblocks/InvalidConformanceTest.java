@@ -73,6 +73,510 @@ final class InvalidConformanceTest {
 
   private static InvalidValue invalidValue(String id) {
     return switch (id) {
+      case "auth-provider-value-empty" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false));
+      case "auth-provider-value-too-long" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  repeated("😀", 151),
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false));
+      case "auth-provider-name-empty" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", ""),
+                  "is_connected",
+                  false));
+      case "auth-provider-name-too-long" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", repeated("😀", 76)),
+                  "is_connected",
+                  false));
+      case "auth-provider-description-empty" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "description",
+                  map("type", "plain_text", "text", "")));
+      case "auth-provider-description-too-long" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "description",
+                  map("type", "plain_text", "text", repeated("😀", 151))));
+      case "auth-provider-connected-identity-empty" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "connected_identity",
+                  map("type", "plain_text", "text", "")));
+      case "auth-provider-connected-identity-too-long" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "connected_identity",
+                  map("type", "plain_text", "text", repeated("😀", 76))));
+      case "auth-provider-connected-context-empty" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "connected_context",
+                  map("type", "plain_text", "text", "")));
+      case "auth-provider-connected-context-too-long" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "connected_context",
+                  map("type", "plain_text", "text", repeated("😀", 76))));
+      case "auth-provider-icon-url-empty" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "icon_url",
+                  ""));
+      case "auth-provider-icon-url-too-long" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "icon_url",
+                  "https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"));
+      case "auth-provider-icon-url-http" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "icon_url",
+                  "http://example.com/connect"));
+      case "auth-provider-icon-url-userinfo" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "icon_url",
+                  "https://user@example.com"));
+      case "auth-provider-icon-url-control" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "icon_url",
+                  "https://example.com/\n"));
+      case "auth-provider-icon-url-no-host" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "icon_url",
+                  "https:///connect"));
+      case "auth-provider-auth-url-empty" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "auth_url",
+                  ""));
+      case "auth-provider-auth-url-too-long" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "auth_url",
+                  "https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"));
+      case "auth-provider-auth-url-http" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "auth_url",
+                  "http://example.com/connect"));
+      case "auth-provider-auth-url-userinfo" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "auth_url",
+                  "https://user@example.com"));
+      case "auth-provider-auth-url-control" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "auth_url",
+                  "https://example.com/\n"));
+      case "auth-provider-auth-url-no-host" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "auth_url",
+                  "https:///connect"));
+      case "auth-provider-disconnect-url-empty" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "disconnect_url",
+                  ""));
+      case "auth-provider-disconnect-url-too-long" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "disconnect_url",
+                  "https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"));
+      case "auth-provider-disconnect-url-http" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "disconnect_url",
+                  "http://example.com/connect"));
+      case "auth-provider-disconnect-url-userinfo" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "disconnect_url",
+                  "https://user@example.com"));
+      case "auth-provider-disconnect-url-control" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "disconnect_url",
+                  "https://example.com/\n"));
+      case "auth-provider-disconnect-url-no-host" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "disconnect_url",
+                  "https:///connect"));
+      case "auth-provider-icon-loopback" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "icon_url",
+                  "http://localhost/icon"));
+      case "auth-provider-localhost-prefix" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "auth_url",
+                  "http://localhost.evil.example/"));
+      case "auth-provider-fallback-empty" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "fallback",
+                  List.of()));
+      case "auth-provider-reserved-connect" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "accessory",
+                  map(
+                      "type",
+                      "overflow",
+                      "action_id",
+                      "auth_provider_connect",
+                      "options",
+                      List.of(
+                          map(
+                              "text",
+                              map("type", "plain_text", "text", "Account"),
+                              "value",
+                              "account"),
+                          map(
+                              "text",
+                              map("type", "plain_text", "text", "Settings"),
+                              "value",
+                              "settings")))));
+      case "auth-provider-reserved-disconnect" ->
+          invalid(
+              "AuthProviderBlock",
+              map(
+                  "type",
+                  "auth_provider",
+                  "value",
+                  "github",
+                  "name",
+                  map("type", "plain_text", "text", "GitHub"),
+                  "is_connected",
+                  false,
+                  "accessory",
+                  map(
+                      "type",
+                      "overflow",
+                      "action_id",
+                      "auth_provider_disconnect",
+                      "options",
+                      List.of(
+                          map(
+                              "text",
+                              map("type", "plain_text", "text", "Account"),
+                              "value",
+                              "account"),
+                          map(
+                              "text",
+                              map("type", "plain_text", "text", "Settings"),
+                              "value",
+                              "settings")))));
+      case "auth-provider-message-surface" ->
+          invalid(
+              "MessagePayload",
+              map(
+                  "channel",
+                  "C123",
+                  "blocks",
+                  List.of(
+                      map(
+                          "type",
+                          "auth_provider",
+                          "value",
+                          "github",
+                          "name",
+                          map("type", "plain_text", "text", "GitHub"),
+                          "is_connected",
+                          false))));
+
       case "channel-tab-id-empty" ->
           invalid(
               "RichTextChannel", map("type", "channel", "channel_id", "C0261C65XNY", "tab_id", ""));

@@ -84,6 +84,21 @@ final class BuilderMethodsTest {
     sample("ContextActionsElement", () -> IconButtonElement.builder().text("x").build());
     sample("ButtonElement", () -> ButtonElement.builder("x", "a").build());
     sample("Block", DividerBlock::create);
+    sample("AuthProviderFallback", DividerBlock::create);
+    sample(
+        "OverflowElement",
+        () ->
+            io.github.nicklambourne.slackblocks.element.OverflowElement.builder()
+                .options(
+                    io.github.nicklambourne.slackblocks.object.Option.builder()
+                        .text("One")
+                        .value("one")
+                        .build(),
+                    io.github.nicklambourne.slackblocks.object.Option.builder()
+                        .text("Two")
+                        .value("two")
+                        .build())
+                .build());
     sample("CardBlock", () -> CardBlock.builder().title("x").build());
     sample(
         "TaskCardBlock",

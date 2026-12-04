@@ -36,6 +36,7 @@ EXCLUSIONS = {
     "LayoutGridLines",
     "LayoutChild",
     "LayoutFallback",
+    "AuthProviderFallback",
     "ResponseType",
     "SlackIconName",
     "TaskStatus",
@@ -64,6 +65,7 @@ EXCLUSIONS = {
 CAPABILITY_BY_SYMBOL = {
     "ActionsBlock": "blocks.actions",
     "AlertBlock": "blocks.alert",
+    "AuthProviderBlock": "blocks.auth_provider",
     "CardBlock": "blocks.card",
     "CarouselBlock": "blocks.carousel",
     "ContainerBlock": "blocks.container",

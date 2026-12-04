@@ -3,6 +3,32 @@
 
 # rich_text.channel.tab_id.min_length
 RICH_TEXT_CHANNEL_TAB_ID_MIN_LENGTH = 1
+# auth_provider.value.min_length
+AUTH_PROVIDER_VALUE_MIN_LENGTH = 1
+# auth_provider.value.max_length
+AUTH_PROVIDER_VALUE_MAX_LENGTH = 150
+# auth_provider.name.min_length
+AUTH_PROVIDER_NAME_MIN_LENGTH = 1
+# auth_provider.name.max_length
+AUTH_PROVIDER_NAME_MAX_LENGTH = 75
+# auth_provider.description.min_length
+AUTH_PROVIDER_DESCRIPTION_MIN_LENGTH = 1
+# auth_provider.description.max_length
+AUTH_PROVIDER_DESCRIPTION_MAX_LENGTH = 150
+# auth_provider.url.min_length
+AUTH_PROVIDER_URL_MIN_LENGTH = 1
+# auth_provider.url.max_length
+AUTH_PROVIDER_URL_MAX_LENGTH = 3000
+# auth_provider.connected_identity.min_length
+AUTH_PROVIDER_CONNECTED_IDENTITY_MIN_LENGTH = 1
+# auth_provider.connected_identity.max_length
+AUTH_PROVIDER_CONNECTED_IDENTITY_MAX_LENGTH = 75
+# auth_provider.connected_context.min_length
+AUTH_PROVIDER_CONNECTED_CONTEXT_MIN_LENGTH = 1
+# auth_provider.connected_context.max_length
+AUTH_PROVIDER_CONNECTED_CONTEXT_MAX_LENGTH = 75
+# auth_provider.fallback.min_items
+AUTH_PROVIDER_FALLBACK_MIN_ITEMS = 1
 # text.min_length
 TEXT_MIN_LENGTH = 1
 # text.max_length

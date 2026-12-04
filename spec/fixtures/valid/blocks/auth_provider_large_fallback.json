@@ -1,0 +1,416 @@
+{
+  "type": "auth_provider",
+  "value": "github",
+  "name": {
+    "type": "plain_text",
+    "text": "GitHub"
+  },
+  "is_connected": false,
+  "fallback": [
+    {
+      "type": "divider",
+      "block_id": "auth-1"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-2"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-3"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-4"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-5"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-6"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-7"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-8"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-9"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-10"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-11"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-12"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-13"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-14"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-15"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-16"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-17"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-18"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-19"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-20"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-21"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-22"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-23"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-24"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-25"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-26"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-27"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-28"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-29"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-30"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-31"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-32"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-33"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-34"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-35"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-36"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-37"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-38"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-39"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-40"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-41"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-42"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-43"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-44"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-45"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-46"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-47"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-48"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-49"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-50"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-51"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-52"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-53"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-54"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-55"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-56"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-57"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-58"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-59"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-60"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-61"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-62"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-63"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-64"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-65"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-66"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-67"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-68"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-69"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-70"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-71"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-72"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-73"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-74"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-75"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-76"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-77"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-78"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-79"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-80"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-81"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-82"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-83"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-84"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-85"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-86"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-87"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-88"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-89"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-90"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-91"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-92"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-93"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-94"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-95"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-96"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-97"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-98"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-99"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-100"
+    },
+    {
+      "type": "divider",
+      "block_id": "auth-101"
+    }
+  ],
+  "block_id": "auth-0"
+}

@@ -9,6 +9,7 @@
 import type {
   ActionsBlock,
   AlertBlock as SlackAlertBlock,
+  AuthProviderBlock as SlackAuthProviderBlock,
   ContextBlock,
   DividerBlock,
   FileBlock,
@@ -700,4 +701,44 @@ export function layoutBlock(input: {
   blockId?: string;
 }, settings: FactorySettings = {}): SlackObject<"layout"> {
   return create("layout", input, settings);
+}
+
+
+/** Supported stable blocks for clients that do not recognize auth providers. */
+export type AuthProviderFallback = SlackObject<"context" | "divider" | "header" | "image" | "section" | "table" | "video">;
+/** Fields for a modal or Home-tab authentication provider. */
+export interface AuthProviderBlockInput {
+  /** Provider identifier, 1–150 characters. */
+  value: string;
+  /** Plain-text name, 1–75 characters. Strings become plain text. */
+  name: TextLike;
+  /** Required explicit connection state; false is preserved. */
+  isConnected: boolean;
+  /** Plain text shown while disconnected, 1–150 characters. */
+  description?: TextLike;
+  /** HTTPS icon URL, up to 3000 characters. */
+  iconUrl?: string;
+  /** HTTPS registered auth host, or permitted localhost development URL. */
+  authUrl?: string;
+  /** Disconnect URL with the same restrictions as authUrl. */
+  disconnectUrl?: string;
+  /** Plain text up to 75 characters; resend on every view update. */
+  connectedIdentity?: TextLike;
+  /** Plain text up to 75 characters; resend on every view update. */
+  connectedContext?: TextLike;
+  /** Connected-state overflow; use a distinct non-reserved action ID. */
+  accessory?: SlackObject<"overflow">;
+  /** Nonempty older-client content. */
+  fallback?: AuthProviderFallback[];
+  /** Stable block identifier, up to 255 characters. */
+  blockId?: string;
+}
+/** Creates a provider card; Slack checks app configuration and recipient eligibility. */
+export function authProviderBlock(input: AuthProviderBlockInput, settings: FactorySettings = {}): SlackWire<SlackAuthProviderBlock> {
+  return create("auth_provider", { ...input,
+    name: asText(input.name, "plain_text", settings),
+    description: input.description === undefined ? undefined : asText(input.description, "plain_text", settings),
+    connectedIdentity: input.connectedIdentity === undefined ? undefined : asText(input.connectedIdentity, "plain_text", settings),
+    connectedContext: input.connectedContext === undefined ? undefined : asText(input.connectedContext, "plain_text", settings),
+  }, settings) as SlackWire<SlackAuthProviderBlock>;
 }

@@ -4,6 +4,281 @@ defmodule Slackblocks.Test.ValidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"blocks/auth_provider_all_fallbacks",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           fallback: [
+             Blocks.Context.new!(
+               elements: [Objects.PlainText.new!(text: "Account status")],
+               block_id: "context"
+             ),
+             Blocks.Divider.new!(block_id: "divider"),
+             Blocks.Header.new!(text: Objects.PlainText.new!(text: "GitHub"), block_id: "header"),
+             Blocks.Image.new!(
+               image_url: "https://example.com/icon.png",
+               alt_text: "GitHub icon",
+               block_id: "image"
+             ),
+             Blocks.Section.new!(
+               text: Objects.PlainText.new!(text: "Connect your account"),
+               block_id: "section"
+             ),
+             Blocks.Table.new!(
+               rows: [[Objects.RawText.new!(text: "Account")]],
+               block_id: "table"
+             ),
+             Blocks.Video.new!(
+               alt_text: "Connection guide",
+               thumbnail_url: "https://example.com/thumb.png",
+               title: Objects.PlainText.new!(text: "Connection guide"),
+               video_url: "https://example.com/guide",
+               block_id: "video"
+             )
+           ],
+           block_id: "provider"
+         )
+       end},
+      {"blocks/auth_provider_disconnected",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           block_id: "auth-0"
+         )
+       end},
+      {"blocks/auth_provider_connected",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: true,
+           description: Objects.PlainText.new!(text: "Connect your account"),
+           icon_url: "https://example.com/icon.png",
+           auth_url: "https://example.com/connect",
+           disconnect_url: "https://example.com/disconnect",
+           connected_identity: Objects.PlainText.new!(text: "octocat"),
+           connected_context: Objects.PlainText.new!(text: "Example"),
+           accessory:
+             Elements.Overflow.new!(
+               action_id: "provider-menu",
+               options: [
+                 Objects.Option.new!(
+                   text: Objects.PlainText.new!(text: "Account"),
+                   value: "account"
+                 ),
+                 Objects.Option.new!(
+                   text: Objects.PlainText.new!(text: "Settings"),
+                   value: "settings"
+                 )
+               ]
+             ),
+           fallback: [Blocks.Divider.new!(block_id: "auth-0")],
+           block_id: "provider"
+         )
+       end},
+      {"blocks/auth_provider_localhost",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           auth_url: "http://localhost:3000/connect",
+           disconnect_url: "http://127.0.0.1/disconnect",
+           block_id: "auth-0"
+         )
+       end},
+      {"blocks/auth_provider_limits",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: String.duplicate("😀", 150),
+           name: Objects.PlainText.new!(text: String.duplicate("😀", 75)),
+           is_connected: false,
+           description: Objects.PlainText.new!(text: String.duplicate("😀", 150)),
+           connected_identity: Objects.PlainText.new!(text: String.duplicate("😀", 75)),
+           connected_context: Objects.PlainText.new!(text: String.duplicate("😀", 75)),
+           auth_url:
+             "https://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+           block_id: "auth-0"
+         )
+       end},
+      {"blocks/auth_provider_five_options",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           accessory:
+             Elements.Overflow.new!(
+               action_id: "options",
+               options: [
+                 Objects.Option.new!(
+                   text: Objects.PlainText.new!(text: "Option 0"),
+                   value: "opt0"
+                 ),
+                 Objects.Option.new!(
+                   text: Objects.PlainText.new!(text: "Option 1"),
+                   value: "opt1"
+                 ),
+                 Objects.Option.new!(
+                   text: Objects.PlainText.new!(text: "Option 2"),
+                   value: "opt2"
+                 ),
+                 Objects.Option.new!(
+                   text: Objects.PlainText.new!(text: "Option 3"),
+                   value: "opt3"
+                 ),
+                 Objects.Option.new!(
+                   text: Objects.PlainText.new!(text: "Option 4"),
+                   value: "opt4"
+                 )
+               ]
+             ),
+           block_id: "auth-0"
+         )
+       end},
+      {"blocks/auth_provider_large_fallback",
+       fn ->
+         Blocks.AuthProvider.new!(
+           value: "github",
+           name: Objects.PlainText.new!(text: "GitHub"),
+           is_connected: false,
+           fallback: [
+             Blocks.Divider.new!(block_id: "auth-1"),
+             Blocks.Divider.new!(block_id: "auth-2"),
+             Blocks.Divider.new!(block_id: "auth-3"),
+             Blocks.Divider.new!(block_id: "auth-4"),
+             Blocks.Divider.new!(block_id: "auth-5"),
+             Blocks.Divider.new!(block_id: "auth-6"),
+             Blocks.Divider.new!(block_id: "auth-7"),
+             Blocks.Divider.new!(block_id: "auth-8"),
+             Blocks.Divider.new!(block_id: "auth-9"),
+             Blocks.Divider.new!(block_id: "auth-10"),
+             Blocks.Divider.new!(block_id: "auth-11"),
+             Blocks.Divider.new!(block_id: "auth-12"),
+             Blocks.Divider.new!(block_id: "auth-13"),
+             Blocks.Divider.new!(block_id: "auth-14"),
+             Blocks.Divider.new!(block_id: "auth-15"),
+             Blocks.Divider.new!(block_id: "auth-16"),
+             Blocks.Divider.new!(block_id: "auth-17"),
+             Blocks.Divider.new!(block_id: "auth-18"),
+             Blocks.Divider.new!(block_id: "auth-19"),
+             Blocks.Divider.new!(block_id: "auth-20"),
+             Blocks.Divider.new!(block_id: "auth-21"),
+             Blocks.Divider.new!(block_id: "auth-22"),
+             Blocks.Divider.new!(block_id: "auth-23"),
+             Blocks.Divider.new!(block_id: "auth-24"),
+             Blocks.Divider.new!(block_id: "auth-25"),
+             Blocks.Divider.new!(block_id: "auth-26"),
+             Blocks.Divider.new!(block_id: "auth-27"),
+             Blocks.Divider.new!(block_id: "auth-28"),
+             Blocks.Divider.new!(block_id: "auth-29"),
+             Blocks.Divider.new!(block_id: "auth-30"),
+             Blocks.Divider.new!(block_id: "auth-31"),
+             Blocks.Divider.new!(block_id: "auth-32"),
+             Blocks.Divider.new!(block_id: "auth-33"),
+             Blocks.Divider.new!(block_id: "auth-34"),
+             Blocks.Divider.new!(block_id: "auth-35"),
+             Blocks.Divider.new!(block_id: "auth-36"),
+             Blocks.Divider.new!(block_id: "auth-37"),
+             Blocks.Divider.new!(block_id: "auth-38"),
+             Blocks.Divider.new!(block_id: "auth-39"),
+             Blocks.Divider.new!(block_id: "auth-40"),
+             Blocks.Divider.new!(block_id: "auth-41"),
+             Blocks.Divider.new!(block_id: "auth-42"),
+             Blocks.Divider.new!(block_id: "auth-43"),
+             Blocks.Divider.new!(block_id: "auth-44"),
+             Blocks.Divider.new!(block_id: "auth-45"),
+             Blocks.Divider.new!(block_id: "auth-46"),
+             Blocks.Divider.new!(block_id: "auth-47"),
+             Blocks.Divider.new!(block_id: "auth-48"),
+             Blocks.Divider.new!(block_id: "auth-49"),
+             Blocks.Divider.new!(block_id: "auth-50"),
+             Blocks.Divider.new!(block_id: "auth-51"),
+             Blocks.Divider.new!(block_id: "auth-52"),
+             Blocks.Divider.new!(block_id: "auth-53"),
+             Blocks.Divider.new!(block_id: "auth-54"),
+             Blocks.Divider.new!(block_id: "auth-55"),
+             Blocks.Divider.new!(block_id: "auth-56"),
+             Blocks.Divider.new!(block_id: "auth-57"),
+             Blocks.Divider.new!(block_id: "auth-58"),
+             Blocks.Divider.new!(block_id: "auth-59"),
+             Blocks.Divider.new!(block_id: "auth-60"),
+             Blocks.Divider.new!(block_id: "auth-61"),
+             Blocks.Divider.new!(block_id: "auth-62"),
+             Blocks.Divider.new!(block_id: "auth-63"),
+             Blocks.Divider.new!(block_id: "auth-64"),
+             Blocks.Divider.new!(block_id: "auth-65"),
+             Blocks.Divider.new!(block_id: "auth-66"),
+             Blocks.Divider.new!(block_id: "auth-67"),
+             Blocks.Divider.new!(block_id: "auth-68"),
+             Blocks.Divider.new!(block_id: "auth-69"),
+             Blocks.Divider.new!(block_id: "auth-70"),
+             Blocks.Divider.new!(block_id: "auth-71"),
+             Blocks.Divider.new!(block_id: "auth-72"),
+             Blocks.Divider.new!(block_id: "auth-73"),
+             Blocks.Divider.new!(block_id: "auth-74"),
+             Blocks.Divider.new!(block_id: "auth-75"),
+             Blocks.Divider.new!(block_id: "auth-76"),
+             Blocks.Divider.new!(block_id: "auth-77"),
+             Blocks.Divider.new!(block_id: "auth-78"),
+             Blocks.Divider.new!(block_id: "auth-79"),
+             Blocks.Divider.new!(block_id: "auth-80"),
+             Blocks.Divider.new!(block_id: "auth-81"),
+             Blocks.Divider.new!(block_id: "auth-82"),
+             Blocks.Divider.new!(block_id: "auth-83"),
+             Blocks.Divider.new!(block_id: "auth-84"),
+             Blocks.Divider.new!(block_id: "auth-85"),
+             Blocks.Divider.new!(block_id: "auth-86"),
+             Blocks.Divider.new!(block_id: "auth-87"),
+             Blocks.Divider.new!(block_id: "auth-88"),
+             Blocks.Divider.new!(block_id: "auth-89"),
+             Blocks.Divider.new!(block_id: "auth-90"),
+             Blocks.Divider.new!(block_id: "auth-91"),
+             Blocks.Divider.new!(block_id: "auth-92"),
+             Blocks.Divider.new!(block_id: "auth-93"),
+             Blocks.Divider.new!(block_id: "auth-94"),
+             Blocks.Divider.new!(block_id: "auth-95"),
+             Blocks.Divider.new!(block_id: "auth-96"),
+             Blocks.Divider.new!(block_id: "auth-97"),
+             Blocks.Divider.new!(block_id: "auth-98"),
+             Blocks.Divider.new!(block_id: "auth-99"),
+             Blocks.Divider.new!(block_id: "auth-100"),
+             Blocks.Divider.new!(block_id: "auth-101")
+           ],
+           block_id: "auth-0"
+         )
+       end},
+      {"views/home_auth_provider",
+       fn ->
+         Views.Home.new!(
+           blocks: [
+             Blocks.AuthProvider.new!(
+               value: "github",
+               name: Objects.PlainText.new!(text: "GitHub"),
+               is_connected: false,
+               block_id: "auth-0"
+             )
+           ]
+         )
+       end},
+      {"views/modal_auth_provider",
+       fn ->
+         Views.Modal.new!(
+           title: Objects.PlainText.new!(text: "Surface updates"),
+           blocks: [
+             Blocks.AuthProvider.new!(
+               value: "github",
+               name: Objects.PlainText.new!(text: "GitHub"),
+               is_connected: false,
+               block_id: "auth-0"
+             )
+           ]
+         )
+       end},
       {"rich_text/channel_code_tab",
        fn -> RichText.Channel.new!(channel_id: "C0261C65XNY", tab_id: "code") end},
       {"rich_text/channel_view_tab",

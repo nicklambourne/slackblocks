@@ -3811,6 +3811,111 @@
           "description": "Aligns content within the cell. Omission fills the cell; start and end follow text direction."
         }
       ]
+    },
+    {
+      "name": "AuthProviderBlock",
+      "package": "block",
+      "description": "An authentication-provider connection card for modals and App Home tabs. App configuration, URL host registration and recipient eligibility are verified by Slack.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block",
+      "wireType": "auth_provider",
+      "fields": [
+        {
+          "name": "value",
+          "wire": "value",
+          "type": "String",
+          "readerType": "String",
+          "required": true,
+          "description": "Identifies the provider in Connect and standalone Disconnect interactions."
+        },
+        {
+          "name": "name",
+          "wire": "name",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": true,
+          "description": "Sets the plain-text provider name."
+        },
+        {
+          "name": "is_connected",
+          "wire": "is_connected",
+          "type": "bool",
+          "readerType": "bool",
+          "required": true,
+          "description": "Sets the connection state explicitly; false is preserved."
+        },
+        {
+          "name": "description",
+          "wire": "description",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Sets plain text shown while disconnected."
+        },
+        {
+          "name": "icon_url",
+          "wire": "icon_url",
+          "type": "String",
+          "readerType": "String",
+          "required": false,
+          "description": "Sets an HTTPS icon URL; omission uses the app avatar."
+        },
+        {
+          "name": "auth_url",
+          "wire": "auth_url",
+          "type": "String",
+          "readerType": "String",
+          "required": false,
+          "description": "Sets the HTTPS connection URL on a registered auth host, or a permitted development localhost URL."
+        },
+        {
+          "name": "disconnect_url",
+          "wire": "disconnect_url",
+          "type": "String",
+          "readerType": "String",
+          "required": false,
+          "description": "Sets the HTTPS disconnection URL on a registered auth host, or a permitted development localhost URL."
+        },
+        {
+          "name": "connected_identity",
+          "wire": "connected_identity",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Sets the connected account name. Slack retains it for up to an hour; resend on every view update."
+        },
+        {
+          "name": "connected_context",
+          "wire": "connected_context",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Sets the connected organisation or workspace. Resend on every view update."
+        },
+        {
+          "name": "accessory",
+          "wire": "accessory",
+          "type": "OverflowElement",
+          "readerType": "OverflowElement",
+          "required": false,
+          "description": "Sets the connected-state overflow. Slack prepends Disconnect and shows at most four custom options. Use a distinct, non-reserved action ID."
+        },
+        {
+          "name": "fallback",
+          "wire": "fallback",
+          "type": "Array[AuthProviderFallback]",
+          "readerType": "Array[AuthProviderFallback]",
+          "required": false,
+          "description": "Sets a nonempty list of supported stable blocks for older clients; omission provides no fallback."
+        },
+        {
+          "name": "block_id",
+          "wire": "block_id",
+          "type": "String",
+          "readerType": "String",
+          "required": false,
+          "description": "Sets a stable identifier for the block."
+        }
+      ]
     }
   ]
 }

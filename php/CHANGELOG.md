@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add native auth-provider blocks for modals and App Home, including explicit connection state, plain-text fields, overflow interactions and stable fallback blocks.
+
 - Add optional rich-text channel tab links through native APIs. Existing channel mentions and positional arguments remain compatible.
 
 - Serialize native null slots in table `column_settings` as empty default-setting objects (`{}`), preserving column positions, nullable native readers and explicit wrapping/alignment values. Slack rejects literal null slots during message delivery. Supported checked parsers accept legacy nulls and emit canonical objects; native equality may differ after decoding, while wire round trips remain stable. Runtime floors and package versions are unchanged.
