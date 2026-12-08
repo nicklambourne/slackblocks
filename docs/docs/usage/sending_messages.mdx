@@ -754,8 +754,8 @@ pub struct PostedMessage {
 
 pub fn https_connector() -> std::io::Result<SlackClientHyperHttpsConnector> {
     // When both clients share an application, reqwest and Slack Morphism enable
-    // different rustls providers. Choose ring unless the application chose one.
-    let _ = rustls::crypto::ring::default_provider().install_default();
+    // different rustls providers. Choose aws-lc-rs unless the application chose one.
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     SlackClientHyperConnector::new()
 }
 
