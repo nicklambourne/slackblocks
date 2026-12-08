@@ -11,7 +11,7 @@ defmodule SlackblocksIntegrations.MixProject do
         {:slackblocks, "== 4.0.0", path: ".."},
         {:slack_elixir, "~> 1.2.2"},
         {:req, ">= 0.5.0 and < 1.0.0"},
-        {:ecto, "~> 3.14.0"}
+        {:ecto, "~> 3.15.0"}
       ]
     ]
   end

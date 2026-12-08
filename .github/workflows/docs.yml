@@ -132,7 +132,7 @@ jobs:
           dotnet-version: "10.0.x"
 
       - name: Install Ruby for executable guide examples
-        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1
+        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1
         with:
           ruby-version: "3.4"
 
