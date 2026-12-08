@@ -13,8 +13,9 @@ final class Validator
     {
         $name = Codec::name($value);
         $model = Schema::TYPES[$name];
+        $properties = get_object_vars($value);
         foreach ($model['fields'] as $field) {
-            $item = $value->{$field['method']};
+            $item = $properties[$field['method']];
             $path = $name . '.' . $field['wire'];
             if ($item === null) {
                 if ($field['required'] ?? false) {
