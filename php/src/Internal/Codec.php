@@ -25,8 +25,9 @@ final class Codec
         if ($schema['wireType'] !== '' && !$planTask) {
             $wire['type'] = $schema['wireType'];
         }
+        $properties = get_object_vars($value);
         foreach ($schema['fields'] as $field) {
-            $child = $value->{$field['method']};
+            $child = $properties[$field['method']];
             if ($child === null) {
                 continue;
             }
