@@ -22,3 +22,14 @@ fn typed_emoji_style_roundtrip_and_rejection() {
     );
     assert!(RichTextStyle::try_from(json!({"unknown":false})).is_err());
 }
+
+#[test]
+fn new_style_flag_does_not_expand_legacy_receivers() {
+    assert!(
+        slackblocks::RichTextLink::builder()
+            .url("https://example.com")
+            .style(RichTextStyle::new().underline(false))
+            .build()
+            .is_err()
+    );
+}

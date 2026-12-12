@@ -13,6 +13,12 @@ final class InvalidConstructions
     public static function all(): array
     {
         return [
+            "rich-text-date-format-empty" => static fn(): S\Value => new S\RichTextDate(timestamp: 0, format: ""),
+            "rich-text-date-timezone-empty" => static fn(): S\Value => new S\RichTextDate(timestamp: 0, format: "{date_short}", timezone: ""),
+            "rich-text-date-url-empty" => static fn(): S\Value => new S\RichTextDate(timestamp: 0, format: "{date_short}", url: ""),
+            "rich-text-date-fallback-empty" => static fn(): S\Value => new S\RichTextDate(timestamp: 0, format: "{date_short}", fallback: ""),
+            "rich-text-date-preformatted" => static fn(): S\Value => new S\RichTextCodeBlock(elements: [new S\RichTextDate(timestamp: 0, format: "{date_short}")]),
+
             "auth-provider-value-empty" => static fn(): S\Value => new S\AuthProviderBlock(value: "", name: new S\PlainText(text: "GitHub"), isConnected: false),
             "auth-provider-value-too-long" => static fn(): S\Value => new S\AuthProviderBlock(value: str_repeat("😀", 151), name: new S\PlainText(text: "GitHub"), isConnected: false),
             "auth-provider-name-empty" => static fn(): S\Value => new S\AuthProviderBlock(value: "github", name: new S\PlainText(text: ""), isConnected: false),

@@ -1,0 +1,169 @@
+import LanguageContent, { Python, TypeScript, Go, Java, CSharp, Ruby, Rust, PHP, Elixir, Haskell } from '@site/src/components/LanguageContent';
+
+# Rich-text dates
+
+Date support is unreleased. `RichTextDate` renders a Unix timestamp using Slack's
+format tokens, with optional `timezone`, `url`, `fallback` and boolean styling.
+It does not format dates locally or change existing date-picker APIs.
+
+`timestamp` is whole seconds, not milliseconds. Zero and negative timestamps are
+valid. `format` and each supplied optional string must be nonempty. Templates and
+timezone strings pass through unchanged for Slack to interpret; no local IANA
+zone lookup, token expansion or undocumented upper bound is imposed. JavaScript
+callers should use exactly representable integer seconds.
+
+Date styles accept `bold`, `italic`, `strike`, `code`, `highlight`,
+`client_highlight`, `underline` and `unlink`. Omitted flags stay absent and
+explicit false survives serialization.
+
+Put dates in rich-text sections or quotes, or sections inside lists. Those
+containers belong in a rich-text block, including rich-text table cells. A date
+is not a top-level block, an accessory, or a preformatted-text child.
+
+Each example emits the same wire value:
+
+<LanguageContent>
+
+<Python>
+
+```python
+from slackblocks import RichTextDate
+
+print(RichTextDate(0, "{date_short}", timezone="Australia/Sydney", code=False))
+```
+
+</Python>
+
+<TypeScript>
+
+```typescript
+import { RichTextDate } from "@nicklambourne/slackblocks";
+
+console.log(JSON.stringify(RichTextDate().timestamp(0).format("{date_short}").timezone("Australia/Sydney").style({code: false}).build()));
+```
+
+</TypeScript>
+
+<Go>
+
+```go
+package main
+
+import (
+ "encoding/json"
+ "fmt"
+ slackblocks "github.com/nicklambourne/slackblocks/go/v4"
+)
+
+func main() {
+ value, err := slackblocks.NewRichTextDate().Timestamp(0).Format("{date_short}").Timezone("Australia/Sydney").Style(slackblocks.RichTextStyle{"code": false}).Build()
+ if err != nil { panic(err) }
+ payload, err := json.Marshal(value)
+ if err != nil { panic(err) }
+ fmt.Println(string(payload))
+}
+```
+
+</Go>
+
+<Java>
+
+```java
+import io.github.nicklambourne.slackblocks.object.RichTextDate;
+
+public final class Example {
+ public static void main(String[] args) {
+  System.out.println(RichTextDate.builder().timestamp(0).format("{date_short}").timezone("Australia/Sydney").code(false).build().toJson());
+ }
+}
+```
+
+</Java>
+
+<CSharp>
+
+```csharp
+using Slackblocks.Objects;
+
+System.Console.WriteLine(new RichTextDate(0, "{date_short}", timezone: "Australia/Sydney", style: new RichTextStyle(code: false)).ToJson());
+```
+
+</CSharp>
+
+<Ruby>
+
+```ruby
+require "slackblocks"
+
+style = Slackblocks::RichTextStyle.new(code: false)
+puts Slackblocks::RichTextDate.new(timestamp: 0, format: "{date_short}", timezone: "Australia/Sydney", style: style).to_json
+```
+
+</Ruby>
+
+<Rust>
+
+```rust
+use slackblocks::{RichTextDate, RichTextStyle};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+ let date = RichTextDate::builder().timestamp(0).format("{date_short}")
+  .timezone("Australia/Sydney").style(RichTextStyle::new().code(false)).build()?;
+ println!("{}", serde_json::to_string(&date)?);
+ Ok(())
+}
+```
+
+</Rust>
+
+<PHP>
+
+```php
+<?php
+require "vendor/autoload.php";
+
+$style = new Slackblocks\RichTextStyle(code: false);
+echo (new Slackblocks\RichTextDate(0, "{date_short}", timezone: "Australia/Sydney", style: $style))->toJson(), "\n";
+```
+
+</PHP>
+
+<Elixir>
+
+```elixir
+style = Slackblocks.RichText.Style.new!(code: false)
+date = Slackblocks.RichText.Date.new!(timestamp: 0, format: "{date_short}", timezone: "Australia/Sydney", style: style)
+Slackblocks.to_map!(date)
+```
+
+</Elixir>
+
+<Haskell>
+
+```haskell
+{-# LANGUAGE OverloadedStrings #-}
+import Slackblocks
+import Data.Aeson (encode)
+import qualified Data.ByteString.Lazy.Char8 as BL
+
+main :: IO ()
+main = case buildRichTextDate ((richTextDate 0 "{date_short}")
+  { richTextDateTimezone = Just "Australia/Sydney"
+  , richTextDateStyle = Just (richTextElementStyle {elementStyleCode = Just False}) }) of
+ Left err -> fail (show err)
+ Right value -> BL.putStrLn (encode value)
+```
+
+</Haskell>
+</LanguageContent>
+
+```json
+{"type":"date","timestamp":0,"format":"{date_short}","timezone":"Australia/Sydney","style":{"code":false}}
+```
+
+The [official date reference](https://docs.slack.dev/reference/block-kit/block-elements/date-element)
+was checked on 12 December 2026. Slack's schema validator accepted date elements
+in messages, modals, Home tabs, quotes, lists and rich-text table cells. It rejected
+fractional or boolean timestamps, empty format/optional strings and preformatted
+placement. These checks do not prove client rendering, timezone fallback or live
+message delivery. Use `fallback` when a useful plain-text representation is needed.

@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.8.0",
+  "spec_version": "1.9.0",
   "capabilities": {
     "blocks.actions": [
       "blocks/actions_block_checkboxes"
@@ -333,6 +333,11 @@
       "views/home_auth_provider",
       "views/modal_auth_provider",
       "blocks/auth_provider_all_fallbacks"
+    ],
+    "rich_text.date": [
+      "rich_text/date_minimal",
+      "rich_text/date_full",
+      "rich_text/date_parents"
     ]
   }
 }

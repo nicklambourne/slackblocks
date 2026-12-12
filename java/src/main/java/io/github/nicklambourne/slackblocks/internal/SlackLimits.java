@@ -360,6 +360,18 @@ public final class SlackLimits {
   /** {@code rich_text.channel.tab_id.min_length} */
   public static final int RICH_TEXT_CHANNEL_TAB_ID_MIN_LENGTH = 1;
 
+  /** {@code rich_text.date.fallback.min_length} */
+  public static final int RICH_TEXT_DATE_FALLBACK_MIN_LENGTH = 1;
+
+  /** {@code rich_text.date.format.min_length} */
+  public static final int RICH_TEXT_DATE_FORMAT_MIN_LENGTH = 1;
+
+  /** {@code rich_text.date.timezone.min_length} */
+  public static final int RICH_TEXT_DATE_TIMEZONE_MIN_LENGTH = 1;
+
+  /** {@code rich_text.date.url.min_length} */
+  public static final int RICH_TEXT_DATE_URL_MIN_LENGTH = 1;
+
   /** {@code rich_text_input.max_lines.max} */
   public static final int RICH_TEXT_INPUT_MAX_LINES_MAX = 100;
 

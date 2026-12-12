@@ -132,7 +132,7 @@ echo (new Slackblocks\RichTextEmoji("wave", style: $style))->toJson(), "\n";
 ```elixir
 style = Slackblocks.RichText.Style.new!(underline: true, unlink: false)
 emoji = Slackblocks.RichText.Emoji.new!(name: "wave", style: style)
-IO.puts(Slackblocks.encode!(emoji))
+Slackblocks.to_map!(emoji)
 ```
 
 </Elixir>

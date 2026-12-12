@@ -12,6 +12,12 @@ defmodule Slackblocks.Internal.Rules do
     :ok
   end
 
+  defp local("RichTextCodeBlock", w, p) do
+    for {element, index} <- Enum.with_index(w["elements"]), element["type"] == "date" do
+      fail(:type_mismatch, p ++ ["elements", index], "dates are not allowed in preformatted text")
+    end
+  end
+
   defp local("AuthProviderBlock", w, p) do
     for key <- ["icon_url", "auth_url", "disconnect_url"], Map.has_key?(w, key) do
       pattern =

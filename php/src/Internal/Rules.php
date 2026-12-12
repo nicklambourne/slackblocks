@@ -49,6 +49,13 @@ final class Rules
     public static function validate(S\Value $value, \stdClass $wire): void
     {
         $path = Codec::name($value);
+        if ($value instanceof S\RichTextCodeBlock) {
+            foreach ($wire->elements as $index => $element) {
+                if ($element->type === 'date') {
+                    Validator::fail(C::TypeMismatch, $path . '.elements[' . $index . ']', 'dates are not allowed in preformatted text');
+                }
+            }
+        }
         if ($value instanceof S\AuthProviderBlock) {
             foreach (['icon_url', 'auth_url', 'disconnect_url'] as $key) {
                 if (!isset($wire->$key)) {

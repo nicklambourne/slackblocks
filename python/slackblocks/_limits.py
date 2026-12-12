@@ -3,6 +3,14 @@
 
 # rich_text.channel.tab_id.min_length
 RICH_TEXT_CHANNEL_TAB_ID_MIN_LENGTH = 1
+# rich_text.date.format.min_length
+RICH_TEXT_DATE_FORMAT_MIN_LENGTH = 1
+# rich_text.date.timezone.min_length
+RICH_TEXT_DATE_TIMEZONE_MIN_LENGTH = 1
+# rich_text.date.url.min_length
+RICH_TEXT_DATE_URL_MIN_LENGTH = 1
+# rich_text.date.fallback.min_length
+RICH_TEXT_DATE_FALLBACK_MIN_LENGTH = 1
 # auth_provider.value.min_length
 AUTH_PROVIDER_VALUE_MIN_LENGTH = 1
 # auth_provider.value.max_length

@@ -28,6 +28,7 @@ public final class Validator {
           entry("context_actions", "elements"),
           entry("data_table", "rows", "caption"),
           entry("data_visualization", "title", "chart"),
+          entry("date", "timestamp", "format"),
           entry("emoji", "name"),
           entry("feedback_buttons", "positive_button", "negative_button"),
           entry("file", "external_id", "source"),
@@ -271,7 +272,54 @@ public final class Validator {
           objectAt(value.get("filter"), child(path, "filter")), child(path, "filter"));
     }
 
+    if (Set.of("text", "link", "channel", "user", "usergroup").contains(type)
+        && value.get("style") instanceof Map<?, ?> style
+        && style.containsKey("underline")) {
+      fail(
+          ErrorCategory.TYPE_MISMATCH,
+          child(path, "style.underline"),
+          "underline is not supported by this element");
+    }
+    if (type.equals("rich_text_preformatted")) {
+      List<?> elements = listAt(value.get("elements"), child(path, "elements"));
+      for (int i = 0; i < elements.size(); i++)
+        if (elements.get(i) instanceof Map<?, ?> element && "date".equals(element.get("type")))
+          fail(
+              ErrorCategory.TYPE_MISMATCH,
+              child(path, "elements[" + i + "]"),
+              "dates are not allowed in preformatted text");
+    }
     switch (type) {
+      case "date" -> {
+        Object timestamp = value.get("timestamp");
+        if (!(timestamp instanceof Number number)
+            || !Double.isFinite(number.doubleValue())
+            || Math.rint(number.doubleValue()) != number.doubleValue())
+          fail(
+              ErrorCategory.TYPE_MISMATCH, child(path, "timestamp"), "expected whole Unix seconds");
+        for (String field : List.of("format", "timezone", "url", "fallback")) {
+          if (!value.containsKey(field) && !field.equals("format")) continue;
+          if (!(value.get(field) instanceof String))
+            fail(ErrorCategory.TYPE_MISMATCH, child(path, field), "expected a string");
+          stringLength(
+              java.util.Objects.requireNonNull((String) value.get(field)),
+              child(path, field),
+              1,
+              Integer.MAX_VALUE);
+        }
+        validateInlineStyle(
+            value,
+            path,
+            Set.of(
+                "bold",
+                "italic",
+                "strike",
+                "code",
+                "highlight",
+                "client_highlight",
+                "underline",
+                "unlink"));
+      }
       case "emoji" ->
           validateInlineStyle(
               value,

@@ -1884,6 +1884,8 @@ impl From<RichTextSection> for RichTextBlockElement {
 pub enum RichTextSectionElement {
     /// A channel mention inside rich text, optionally linking to a channel tab.
     Channel(RichTextChannel),
+    /// A date rendered by Slack from a Unix timestamp and token template inside a rich-text section, quote or list item.
+    Date(RichTextDate),
     /// An emoji inside rich text.
     Emoji(RichTextEmoji),
     /// A hyperlink inside rich text.
@@ -1899,6 +1901,7 @@ impl Serialize for RichTextSectionElement {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
         match self {
             Self::Channel(v) => v.serialize(s),
+            Self::Date(v) => v.serialize(s),
             Self::Emoji(v) => v.serialize(s),
             Self::Link(v) => v.serialize(s),
             Self::Text(v) => v.serialize(s),
@@ -1911,6 +1914,7 @@ impl FromWire for RichTextSectionElement {
     fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {
         match value.get("type").and_then(Value::as_str) {
             Some("channel") => RichTextChannel::from_wire(value, path).map(Into::into),
+            Some("date") => RichTextDate::from_wire(value, path).map(Into::into),
             Some("emoji") => RichTextEmoji::from_wire(value, path).map(Into::into),
             Some("link") => RichTextLink::from_wire(value, path).map(Into::into),
             Some("text") => RichTextText::from_wire(value, path).map(Into::into),
@@ -1938,6 +1942,11 @@ impl<'de> Deserialize<'de> for RichTextSectionElement {
 impl From<RichTextChannel> for RichTextSectionElement {
     fn from(value: RichTextChannel) -> Self {
         Self::Channel(value)
+    }
+}
+impl From<RichTextDate> for RichTextSectionElement {
+    fn from(value: RichTextDate) -> Self {
+        Self::Date(value)
     }
 }
 impl From<RichTextEmoji> for RichTextSectionElement {
@@ -17952,6 +17961,14 @@ impl RichTextCodeBlockBuilder {
                 ));
             }
         }
+        let wire = serde_json::to_value(&value).map_err(|e| {
+            ValidationError::new(
+                ErrorCategory::TypeMismatch,
+                "RichTextCodeBlock",
+                e.to_string(),
+            )
+        })?;
+        crate::rules::validate("RichTextCodeBlock", &wire, "RichTextCodeBlock")?;
         Ok(value)
     }
 }
@@ -17981,6 +17998,272 @@ impl TryFrom<Value> for RichTextCodeBlock {
     }
 }
 impl<'de> Deserialize<'de> for RichTextCodeBlock {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        Self::try_from(Value::deserialize(deserializer)?).map_err(serde::de::Error::custom)
+    }
+}
+
+/// A date rendered by Slack from a Unix timestamp and token template inside a rich-text section, quote or list item.
+///
+/// [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/date-element).
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct RichTextDate {
+    timestamp: i64,
+    format: String,
+    timezone: Option<String>,
+    url: Option<String>,
+    fallback: Option<String>,
+    style: Option<RichTextStyle>,
+    extensions: Map<String, Value>,
+}
+/// Consuming builder for [`RichTextDate`]. Validation runs in [`Self::build`].
+#[derive(Clone, Debug)]
+pub struct RichTextDateBuilder {
+    timestamp: Option<i64>,
+    format: Option<String>,
+    timezone: Option<String>,
+    url: Option<String>,
+    fallback: Option<String>,
+    style: Option<RichTextStyle>,
+    extensions: Map<String, Value>,
+}
+impl Default for RichTextDateBuilder {
+    fn default() -> Self {
+        Self {
+            timestamp: None,
+            format: None,
+            timezone: None,
+            url: None,
+            fallback: None,
+            style: None,
+            extensions: Map::new(),
+        }
+    }
+}
+impl RichTextDate {
+    /// Starts a builder with the documented model defaults.
+    pub fn builder() -> RichTextDateBuilder {
+        RichTextDateBuilder::default()
+    }
+    /// Moves every field into an editable builder, preserving explicit omissions.
+    pub fn into_builder(self) -> RichTextDateBuilder {
+        RichTextDateBuilder {
+            timestamp: Some(self.timestamp),
+            format: Some(self.format),
+            timezone: self.timezone,
+            url: self.url,
+            fallback: self.fallback,
+            style: self.style,
+            extensions: self.extensions,
+        }
+    }
+    /// Borrows or copies `timestamp`. Sets the Unix timestamp in whole seconds, including zero or negative values. Slack renders the date; this library does not reformat it.
+    pub fn timestamp(&self) -> i64 {
+        self.timestamp
+    }
+    /// Borrows or copies `format`. Sets the nonempty Slack token template, preserved verbatim.
+    pub fn format(&self) -> &str {
+        &self.format
+    }
+    /// Borrows or copies `timezone`. Sets the nonempty timezone supplied to Slack; omitted by default.
+    pub fn timezone(&self) -> Option<&str> {
+        self.timezone.as_deref()
+    }
+    /// Borrows or copies `url`. Sets a nonempty URL to link the rendered date.
+    pub fn url(&self) -> Option<&str> {
+        self.url.as_deref()
+    }
+    /// Borrows or copies `fallback`. Sets nonempty fallback text for clients that cannot render the date.
+    pub fn fallback(&self) -> Option<&str> {
+        self.fallback.as_deref()
+    }
+    /// Borrows or copies `style`. Sets date styling, including code and underline. Explicit false is preserved.
+    pub fn style(&self) -> Option<&RichTextStyle> {
+        self.style.as_ref()
+    }
+    /// Borrows checked, unmodeled JSON extension fields.
+    pub fn extensions(&self) -> &Map<String, Value> {
+        &self.extensions
+    }
+    fn serialize_value<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut map = serializer.serialize_map(None)?;
+        map.serialize_entry("type", "date")?;
+        map.serialize_entry("timestamp", &self.timestamp)?;
+        map.serialize_entry("format", &self.format)?;
+        if let Some(value) = &self.timezone {
+            map.serialize_entry("timezone", value)?;
+        }
+        if let Some(value) = &self.url {
+            map.serialize_entry("url", value)?;
+        }
+        if let Some(value) = &self.fallback {
+            map.serialize_entry("fallback", value)?;
+        }
+        if let Some(value) = &self.style {
+            map.serialize_entry("style", value)?;
+        }
+        for (key, value) in &self.extensions {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl RichTextDateBuilder {
+    /// Sets the Unix timestamp in whole seconds, including zero or negative values. Slack renders the date; this library does not reformat it.
+    pub fn timestamp(mut self, value: i64) -> Self {
+        self.timestamp = Some(value);
+        self
+    }
+    /// Sets the nonempty Slack token template, preserved verbatim.
+    pub fn format(mut self, value: impl Into<String>) -> Self {
+        self.format = Some(value.into());
+        self
+    }
+    /// Sets the nonempty timezone supplied to Slack; omitted by default.
+    pub fn timezone(mut self, value: impl Into<String>) -> Self {
+        self.timezone = Some(value.into());
+        self
+    }
+    /// Omits `timezone`, including any model default.
+    pub fn clear_timezone(mut self) -> Self {
+        self.timezone = None;
+        self
+    }
+    /// Sets a nonempty URL to link the rendered date.
+    pub fn url(mut self, value: impl Into<String>) -> Self {
+        self.url = Some(value.into());
+        self
+    }
+    /// Omits `url`, including any model default.
+    pub fn clear_url(mut self) -> Self {
+        self.url = None;
+        self
+    }
+    /// Sets nonempty fallback text for clients that cannot render the date.
+    pub fn fallback(mut self, value: impl Into<String>) -> Self {
+        self.fallback = Some(value.into());
+        self
+    }
+    /// Omits `fallback`, including any model default.
+    pub fn clear_fallback(mut self) -> Self {
+        self.fallback = None;
+        self
+    }
+    /// Sets date styling, including code and underline. Explicit false is preserved.
+    pub fn style(mut self, value: RichTextStyle) -> Self {
+        self.style = Some(value);
+        self
+    }
+    /// Omits `style`, including any model default.
+    pub fn clear_style(mut self) -> Self {
+        self.style = None;
+        self
+    }
+    /// Adds or replaces an unmodeled extension; reserved names fail at build time.
+    pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
+        self.extensions.insert(key.into(), value.into());
+        self
+    }
+    /// Validates all fields and their receiving context.
+    ///
+    /// # Errors
+    /// Returns a [`ValidationError`] for missing fields, invalid values, reserved
+    /// extension names, or unsupported field combinations and child contexts.
+    pub fn build(self) -> Result<RichTextDate, ValidationError> {
+        let timestamp = wire::required(self.timestamp, "RichTextDate.timestamp")?;
+        let format = wire::required(self.format, "RichTextDate.format")?;
+        let timezone = self.timezone;
+        let url = self.url;
+        let fallback = self.fallback;
+        let style = self.style;
+        wire::extensions(
+            &self.extensions,
+            &[
+                "timestamp",
+                "format",
+                "timezone",
+                "url",
+                "fallback",
+                "style",
+            ],
+            "RichTextDate",
+        )?;
+        let value = RichTextDate {
+            timestamp,
+            format,
+            timezone,
+            url,
+            fallback,
+            style,
+            extensions: self.extensions,
+        };
+        {
+            let v = &value.format;
+            crate::rules::length(v.chars().count(), Some(1), None, "RichTextDate.format")?;
+        }
+        if let Some(v) = &value.timezone {
+            crate::rules::length(v.chars().count(), Some(1), None, "RichTextDate.timezone")?;
+        }
+        if let Some(v) = &value.url {
+            crate::rules::length(v.chars().count(), Some(1), None, "RichTextDate.url")?;
+        }
+        if let Some(v) = &value.fallback {
+            crate::rules::length(v.chars().count(), Some(1), None, "RichTextDate.fallback")?;
+        }
+        if let Some(v) = &value.style {
+            crate::rules::style(
+                v,
+                &[
+                    "bold",
+                    "italic",
+                    "strike",
+                    "code",
+                    "highlight",
+                    "client_highlight",
+                    "underline",
+                    "unlink",
+                ],
+                "RichTextDate.style",
+            )?;
+        }
+        Ok(value)
+    }
+}
+impl Serialize for RichTextDate {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        self.serialize_value(s)
+    }
+}
+impl FromWire for RichTextDate {
+    fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {
+        let mut map = wire::object(value, "date", path)?;
+        let timestamp = wire::field::<i64>(&mut map, "timestamp", path)?;
+        let format = wire::field::<String>(&mut map, "format", path)?;
+        let timezone = wire::field::<String>(&mut map, "timezone", path)?;
+        let url = wire::field::<String>(&mut map, "url", path)?;
+        let fallback = wire::field::<String>(&mut map, "fallback", path)?;
+        let style = wire::field::<RichTextStyle>(&mut map, "style", path)?;
+        RichTextDateBuilder {
+            timestamp,
+            format,
+            timezone,
+            url,
+            fallback,
+            style,
+            extensions: map,
+        }
+        .build()
+        .map_err(|e| e.at(path))
+    }
+}
+impl TryFrom<Value> for RichTextDate {
+    type Error = ValidationError;
+    fn try_from(value: Value) -> Result<Self, ValidationError> {
+        Self::from_wire(value, "RichTextDate")
+    }
+}
+impl<'de> Deserialize<'de> for RichTextDate {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         Self::try_from(Value::deserialize(deserializer)?).map_err(serde::de::Error::custom)
     }

@@ -83,6 +83,7 @@ from slackblocks.errors import InvalidUsageError
 from slackblocks.rich_text import (
     RichText,
     RichTextChannel,
+    RichTextDate,
     RichTextCodeBlock,
     RichTextList,
     RichTextQuote,
@@ -207,6 +208,17 @@ def data_table_with_content(length: int) -> DataTableBlock:
 
 
 INVALID_CASES: dict[str, Callable[[], object]] = {
+    "rich-text-date-format-empty": lambda: RichTextDate(timestamp=0, format=""),
+    "rich-text-date-timezone-empty": lambda: RichTextDate(
+        timestamp=0, format="{date_short}", timezone=""
+    ),
+    "rich-text-date-url-empty": lambda: RichTextDate(timestamp=0, format="{date_short}", url=""),
+    "rich-text-date-fallback-empty": lambda: RichTextDate(
+        timestamp=0, format="{date_short}", fallback=""
+    ),
+    "rich-text-date-preformatted": lambda: RichTextCodeBlock(
+        elements=[RichTextDate(timestamp=0, format="{date_short}")]
+    ),
     "auth-provider-value-empty": lambda: AuthProviderBlock(
         value="", name=PlainText(text="GitHub"), is_connected=False
     ),

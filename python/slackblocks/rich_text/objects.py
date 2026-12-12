@@ -29,6 +29,7 @@ from slackblocks.rich_text.elements import (
     RichTextChannel,
     RichTextElement,
     RichTextEmoji,
+    RichTextDate,
     RichTextLink,
     RichTextUser,
     RichTextUserGroup,
@@ -101,6 +102,7 @@ class RichTextSection(RichTextObject):
             class_=(
                 RichTextChannel,
                 RichTextEmoji,
+                RichTextDate,
                 RichTextLink,
                 RichText,
                 RichTextUser,
@@ -260,6 +262,7 @@ class RichTextQuote(RichTextObject):
                 RichText,
                 RichTextChannel,
                 RichTextEmoji,
+                RichTextDate,
                 RichTextLink,
                 RichTextUser,
                 RichTextUserGroup,

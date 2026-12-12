@@ -1,6 +1,6 @@
 # slackblocks conformance specification
 
-Version 1.8.0 defines the language-neutral contract for slackblocks implementations.
+Version 1.9.0 defines the language-neutral contract for slackblocks implementations.
 
 For the end-to-end maintenance workflow, follow
 [Adding New Block Kit Features](../docs/docs/contributing/maintaining-block-kit.mdx),
@@ -102,3 +102,8 @@ underline and unlink flags. Explicit false is retained; unsupported flags and
 non-booleans are rejected. Existing link code styling remains supported, including
 false. Native public constructors and runtime floors remain compatible.
 See `evidence/rich-text-styles-20261212.json` for official references and schema probes.
+
+
+### Rich-text dates (1.9.0)
+
+`RichTextDate` has required integer-second `timestamp` and nonempty `format`, optional nonempty `timezone`, `url` and `fallback`, and eight boolean style flags including `code` and `underline`. Templates and timezone strings are passed to Slack unchanged. Zero and negative timestamps are valid. Dates belong in sections, quotes or list sections, not preformatted text. See `evidence/rich-text-date-20261212.json`.

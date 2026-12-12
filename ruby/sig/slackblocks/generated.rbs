@@ -1082,6 +1082,21 @@ module Slackblocks
     def self.[]: (elements: Array[RichTextSectionElement], ?border: (Integer)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextCodeBlock
   end
 
+  class RichTextDate
+    include Value
+    include RichTextSectionElement
+    attr_reader timestamp: Integer
+    attr_reader format: String
+    attr_reader timezone: (String)?
+    attr_reader url: (String)?
+    attr_reader fallback: (String)?
+    attr_reader style: (RichTextStyle)?
+    attr_reader additional_fields: Hash[String, untyped]
+    def initialize: (timestamp: Integer, format: String, ?timezone: (String)?, ?url: (String)?, ?fallback: (String)?, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (timestamp: Integer, format: String, ?timezone: (String)?, ?url: (String)?, ?fallback: (String)?, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextDate
+    def self.[]: (timestamp: Integer, format: String, ?timezone: (String)?, ?url: (String)?, ?fallback: (String)?, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextDate
+  end
+
   class RichTextEmoji
     include Value
     include RichTextSectionElement

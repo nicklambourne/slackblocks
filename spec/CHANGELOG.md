@@ -1,5 +1,10 @@
 # Spec changelog
 
+## 1.9.0 — unreleased
+
+- Add native rich-text dates in all ten implementations; preserve integer seconds, optional fields and false flags, reject empty supplied strings and preformatted placement. See `evidence/rich-text-date-20261212.json`.
+
+
 ## 1.8.0 — unreleased
 
 - Add optional native emoji styling and underline support in shared style helpers across all ten languages. Preserve old constructors, positional arguments and Haskell field records; retain explicit false and reject unsupported emoji flags. Existing link code support is unchanged. See `evidence/rich-text-styles-20261212.json`.

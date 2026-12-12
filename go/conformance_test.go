@@ -259,6 +259,8 @@ func fixtureBuilder(object map[string]any, fixtureID string) fixtureBuilderValue
 		return slackblocks.NewDividerBlock()
 	case "email_text_input":
 		return slackblocks.NewEmailInput()
+	case "date":
+		return slackblocks.NewRichTextDate()
 	case "emoji":
 		return slackblocks.NewRichTextEmoji()
 	case "external_select":

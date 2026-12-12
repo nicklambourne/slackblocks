@@ -89,6 +89,7 @@
   "src/RichTextBlockElement.php",
   "src/RichTextChannel.php",
   "src/RichTextCodeBlock.php",
+  "src/RichTextDate.php",
   "src/RichTextEmoji.php",
   "src/RichTextInputElement.php",
   "src/RichTextLink.php",

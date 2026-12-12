@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { RichTextEmoji, richTextEmoji, richTextLink, assertValid, TypeMismatchError } from "../src/index.js";
+import { RichTextDate, RichTextEmoji, richTextEmoji, richTextLink, assertValid, TypeMismatchError } from "../src/index.js";
 it("retains legacy arguments and carries styled emoji through both native APIs", () => {
   expect(richTextEmoji("wave", {}, 2)).toEqual({type:"emoji",name:"wave",skin_tone:2});
   const value=RichTextEmoji().name("wave").skinTone(2).style({underline:true,clientHighlight:false,unlink:false}).build();
@@ -30,3 +30,14 @@ it("executes the literal style guide and compares its JSON", () => {
   new Function("RichTextEmoji","console",code.replace(/^import .*;$/m,""))(RichTextEmoji,{log:(value:string)=>output.push(value)});
   expect(output.map(value=>JSON.parse(value))).toEqual([expected]);
 });
+
+it("executes the literal date guide and compares its JSON", () => {
+  const source=readFileSync(new URL("../../docs/docs/usage/rich-text-dates.mdx",import.meta.url),"utf8");
+  const code=source.match(/\x60\x60\x60typescript\n([\s\S]*?)\n\x60\x60\x60/)![1]!;
+  const expected=JSON.parse(source.match(/\x60\x60\x60json\n([\s\S]*?)\n\x60\x60\x60/)![1]!);
+  const output:string[]=[];
+  new Function("RichTextDate","console",code.replace(/^import .*;$/m,""))(RichTextDate,{log:(value:string)=>output.push(value)});
+  expect(output.map(value=>JSON.parse(value))).toEqual([expected]);
+});
+
+it("keeps underline out of legacy link styles", () => { expect(() => assertValid({type:"link",url:"https://example.com",style:{underline:false}})).toThrow(TypeMismatchError); });

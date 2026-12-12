@@ -272,6 +272,7 @@ const REQUIRED_FIELDS: Record<string, readonly string[]> = {
   context_actions: ["elements"],
   data_table: ["rows", "caption"],
   data_visualization: ["title", "chart"],
+  date: ["timestamp", "format"],
   emoji: ["name"],
   feedback_buttons: ["positive_button", "negative_button"],
   file: ["external_id", "source"],
@@ -480,6 +481,12 @@ function validateKnownObject(
   key: string | undefined,
 ): void {
   const type = object.type;
+  if (type === "rich_text_preformatted" && Array.isArray(object.elements)) {
+    object.elements.forEach((element, index) => { if (element && typeof element === "object" && !Array.isArray(element) && element.type === "date") throw new TypeMismatchError(child(path, `elements[${index}]`), "dates are not allowed in preformatted text"); });
+  }
+  if (["text", "link", "channel", "user", "usergroup"].includes(type as string) && object.style && typeof object.style === "object" && !Array.isArray(object.style) && object.style.underline !== undefined) {
+    throw new TypeMismatchError(child(path, "style.underline"), "underline is not supported by this element");
+  }
   if (type === "multi_external_select" && object.focus_on_load !== undefined) {
     throw new InvalidUsageError(child(path, "focus_on_load"), "unsupported for external multi-select menus; omit this field");
   }
@@ -552,6 +559,15 @@ function validateKnownObject(
   }
 
   switch (type) {
+    case "date":
+      if (typeof object.timestamp !== "number" || !Number.isInteger(object.timestamp)) throw new TypeMismatchError(child(path, "timestamp"), "expected whole Unix seconds");
+      for (const field of ["format", "timezone", "url", "fallback"] as const) {
+        if (object[field] === undefined && field !== "format") continue;
+        if (typeof object[field] !== "string") throw new TypeMismatchError(child(path, field), "expected a string");
+        length(object[field] as string, child(path, field), limits.rich_text.date[field].min_length);
+      }
+      validateInlineStyle(object, path, ["bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", "unlink"]);
+      break;
     case "emoji":
       validateInlineStyle(object, path, ["bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"]);
       break;

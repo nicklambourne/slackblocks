@@ -4033,6 +4033,94 @@ defmodule Slackblocks.Internal.Schema do
       ],
       :roles => ["RichTextBlockElement"]
     },
+    Slackblocks.RichText.Date => %{
+      :name => "RichTextDate",
+      :wire => "date",
+      :fields => [
+        %{
+          :key => :timestamp,
+          :wire => "timestamp",
+          :kind => :long,
+          :type => nil,
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :format,
+          :wire => "format",
+          :kind => :string,
+          :type => nil,
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.date.format",
+          :flags => []
+        },
+        %{
+          :key => :timezone,
+          :wire => "timezone",
+          :kind => :string,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.date.timezone",
+          :flags => []
+        },
+        %{
+          :key => :url,
+          :wire => "url",
+          :kind => :string,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.date.url",
+          :flags => []
+        },
+        %{
+          :key => :fallback,
+          :wire => "fallback",
+          :kind => :string,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.date.fallback",
+          :flags => []
+        },
+        %{
+          :key => :style,
+          :wire => "style",
+          :kind => :style,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => [
+            "bold",
+            "italic",
+            "strike",
+            "code",
+            "highlight",
+            "client_highlight",
+            "underline",
+            "unlink"
+          ]
+        }
+      ],
+      :roles => ["RichTextSectionElement"]
+    },
     Slackblocks.RichText.Emoji => %{
       :name => "RichTextEmoji",
       :wire => "emoji",
@@ -5407,6 +5495,7 @@ defmodule Slackblocks.Internal.Schema do
     ],
     "RichTextSectionElement" => [
       Slackblocks.RichText.Channel,
+      Slackblocks.RichText.Date,
       Slackblocks.RichText.Emoji,
       Slackblocks.RichText.Link,
       Slackblocks.RichText.Text,
@@ -5483,6 +5572,10 @@ defmodule Slackblocks.Internal.Schema do
   }
   @limits %{
     "rich_text.channel.tab_id.min_length" => 1,
+    "rich_text.date.format.min_length" => 1,
+    "rich_text.date.timezone.min_length" => 1,
+    "rich_text.date.url.min_length" => 1,
+    "rich_text.date.fallback.min_length" => 1,
     "auth_provider.value.min_length" => 1,
     "auth_provider.value.max_length" => 150,
     "auth_provider.name.min_length" => 1,

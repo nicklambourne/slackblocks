@@ -16,6 +16,7 @@ from .elements import (
     RichTextChannel,
     RichTextElement,
     RichTextEmoji,
+    RichTextDate,
     RichTextLink,
     RichTextUser,
     RichTextUserGroup,

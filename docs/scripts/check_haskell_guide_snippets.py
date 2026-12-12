@@ -53,12 +53,12 @@ def main():
                         "Block examples must use native construction"
                     )
                     expected = json.loads(wire[1], parse_float=decimal.Decimal)
-            if path.name == "rich-text-styles.mdx":
+            if path.name in {"rich-text-styles.mdx", "rich-text-dates.mdx"}:
                 expected = json.loads(re.search(r"```json\n([\s\S]*?)\n```", source)[1])
             cases.append((label, code, expected))
     inventory = json.loads((ROOT / "docs/examples/haskell/coverage.json").read_text())
     assert counts == inventory, f"Review the literal Haskell snippet inventory: {counts}"
-    assert sum(expected is not None and "rich-text-styles.mdx" not in label for label, _, expected in cases) == 21, (
+    assert sum(expected is not None and not any(name in label for name in ("rich-text-styles.mdx", "rich-text-dates.mdx")) for label, _, expected in cases) == 21, (
         "Every documented block requires a native example"
     )
     cases.append(

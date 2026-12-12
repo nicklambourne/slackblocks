@@ -6268,6 +6268,104 @@
         },
         "constants": []
     },
+    "RichTextDate": {
+        "kind": "class",
+        "readonly": true,
+        "interfaces": [
+            "JsonSerializable",
+            "Slackblocks\\RichTextSectionElement"
+        ],
+        "properties": {
+            "timestamp": {
+                "type": "int",
+                "readonly": true
+            },
+            "format": {
+                "type": "string",
+                "readonly": true
+            },
+            "timezone": {
+                "type": "?string",
+                "readonly": true
+            },
+            "url": {
+                "type": "?string",
+                "readonly": true
+            },
+            "fallback": {
+                "type": "?string",
+                "readonly": true
+            },
+            "style": {
+                "type": "?Slackblocks\\RichTextStyle",
+                "readonly": true
+            }
+        },
+        "methods": {
+            "__construct": {
+                "static": false,
+                "return": "",
+                "byReference": false,
+                "parameters": {
+                    "timestamp": {
+                        "type": "int",
+                        "optional": false,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": false
+                    },
+                    "format": {
+                        "type": "string",
+                        "optional": false,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": false
+                    },
+                    "timezone": {
+                        "type": "?string",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "url": {
+                        "type": "?string",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "fallback": {
+                        "type": "?string",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "style": {
+                        "type": "?Slackblocks\\RichTextStyle",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "extensions": {
+                        "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    }
+                }
+            }
+        },
+        "constants": []
+    },
     "RichTextEmoji": {
         "kind": "class",
         "readonly": true,
@@ -8354,7 +8452,7 @@
         "methods": [],
         "constants": {
             "PACKAGE": "4.0.0",
-            "SPEC": "1.8.0"
+            "SPEC": "1.9.0"
         }
     },
     "VideoBlock": {

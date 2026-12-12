@@ -100,6 +100,7 @@ validateFields owner value = do
 
 rules :: Text -> Value -> Result ()
 rules owner value = case owner of
+  "RichTextCodeBlock" -> mapM_ (\(i, element) -> check TypeMismatch [Field "elements", Index i] "rich_text_preformatted.element" (at "type" element /= String "date")) (zip [0 ..] (array (get "elements")))
   "AuthProviderBlock" -> do
     mapM_ (\key -> when (present key) $ check InvalidUsage [Field key] "auth_provider.url.scheme" (authProviderURL (key /= "icon_url") (text (get key)))) ["icon_url", "auth_url", "disconnect_url"]
     check InvalidUsage [Field "accessory", Field "action_id"] "auth_provider.accessory.action_id" (text (at "action_id" (get "accessory")) `notElem` ["auth_provider_connect", "auth_provider_disconnect"])

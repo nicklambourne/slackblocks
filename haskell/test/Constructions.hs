@@ -874,7 +874,10 @@ valid112 = do
 
 validCases :: [(String, Result Value, Value -> Result Value)]
 validCases =
-  [ ("rich_text/rich_text_emoji_styled", validRichTextStyle0, \value -> toJSON <$> (fromValue value :: Result RichTextEmoji)),
+  [ ("rich_text/date_minimal", validRichTextDate0, \value -> toJSON <$> (fromValue value :: Result RichTextDate)),
+    ("rich_text/date_full", validRichTextDate1, \value -> toJSON <$> (fromValue value :: Result RichTextDate)),
+    ("rich_text/date_parents", validRichTextDate2, \value -> toJSON <$> (fromValue value :: Result RichTextBlock)),
+    ("rich_text/rich_text_emoji_styled", validRichTextStyle0, \value -> toJSON <$> (fromValue value :: Result RichTextEmoji)),
     ("rich_text/rich_text_emoji_style_false", validRichTextStyle1, \value -> toJSON <$> (fromValue value :: Result RichTextEmoji)),
     ("rich_text/rich_text_link_code_false", validRichTextStyle2, \value -> toJSON <$> (fromValue value :: Result RichTextLink)),
     ("blocks/auth_provider_all_fallbacks", validAuthProviderAllFallbacks, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
@@ -2203,7 +2206,12 @@ invalid188 = do
 
 invalidCases :: [(String, Maybe (Result ()), Result ())]
 invalidCases =
-  [ ("auth-provider-value-empty", Just invalidAuthProvider0, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False]) :: Result AuthProviderBlock)),
+  [ ("rich-text-date-format-empty", Just invalidRichTextDate0, void (fromValue (object ["type" .= String "date", "timestamp" .= Number 0, "format" .= String ""]) :: Result RichTextDate)),
+    ("rich-text-date-timezone-empty", Just invalidRichTextDate1, void (fromValue (object ["type" .= String "date", "timestamp" .= Number 0, "format" .= String "{date_short}", "timezone" .= String ""]) :: Result RichTextDate)),
+    ("rich-text-date-url-empty", Just invalidRichTextDate2, void (fromValue (object ["type" .= String "date", "timestamp" .= Number 0, "format" .= String "{date_short}", "url" .= String ""]) :: Result RichTextDate)),
+    ("rich-text-date-fallback-empty", Just invalidRichTextDate3, void (fromValue (object ["type" .= String "date", "timestamp" .= Number 0, "format" .= String "{date_short}", "fallback" .= String ""]) :: Result RichTextDate)),
+    ("rich-text-date-preformatted", Just invalidRichTextDate4, void (fromValue (object ["type" .= String "rich_text_preformatted", "elements" .= toJSON ([object ["type" .= String "date", "timestamp" .= Number 0, "format" .= String "{date_short}"]] :: [Value])]) :: Result RichTextCodeBlock)),
+    ("auth-provider-value-empty", Just invalidAuthProvider0, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "", "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False]) :: Result AuthProviderBlock)),
     ("auth-provider-value-too-long", Just invalidAuthProvider1, void (fromValue (object ["type" .= String "auth_provider", "value" .= String (T.replicate 151 "😀"), "name" .= object ["type" .= String "plain_text", "text" .= String "GitHub"], "is_connected" .= Bool False]) :: Result AuthProviderBlock)),
     ("auth-provider-name-empty", Just invalidAuthProvider2, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String ""], "is_connected" .= Bool False]) :: Result AuthProviderBlock)),
     ("auth-provider-name-too-long", Just invalidAuthProvider3, void (fromValue (object ["type" .= String "auth_provider", "value" .= String "github", "name" .= object ["type" .= String "plain_text", "text" .= String (T.replicate 76 "😀")], "is_connected" .= Bool False]) :: Result AuthProviderBlock)),
@@ -3274,3 +3282,51 @@ validRichTextStyle2 :: Result Value
 validRichTextStyle2 = do
   value <- buildRichTextLink ((richTextLink "https://example.com") {richTextLinkStyle = Just (richTextStyle {styleCode = Just False})})
   pure (toJSON value)
+
+validRichTextDate0 :: Result Value
+validRichTextDate0 = do
+  v0 <- buildRichTextDate (richTextDate (0) ("{date_short}"))
+  pure (toJSON v0)
+
+validRichTextDate1 :: Result Value
+validRichTextDate1 = do
+  v0 <- buildRichTextDate ((richTextDate (-1) ("At {date_long_pretty} • {time_secs}")) {richTextDateTimezone = Just ("Australia/Sydney"), richTextDateUrl = Just ("https://example.com/event"), richTextDateFallback = Just ("Before the epoch"), richTextDateStyle = Just (richTextElementStyle {elementStyleBold = Just False, elementStyleItalic = Just False, elementStyleStrike = Just False, elementStyleCode = Just False, elementStyleHighlight = Just False, elementStyleClientHighlight = Just False, elementStyleUnderline = Just False, elementStyleUnlink = Just False})})
+  pure (toJSON v0)
+
+validRichTextDate2 :: Result Value
+validRichTextDate2 = do
+  v0 <- buildRichTextDate (richTextDate (0) ("{date_short}"))
+  v1 <- buildRichTextSection (richTextSection ([richTextDateAsRichTextSectionElement v0]))
+  v2 <- buildRichTextDate (richTextDate (0) ("{date_short}"))
+  v3 <- buildRichTextQuote (richTextQuote ([richTextDateAsRichTextSectionElement v2]))
+  v4 <- buildRichTextDate (richTextDate (0) ("{date_short}"))
+  v5 <- buildRichTextSection (richTextSection ([richTextDateAsRichTextSectionElement v4]))
+  v6 <- buildRichTextList (richTextList (RichTextListStyleBullet) ([v5]))
+  v7 <- buildRichTextBlock ((richTextBlock ([richTextSectionAsRichTextBlockElement v1, richTextQuoteAsRichTextBlockElement v3, richTextListAsRichTextBlockElement v6])) {richTextBlockBlockId = Just ("dates")})
+  pure (toJSON v7)
+
+invalidRichTextDate0 :: Result ()
+invalidRichTextDate0 = do
+  v0 <- buildRichTextDate (richTextDate (0) (""))
+  v0 `seq` pure ()
+
+invalidRichTextDate1 :: Result ()
+invalidRichTextDate1 = do
+  v0 <- buildRichTextDate ((richTextDate (0) ("{date_short}")) {richTextDateTimezone = Just ("")})
+  v0 `seq` pure ()
+
+invalidRichTextDate2 :: Result ()
+invalidRichTextDate2 = do
+  v0 <- buildRichTextDate ((richTextDate (0) ("{date_short}")) {richTextDateUrl = Just ("")})
+  v0 `seq` pure ()
+
+invalidRichTextDate3 :: Result ()
+invalidRichTextDate3 = do
+  v0 <- buildRichTextDate ((richTextDate (0) ("{date_short}")) {richTextDateFallback = Just ("")})
+  v0 `seq` pure ()
+
+invalidRichTextDate4 :: Result ()
+invalidRichTextDate4 = do
+  v0 <- buildRichTextDate (richTextDate (0) ("{date_short}"))
+  v1 <- buildRichTextCodeBlock (richTextCodeBlock ([richTextDateAsRichTextSectionElement v0]))
+  v1 `seq` pure ()

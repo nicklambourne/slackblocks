@@ -40,6 +40,10 @@ module Slackblocks
 
     def self.special(klass, wire, path)
       case klass.name.split("::").last
+      when "RichTextCodeBlock"
+        wire.fetch("elements").each_with_index do |element, index|
+          fail!("type-mismatch", "#{path}.elements[#{index}]", "dates are not allowed in preformatted text") if element["type"] == "date"
+        end
       when "AuthProviderBlock"
         %w[icon_url auth_url disconnect_url].each do |key|
           next unless wire.key?(key)

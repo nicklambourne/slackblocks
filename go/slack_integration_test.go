@@ -92,7 +92,9 @@ func TestBlockBuilderSendsDirectlyThroughSlackGo(t *testing.T) {
 		context.Background(),
 		"C0123456",
 		slackapi.MsgOptionText("Hello from slackblocks!", false),
-		slackapi.MsgOptionBlocks(section, table),
+		slackapi.MsgOptionBlocks(section, table, slackblocks.NewRichTextBlock().Elements(
+			slackblocks.NewRichTextSection().Elements(slackblocks.NewRichTextDate().Timestamp(0).Format("{date_long}").Timezone("Australia/Sydney").Style(slackblocks.RichTextStyle{"code": false, "underline": false})),
+		)),
 	)
 	if err != nil {
 		t.Fatal(err)
@@ -105,11 +107,15 @@ func TestBlockBuilderSendsDirectlyThroughSlackGo(t *testing.T) {
 	if err := json.Unmarshal([]byte(received.Get("blocks")), &blocks); err != nil {
 		t.Fatal(err)
 	}
-	if len(blocks) != 2 || blocks[0]["block_id"] != "greeting" {
+	if len(blocks) != 3 || blocks[0]["block_id"] != "greeting" {
 		t.Fatalf("blocks were not preserved: %#v", blocks)
 	}
 	if blocks[1]["type"] != "table" || blocks[1]["rows"] == nil {
 		t.Fatalf("newer table block was not preserved: %#v", blocks[1])
+	}
+	inline := blocks[2]["elements"].([]any)[0].(map[string]any)["elements"].([]any)[0].(map[string]any)
+	if inline["type"] != "date" || inline["timestamp"] != float64(0) || inline["format"] != "{date_long}" || inline["timezone"] != "Australia/Sydney" || inline["style"].(map[string]any)["code"] != false || inline["style"].(map[string]any)["underline"] != false {
+		t.Fatalf("SDK dropped date fields: %#v", inline)
 	}
 	prompt := blocks[0]["accessory"].(map[string]any)
 	if prompt["agent_prompt"] != "Ask Slackbot" || prompt["agent_prompt_display"] != "Summary" {

@@ -365,6 +365,11 @@ module Slackblocks.Models
     richTextCodeBlock,
     buildRichTextCodeBlock,
     inspectRichTextCodeBlock,
+    RichTextDate,
+    RichTextDateFields (..),
+    richTextDate,
+    buildRichTextDate,
+    inspectRichTextDate,
     RichTextEmoji,
     RichTextEmojiFields (..),
     richTextEmoji,
@@ -682,6 +687,8 @@ module Slackblocks.Models
     RichTextSectionElement,
     richTextChannelAsRichTextSectionElement,
     matchRichTextSectionElementRichTextChannel,
+    richTextDateAsRichTextSectionElement,
+    matchRichTextSectionElementRichTextDate,
     richTextEmojiAsRichTextSectionElement,
     matchRichTextSectionElementRichTextEmoji,
     richTextLinkAsRichTextSectionElement,
@@ -781,7 +788,7 @@ specVersion :: Text
 
 packageVersion = "4.0.0"
 
-specVersion = "1.8.0"
+specVersion = "1.9.0"
 
 -- | Severity levels supported by alert blocks.
 data AlertLevel
@@ -4976,6 +4983,67 @@ instance FromSlackJSON RichTextCodeBlock where
 
 instance FromJSON RichTextCodeBlock where parseJSON = checkedParser
 
+-- | A date rendered by Slack from a Unix timestamp and token template inside a rich-text section, quote or list item.
+--
+-- <https://docs.slack.dev/reference/block-kit/block-elements/date-element>
+newtype RichTextDate = CheckedRichTextDate RichTextDateFields deriving (Eq, Show)
+
+-- | Editable construction input. Call 'buildRichTextDate' before encoding.
+data RichTextDateFields = RichTextDateFields
+  { -- | Sets the Unix timestamp in whole seconds, including zero or negative values. Slack renders the date; this library does not reformat it. Required.
+    richTextDateTimestamp :: Integer,
+    -- | Sets the nonempty Slack token template, preserved verbatim. Required. Shared limit: @rich_text.date.format@.
+    richTextDateFormat :: Text,
+    -- | Sets the nonempty timezone supplied to Slack; omitted by default. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text.date.timezone@.
+    richTextDateTimezone :: Maybe (Text),
+    -- | Sets a nonempty URL to link the rendered date. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text.date.url@.
+    richTextDateUrl :: Maybe (Text),
+    -- | Sets nonempty fallback text for clients that cannot render the date. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text.date.fallback@.
+    richTextDateFallback :: Maybe (Text),
+    -- | Sets date styling, including code and underline. Explicit false is preserved. Optional; Nothing omits the field. Factory default: @Nothing@.
+    richTextDateStyle :: Maybe (RichTextElementStyle),
+    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    richTextDateExtensions :: Map Text Value
+  }
+  deriving (Eq, Show)
+
+-- | Start editable fields for RichTextDate; required arguments follow the signature.
+-- Optional fields start absent except the explicit shared defaults; no block ID is invented.
+-- Finish with 'buildRichTextDate' to validate before JSON encoding.
+richTextDate :: Integer -> Text -> RichTextDateFields
+richTextDate arg0 arg1 = RichTextDateFields (arg0) (arg1) (Nothing) (Nothing) (Nothing) (Nothing) (Map.empty)
+
+-- | Inspect immutable construction fields. Rebuild edits with 'buildRichTextDate' to revalidate.
+inspectRichTextDate :: RichTextDate -> RichTextDateFields
+inspectRichTextDate (CheckedRichTextDate fields) = fields
+
+-- | Validate fields, extensions and receiving context. Return structured errors or a checked RichTextDate.
+buildRichTextDate :: RichTextDateFields -> Result RichTextDate
+buildRichTextDate fields = do
+  checkExtensions ["timestamp", "format", "timezone", "url", "fallback", "style"] (richTextDateExtensions fields)
+  validateFields "RichTextDate" (wireRichTextDate fields)
+  pure (CheckedRichTextDate fields)
+
+wireRichTextDate :: RichTextDateFields -> Value
+wireRichTextDate fields =
+  object $
+    ["type" .= ("date" :: Text)] <> ["timestamp" .= (richTextDateTimestamp fields)] <> ["format" .= (richTextDateFormat fields)] <> optional "timezone" (richTextDateTimezone fields) <> optional "url" (richTextDateUrl fields) <> optional "fallback" (richTextDateFallback fields) <> optional "style" (richTextDateStyle fields) <> extensionPairs (richTextDateExtensions fields)
+
+instance ToJSON RichTextDate where toJSON (CheckedRichTextDate fields) = wireRichTextDate fields
+
+instance FromSlackJSON RichTextDate where
+  fromSlackJSON value = do
+    fields <- wireObject "date" value
+    parsedTimestamp <- required "timestamp" fields
+    parsedFormat <- required "format" fields
+    parsedTimezone <- optionalField "timezone" fields
+    parsedUrl <- optionalField "url" fields
+    parsedFallback <- optionalField "fallback" fields
+    parsedStyle <- optionalField "style" fields
+    buildRichTextDate (RichTextDateFields parsedTimestamp parsedFormat parsedTimezone parsedUrl parsedFallback parsedStyle (remaining ["timestamp", "format", "timezone", "url", "fallback", "style"] fields))
+
+instance FromJSON RichTextDate where parseJSON = checkedParser
+
 -- | An emoji inside rich text, with an optional checked inline style.
 data RichTextEmoji = CheckedRichTextEmoji RichTextEmojiFields (Maybe RichTextElementStyle) deriving (Eq, Show)
 
@@ -7444,10 +7512,11 @@ matchRichTextBlockElementRichTextSection (RichTextBlockElementRichTextSection va
 matchRichTextBlockElementRichTextSection _ = Nothing
 
 -- | Closed role: only checked members may enter this position.
-data RichTextSectionElement = RichTextSectionElementRichTextChannel RichTextChannel | RichTextSectionElementRichTextEmoji RichTextEmoji | RichTextSectionElementRichTextLink RichTextLink | RichTextSectionElementRichTextText RichTextText | RichTextSectionElementRichTextUser RichTextUser | RichTextSectionElementRichTextUserGroup RichTextUserGroup deriving (Eq, Show)
+data RichTextSectionElement = RichTextSectionElementRichTextChannel RichTextChannel | RichTextSectionElementRichTextDate RichTextDate | RichTextSectionElementRichTextEmoji RichTextEmoji | RichTextSectionElementRichTextLink RichTextLink | RichTextSectionElementRichTextText RichTextText | RichTextSectionElementRichTextUser RichTextUser | RichTextSectionElementRichTextUserGroup RichTextUserGroup deriving (Eq, Show)
 
 instance ToJSON RichTextSectionElement where
   toJSON (RichTextSectionElementRichTextChannel value) = toJSON value
+  toJSON (RichTextSectionElementRichTextDate value) = toJSON value
   toJSON (RichTextSectionElementRichTextEmoji value) = toJSON value
   toJSON (RichTextSectionElementRichTextLink value) = toJSON value
   toJSON (RichTextSectionElementRichTextText value) = toJSON value
@@ -7459,6 +7528,7 @@ instance FromSlackJSON RichTextSectionElement where
     tag <- wireTag value
     case tag of
       "channel" -> RichTextSectionElementRichTextChannel <$> fromSlackJSON value
+      "date" -> RichTextSectionElementRichTextDate <$> fromSlackJSON value
       "emoji" -> RichTextSectionElementRichTextEmoji <$> fromSlackJSON value
       "link" -> RichTextSectionElementRichTextLink <$> fromSlackJSON value
       "text" -> RichTextSectionElementRichTextText <$> fromSlackJSON value
@@ -7476,6 +7546,15 @@ richTextChannelAsRichTextSectionElement = RichTextSectionElementRichTextChannel
 matchRichTextSectionElementRichTextChannel :: RichTextSectionElement -> Maybe RichTextChannel
 matchRichTextSectionElementRichTextChannel (RichTextSectionElementRichTextChannel value) = Just value
 matchRichTextSectionElementRichTextChannel _ = Nothing
+
+-- | Place a checked RichTextDate in the RichTextSectionElement role. The receiving parent retains its contextual validation.
+richTextDateAsRichTextSectionElement :: RichTextDate -> RichTextSectionElement
+richTextDateAsRichTextSectionElement = RichTextSectionElementRichTextDate
+
+-- | Return the RichTextDate member when present, otherwise Nothing; no unchecked cast.
+matchRichTextSectionElementRichTextDate :: RichTextSectionElement -> Maybe RichTextDate
+matchRichTextSectionElementRichTextDate (RichTextSectionElementRichTextDate value) = Just value
+matchRichTextSectionElementRichTextDate _ = Nothing
 
 -- | Place a checked RichTextEmoji in the RichTextSectionElement role. The receiving parent retains its contextual validation.
 richTextEmojiAsRichTextSectionElement :: RichTextEmoji -> RichTextSectionElement

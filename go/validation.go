@@ -10,6 +10,7 @@ import (
 )
 
 var requiredFields = map[string][]string{
+	"date":                   {"timestamp", "format"},
 	"actions":                {"elements"},
 	"alert":                  {"text"},
 	"auth_provider":          {"value", "name", "is_connected"},
@@ -323,12 +324,55 @@ func validateBuilder(name string, object Object) error {
 
 func validateObject(object Object, path string) error {
 	typeName, _ := object["type"].(string)
+	switch typeName {
+	case "text", "link", "channel", "user", "usergroup":
+		if style, ok := object["style"].(Object); ok {
+			if _, present := style["underline"]; present {
+				return validationError(TypeMismatch, child(path, "style.underline"), "underline is not supported by this element")
+			}
+		}
+	}
 	for _, field := range requiredFields[typeName] {
 		if _, ok := object[field]; !ok {
 			return validationError(MissingRequired, path, "expected %s", field)
 		}
 	}
 	switch typeName {
+	case "date":
+		timestamp, ok := number(object["timestamp"])
+		if !ok || math.IsNaN(timestamp) || math.IsInf(timestamp, 0) || math.Trunc(timestamp) != timestamp {
+			return validationError(TypeMismatch, child(path, "timestamp"), "expected whole Unix seconds")
+		}
+		for _, field := range []string{"format", "timezone", "url", "fallback"} {
+			raw, present := object[field]
+			if !present && field != "format" {
+				continue
+			}
+			text, ok := raw.(string)
+			if !ok {
+				return validationError(TypeMismatch, child(path, field), "expected a string")
+			}
+			if err := stringLength(text, child(path, field), 1, 0); err != nil {
+				return err
+			}
+		}
+		if err := validateInlineStyle(object, path, "bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", "unlink"); err != nil {
+			return err
+		}
+	case "rich_text_preformatted":
+		elements, err := sliceAt(object["elements"], child(path, "elements"))
+		if err != nil {
+			return err
+		}
+		for index, raw := range elements {
+			element, err := objectAt(raw, fmt.Sprintf("%s[%d]", child(path, "elements"), index))
+			if err != nil {
+				return err
+			}
+			if objectType(element) == "date" {
+				return validationError(TypeMismatch, fmt.Sprintf("%s[%d]", child(path, "elements"), index), "dates are not allowed in preformatted text")
+			}
+		}
 	case "emoji":
 		if err := validateInlineStyle(object, path, "bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"); err != nil {
 			return err

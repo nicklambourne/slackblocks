@@ -8,7 +8,7 @@ namespace Slackblocks.Objects;
 
 /// <summary>An inline rich text element: text, a link, an emoji, or a channel, user, or user group mention.</summary>
 /// <remarks>
-/// Implemented by <see cref="global::Slackblocks.Objects.RichTextChannel"/>, <see cref="global::Slackblocks.Objects.RichTextEmoji"/>, <see cref="global::Slackblocks.Objects.RichTextLink"/>, <see cref="global::Slackblocks.Objects.RichTextText"/>, <see cref="global::Slackblocks.Objects.RichTextUser"/>, <see cref="global::Slackblocks.Objects.RichTextUserGroup"/>.
+/// Implemented by <see cref="global::Slackblocks.Objects.RichTextChannel"/>, <see cref="global::Slackblocks.Objects.RichTextDate"/>, <see cref="global::Slackblocks.Objects.RichTextEmoji"/>, <see cref="global::Slackblocks.Objects.RichTextLink"/>, <see cref="global::Slackblocks.Objects.RichTextText"/>, <see cref="global::Slackblocks.Objects.RichTextUser"/>, <see cref="global::Slackblocks.Objects.RichTextUserGroup"/>.
 /// </remarks>
 [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Slackblocks.Internal.SlackObjectJsonConverterFactory))]
 public interface IRichTextSectionElement : global::Slackblocks.ISlackObject

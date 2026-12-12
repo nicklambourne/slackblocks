@@ -123,6 +123,10 @@ const (
 	limitRadioButtonsOptionsMaxItems                         = 10    // radio_buttons.options.max_items
 	limitRadioButtonsOptionsMinItems                         = 1     // radio_buttons.options.min_items
 	limitRichTextChannelTabIDMinLength                       = 1     // rich_text.channel.tab_id.min_length
+	limitRichTextDateFallbackMinLength                       = 1     // rich_text.date.fallback.min_length
+	limitRichTextDateFormatMinLength                         = 1     // rich_text.date.format.min_length
+	limitRichTextDateTimezoneMinLength                       = 1     // rich_text.date.timezone.min_length
+	limitRichTextDateURLMinLength                            = 1     // rich_text.date.url.min_length
 	limitRichTextInputMaxLinesMax                            = 100   // rich_text_input.max_lines.max
 	limitRichTextInputMaxLinesMin                            = 1     // rich_text_input.max_lines.min
 	limitRichTextInputMinLinesMax                            = 100   // rich_text_input.min_lines.max

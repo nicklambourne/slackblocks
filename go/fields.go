@@ -631,3 +631,9 @@ func (b *builder) ConnectedIdentity(value any) *builder { return b.set("connecte
 
 // ConnectedContext configures an authentication provider.
 func (b *builder) ConnectedContext(value any) *builder { return b.set("connected_context", value) }
+
+// Timestamp sets a date Unix timestamp in whole seconds.
+func (b *builder) Timestamp(value int64) *builder { return b.set("timestamp", value) }
+
+// Format sets a Slack date token template without evaluating it.
+func (b *builder) Format(value string) *builder { return b.set("format", value) }
