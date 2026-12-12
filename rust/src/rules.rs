@@ -66,6 +66,7 @@ pub(crate) fn style(
         ("highlight", value.is_highlight()),
         ("client_highlight", value.is_client_highlight()),
         ("unlink", value.is_unlink()),
+        ("underline", value.is_underline()),
     ] {
         if value.is_some() && !allowed.contains(&key) {
             return Err(fail(
