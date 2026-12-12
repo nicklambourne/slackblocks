@@ -480,6 +480,15 @@ function validateKnownObject(
   key: string | undefined,
 ): void {
   const type = object.type;
+  if ((type === "rich_text_preformatted" || type === "rich_text" || type === "rich_text_list") && Array.isArray(object.elements)) {
+    object.elements.forEach((element, index) => {
+      if (!element || typeof element !== "object" || Array.isArray(element)) return;
+      const styledEmoji = element.type === "emoji" && element.style !== undefined;
+      if (styledEmoji) {
+        throw new TypeMismatchError(child(path, `elements[${index}]`), "inline elements require a rich text section or quote");
+      }
+    });
+  }
   if (["text", "link", "channel", "user", "usergroup"].includes(type as string) && object.style && typeof object.style === "object" && !Array.isArray(object.style) && object.style.underline !== undefined) {
     throw new TypeMismatchError(child(path, "style.underline"), "underline is not supported by this element");
   }

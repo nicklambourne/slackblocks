@@ -279,6 +279,20 @@ public final class Validator {
           child(path, "style.underline"),
           "underline is not supported by this element");
     }
+    if (Set.of("rich_text", "rich_text_list", "rich_text_preformatted").contains(type)) {
+      List<?> elements = listAt(value.get("elements"), child(path, "elements"));
+      for (int i = 0; i < elements.size(); i++) {
+        if (elements.get(i) instanceof Map<?, ?> element
+            && element.get("type") instanceof String kind
+            && kind.equals("emoji")
+            && element.containsKey("style")) {
+          fail(
+              ErrorCategory.TYPE_MISMATCH,
+              child(path, "elements[" + i + "]"),
+              "inline elements require a rich text section or quote");
+        }
+      }
+    }
     switch (type) {
       case "emoji" ->
           validateInlineStyle(

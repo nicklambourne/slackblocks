@@ -336,6 +336,23 @@ func validateObject(object Object, path string) error {
 			return validationError(MissingRequired, path, "expected %s", field)
 		}
 	}
+	if typeName == "rich_text_preformatted" || typeName == "rich_text" || typeName == "rich_text_list" {
+		elements, err := sliceAt(object["elements"], child(path, "elements"))
+		if err != nil {
+			return err
+		}
+		for index, raw := range elements {
+			location := fmt.Sprintf("%s[%d]", child(path, "elements"), index)
+			element, err := objectAt(raw, location)
+			if err != nil {
+				return err
+			}
+			kind := objectType(element)
+			if kind == "emoji" && element["style"] != nil {
+				return validationError(TypeMismatch, location, "inline elements require a rich text section or quote")
+			}
+		}
+	}
 	switch typeName {
 	case "emoji":
 		if err := validateInlineStyle(object, path, "bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"); err != nil {

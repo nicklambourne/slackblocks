@@ -17952,6 +17952,14 @@ impl RichTextCodeBlockBuilder {
                 ));
             }
         }
+        let wire = serde_json::to_value(&value).map_err(|e| {
+            ValidationError::new(
+                ErrorCategory::TypeMismatch,
+                "RichTextCodeBlock",
+                e.to_string(),
+            )
+        })?;
+        crate::rules::validate("RichTextCodeBlock", &wire, "RichTextCodeBlock")?;
         Ok(value)
     }
 }

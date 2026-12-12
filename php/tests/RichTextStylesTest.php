@@ -9,6 +9,14 @@ use Slackblocks as S;
 
 final class RichTextStylesTest extends TestCase
 {
+    public function testPreformattedRejectsStyledEmojiOnly(): void
+    {
+        new S\RichTextCodeBlock(elements: [new S\RichTextEmoji('wave')]);
+        $styled = new S\RichTextEmoji('wave', style: new S\RichTextStyle(underline: false));
+        $this->expectException(S\ValidationError::class);
+        new S\RichTextCodeBlock(elements: [$styled]);
+    }
+
     public function testPreservesLegacyPositionsAndTypedStyles(): void
     {
         $legacy = new S\RichTextEmoji('wave', 2, new S\JsonObject(['future' => false]));

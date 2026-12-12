@@ -7,6 +7,14 @@ namespace Slackblocks.Tests;
 public sealed class RichTextStylesTests
 {
     [Fact]
+    public void PreformattedRejectsStyledEmojiOnly()
+    {
+        _ = new RichTextCodeBlock([new RichTextEmoji("wave")]);
+        var styled = new RichTextEmoji("wave", style: new RichTextStyle(underline: false));
+        Assert.Throws<ValidationException>(() => new RichTextCodeBlock([styled]));
+    }
+
+    [Fact]
     public void LegacyConstructorsAndTypedStyleRemainAvailable()
     {
         Assert.NotNull(typeof(RichTextEmoji).GetConstructor(new[] { typeof(string), typeof(int?), typeof(IReadOnlyDictionary<string, object?>) }));

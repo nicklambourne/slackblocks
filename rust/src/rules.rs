@@ -123,6 +123,18 @@ pub(crate) fn validate(kind: &str, v: &Value, path: &str) -> Result<(), Validati
         ));
     }
     match kind {
+        "RichTextCodeBlock" => {
+            for (index, element) in array(&v["elements"]).iter().enumerate() {
+                let styled_emoji = element["type"] == "emoji" && element.get("style").is_some();
+                if styled_emoji {
+                    return Err(fail(
+                        C::TypeMismatch,
+                        &format!("{path}.elements[{index}]"),
+                        "this inline element is not allowed in preformatted text",
+                    ));
+                }
+            }
+        }
         "AuthProviderBlock" => {
             for key in ["icon_url", "auth_url", "disconnect_url"] {
                 if let Some(url) = v[key].as_str() {
