@@ -1,0 +1,3549 @@
+---
+sidebar_position: 3
+---
+
+# Composition objects and rich text
+
+Signatures come from GHC; descriptions come from compiled Haddock comments. Import `Slackblocks` or the defining public module. Checked values encode with Aeson; field records must be built first.
+
+import ReferenceIndex from '@site/src/components/ReferenceIndex';
+
+<ReferenceIndex entries={[{"name": "AreaChart", "href": "#slackblocks-models-areachart"}, {"name": "areaChart", "href": "#slackblocks-models-areachart-value"}, {"name": "areaChartAsChart", "href": "#slackblocks-models-areachartaschart"}, {"name": "areaChartAxisConfig", "href": "#slackblocks-models-areachartaxisconfig"}, {"name": "areaChartExtensions", "href": "#slackblocks-models-areachartextensions"}, {"name": "AreaChartFields", "href": "#slackblocks-models-areachartfields"}, {"name": "areaChartSeries", "href": "#slackblocks-models-areachartseries"}, {"name": "buildAreaChart", "href": "#slackblocks-models-buildareachart"}, {"name": "inspectAreaChart", "href": "#slackblocks-models-inspectareachart"}, {"name": "AxisConfig", "href": "#slackblocks-models-axisconfig"}, {"name": "axisConfig", "href": "#slackblocks-models-axisconfig-value"}, {"name": "axisConfigCategories", "href": "#slackblocks-models-axisconfigcategories"}, {"name": "axisConfigExtensions", "href": "#slackblocks-models-axisconfigextensions"}, {"name": "AxisConfigFields", "href": "#slackblocks-models-axisconfigfields"}, {"name": "axisConfigXLabel", "href": "#slackblocks-models-axisconfigxlabel"}, {"name": "axisConfigYLabel", "href": "#slackblocks-models-axisconfigylabel"}, {"name": "buildAxisConfig", "href": "#slackblocks-models-buildaxisconfig"}, {"name": "inspectAxisConfig", "href": "#slackblocks-models-inspectaxisconfig"}, {"name": "BarChart", "href": "#slackblocks-models-barchart"}, {"name": "barChart", "href": "#slackblocks-models-barchart-value"}, {"name": "barChartAsChart", "href": "#slackblocks-models-barchartaschart"}, {"name": "barChartAxisConfig", "href": "#slackblocks-models-barchartaxisconfig"}, {"name": "barChartExtensions", "href": "#slackblocks-models-barchartextensions"}, {"name": "BarChartFields", "href": "#slackblocks-models-barchartfields"}, {"name": "barChartSeries", "href": "#slackblocks-models-barchartseries"}, {"name": "buildBarChart", "href": "#slackblocks-models-buildbarchart"}, {"name": "inspectBarChart", "href": "#slackblocks-models-inspectbarchart"}, {"name": "ChartSegment", "href": "#slackblocks-models-chartsegment"}, {"name": "buildChartSegment", "href": "#slackblocks-models-buildchartsegment"}, {"name": "chartSegment", "href": "#slackblocks-models-chartsegment-value"}, {"name": "chartSegmentExtensions", "href": "#slackblocks-models-chartsegmentextensions"}, {"name": "ChartSegmentFields", "href": "#slackblocks-models-chartsegmentfields"}, {"name": "chartSegmentLabel", "href": "#slackblocks-models-chartsegmentlabel"}, {"name": "chartSegmentValue", "href": "#slackblocks-models-chartsegmentvalue"}, {"name": "inspectChartSegment", "href": "#slackblocks-models-inspectchartsegment"}, {"name": "ColumnSettings", "href": "#slackblocks-models-columnsettings"}, {"name": "buildColumnSettings", "href": "#slackblocks-models-buildcolumnsettings"}, {"name": "columnSettings", "href": "#slackblocks-models-columnsettings-value"}, {"name": "columnSettingsAlign", "href": "#slackblocks-models-columnsettingsalign"}, {"name": "columnSettingsExtensions", "href": "#slackblocks-models-columnsettingsextensions"}, {"name": "ColumnSettingsFields", "href": "#slackblocks-models-columnsettingsfields"}, {"name": "columnSettingsIsWrapped", "href": "#slackblocks-models-columnsettingsiswrapped"}, {"name": "inspectColumnSettings", "href": "#slackblocks-models-inspectcolumnsettings"}, {"name": "ConfirmationDialogue", "href": "#slackblocks-models-confirmationdialogue"}, {"name": "buildConfirmationDialogue", "href": "#slackblocks-models-buildconfirmationdialogue"}, {"name": "confirmationDialogue", "href": "#slackblocks-models-confirmationdialogue-value"}, {"name": "confirmationDialogueConfirm", "href": "#slackblocks-models-confirmationdialogueconfirm"}, {"name": "confirmationDialogueDeny", "href": "#slackblocks-models-confirmationdialoguedeny"}, {"name": "confirmationDialogueExtensions", "href": "#slackblocks-models-confirmationdialogueextensions"}, {"name": "ConfirmationDialogueFields", "href": "#slackblocks-models-confirmationdialoguefields"}, {"name": "confirmationDialogueStyle", "href": "#slackblocks-models-confirmationdialoguestyle"}, {"name": "confirmationDialogueText", "href": "#slackblocks-models-confirmationdialoguetext"}, {"name": "confirmationDialogueTitle", "href": "#slackblocks-models-confirmationdialoguetitle"}, {"name": "inspectConfirmationDialogue", "href": "#slackblocks-models-inspectconfirmationdialogue"}, {"name": "ConversationFilter", "href": "#slackblocks-models-conversationfilter"}, {"name": "buildConversationFilter", "href": "#slackblocks-models-buildconversationfilter"}, {"name": "conversationFilter", "href": "#slackblocks-models-conversationfilter-value"}, {"name": "conversationFilterExcludeBotUsers", "href": "#slackblocks-models-conversationfilterexcludebotusers"}, {"name": "conversationFilterExcludeExternalSharedChannels", "href": "#slackblocks-models-conversationfilterexcludeexternalsharedchannels"}, {"name": "conversationFilterExtensions", "href": "#slackblocks-models-conversationfilterextensions"}, {"name": "ConversationFilterFields", "href": "#slackblocks-models-conversationfilterfields"}, {"name": "conversationFilterInclude", "href": "#slackblocks-models-conversationfilterinclude"}, {"name": "inspectConversationFilter", "href": "#slackblocks-models-inspectconversationfilter"}, {"name": "DataPoint", "href": "#slackblocks-models-datapoint"}, {"name": "buildDataPoint", "href": "#slackblocks-models-builddatapoint"}, {"name": "dataPoint", "href": "#slackblocks-models-datapoint-value"}, {"name": "dataPointExtensions", "href": "#slackblocks-models-datapointextensions"}, {"name": "DataPointFields", "href": "#slackblocks-models-datapointfields"}, {"name": "dataPointLabel", "href": "#slackblocks-models-datapointlabel"}, {"name": "dataPointValue", "href": "#slackblocks-models-datapointvalue"}, {"name": "inspectDataPoint", "href": "#slackblocks-models-inspectdatapoint"}, {"name": "DataSeries", "href": "#slackblocks-models-dataseries"}, {"name": "buildDataSeries", "href": "#slackblocks-models-builddataseries"}, {"name": "dataSeries", "href": "#slackblocks-models-dataseries-value"}, {"name": "dataSeriesData", "href": "#slackblocks-models-dataseriesdata"}, {"name": "dataSeriesExtensions", "href": "#slackblocks-models-dataseriesextensions"}, {"name": "DataSeriesFields", "href": "#slackblocks-models-dataseriesfields"}, {"name": "dataSeriesName", "href": "#slackblocks-models-dataseriesname"}, {"name": "inspectDataSeries", "href": "#slackblocks-models-inspectdataseries"}, {"name": "DispatchActionConfiguration", "href": "#slackblocks-models-dispatchactionconfiguration"}, {"name": "buildDispatchActionConfiguration", "href": "#slackblocks-models-builddispatchactionconfiguration"}, {"name": "dispatchActionConfiguration", "href": "#slackblocks-models-dispatchactionconfiguration-value"}, {"name": "dispatchActionConfigurationExtensions", "href": "#slackblocks-models-dispatchactionconfigurationextensions"}, {"name": "DispatchActionConfigurationFields", "href": "#slackblocks-models-dispatchactionconfigurationfields"}, {"name": "dispatchActionConfigurationTriggerActionsOn", "href": "#slackblocks-models-dispatchactionconfigurationtriggeractionson"}, {"name": "inspectDispatchActionConfiguration", "href": "#slackblocks-models-inspectdispatchactionconfiguration"}, {"name": "FeedbackButton", "href": "#slackblocks-models-feedbackbutton"}, {"name": "buildFeedbackButton", "href": "#slackblocks-models-buildfeedbackbutton"}, {"name": "feedbackButton", "href": "#slackblocks-models-feedbackbutton-value"}, {"name": "feedbackButtonAccessibilityLabel", "href": "#slackblocks-models-feedbackbuttonaccessibilitylabel"}, {"name": "feedbackButtonExtensions", "href": "#slackblocks-models-feedbackbuttonextensions"}, {"name": "FeedbackButtonFields", "href": "#slackblocks-models-feedbackbuttonfields"}, {"name": "feedbackButtonText", "href": "#slackblocks-models-feedbackbuttontext"}, {"name": "feedbackButtonValue", "href": "#slackblocks-models-feedbackbuttonvalue"}, {"name": "inspectFeedbackButton", "href": "#slackblocks-models-inspectfeedbackbutton"}, {"name": "InputParameter", "href": "#slackblocks-models-inputparameter"}, {"name": "buildInputParameter", "href": "#slackblocks-models-buildinputparameter"}, {"name": "inputParameter", "href": "#slackblocks-models-inputparameter-value"}, {"name": "inputParameterExtensions", "href": "#slackblocks-models-inputparameterextensions"}, {"name": "InputParameterFields", "href": "#slackblocks-models-inputparameterfields"}, {"name": "inputParameterName", "href": "#slackblocks-models-inputparametername"}, {"name": "inputParameterValue", "href": "#slackblocks-models-inputparametervalue"}, {"name": "inspectInputParameter", "href": "#slackblocks-models-inspectinputparameter"}, {"name": "LayoutItem", "href": "#slackblocks-models-layoutitem"}, {"name": "buildLayoutItem", "href": "#slackblocks-models-buildlayoutitem"}, {"name": "inspectLayoutItem", "href": "#slackblocks-models-inspectlayoutitem"}, {"name": "layoutItem", "href": "#slackblocks-models-layoutitem-value"}, {"name": "layoutItemBlock", "href": "#slackblocks-models-layoutitemblock"}, {"name": "layoutItemExtensions", "href": "#slackblocks-models-layoutitemextensions"}, {"name": "LayoutItemFields", "href": "#slackblocks-models-layoutitemfields"}, {"name": "layoutItemHorizontalAlignment", "href": "#slackblocks-models-layoutitemhorizontalalignment"}, {"name": "layoutItemWidth", "href": "#slackblocks-models-layoutitemwidth"}, {"name": "LayoutRow", "href": "#slackblocks-models-layoutrow"}, {"name": "buildLayoutRow", "href": "#slackblocks-models-buildlayoutrow"}, {"name": "inspectLayoutRow", "href": "#slackblocks-models-inspectlayoutrow"}, {"name": "layoutRow", "href": "#slackblocks-models-layoutrow-value"}, {"name": "layoutRowExtensions", "href": "#slackblocks-models-layoutrowextensions"}, {"name": "LayoutRowFields", "href": "#slackblocks-models-layoutrowfields"}, {"name": "layoutRowItems", "href": "#slackblocks-models-layoutrowitems"}, {"name": "LineChart", "href": "#slackblocks-models-linechart"}, {"name": "buildLineChart", "href": "#slackblocks-models-buildlinechart"}, {"name": "inspectLineChart", "href": "#slackblocks-models-inspectlinechart"}, {"name": "lineChart", "href": "#slackblocks-models-linechart-value"}, {"name": "lineChartAsChart", "href": "#slackblocks-models-linechartaschart"}, {"name": "lineChartAxisConfig", "href": "#slackblocks-models-linechartaxisconfig"}, {"name": "lineChartExtensions", "href": "#slackblocks-models-linechartextensions"}, {"name": "LineChartFields", "href": "#slackblocks-models-linechartfields"}, {"name": "lineChartSeries", "href": "#slackblocks-models-linechartseries"}, {"name": "MarkdownText", "href": "#slackblocks-models-markdowntext"}, {"name": "buildMarkdownText", "href": "#slackblocks-models-buildmarkdowntext"}, {"name": "inspectMarkdownText", "href": "#slackblocks-models-inspectmarkdowntext"}, {"name": "markdownText", "href": "#slackblocks-models-markdowntext-value"}, {"name": "markdownTextAsContextElement", "href": "#slackblocks-models-markdowntextascontextelement"}, {"name": "markdownTextAsText", "href": "#slackblocks-models-markdowntextastext"}, {"name": "markdownTextExtensions", "href": "#slackblocks-models-markdowntextextensions"}, {"name": "MarkdownTextFields", "href": "#slackblocks-models-markdowntextfields"}, {"name": "markdownTextText", "href": "#slackblocks-models-markdowntexttext"}, {"name": "markdownTextVerbatim", "href": "#slackblocks-models-markdowntextverbatim"}, {"name": "PieChart", "href": "#slackblocks-models-piechart"}, {"name": "buildPieChart", "href": "#slackblocks-models-buildpiechart"}, {"name": "inspectPieChart", "href": "#slackblocks-models-inspectpiechart"}, {"name": "pieChart", "href": "#slackblocks-models-piechart-value"}, {"name": "pieChartAsChart", "href": "#slackblocks-models-piechartaschart"}, {"name": "pieChartExtensions", "href": "#slackblocks-models-piechartextensions"}, {"name": "PieChartFields", "href": "#slackblocks-models-piechartfields"}, {"name": "pieChartSegments", "href": "#slackblocks-models-piechartsegments"}, {"name": "PlainText", "href": "#slackblocks-models-plaintext"}, {"name": "buildPlainText", "href": "#slackblocks-models-buildplaintext"}, {"name": "inspectPlainText", "href": "#slackblocks-models-inspectplaintext"}, {"name": "plainText", "href": "#slackblocks-models-plaintext-value"}, {"name": "plainTextAsContextElement", "href": "#slackblocks-models-plaintextascontextelement"}, {"name": "plainTextAsText", "href": "#slackblocks-models-plaintextastext"}, {"name": "plainTextEmoji", "href": "#slackblocks-models-plaintextemoji"}, {"name": "plainTextExtensions", "href": "#slackblocks-models-plaintextextensions"}, {"name": "PlainTextFields", "href": "#slackblocks-models-plaintextfields"}, {"name": "plainTextText", "href": "#slackblocks-models-plaintexttext"}, {"name": "RawNumber", "href": "#slackblocks-models-rawnumber"}, {"name": "buildRawNumber", "href": "#slackblocks-models-buildrawnumber"}, {"name": "inspectRawNumber", "href": "#slackblocks-models-inspectrawnumber"}, {"name": "rawNumber", "href": "#slackblocks-models-rawnumber-value"}, {"name": "rawNumberAsDataTableCell", "href": "#slackblocks-models-rawnumberasdatatablecell"}, {"name": "rawNumberAsTableCell", "href": "#slackblocks-models-rawnumberastablecell"}, {"name": "rawNumberExtensions", "href": "#slackblocks-models-rawnumberextensions"}, {"name": "RawNumberFields", "href": "#slackblocks-models-rawnumberfields"}, {"name": "rawNumberText", "href": "#slackblocks-models-rawnumbertext"}, {"name": "rawNumberValue", "href": "#slackblocks-models-rawnumbervalue"}, {"name": "RawText", "href": "#slackblocks-models-rawtext"}, {"name": "buildRawText", "href": "#slackblocks-models-buildrawtext"}, {"name": "inspectRawText", "href": "#slackblocks-models-inspectrawtext"}, {"name": "rawText", "href": "#slackblocks-models-rawtext-value"}, {"name": "rawTextAsDataTableCell", "href": "#slackblocks-models-rawtextasdatatablecell"}, {"name": "rawTextAsTableCell", "href": "#slackblocks-models-rawtextastablecell"}, {"name": "rawTextExtensions", "href": "#slackblocks-models-rawtextextensions"}, {"name": "RawTextFields", "href": "#slackblocks-models-rawtextfields"}, {"name": "rawTextText", "href": "#slackblocks-models-rawtexttext"}, {"name": "RichTextChannel", "href": "#slackblocks-models-richtextchannel"}, {"name": "buildRichTextChannel", "href": "#slackblocks-models-buildrichtextchannel"}, {"name": "inspectRichTextChannel", "href": "#slackblocks-models-inspectrichtextchannel"}, {"name": "richTextChannel", "href": "#slackblocks-models-richtextchannel-value"}, {"name": "richTextChannelAsRichTextSectionElement", "href": "#slackblocks-models-richtextchannelasrichtextsectionelement"}, {"name": "richTextChannelChannelId", "href": "#slackblocks-models-richtextchannelchannelid"}, {"name": "richTextChannelExtensions", "href": "#slackblocks-models-richtextchannelextensions"}, {"name": "RichTextChannelFields", "href": "#slackblocks-models-richtextchannelfields"}, {"name": "richTextChannelStyle", "href": "#slackblocks-models-richtextchannelstyle"}, {"name": "RichTextCodeBlock", "href": "#slackblocks-models-richtextcodeblock"}, {"name": "buildRichTextCodeBlock", "href": "#slackblocks-models-buildrichtextcodeblock"}, {"name": "inspectRichTextCodeBlock", "href": "#slackblocks-models-inspectrichtextcodeblock"}, {"name": "richTextCodeBlock", "href": "#slackblocks-models-richtextcodeblock-value"}, {"name": "richTextCodeBlockAsRichTextBlockElement", "href": "#slackblocks-models-richtextcodeblockasrichtextblockelement"}, {"name": "richTextCodeBlockBorder", "href": "#slackblocks-models-richtextcodeblockborder"}, {"name": "richTextCodeBlockElements", "href": "#slackblocks-models-richtextcodeblockelements"}, {"name": "richTextCodeBlockExtensions", "href": "#slackblocks-models-richtextcodeblockextensions"}, {"name": "RichTextCodeBlockFields", "href": "#slackblocks-models-richtextcodeblockfields"}, {"name": "RichTextEmoji", "href": "#slackblocks-models-richtextemoji"}, {"name": "buildRichTextEmoji", "href": "#slackblocks-models-buildrichtextemoji"}, {"name": "inspectRichTextEmoji", "href": "#slackblocks-models-inspectrichtextemoji"}, {"name": "richTextEmoji", "href": "#slackblocks-models-richtextemoji-value"}, {"name": "richTextEmojiAsRichTextSectionElement", "href": "#slackblocks-models-richtextemojiasrichtextsectionelement"}, {"name": "richTextEmojiExtensions", "href": "#slackblocks-models-richtextemojiextensions"}, {"name": "RichTextEmojiFields", "href": "#slackblocks-models-richtextemojifields"}, {"name": "richTextEmojiName", "href": "#slackblocks-models-richtextemojiname"}, {"name": "richTextEmojiSkinTone", "href": "#slackblocks-models-richtextemojiskintone"}, {"name": "RichTextLink", "href": "#slackblocks-models-richtextlink"}, {"name": "buildRichTextLink", "href": "#slackblocks-models-buildrichtextlink"}, {"name": "inspectRichTextLink", "href": "#slackblocks-models-inspectrichtextlink"}, {"name": "richTextLink", "href": "#slackblocks-models-richtextlink-value"}, {"name": "richTextLinkAsRichTextSectionElement", "href": "#slackblocks-models-richtextlinkasrichtextsectionelement"}, {"name": "richTextLinkExtensions", "href": "#slackblocks-models-richtextlinkextensions"}, {"name": "RichTextLinkFields", "href": "#slackblocks-models-richtextlinkfields"}, {"name": "richTextLinkStyle", "href": "#slackblocks-models-richtextlinkstyle"}, {"name": "richTextLinkText", "href": "#slackblocks-models-richtextlinktext"}, {"name": "richTextLinkUnsafe", "href": "#slackblocks-models-richtextlinkunsafe"}, {"name": "richTextLinkUrl", "href": "#slackblocks-models-richtextlinkurl"}, {"name": "RichTextList", "href": "#slackblocks-models-richtextlist"}, {"name": "buildRichTextList", "href": "#slackblocks-models-buildrichtextlist"}, {"name": "inspectRichTextList", "href": "#slackblocks-models-inspectrichtextlist"}, {"name": "richTextList", "href": "#slackblocks-models-richtextlist-value"}, {"name": "richTextListAsRichTextBlockElement", "href": "#slackblocks-models-richtextlistasrichtextblockelement"}, {"name": "richTextListBorder", "href": "#slackblocks-models-richtextlistborder"}, {"name": "richTextListElements", "href": "#slackblocks-models-richtextlistelements"}, {"name": "richTextListExtensions", "href": "#slackblocks-models-richtextlistextensions"}, {"name": "RichTextListFields", "href": "#slackblocks-models-richtextlistfields"}, {"name": "richTextListIndent", "href": "#slackblocks-models-richtextlistindent"}, {"name": "richTextListOffset", "href": "#slackblocks-models-richtextlistoffset"}, {"name": "RichTextListStyle", "href": "#slackblocks-models-richtextliststyle"}, {"name": "richTextListStyle", "href": "#slackblocks-models-richtextliststyle-value"}, {"name": "RichTextListStyleBullet", "href": "#slackblocks-models-richtextliststylebullet"}, {"name": "RichTextListStyleOrdered", "href": "#slackblocks-models-richtextliststyleordered"}, {"name": "RichTextQuote", "href": "#slackblocks-models-richtextquote"}, {"name": "buildRichTextQuote", "href": "#slackblocks-models-buildrichtextquote"}, {"name": "inspectRichTextQuote", "href": "#slackblocks-models-inspectrichtextquote"}, {"name": "richTextQuote", "href": "#slackblocks-models-richtextquote-value"}, {"name": "richTextQuoteAsRichTextBlockElement", "href": "#slackblocks-models-richtextquoteasrichtextblockelement"}, {"name": "richTextQuoteBorder", "href": "#slackblocks-models-richtextquoteborder"}, {"name": "richTextQuoteElements", "href": "#slackblocks-models-richtextquoteelements"}, {"name": "richTextQuoteExtensions", "href": "#slackblocks-models-richtextquoteextensions"}, {"name": "RichTextQuoteFields", "href": "#slackblocks-models-richtextquotefields"}, {"name": "RichTextSection", "href": "#slackblocks-models-richtextsection"}, {"name": "buildRichTextSection", "href": "#slackblocks-models-buildrichtextsection"}, {"name": "inspectRichTextSection", "href": "#slackblocks-models-inspectrichtextsection"}, {"name": "richTextSection", "href": "#slackblocks-models-richtextsection-value"}, {"name": "richTextSectionAsRichTextBlockElement", "href": "#slackblocks-models-richtextsectionasrichtextblockelement"}, {"name": "RichTextSectionElement", "href": "#slackblocks-models-richtextsectionelement"}, {"name": "richTextSectionElements", "href": "#slackblocks-models-richtextsectionelements"}, {"name": "richTextSectionExtensions", "href": "#slackblocks-models-richtextsectionextensions"}, {"name": "RichTextSectionFields", "href": "#slackblocks-models-richtextsectionfields"}, {"name": "RichTextStyle", "href": "#slackblocks-style-richtextstyle"}, {"name": "richTextStyle", "href": "#slackblocks-style-richtextstyle-value"}, {"name": "RichTextText", "href": "#slackblocks-models-richtexttext"}, {"name": "buildRichTextText", "href": "#slackblocks-models-buildrichtexttext"}, {"name": "inspectRichTextText", "href": "#slackblocks-models-inspectrichtexttext"}, {"name": "richTextText", "href": "#slackblocks-models-richtexttext-value"}, {"name": "richTextTextAsRichTextSectionElement", "href": "#slackblocks-models-richtexttextasrichtextsectionelement"}, {"name": "richTextTextExtensions", "href": "#slackblocks-models-richtexttextextensions"}, {"name": "RichTextTextFields", "href": "#slackblocks-models-richtexttextfields"}, {"name": "richTextTextStyle", "href": "#slackblocks-models-richtexttextstyle"}, {"name": "richTextTextText", "href": "#slackblocks-models-richtexttexttext"}, {"name": "RichTextUser", "href": "#slackblocks-models-richtextuser"}, {"name": "buildRichTextUser", "href": "#slackblocks-models-buildrichtextuser"}, {"name": "inspectRichTextUser", "href": "#slackblocks-models-inspectrichtextuser"}, {"name": "richTextUser", "href": "#slackblocks-models-richtextuser-value"}, {"name": "richTextUserAsRichTextSectionElement", "href": "#slackblocks-models-richtextuserasrichtextsectionelement"}, {"name": "richTextUserExtensions", "href": "#slackblocks-models-richtextuserextensions"}, {"name": "RichTextUserFields", "href": "#slackblocks-models-richtextuserfields"}, {"name": "richTextUserStyle", "href": "#slackblocks-models-richtextuserstyle"}, {"name": "richTextUserUserId", "href": "#slackblocks-models-richtextuseruserid"}, {"name": "RichTextUserGroup", "href": "#slackblocks-models-richtextusergroup"}, {"name": "buildRichTextUserGroup", "href": "#slackblocks-models-buildrichtextusergroup"}, {"name": "inspectRichTextUserGroup", "href": "#slackblocks-models-inspectrichtextusergroup"}, {"name": "richTextUserGroup", "href": "#slackblocks-models-richtextusergroup-value"}, {"name": "richTextUserGroupAsRichTextSectionElement", "href": "#slackblocks-models-richtextusergroupasrichtextsectionelement"}, {"name": "richTextUserGroupExtensions", "href": "#slackblocks-models-richtextusergroupextensions"}, {"name": "RichTextUserGroupFields", "href": "#slackblocks-models-richtextusergroupfields"}, {"name": "richTextUserGroupStyle", "href": "#slackblocks-models-richtextusergroupstyle"}, {"name": "richTextUserGroupUserGroupId", "href": "#slackblocks-models-richtextusergroupusergroupid"}, {"name": "SelectOption", "href": "#slackblocks-models-selectoption"}, {"name": "buildSelectOption", "href": "#slackblocks-models-buildselectoption"}, {"name": "inspectSelectOption", "href": "#slackblocks-models-inspectselectoption"}, {"name": "selectOption", "href": "#slackblocks-models-selectoption-value"}, {"name": "selectOptionDescription", "href": "#slackblocks-models-selectoptiondescription"}, {"name": "selectOptionExtensions", "href": "#slackblocks-models-selectoptionextensions"}, {"name": "SelectOptionFields", "href": "#slackblocks-models-selectoptionfields"}, {"name": "selectOptionText", "href": "#slackblocks-models-selectoptiontext"}, {"name": "selectOptionUrl", "href": "#slackblocks-models-selectoptionurl"}, {"name": "selectOptionValue", "href": "#slackblocks-models-selectoptionvalue"}, {"name": "SelectOptionGroup", "href": "#slackblocks-models-selectoptiongroup"}, {"name": "buildSelectOptionGroup", "href": "#slackblocks-models-buildselectoptiongroup"}, {"name": "inspectSelectOptionGroup", "href": "#slackblocks-models-inspectselectoptiongroup"}, {"name": "selectOptionGroup", "href": "#slackblocks-models-selectoptiongroup-value"}, {"name": "selectOptionGroupExtensions", "href": "#slackblocks-models-selectoptiongroupextensions"}, {"name": "SelectOptionGroupFields", "href": "#slackblocks-models-selectoptiongroupfields"}, {"name": "selectOptionGroupLabel", "href": "#slackblocks-models-selectoptiongrouplabel"}, {"name": "selectOptionGroupOptions", "href": "#slackblocks-models-selectoptiongroupoptions"}, {"name": "SlackFile", "href": "#slackblocks-models-slackfile"}, {"name": "buildSlackFile", "href": "#slackblocks-models-buildslackfile"}, {"name": "inspectSlackFile", "href": "#slackblocks-models-inspectslackfile"}, {"name": "slackFile", "href": "#slackblocks-models-slackfile-value"}, {"name": "slackFileExtensions", "href": "#slackblocks-models-slackfileextensions"}, {"name": "SlackFileFields", "href": "#slackblocks-models-slackfilefields"}, {"name": "slackFileId", "href": "#slackblocks-models-slackfileid"}, {"name": "slackFileUrl", "href": "#slackblocks-models-slackfileurl"}, {"name": "SlackIcon", "href": "#slackblocks-models-slackicon"}, {"name": "buildSlackIcon", "href": "#slackblocks-models-buildslackicon"}, {"name": "inspectSlackIcon", "href": "#slackblocks-models-inspectslackicon"}, {"name": "slackIcon", "href": "#slackblocks-models-slackicon-value"}, {"name": "slackIconExtensions", "href": "#slackblocks-models-slackiconextensions"}, {"name": "SlackIconFields", "href": "#slackblocks-models-slackiconfields"}, {"name": "slackIconName", "href": "#slackblocks-models-slackiconname"}, {"name": "styleBold", "href": "#slackblocks-style-stylebold"}, {"name": "styleClientHighlight", "href": "#slackblocks-style-styleclienthighlight"}, {"name": "styleCode", "href": "#slackblocks-style-stylecode"}, {"name": "styleHighlight", "href": "#slackblocks-style-stylehighlight"}, {"name": "styleItalic", "href": "#slackblocks-style-styleitalic"}, {"name": "styleStrike", "href": "#slackblocks-style-stylestrike"}, {"name": "styleUnlink", "href": "#slackblocks-style-styleunlink"}, {"name": "Trigger", "href": "#slackblocks-models-trigger"}, {"name": "buildTrigger", "href": "#slackblocks-models-buildtrigger"}, {"name": "inspectTrigger", "href": "#slackblocks-models-inspecttrigger"}, {"name": "trigger", "href": "#slackblocks-models-trigger-value"}, {"name": "triggerCustomizableInputParameters", "href": "#slackblocks-models-triggercustomizableinputparameters"}, {"name": "triggerExtensions", "href": "#slackblocks-models-triggerextensions"}, {"name": "TriggerFields", "href": "#slackblocks-models-triggerfields"}, {"name": "triggerUrl", "href": "#slackblocks-models-triggerurl"}, {"name": "UrlSource", "href": "#slackblocks-models-urlsource"}, {"name": "buildUrlSource", "href": "#slackblocks-models-buildurlsource"}, {"name": "inspectUrlSource", "href": "#slackblocks-models-inspecturlsource"}, {"name": "urlSource", "href": "#slackblocks-models-urlsource-value"}, {"name": "urlSourceExtensions", "href": "#slackblocks-models-urlsourceextensions"}, {"name": "UrlSourceFields", "href": "#slackblocks-models-urlsourcefields"}, {"name": "urlSourceText", "href": "#slackblocks-models-urlsourcetext"}, {"name": "urlSourceUrl", "href": "#slackblocks-models-urlsourceurl"}, {"name": "Workflow", "href": "#slackblocks-models-workflow"}, {"name": "buildWorkflow", "href": "#slackblocks-models-buildworkflow"}, {"name": "inspectWorkflow", "href": "#slackblocks-models-inspectworkflow"}, {"name": "workflow", "href": "#slackblocks-models-workflow-value"}, {"name": "workflowExtensions", "href": "#slackblocks-models-workflowextensions"}, {"name": "WorkflowFields", "href": "#slackblocks-models-workflowfields"}, {"name": "workflowTrigger", "href": "#slackblocks-models-workflowtrigger"}]} />
+
+## AreaChart {#slackblocks-models-areachart}
+
+An area chart for a data visualization block.
+
+[https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block)
+ Every series needs exactly one data point for each axis category.
+
+```haskell
+type Slackblocks.Models.AreaChart :: *
+```
+
+## areaChart {#slackblocks-models-areachart-value}
+
+Start editable fields for AreaChart; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildAreaChart`](/reference/haskell/objects#slackblocks-models-buildareachart) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.areaChart ::
+  [Slackblocks.Models.DataSeries]
+  -> Slackblocks.Models.AxisConfig
+  -> Slackblocks.Models.AreaChartFields
+```
+
+## areaChartAsChart {#slackblocks-models-areachartaschart}
+
+Place a checked AreaChart in the Chart role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.areaChartAsChart ::
+  Slackblocks.Models.AreaChart -> Slackblocks.Models.Chart
+```
+
+## areaChartAxisConfig {#slackblocks-models-areachartaxisconfig}
+
+Sets the axis categories and labels. Every series needs exactly one point per category. Required.
+
+```haskell
+Slackblocks.Models.areaChartAxisConfig ::
+  Slackblocks.Models.AreaChartFields -> Slackblocks.Models.AxisConfig
+```
+
+## areaChartExtensions {#slackblocks-models-areachartextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.areaChartExtensions ::
+  Slackblocks.Models.AreaChartFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## AreaChartFields {#slackblocks-models-areachartfields}
+
+Editable construction input. Call [`buildAreaChart`](/reference/haskell/objects#slackblocks-models-buildareachart) before encoding.
+
+```haskell
+Slackblocks.Models.AreaChartFields ::
+  [Slackblocks.Models.DataSeries]
+  -> Slackblocks.Models.AxisConfig
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.AreaChartFields
+
+type Slackblocks.Models.AreaChartFields :: *
+```
+
+## areaChartSeries {#slackblocks-models-areachartseries}
+
+Adds data series in display order. Series names must be unique. Required. Shared limit: `data_visualization.series` (min items: 1, max items: 12).
+
+```haskell
+Slackblocks.Models.areaChartSeries ::
+  Slackblocks.Models.AreaChartFields
+  -> [Slackblocks.Models.DataSeries]
+```
+
+## buildAreaChart {#slackblocks-models-buildareachart}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked AreaChart.
+
+```haskell
+Slackblocks.Models.buildAreaChart ::
+  Slackblocks.Models.AreaChartFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.AreaChart
+```
+
+## inspectAreaChart {#slackblocks-models-inspectareachart}
+
+Inspect immutable construction fields. Rebuild edits with [`buildAreaChart`](/reference/haskell/objects#slackblocks-models-buildareachart) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectAreaChart ::
+  Slackblocks.Models.AreaChart -> Slackblocks.Models.AreaChartFields
+```
+
+## AxisConfig {#slackblocks-models-axisconfig}
+
+The categories and labels shared by bar, area, and line chart axes.
+
+[https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block)
+
+```haskell
+type Slackblocks.Models.AxisConfig :: *
+```
+
+## axisConfig {#slackblocks-models-axisconfig-value}
+
+Start editable fields for AxisConfig; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildAxisConfig`](/reference/haskell/objects#slackblocks-models-buildaxisconfig) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.axisConfig ::
+  [Data.Text.Text] -> Slackblocks.Models.AxisConfigFields
+```
+
+## axisConfigCategories {#slackblocks-models-axisconfigcategories}
+
+Adds axis categories in display order. Labels must be unique. Required. Shared limit: `data_visualization.categories` (min items: 1, max items: 20).
+
+```haskell
+Slackblocks.Models.axisConfigCategories ::
+  Slackblocks.Models.AxisConfigFields -> [Data.Text.Text]
+```
+
+## axisConfigExtensions {#slackblocks-models-axisconfigextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.axisConfigExtensions ::
+  Slackblocks.Models.AxisConfigFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## AxisConfigFields {#slackblocks-models-axisconfigfields}
+
+Editable construction input. Call [`buildAxisConfig`](/reference/haskell/objects#slackblocks-models-buildaxisconfig) before encoding.
+
+```haskell
+Slackblocks.Models.AxisConfigFields ::
+  [Data.Text.Text]
+  -> Maybe Data.Text.Text
+  -> Maybe Data.Text.Text
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.AxisConfigFields
+
+type Slackblocks.Models.AxisConfigFields :: *
+```
+
+## axisConfigXLabel {#slackblocks-models-axisconfigxlabel}
+
+Sets the horizontal axis label. Optional; Nothing omits the field. Factory default: `Nothing`. Shared limit: `data_visualization.axis_label` (max length: 50).
+
+```haskell
+Slackblocks.Models.axisConfigXLabel ::
+  Slackblocks.Models.AxisConfigFields -> Maybe Data.Text.Text
+```
+
+## axisConfigYLabel {#slackblocks-models-axisconfigylabel}
+
+Sets the vertical axis label. Optional; Nothing omits the field. Factory default: `Nothing`. Shared limit: `data_visualization.axis_label` (max length: 50).
+
+```haskell
+Slackblocks.Models.axisConfigYLabel ::
+  Slackblocks.Models.AxisConfigFields -> Maybe Data.Text.Text
+```
+
+## buildAxisConfig {#slackblocks-models-buildaxisconfig}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked AxisConfig.
+
+```haskell
+Slackblocks.Models.buildAxisConfig ::
+  Slackblocks.Models.AxisConfigFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.AxisConfig
+```
+
+## inspectAxisConfig {#slackblocks-models-inspectaxisconfig}
+
+Inspect immutable construction fields. Rebuild edits with [`buildAxisConfig`](/reference/haskell/objects#slackblocks-models-buildaxisconfig) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectAxisConfig ::
+  Slackblocks.Models.AxisConfig
+  -> Slackblocks.Models.AxisConfigFields
+```
+
+## BarChart {#slackblocks-models-barchart}
+
+A bar chart for a data visualization block.
+
+[https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block)
+ Every series needs exactly one data point for each axis category.
+
+```haskell
+type Slackblocks.Models.BarChart :: *
+```
+
+## barChart {#slackblocks-models-barchart-value}
+
+Start editable fields for BarChart; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildBarChart`](/reference/haskell/objects#slackblocks-models-buildbarchart) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.barChart ::
+  [Slackblocks.Models.DataSeries]
+  -> Slackblocks.Models.AxisConfig
+  -> Slackblocks.Models.BarChartFields
+```
+
+## barChartAsChart {#slackblocks-models-barchartaschart}
+
+Place a checked BarChart in the Chart role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.barChartAsChart ::
+  Slackblocks.Models.BarChart -> Slackblocks.Models.Chart
+```
+
+## barChartAxisConfig {#slackblocks-models-barchartaxisconfig}
+
+Sets the axis categories and labels. Every series needs exactly one point per category. Required.
+
+```haskell
+Slackblocks.Models.barChartAxisConfig ::
+  Slackblocks.Models.BarChartFields -> Slackblocks.Models.AxisConfig
+```
+
+## barChartExtensions {#slackblocks-models-barchartextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.barChartExtensions ::
+  Slackblocks.Models.BarChartFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## BarChartFields {#slackblocks-models-barchartfields}
+
+Editable construction input. Call [`buildBarChart`](/reference/haskell/objects#slackblocks-models-buildbarchart) before encoding.
+
+```haskell
+Slackblocks.Models.BarChartFields ::
+  [Slackblocks.Models.DataSeries]
+  -> Slackblocks.Models.AxisConfig
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.BarChartFields
+
+type Slackblocks.Models.BarChartFields :: *
+```
+
+## barChartSeries {#slackblocks-models-barchartseries}
+
+Adds data series in display order. Series names must be unique. Required. Shared limit: `data_visualization.series` (min items: 1, max items: 12).
+
+```haskell
+Slackblocks.Models.barChartSeries ::
+  Slackblocks.Models.BarChartFields
+  -> [Slackblocks.Models.DataSeries]
+```
+
+## buildBarChart {#slackblocks-models-buildbarchart}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked BarChart.
+
+```haskell
+Slackblocks.Models.buildBarChart ::
+  Slackblocks.Models.BarChartFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.BarChart
+```
+
+## inspectBarChart {#slackblocks-models-inspectbarchart}
+
+Inspect immutable construction fields. Rebuild edits with [`buildBarChart`](/reference/haskell/objects#slackblocks-models-buildbarchart) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectBarChart ::
+  Slackblocks.Models.BarChart -> Slackblocks.Models.BarChartFields
+```
+
+## ChartSegment {#slackblocks-models-chartsegment}
+
+One labelled segment of a pie chart.
+
+[https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block)
+
+```haskell
+type Slackblocks.Models.ChartSegment :: *
+```
+
+## buildChartSegment {#slackblocks-models-buildchartsegment}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked ChartSegment.
+
+```haskell
+Slackblocks.Models.buildChartSegment ::
+  Slackblocks.Models.ChartSegmentFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.ChartSegment
+```
+
+## chartSegment {#slackblocks-models-chartsegment-value}
+
+Start editable fields for ChartSegment; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildChartSegment`](/reference/haskell/objects#slackblocks-models-buildchartsegment) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.chartSegment ::
+  Data.Text.Text
+  -> Data.Scientific.Scientific
+  -> Slackblocks.Models.ChartSegmentFields
+```
+
+## chartSegmentExtensions {#slackblocks-models-chartsegmentextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.chartSegmentExtensions ::
+  Slackblocks.Models.ChartSegmentFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## ChartSegmentFields {#slackblocks-models-chartsegmentfields}
+
+Editable construction input. Call [`buildChartSegment`](/reference/haskell/objects#slackblocks-models-buildchartsegment) before encoding.
+
+```haskell
+Slackblocks.Models.ChartSegmentFields ::
+  Data.Text.Text
+  -> Data.Scientific.Scientific
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.ChartSegmentFields
+
+type Slackblocks.Models.ChartSegmentFields :: *
+```
+
+## chartSegmentLabel {#slackblocks-models-chartsegmentlabel}
+
+Sets the segment label. Required. Shared limit: `data_visualization.segment.label` (max length: 20).
+
+```haskell
+Slackblocks.Models.chartSegmentLabel ::
+  Slackblocks.Models.ChartSegmentFields -> Data.Text.Text
+```
+
+## chartSegmentValue {#slackblocks-models-chartsegmentvalue}
+
+Sets the segment's size. Must be greater than zero. Required.
+
+```haskell
+Slackblocks.Models.chartSegmentValue ::
+  Slackblocks.Models.ChartSegmentFields -> Data.Scientific.Scientific
+```
+
+## inspectChartSegment {#slackblocks-models-inspectchartsegment}
+
+Inspect immutable construction fields. Rebuild edits with [`buildChartSegment`](/reference/haskell/objects#slackblocks-models-buildchartsegment) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectChartSegment ::
+  Slackblocks.Models.ChartSegment
+  -> Slackblocks.Models.ChartSegmentFields
+```
+
+## ColumnSettings {#slackblocks-models-columnsettings}
+
+Alignment and wrapping settings for one table column.
+
+[https://docs.slack.dev/reference/block-kit/blocks/table-block](https://docs.slack.dev/reference/block-kit/blocks/table-block)
+
+```haskell
+type Slackblocks.Models.ColumnSettings :: *
+```
+
+## buildColumnSettings {#slackblocks-models-buildcolumnsettings}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked ColumnSettings.
+
+```haskell
+Slackblocks.Models.buildColumnSettings ::
+  Slackblocks.Models.ColumnSettingsFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.ColumnSettings
+```
+
+## columnSettings {#slackblocks-models-columnsettings-value}
+
+Start editable fields for ColumnSettings; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildColumnSettings`](/reference/haskell/objects#slackblocks-models-buildcolumnsettings) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.columnSettings ::
+  Slackblocks.Models.ColumnSettingsFields
+```
+
+## columnSettingsAlign {#slackblocks-models-columnsettingsalign}
+
+Sets how cell content in the column is aligned. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.columnSettingsAlign ::
+  Slackblocks.Models.ColumnSettingsFields
+  -> Maybe Slackblocks.Models.ColumnAlign
+```
+
+## columnSettingsExtensions {#slackblocks-models-columnsettingsextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.columnSettingsExtensions ::
+  Slackblocks.Models.ColumnSettingsFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## ColumnSettingsFields {#slackblocks-models-columnsettingsfields}
+
+Editable construction input. Call [`buildColumnSettings`](/reference/haskell/objects#slackblocks-models-buildcolumnsettings) before encoding.
+
+```haskell
+Slackblocks.Models.ColumnSettingsFields ::
+  Maybe Slackblocks.Models.ColumnAlign
+  -> Maybe Bool
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.ColumnSettingsFields
+
+type Slackblocks.Models.ColumnSettingsFields :: *
+```
+
+## columnSettingsIsWrapped {#slackblocks-models-columnsettingsiswrapped}
+
+Sets whether long cell content wraps instead of being truncated. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.columnSettingsIsWrapped ::
+  Slackblocks.Models.ColumnSettingsFields -> Maybe Bool
+```
+
+## inspectColumnSettings {#slackblocks-models-inspectcolumnsettings}
+
+Inspect immutable construction fields. Rebuild edits with [`buildColumnSettings`](/reference/haskell/objects#slackblocks-models-buildcolumnsettings) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectColumnSettings ::
+  Slackblocks.Models.ColumnSettings
+  -> Slackblocks.Models.ColumnSettingsFields
+```
+
+## ConfirmationDialogue {#slackblocks-models-confirmationdialogue}
+
+A dialog that asks users to confirm an action before it is sent.
+
+[https://docs.slack.dev/reference/block-kit/composition-objects/confirmation-dialog-object](https://docs.slack.dev/reference/block-kit/composition-objects/confirmation-dialog-object)
+
+```haskell
+type Slackblocks.Models.ConfirmationDialogue :: *
+```
+
+## buildConfirmationDialogue {#slackblocks-models-buildconfirmationdialogue}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked ConfirmationDialogue.
+
+```haskell
+Slackblocks.Models.buildConfirmationDialogue ::
+  Slackblocks.Models.ConfirmationDialogueFields
+  -> Slackblocks.Validation.Result
+       Slackblocks.Models.ConfirmationDialogue
+```
+
+## confirmationDialogue {#slackblocks-models-confirmationdialogue-value}
+
+Start editable fields for ConfirmationDialogue; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildConfirmationDialogue`](/reference/haskell/objects#slackblocks-models-buildconfirmationdialogue) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.confirmationDialogue ::
+  Slackblocks.Models.PlainText
+  -> Slackblocks.Models.TextObject
+  -> Slackblocks.Models.PlainText
+  -> Slackblocks.Models.PlainText
+  -> Slackblocks.Models.ConfirmationDialogueFields
+```
+
+## confirmationDialogueConfirm {#slackblocks-models-confirmationdialogueconfirm}
+
+Sets the label of the button that confirms the action. Required. Shared limit: `confirmation.confirm` (max length: 30).
+
+```haskell
+Slackblocks.Models.confirmationDialogueConfirm ::
+  Slackblocks.Models.ConfirmationDialogueFields
+  -> Slackblocks.Models.PlainText
+```
+
+## confirmationDialogueDeny {#slackblocks-models-confirmationdialoguedeny}
+
+Sets the label of the button that cancels the action. Required. Shared limit: `confirmation.deny` (max length: 30).
+
+```haskell
+Slackblocks.Models.confirmationDialogueDeny ::
+  Slackblocks.Models.ConfirmationDialogueFields
+  -> Slackblocks.Models.PlainText
+```
+
+## confirmationDialogueExtensions {#slackblocks-models-confirmationdialogueextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.confirmationDialogueExtensions ::
+  Slackblocks.Models.ConfirmationDialogueFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## ConfirmationDialogueFields {#slackblocks-models-confirmationdialoguefields}
+
+Editable construction input. Call [`buildConfirmationDialogue`](/reference/haskell/objects#slackblocks-models-buildconfirmationdialogue) before encoding.
+
+```haskell
+Slackblocks.Models.ConfirmationDialogueFields ::
+  Slackblocks.Models.PlainText
+  -> Slackblocks.Models.TextObject
+  -> Slackblocks.Models.PlainText
+  -> Slackblocks.Models.PlainText
+  -> Maybe Slackblocks.Models.ButtonStyle
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.ConfirmationDialogueFields
+
+type Slackblocks.Models.ConfirmationDialogueFields :: *
+```
+
+## confirmationDialogueStyle {#slackblocks-models-confirmationdialoguestyle}
+
+Sets the emphasis of the confirm button. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.confirmationDialogueStyle ::
+  Slackblocks.Models.ConfirmationDialogueFields
+  -> Maybe Slackblocks.Models.ButtonStyle
+```
+
+## confirmationDialogueText {#slackblocks-models-confirmationdialoguetext}
+
+Sets the explanatory text in the dialog body. Required. Shared limit: `confirmation.text` (max length: 300).
+
+```haskell
+Slackblocks.Models.confirmationDialogueText ::
+  Slackblocks.Models.ConfirmationDialogueFields
+  -> Slackblocks.Models.TextObject
+```
+
+## confirmationDialogueTitle {#slackblocks-models-confirmationdialoguetitle}
+
+Sets the dialog title. Required. Shared limit: `confirmation.title` (max length: 100).
+
+```haskell
+Slackblocks.Models.confirmationDialogueTitle ::
+  Slackblocks.Models.ConfirmationDialogueFields
+  -> Slackblocks.Models.PlainText
+```
+
+## inspectConfirmationDialogue {#slackblocks-models-inspectconfirmationdialogue}
+
+Inspect immutable construction fields. Rebuild edits with [`buildConfirmationDialogue`](/reference/haskell/objects#slackblocks-models-buildconfirmationdialogue) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectConfirmationDialogue ::
+  Slackblocks.Models.ConfirmationDialogue
+  -> Slackblocks.Models.ConfirmationDialogueFields
+```
+
+## ConversationFilter {#slackblocks-models-conversationfilter}
+
+Limits which conversations a conversation menu offers.
+
+[https://docs.slack.dev/reference/block-kit/composition-objects/conversation-filter-object](https://docs.slack.dev/reference/block-kit/composition-objects/conversation-filter-object)
+ Set at least one filter.
+ Include only im, mpim, private, and public.
+
+```haskell
+type Slackblocks.Models.ConversationFilter :: *
+```
+
+## buildConversationFilter {#slackblocks-models-buildconversationfilter}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked ConversationFilter.
+
+```haskell
+Slackblocks.Models.buildConversationFilter ::
+  Slackblocks.Models.ConversationFilterFields
+  -> Slackblocks.Validation.Result
+       Slackblocks.Models.ConversationFilter
+```
+
+## conversationFilter {#slackblocks-models-conversationfilter-value}
+
+Start editable fields for ConversationFilter; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildConversationFilter`](/reference/haskell/objects#slackblocks-models-buildconversationfilter) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.conversationFilter ::
+  Slackblocks.Models.ConversationFilterFields
+```
+
+## conversationFilterExcludeBotUsers {#slackblocks-models-conversationfilterexcludebotusers}
+
+Sets whether bot users are excluded. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.conversationFilterExcludeBotUsers ::
+  Slackblocks.Models.ConversationFilterFields -> Maybe Bool
+```
+
+## conversationFilterExcludeExternalSharedChannels {#slackblocks-models-conversationfilterexcludeexternalsharedchannels}
+
+Sets whether externally shared channels are excluded. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.conversationFilterExcludeExternalSharedChannels ::
+  Slackblocks.Models.ConversationFilterFields -> Maybe Bool
+```
+
+## conversationFilterExtensions {#slackblocks-models-conversationfilterextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.conversationFilterExtensions ::
+  Slackblocks.Models.ConversationFilterFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## ConversationFilterFields {#slackblocks-models-conversationfilterfields}
+
+Editable construction input. Call [`buildConversationFilter`](/reference/haskell/objects#slackblocks-models-buildconversationfilter) before encoding.
+
+```haskell
+Slackblocks.Models.ConversationFilterFields ::
+  Maybe [Data.Text.Text]
+  -> Maybe Bool
+  -> Maybe Bool
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.ConversationFilterFields
+
+type Slackblocks.Models.ConversationFilterFields :: *
+```
+
+## conversationFilterInclude {#slackblocks-models-conversationfilterinclude}
+
+Adds conversation types to offer: im, mpim, private, or public. Optional; Nothing omits the field. Factory default: `Nothing`. Shared limit: `conversation_filter.include` (min items: 1).
+
+```haskell
+Slackblocks.Models.conversationFilterInclude ::
+  Slackblocks.Models.ConversationFilterFields
+  -> Maybe [Data.Text.Text]
+```
+
+## inspectConversationFilter {#slackblocks-models-inspectconversationfilter}
+
+Inspect immutable construction fields. Rebuild edits with [`buildConversationFilter`](/reference/haskell/objects#slackblocks-models-buildconversationfilter) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectConversationFilter ::
+  Slackblocks.Models.ConversationFilter
+  -> Slackblocks.Models.ConversationFilterFields
+```
+
+## DataPoint {#slackblocks-models-datapoint}
+
+One value of a chart series, keyed by axis category.
+
+[https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block)
+
+```haskell
+type Slackblocks.Models.DataPoint :: *
+```
+
+## buildDataPoint {#slackblocks-models-builddatapoint}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked DataPoint.
+
+```haskell
+Slackblocks.Models.buildDataPoint ::
+  Slackblocks.Models.DataPointFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.DataPoint
+```
+
+## dataPoint {#slackblocks-models-datapoint-value}
+
+Start editable fields for DataPoint; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildDataPoint`](/reference/haskell/objects#slackblocks-models-builddatapoint) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.dataPoint ::
+  Data.Text.Text
+  -> Data.Scientific.Scientific -> Slackblocks.Models.DataPointFields
+```
+
+## dataPointExtensions {#slackblocks-models-datapointextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.dataPointExtensions ::
+  Slackblocks.Models.DataPointFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## DataPointFields {#slackblocks-models-datapointfields}
+
+Editable construction input. Call [`buildDataPoint`](/reference/haskell/objects#slackblocks-models-builddatapoint) before encoding.
+
+```haskell
+Slackblocks.Models.DataPointFields ::
+  Data.Text.Text
+  -> Data.Scientific.Scientific
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.DataPointFields
+
+type Slackblocks.Models.DataPointFields :: *
+```
+
+## dataPointLabel {#slackblocks-models-datapointlabel}
+
+Sets the axis category this point belongs to. Required. Shared limit: `data_visualization.point_label` (max length: 20).
+
+```haskell
+Slackblocks.Models.dataPointLabel ::
+  Slackblocks.Models.DataPointFields -> Data.Text.Text
+```
+
+## dataPointValue {#slackblocks-models-datapointvalue}
+
+Sets the point's value. Required.
+
+```haskell
+Slackblocks.Models.dataPointValue ::
+  Slackblocks.Models.DataPointFields -> Data.Scientific.Scientific
+```
+
+## inspectDataPoint {#slackblocks-models-inspectdatapoint}
+
+Inspect immutable construction fields. Rebuild edits with [`buildDataPoint`](/reference/haskell/objects#slackblocks-models-builddatapoint) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectDataPoint ::
+  Slackblocks.Models.DataPoint -> Slackblocks.Models.DataPointFields
+```
+
+## DataSeries {#slackblocks-models-dataseries}
+
+A named series of chart data points.
+
+[https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block)
+
+```haskell
+type Slackblocks.Models.DataSeries :: *
+```
+
+## buildDataSeries {#slackblocks-models-builddataseries}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked DataSeries.
+
+```haskell
+Slackblocks.Models.buildDataSeries ::
+  Slackblocks.Models.DataSeriesFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.DataSeries
+```
+
+## dataSeries {#slackblocks-models-dataseries-value}
+
+Start editable fields for DataSeries; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildDataSeries`](/reference/haskell/objects#slackblocks-models-builddataseries) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.dataSeries ::
+  Data.Text.Text
+  -> [Slackblocks.Models.DataPoint]
+  -> Slackblocks.Models.DataSeriesFields
+```
+
+## dataSeriesData {#slackblocks-models-dataseriesdata}
+
+Adds data points in axis-category order. Required. Shared limit: `data_visualization.data` (min items: 1, max items: 20).
+
+```haskell
+Slackblocks.Models.dataSeriesData ::
+  Slackblocks.Models.DataSeriesFields
+  -> [Slackblocks.Models.DataPoint]
+```
+
+## dataSeriesExtensions {#slackblocks-models-dataseriesextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.dataSeriesExtensions ::
+  Slackblocks.Models.DataSeriesFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## DataSeriesFields {#slackblocks-models-dataseriesfields}
+
+Editable construction input. Call [`buildDataSeries`](/reference/haskell/objects#slackblocks-models-builddataseries) before encoding.
+
+```haskell
+Slackblocks.Models.DataSeriesFields ::
+  Data.Text.Text
+  -> [Slackblocks.Models.DataPoint]
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.DataSeriesFields
+
+type Slackblocks.Models.DataSeriesFields :: *
+```
+
+## dataSeriesName {#slackblocks-models-dataseriesname}
+
+Sets the series name shown in the legend. Required. Shared limit: `data_visualization.series_name` (max length: 20).
+
+```haskell
+Slackblocks.Models.dataSeriesName ::
+  Slackblocks.Models.DataSeriesFields -> Data.Text.Text
+```
+
+## inspectDataSeries {#slackblocks-models-inspectdataseries}
+
+Inspect immutable construction fields. Rebuild edits with [`buildDataSeries`](/reference/haskell/objects#slackblocks-models-builddataseries) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectDataSeries ::
+  Slackblocks.Models.DataSeries
+  -> Slackblocks.Models.DataSeriesFields
+```
+
+## DispatchActionConfiguration {#slackblocks-models-dispatchactionconfiguration}
+
+Chooses which interactions with an input send a block_actions payload.
+
+[https://docs.slack.dev/reference/block-kit/composition-objects/dispatch-action-configuration-object](https://docs.slack.dev/reference/block-kit/composition-objects/dispatch-action-configuration-object)
+
+```haskell
+type Slackblocks.Models.DispatchActionConfiguration :: *
+```
+
+## buildDispatchActionConfiguration {#slackblocks-models-builddispatchactionconfiguration}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked DispatchActionConfiguration.
+
+```haskell
+Slackblocks.Models.buildDispatchActionConfiguration ::
+  Slackblocks.Models.DispatchActionConfigurationFields
+  -> Slackblocks.Validation.Result
+       Slackblocks.Models.DispatchActionConfiguration
+```
+
+## dispatchActionConfiguration {#slackblocks-models-dispatchactionconfiguration-value}
+
+Start editable fields for DispatchActionConfiguration; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildDispatchActionConfiguration`](/reference/haskell/objects#slackblocks-models-builddispatchactionconfiguration) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.dispatchActionConfiguration ::
+  Slackblocks.Models.DispatchActionConfigurationFields
+```
+
+## dispatchActionConfigurationExtensions {#slackblocks-models-dispatchactionconfigurationextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.dispatchActionConfigurationExtensions ::
+  Slackblocks.Models.DispatchActionConfigurationFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## DispatchActionConfigurationFields {#slackblocks-models-dispatchactionconfigurationfields}
+
+Editable construction input. Call [`buildDispatchActionConfiguration`](/reference/haskell/objects#slackblocks-models-builddispatchactionconfiguration) before encoding.
+
+```haskell
+Slackblocks.Models.DispatchActionConfigurationFields ::
+  Maybe [Data.Text.Text]
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.DispatchActionConfigurationFields
+
+type Slackblocks.Models.DispatchActionConfigurationFields :: *
+```
+
+## dispatchActionConfigurationTriggerActionsOn {#slackblocks-models-dispatchactionconfigurationtriggeractionson}
+
+Adds the interactions that send a payload: on_enter_pressed or on_character_entered. Optional; Nothing omits the field. Factory default: `Nothing`. Shared limit: `dispatch_action_configuration.trigger_actions_on` (min items: 1, max items: 2).
+
+```haskell
+Slackblocks.Models.dispatchActionConfigurationTriggerActionsOn ::
+  Slackblocks.Models.DispatchActionConfigurationFields
+  -> Maybe [Data.Text.Text]
+```
+
+## inspectDispatchActionConfiguration {#slackblocks-models-inspectdispatchactionconfiguration}
+
+Inspect immutable construction fields. Rebuild edits with [`buildDispatchActionConfiguration`](/reference/haskell/objects#slackblocks-models-builddispatchactionconfiguration) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectDispatchActionConfiguration ::
+  Slackblocks.Models.DispatchActionConfiguration
+  -> Slackblocks.Models.DispatchActionConfigurationFields
+```
+
+## FeedbackButton {#slackblocks-models-feedbackbutton}
+
+One button of a feedback buttons element.
+
+[https://docs.slack.dev/reference/block-kit/block-elements/feedback-buttons-element](https://docs.slack.dev/reference/block-kit/block-elements/feedback-buttons-element)
+
+```haskell
+type Slackblocks.Models.FeedbackButton :: *
+```
+
+## buildFeedbackButton {#slackblocks-models-buildfeedbackbutton}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked FeedbackButton.
+
+```haskell
+Slackblocks.Models.buildFeedbackButton ::
+  Slackblocks.Models.FeedbackButtonFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.FeedbackButton
+```
+
+## feedbackButton {#slackblocks-models-feedbackbutton-value}
+
+Start editable fields for FeedbackButton; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildFeedbackButton`](/reference/haskell/objects#slackblocks-models-buildfeedbackbutton) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.feedbackButton ::
+  Slackblocks.Models.PlainText
+  -> Data.Text.Text -> Slackblocks.Models.FeedbackButtonFields
+```
+
+## feedbackButtonAccessibilityLabel {#slackblocks-models-feedbackbuttonaccessibilitylabel}
+
+Sets the label read by screen readers in place of the visible text. Optional; Nothing omits the field. Factory default: `Nothing`. Shared limit: `feedback_button.accessibility_label` (max length: 75).
+
+```haskell
+Slackblocks.Models.feedbackButtonAccessibilityLabel ::
+  Slackblocks.Models.FeedbackButtonFields -> Maybe Data.Text.Text
+```
+
+## feedbackButtonExtensions {#slackblocks-models-feedbackbuttonextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.feedbackButtonExtensions ::
+  Slackblocks.Models.FeedbackButtonFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## FeedbackButtonFields {#slackblocks-models-feedbackbuttonfields}
+
+Editable construction input. Call [`buildFeedbackButton`](/reference/haskell/objects#slackblocks-models-buildfeedbackbutton) before encoding.
+
+```haskell
+Slackblocks.Models.FeedbackButtonFields ::
+  Slackblocks.Models.PlainText
+  -> Data.Text.Text
+  -> Maybe Data.Text.Text
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.FeedbackButtonFields
+
+type Slackblocks.Models.FeedbackButtonFields :: *
+```
+
+## feedbackButtonText {#slackblocks-models-feedbackbuttontext}
+
+Sets the button label. Required. Shared limit: `feedback_button.text` (max length: 75).
+
+```haskell
+Slackblocks.Models.feedbackButtonText ::
+  Slackblocks.Models.FeedbackButtonFields
+  -> Slackblocks.Models.PlainText
+```
+
+## feedbackButtonValue {#slackblocks-models-feedbackbuttonvalue}
+
+Sets the application-defined value sent in interaction payloads. Required. Shared limit: `feedback_button.value` (max length: 2000).
+
+```haskell
+Slackblocks.Models.feedbackButtonValue ::
+  Slackblocks.Models.FeedbackButtonFields -> Data.Text.Text
+```
+
+## inspectFeedbackButton {#slackblocks-models-inspectfeedbackbutton}
+
+Inspect immutable construction fields. Rebuild edits with [`buildFeedbackButton`](/reference/haskell/objects#slackblocks-models-buildfeedbackbutton) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectFeedbackButton ::
+  Slackblocks.Models.FeedbackButton
+  -> Slackblocks.Models.FeedbackButtonFields
+```
+
+## InputParameter {#slackblocks-models-inputparameter}
+
+A named value passed to a workflow trigger.
+
+[https://docs.slack.dev/reference/block-kit/composition-objects/trigger-object](https://docs.slack.dev/reference/block-kit/composition-objects/trigger-object)
+
+```haskell
+type Slackblocks.Models.InputParameter :: *
+```
+
+## buildInputParameter {#slackblocks-models-buildinputparameter}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked InputParameter.
+
+```haskell
+Slackblocks.Models.buildInputParameter ::
+  Slackblocks.Models.InputParameterFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.InputParameter
+```
+
+## inputParameter {#slackblocks-models-inputparameter-value}
+
+Start editable fields for InputParameter; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildInputParameter`](/reference/haskell/objects#slackblocks-models-buildinputparameter) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.inputParameter ::
+  Data.Text.Text
+  -> Data.Text.Text -> Slackblocks.Models.InputParameterFields
+```
+
+## inputParameterExtensions {#slackblocks-models-inputparameterextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.inputParameterExtensions ::
+  Slackblocks.Models.InputParameterFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## InputParameterFields {#slackblocks-models-inputparameterfields}
+
+Editable construction input. Call [`buildInputParameter`](/reference/haskell/objects#slackblocks-models-buildinputparameter) before encoding.
+
+```haskell
+Slackblocks.Models.InputParameterFields ::
+  Data.Text.Text
+  -> Data.Text.Text
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.InputParameterFields
+
+type Slackblocks.Models.InputParameterFields :: *
+```
+
+## inputParameterName {#slackblocks-models-inputparametername}
+
+Sets the workflow input parameter name. Required.
+
+```haskell
+Slackblocks.Models.inputParameterName ::
+  Slackblocks.Models.InputParameterFields -> Data.Text.Text
+```
+
+## inputParameterValue {#slackblocks-models-inputparametervalue}
+
+Sets the value passed to the workflow input. Required.
+
+```haskell
+Slackblocks.Models.inputParameterValue ::
+  Slackblocks.Models.InputParameterFields -> Data.Text.Text
+```
+
+## inspectInputParameter {#slackblocks-models-inspectinputparameter}
+
+Inspect immutable construction fields. Rebuild edits with [`buildInputParameter`](/reference/haskell/objects#slackblocks-models-buildinputparameter) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectInputParameter ::
+  Slackblocks.Models.InputParameter
+  -> Slackblocks.Models.InputParameterFields
+```
+
+## LayoutItem {#slackblocks-models-layoutitem}
+
+One supported child block with a proportional width and optional direction-aware alignment.
+
+[https://docs.slack.dev/reference/block-kit/blocks/layout-block](https://docs.slack.dev/reference/block-kit/blocks/layout-block)
+
+```haskell
+type Slackblocks.Models.LayoutItem :: *
+```
+
+## buildLayoutItem {#slackblocks-models-buildlayoutitem}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked LayoutItem.
+
+```haskell
+Slackblocks.Models.buildLayoutItem ::
+  Slackblocks.Models.LayoutItemFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.LayoutItem
+```
+
+## inspectLayoutItem {#slackblocks-models-inspectlayoutitem}
+
+Inspect immutable construction fields. Rebuild edits with [`buildLayoutItem`](/reference/haskell/objects#slackblocks-models-buildlayoutitem) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectLayoutItem ::
+  Slackblocks.Models.LayoutItem
+  -> Slackblocks.Models.LayoutItemFields
+```
+
+## layoutItem {#slackblocks-models-layoutitem-value}
+
+Start editable fields for LayoutItem; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildLayoutItem`](/reference/haskell/objects#slackblocks-models-buildlayoutitem) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.layoutItem ::
+  Slackblocks.Models.LayoutChild
+  -> Slackblocks.Models.LayoutItemFields
+```
+
+## layoutItemBlock {#slackblocks-models-layoutitemblock}
+
+Sets the child block. Direct nested layouts and markdown blocks are not supported. Required.
+
+```haskell
+Slackblocks.Models.layoutItemBlock ::
+  Slackblocks.Models.LayoutItemFields
+  -> Slackblocks.Models.LayoutChild
+```
+
+## layoutItemExtensions {#slackblocks-models-layoutitemextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.layoutItemExtensions ::
+  Slackblocks.Models.LayoutItemFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## LayoutItemFields {#slackblocks-models-layoutitemfields}
+
+Editable construction input. Call [`buildLayoutItem`](/reference/haskell/objects#slackblocks-models-buildlayoutitem) before encoding.
+
+```haskell
+Slackblocks.Models.LayoutItemFields ::
+  Slackblocks.Models.LayoutChild
+  -> Maybe Slackblocks.Models.LayoutWidth
+  -> Maybe Slackblocks.Models.LayoutAlignment
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.LayoutItemFields
+
+type Slackblocks.Models.LayoutItemFields :: *
+```
+
+## layoutItemHorizontalAlignment {#slackblocks-models-layoutitemhorizontalalignment}
+
+Aligns content within the cell. Omission fills the cell; start and end follow text direction. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.layoutItemHorizontalAlignment ::
+  Slackblocks.Models.LayoutItemFields
+  -> Maybe Slackblocks.Models.LayoutAlignment
+```
+
+## layoutItemWidth {#slackblocks-models-layoutitemwidth}
+
+Sets the relative row weight: narrow 1, standard 2 (default), wide 3. Full is not supported. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.layoutItemWidth ::
+  Slackblocks.Models.LayoutItemFields
+  -> Maybe Slackblocks.Models.LayoutWidth
+```
+
+## LayoutRow {#slackblocks-models-layoutrow}
+
+One to three layout items in reading order. A row has no alignment or discriminator.
+
+[https://docs.slack.dev/reference/block-kit/blocks/layout-block](https://docs.slack.dev/reference/block-kit/blocks/layout-block)
+ At most one carousel, data table, or data visualization may occupy a row.
+ A data visualization must have more than half of the total row weight.
+
+```haskell
+type Slackblocks.Models.LayoutRow :: *
+```
+
+## buildLayoutRow {#slackblocks-models-buildlayoutrow}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked LayoutRow.
+
+```haskell
+Slackblocks.Models.buildLayoutRow ::
+  Slackblocks.Models.LayoutRowFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.LayoutRow
+```
+
+## inspectLayoutRow {#slackblocks-models-inspectlayoutrow}
+
+Inspect immutable construction fields. Rebuild edits with [`buildLayoutRow`](/reference/haskell/objects#slackblocks-models-buildlayoutrow) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectLayoutRow ::
+  Slackblocks.Models.LayoutRow -> Slackblocks.Models.LayoutRowFields
+```
+
+## layoutRow {#slackblocks-models-layoutrow-value}
+
+Start editable fields for LayoutRow; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildLayoutRow`](/reference/haskell/objects#slackblocks-models-buildlayoutrow) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.layoutRow ::
+  [Slackblocks.Models.LayoutItem]
+  -> Slackblocks.Models.LayoutRowFields
+```
+
+## layoutRowExtensions {#slackblocks-models-layoutrowextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.layoutRowExtensions ::
+  Slackblocks.Models.LayoutRowFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## LayoutRowFields {#slackblocks-models-layoutrowfields}
+
+Editable construction input. Call [`buildLayoutRow`](/reference/haskell/objects#slackblocks-models-buildlayoutrow) before encoding.
+
+```haskell
+Slackblocks.Models.LayoutRowFields ::
+  [Slackblocks.Models.LayoutItem]
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.LayoutRowFields
+
+type Slackblocks.Models.LayoutRowFields :: *
+```
+
+## layoutRowItems {#slackblocks-models-layoutrowitems}
+
+Adds one to three items in source order. Required. Shared limit: `layout.items` (min items: 1, max items: 3).
+
+```haskell
+Slackblocks.Models.layoutRowItems ::
+  Slackblocks.Models.LayoutRowFields
+  -> [Slackblocks.Models.LayoutItem]
+```
+
+## LineChart {#slackblocks-models-linechart}
+
+A line chart for a data visualization block.
+
+[https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block)
+ Every series needs exactly one data point for each axis category.
+
+```haskell
+type Slackblocks.Models.LineChart :: *
+```
+
+## buildLineChart {#slackblocks-models-buildlinechart}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked LineChart.
+
+```haskell
+Slackblocks.Models.buildLineChart ::
+  Slackblocks.Models.LineChartFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.LineChart
+```
+
+## inspectLineChart {#slackblocks-models-inspectlinechart}
+
+Inspect immutable construction fields. Rebuild edits with [`buildLineChart`](/reference/haskell/objects#slackblocks-models-buildlinechart) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectLineChart ::
+  Slackblocks.Models.LineChart -> Slackblocks.Models.LineChartFields
+```
+
+## lineChart {#slackblocks-models-linechart-value}
+
+Start editable fields for LineChart; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildLineChart`](/reference/haskell/objects#slackblocks-models-buildlinechart) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.lineChart ::
+  [Slackblocks.Models.DataSeries]
+  -> Slackblocks.Models.AxisConfig
+  -> Slackblocks.Models.LineChartFields
+```
+
+## lineChartAsChart {#slackblocks-models-linechartaschart}
+
+Place a checked LineChart in the Chart role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.lineChartAsChart ::
+  Slackblocks.Models.LineChart -> Slackblocks.Models.Chart
+```
+
+## lineChartAxisConfig {#slackblocks-models-linechartaxisconfig}
+
+Sets the axis categories and labels. Every series needs exactly one point per category. Required.
+
+```haskell
+Slackblocks.Models.lineChartAxisConfig ::
+  Slackblocks.Models.LineChartFields -> Slackblocks.Models.AxisConfig
+```
+
+## lineChartExtensions {#slackblocks-models-linechartextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.lineChartExtensions ::
+  Slackblocks.Models.LineChartFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## LineChartFields {#slackblocks-models-linechartfields}
+
+Editable construction input. Call [`buildLineChart`](/reference/haskell/objects#slackblocks-models-buildlinechart) before encoding.
+
+```haskell
+Slackblocks.Models.LineChartFields ::
+  [Slackblocks.Models.DataSeries]
+  -> Slackblocks.Models.AxisConfig
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.LineChartFields
+
+type Slackblocks.Models.LineChartFields :: *
+```
+
+## lineChartSeries {#slackblocks-models-linechartseries}
+
+Adds data series in display order. Series names must be unique. Required. Shared limit: `data_visualization.series` (min items: 1, max items: 12).
+
+```haskell
+Slackblocks.Models.lineChartSeries ::
+  Slackblocks.Models.LineChartFields
+  -> [Slackblocks.Models.DataSeries]
+```
+
+## MarkdownText {#slackblocks-models-markdowntext}
+
+A mrkdwn text composition object.
+
+[https://docs.slack.dev/reference/block-kit/composition-objects/text-object](https://docs.slack.dev/reference/block-kit/composition-objects/text-object)
+
+```haskell
+type Slackblocks.Models.MarkdownText :: *
+```
+
+## buildMarkdownText {#slackblocks-models-buildmarkdowntext}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked MarkdownText.
+
+```haskell
+Slackblocks.Models.buildMarkdownText ::
+  Slackblocks.Models.MarkdownTextFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.MarkdownText
+```
+
+## inspectMarkdownText {#slackblocks-models-inspectmarkdowntext}
+
+Inspect immutable construction fields. Rebuild edits with [`buildMarkdownText`](/reference/haskell/objects#slackblocks-models-buildmarkdowntext) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectMarkdownText ::
+  Slackblocks.Models.MarkdownText
+  -> Slackblocks.Models.MarkdownTextFields
+```
+
+## markdownText {#slackblocks-models-markdowntext-value}
+
+Start editable fields for MarkdownText; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildMarkdownText`](/reference/haskell/objects#slackblocks-models-buildmarkdowntext) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.markdownText ::
+  Data.Text.Text -> Slackblocks.Models.MarkdownTextFields
+```
+
+## markdownTextAsContextElement {#slackblocks-models-markdowntextascontextelement}
+
+Place a checked MarkdownText in the ContextElement role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.markdownTextAsContextElement ::
+  Slackblocks.Models.MarkdownText
+  -> Slackblocks.Models.ContextElement
+```
+
+## markdownTextAsText {#slackblocks-models-markdowntextastext}
+
+Place a checked MarkdownText in the TextObject role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.markdownTextAsText ::
+  Slackblocks.Models.MarkdownText -> Slackblocks.Models.TextObject
+```
+
+## markdownTextExtensions {#slackblocks-models-markdowntextextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.markdownTextExtensions ::
+  Slackblocks.Models.MarkdownTextFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## MarkdownTextFields {#slackblocks-models-markdowntextfields}
+
+Editable construction input. Call [`buildMarkdownText`](/reference/haskell/objects#slackblocks-models-buildmarkdowntext) before encoding.
+
+```haskell
+Slackblocks.Models.MarkdownTextFields ::
+  Data.Text.Text
+  -> Maybe Bool
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.MarkdownTextFields
+
+type Slackblocks.Models.MarkdownTextFields :: *
+```
+
+## markdownTextText {#slackblocks-models-markdowntexttext}
+
+Sets the mrkdwn-formatted text content. Required.
+
+```haskell
+Slackblocks.Models.markdownTextText ::
+  Slackblocks.Models.MarkdownTextFields -> Data.Text.Text
+```
+
+## markdownTextVerbatim {#slackblocks-models-markdowntextverbatim}
+
+Sets whether Slack leaves URLs, mentions, and channel names unlinked. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.markdownTextVerbatim ::
+  Slackblocks.Models.MarkdownTextFields -> Maybe Bool
+```
+
+## PieChart {#slackblocks-models-piechart}
+
+A pie chart for a data visualization block.
+
+[https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block)
+
+```haskell
+type Slackblocks.Models.PieChart :: *
+```
+
+## buildPieChart {#slackblocks-models-buildpiechart}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked PieChart.
+
+```haskell
+Slackblocks.Models.buildPieChart ::
+  Slackblocks.Models.PieChartFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.PieChart
+```
+
+## inspectPieChart {#slackblocks-models-inspectpiechart}
+
+Inspect immutable construction fields. Rebuild edits with [`buildPieChart`](/reference/haskell/objects#slackblocks-models-buildpiechart) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectPieChart ::
+  Slackblocks.Models.PieChart -> Slackblocks.Models.PieChartFields
+```
+
+## pieChart {#slackblocks-models-piechart-value}
+
+Start editable fields for PieChart; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildPieChart`](/reference/haskell/objects#slackblocks-models-buildpiechart) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.pieChart ::
+  [Slackblocks.Models.ChartSegment]
+  -> Slackblocks.Models.PieChartFields
+```
+
+## pieChartAsChart {#slackblocks-models-piechartaschart}
+
+Place a checked PieChart in the Chart role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.pieChartAsChart ::
+  Slackblocks.Models.PieChart -> Slackblocks.Models.Chart
+```
+
+## pieChartExtensions {#slackblocks-models-piechartextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.pieChartExtensions ::
+  Slackblocks.Models.PieChartFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## PieChartFields {#slackblocks-models-piechartfields}
+
+Editable construction input. Call [`buildPieChart`](/reference/haskell/objects#slackblocks-models-buildpiechart) before encoding.
+
+```haskell
+Slackblocks.Models.PieChartFields ::
+  [Slackblocks.Models.ChartSegment]
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.PieChartFields
+
+type Slackblocks.Models.PieChartFields :: *
+```
+
+## pieChartSegments {#slackblocks-models-piechartsegments}
+
+Adds pie segments in display order. Required. Shared limit: `data_visualization.segments` (min items: 1, max items: 12).
+
+```haskell
+Slackblocks.Models.pieChartSegments ::
+  Slackblocks.Models.PieChartFields
+  -> [Slackblocks.Models.ChartSegment]
+```
+
+## PlainText {#slackblocks-models-plaintext}
+
+A plain-text composition object.
+
+[https://docs.slack.dev/reference/block-kit/composition-objects/text-object](https://docs.slack.dev/reference/block-kit/composition-objects/text-object)
+
+```haskell
+type Slackblocks.Models.PlainText :: *
+```
+
+## buildPlainText {#slackblocks-models-buildplaintext}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked PlainText.
+
+```haskell
+Slackblocks.Models.buildPlainText ::
+  Slackblocks.Models.PlainTextFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.PlainText
+```
+
+## inspectPlainText {#slackblocks-models-inspectplaintext}
+
+Inspect immutable construction fields. Rebuild edits with [`buildPlainText`](/reference/haskell/objects#slackblocks-models-buildplaintext) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectPlainText ::
+  Slackblocks.Models.PlainText -> Slackblocks.Models.PlainTextFields
+```
+
+## plainText {#slackblocks-models-plaintext-value}
+
+Start editable fields for PlainText; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildPlainText`](/reference/haskell/objects#slackblocks-models-buildplaintext) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.plainText ::
+  Data.Text.Text -> Slackblocks.Models.PlainTextFields
+```
+
+## plainTextAsContextElement {#slackblocks-models-plaintextascontextelement}
+
+Place a checked PlainText in the ContextElement role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.plainTextAsContextElement ::
+  Slackblocks.Models.PlainText -> Slackblocks.Models.ContextElement
+```
+
+## plainTextAsText {#slackblocks-models-plaintextastext}
+
+Place a checked PlainText in the TextObject role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.plainTextAsText ::
+  Slackblocks.Models.PlainText -> Slackblocks.Models.TextObject
+```
+
+## plainTextEmoji {#slackblocks-models-plaintextemoji}
+
+Sets whether emoji shortcodes such as :tada: are rendered as emoji. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.plainTextEmoji ::
+  Slackblocks.Models.PlainTextFields -> Maybe Bool
+```
+
+## plainTextExtensions {#slackblocks-models-plaintextextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.plainTextExtensions ::
+  Slackblocks.Models.PlainTextFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## PlainTextFields {#slackblocks-models-plaintextfields}
+
+Editable construction input. Call [`buildPlainText`](/reference/haskell/objects#slackblocks-models-buildplaintext) before encoding.
+
+```haskell
+Slackblocks.Models.PlainTextFields ::
+  Data.Text.Text
+  -> Maybe Bool
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.PlainTextFields
+
+type Slackblocks.Models.PlainTextFields :: *
+```
+
+## plainTextText {#slackblocks-models-plaintexttext}
+
+Sets the text content. Required.
+
+```haskell
+Slackblocks.Models.plainTextText ::
+  Slackblocks.Models.PlainTextFields -> Data.Text.Text
+```
+
+## RawNumber {#slackblocks-models-rawnumber}
+
+A numeric table or data table cell with display text.
+
+[https://docs.slack.dev/reference/block-kit/blocks/data-table-block](https://docs.slack.dev/reference/block-kit/blocks/data-table-block)
+
+```haskell
+type Slackblocks.Models.RawNumber :: *
+```
+
+## buildRawNumber {#slackblocks-models-buildrawnumber}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked RawNumber.
+
+```haskell
+Slackblocks.Models.buildRawNumber ::
+  Slackblocks.Models.RawNumberFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.RawNumber
+```
+
+## inspectRawNumber {#slackblocks-models-inspectrawnumber}
+
+Inspect immutable construction fields. Rebuild edits with [`buildRawNumber`](/reference/haskell/objects#slackblocks-models-buildrawnumber) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectRawNumber ::
+  Slackblocks.Models.RawNumber -> Slackblocks.Models.RawNumberFields
+```
+
+## rawNumber {#slackblocks-models-rawnumber-value}
+
+Start editable fields for RawNumber; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildRawNumber`](/reference/haskell/objects#slackblocks-models-buildrawnumber) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.rawNumber ::
+  Data.Scientific.Scientific
+  -> Data.Text.Text -> Slackblocks.Models.RawNumberFields
+```
+
+## rawNumberAsDataTableCell {#slackblocks-models-rawnumberasdatatablecell}
+
+Place a checked RawNumber in the DataTableCell role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.rawNumberAsDataTableCell ::
+  Slackblocks.Models.RawNumber -> Slackblocks.Models.DataTableCell
+```
+
+## rawNumberAsTableCell {#slackblocks-models-rawnumberastablecell}
+
+Place a checked RawNumber in the TableCell role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.rawNumberAsTableCell ::
+  Slackblocks.Models.RawNumber -> Slackblocks.Models.TableCell
+```
+
+## rawNumberExtensions {#slackblocks-models-rawnumberextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.rawNumberExtensions ::
+  Slackblocks.Models.RawNumberFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## RawNumberFields {#slackblocks-models-rawnumberfields}
+
+Editable construction input. Call [`buildRawNumber`](/reference/haskell/objects#slackblocks-models-buildrawnumber) before encoding.
+
+```haskell
+Slackblocks.Models.RawNumberFields ::
+  Data.Scientific.Scientific
+  -> Data.Text.Text
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.RawNumberFields
+
+type Slackblocks.Models.RawNumberFields :: *
+```
+
+## rawNumberText {#slackblocks-models-rawnumbertext}
+
+Sets the formatted text displayed for the number, such as 1,234.5. Required.
+
+```haskell
+Slackblocks.Models.rawNumberText ::
+  Slackblocks.Models.RawNumberFields -> Data.Text.Text
+```
+
+## rawNumberValue {#slackblocks-models-rawnumbervalue}
+
+Sets the numeric value used for sorting. Required.
+
+```haskell
+Slackblocks.Models.rawNumberValue ::
+  Slackblocks.Models.RawNumberFields -> Data.Scientific.Scientific
+```
+
+## RawText {#slackblocks-models-rawtext}
+
+An unformatted table cell.
+
+[https://docs.slack.dev/reference/block-kit/blocks/table-block](https://docs.slack.dev/reference/block-kit/blocks/table-block)
+
+```haskell
+type Slackblocks.Models.RawText :: *
+```
+
+## buildRawText {#slackblocks-models-buildrawtext}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked RawText.
+
+```haskell
+Slackblocks.Models.buildRawText ::
+  Slackblocks.Models.RawTextFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.RawText
+```
+
+## inspectRawText {#slackblocks-models-inspectrawtext}
+
+Inspect immutable construction fields. Rebuild edits with [`buildRawText`](/reference/haskell/objects#slackblocks-models-buildrawtext) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectRawText ::
+  Slackblocks.Models.RawText -> Slackblocks.Models.RawTextFields
+```
+
+## rawText {#slackblocks-models-rawtext-value}
+
+Start editable fields for RawText; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildRawText`](/reference/haskell/objects#slackblocks-models-buildrawtext) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.rawText ::
+  Data.Text.Text -> Slackblocks.Models.RawTextFields
+```
+
+## rawTextAsDataTableCell {#slackblocks-models-rawtextasdatatablecell}
+
+Place a checked RawText in the DataTableCell role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.rawTextAsDataTableCell ::
+  Slackblocks.Models.RawText -> Slackblocks.Models.DataTableCell
+```
+
+## rawTextAsTableCell {#slackblocks-models-rawtextastablecell}
+
+Place a checked RawText in the TableCell role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.rawTextAsTableCell ::
+  Slackblocks.Models.RawText -> Slackblocks.Models.TableCell
+```
+
+## rawTextExtensions {#slackblocks-models-rawtextextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.rawTextExtensions ::
+  Slackblocks.Models.RawTextFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## RawTextFields {#slackblocks-models-rawtextfields}
+
+Editable construction input. Call [`buildRawText`](/reference/haskell/objects#slackblocks-models-buildrawtext) before encoding.
+
+```haskell
+Slackblocks.Models.RawTextFields ::
+  Data.Text.Text
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.RawTextFields
+
+type Slackblocks.Models.RawTextFields :: *
+```
+
+## rawTextText {#slackblocks-models-rawtexttext}
+
+Sets the cell text. Required.
+
+```haskell
+Slackblocks.Models.rawTextText ::
+  Slackblocks.Models.RawTextFields -> Data.Text.Text
+```
+
+## RichTextChannel {#slackblocks-models-richtextchannel}
+
+A channel mention inside rich text.
+
+[https://docs.slack.dev/reference/block-kit/blocks/rich-text-block](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block)
+
+```haskell
+type Slackblocks.Models.RichTextChannel :: *
+```
+
+## buildRichTextChannel {#slackblocks-models-buildrichtextchannel}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked RichTextChannel.
+
+```haskell
+Slackblocks.Models.buildRichTextChannel ::
+  Slackblocks.Models.RichTextChannelFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.RichTextChannel
+```
+
+## inspectRichTextChannel {#slackblocks-models-inspectrichtextchannel}
+
+Inspect immutable construction fields. Rebuild edits with [`buildRichTextChannel`](/reference/haskell/objects#slackblocks-models-buildrichtextchannel) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectRichTextChannel ::
+  Slackblocks.Models.RichTextChannel
+  -> Slackblocks.Models.RichTextChannelFields
+```
+
+## richTextChannel {#slackblocks-models-richtextchannel-value}
+
+Start editable fields for RichTextChannel; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildRichTextChannel`](/reference/haskell/objects#slackblocks-models-buildrichtextchannel) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.richTextChannel ::
+  Data.Text.Text -> Slackblocks.Models.RichTextChannelFields
+```
+
+## richTextChannelAsRichTextSectionElement {#slackblocks-models-richtextchannelasrichtextsectionelement}
+
+Place a checked RichTextChannel in the RichTextSectionElement role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.richTextChannelAsRichTextSectionElement ::
+  Slackblocks.Models.RichTextChannel
+  -> Slackblocks.Models.RichTextSectionElement
+```
+
+## richTextChannelChannelId {#slackblocks-models-richtextchannelchannelid}
+
+Sets the ID of the mentioned channel. Required.
+
+```haskell
+Slackblocks.Models.richTextChannelChannelId ::
+  Slackblocks.Models.RichTextChannelFields -> Data.Text.Text
+```
+
+## richTextChannelExtensions {#slackblocks-models-richtextchannelextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.richTextChannelExtensions ::
+  Slackblocks.Models.RichTextChannelFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## RichTextChannelFields {#slackblocks-models-richtextchannelfields}
+
+Editable construction input. Call [`buildRichTextChannel`](/reference/haskell/objects#slackblocks-models-buildrichtextchannel) before encoding.
+
+```haskell
+Slackblocks.Models.RichTextChannelFields ::
+  Data.Text.Text
+  -> Maybe Slackblocks.Style.RichTextStyle
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.RichTextChannelFields
+
+type Slackblocks.Models.RichTextChannelFields :: *
+```
+
+## richTextChannelStyle {#slackblocks-models-richtextchannelstyle}
+
+Sets the mention style. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.richTextChannelStyle ::
+  Slackblocks.Models.RichTextChannelFields
+  -> Maybe Slackblocks.Style.RichTextStyle
+```
+
+## RichTextCodeBlock {#slackblocks-models-richtextcodeblock}
+
+A preformatted code block inside rich text.
+
+[https://docs.slack.dev/reference/block-kit/blocks/rich-text-block](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block)
+
+```haskell
+type Slackblocks.Models.RichTextCodeBlock :: *
+```
+
+## buildRichTextCodeBlock {#slackblocks-models-buildrichtextcodeblock}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked RichTextCodeBlock.
+
+```haskell
+Slackblocks.Models.buildRichTextCodeBlock ::
+  Slackblocks.Models.RichTextCodeBlockFields
+  -> Slackblocks.Validation.Result
+       Slackblocks.Models.RichTextCodeBlock
+```
+
+## inspectRichTextCodeBlock {#slackblocks-models-inspectrichtextcodeblock}
+
+Inspect immutable construction fields. Rebuild edits with [`buildRichTextCodeBlock`](/reference/haskell/objects#slackblocks-models-buildrichtextcodeblock) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectRichTextCodeBlock ::
+  Slackblocks.Models.RichTextCodeBlock
+  -> Slackblocks.Models.RichTextCodeBlockFields
+```
+
+## richTextCodeBlock {#slackblocks-models-richtextcodeblock-value}
+
+Start editable fields for RichTextCodeBlock; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildRichTextCodeBlock`](/reference/haskell/objects#slackblocks-models-buildrichtextcodeblock) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.richTextCodeBlock ::
+  [Slackblocks.Models.RichTextSectionElement]
+  -> Slackblocks.Models.RichTextCodeBlockFields
+```
+
+## richTextCodeBlockAsRichTextBlockElement {#slackblocks-models-richtextcodeblockasrichtextblockelement}
+
+Place a checked RichTextCodeBlock in the RichTextBlockElement role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.richTextCodeBlockAsRichTextBlockElement ::
+  Slackblocks.Models.RichTextCodeBlock
+  -> Slackblocks.Models.RichTextBlockElement
+```
+
+## richTextCodeBlockBorder {#slackblocks-models-richtextcodeblockborder}
+
+Sets the width of the left border, in pixels. Optional; Nothing omits the field. Factory default: `Nothing`. Shared limit: `rich_text_preformatted.border` (min: 0, max: 1).
+
+```haskell
+Slackblocks.Models.richTextCodeBlockBorder ::
+  Slackblocks.Models.RichTextCodeBlockFields -> Maybe Integer
+```
+
+## richTextCodeBlockElements {#slackblocks-models-richtextcodeblockelements}
+
+Adds inline rich text elements in display order. Required.
+
+```haskell
+Slackblocks.Models.richTextCodeBlockElements ::
+  Slackblocks.Models.RichTextCodeBlockFields
+  -> [Slackblocks.Models.RichTextSectionElement]
+```
+
+## richTextCodeBlockExtensions {#slackblocks-models-richtextcodeblockextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.richTextCodeBlockExtensions ::
+  Slackblocks.Models.RichTextCodeBlockFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## RichTextCodeBlockFields {#slackblocks-models-richtextcodeblockfields}
+
+Editable construction input. Call [`buildRichTextCodeBlock`](/reference/haskell/objects#slackblocks-models-buildrichtextcodeblock) before encoding.
+
+```haskell
+Slackblocks.Models.RichTextCodeBlockFields ::
+  [Slackblocks.Models.RichTextSectionElement]
+  -> Maybe Integer
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.RichTextCodeBlockFields
+
+type Slackblocks.Models.RichTextCodeBlockFields :: *
+```
+
+## RichTextEmoji {#slackblocks-models-richtextemoji}
+
+An emoji inside rich text.
+
+[https://docs.slack.dev/reference/block-kit/blocks/rich-text-block](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block)
+
+```haskell
+type Slackblocks.Models.RichTextEmoji :: *
+```
+
+## buildRichTextEmoji {#slackblocks-models-buildrichtextemoji}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked RichTextEmoji.
+
+```haskell
+Slackblocks.Models.buildRichTextEmoji ::
+  Slackblocks.Models.RichTextEmojiFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.RichTextEmoji
+```
+
+## inspectRichTextEmoji {#slackblocks-models-inspectrichtextemoji}
+
+Inspect immutable construction fields. Rebuild edits with [`buildRichTextEmoji`](/reference/haskell/objects#slackblocks-models-buildrichtextemoji) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectRichTextEmoji ::
+  Slackblocks.Models.RichTextEmoji
+  -> Slackblocks.Models.RichTextEmojiFields
+```
+
+## richTextEmoji {#slackblocks-models-richtextemoji-value}
+
+Start editable fields for RichTextEmoji; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildRichTextEmoji`](/reference/haskell/objects#slackblocks-models-buildrichtextemoji) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.richTextEmoji ::
+  Data.Text.Text -> Slackblocks.Models.RichTextEmojiFields
+```
+
+## richTextEmojiAsRichTextSectionElement {#slackblocks-models-richtextemojiasrichtextsectionelement}
+
+Place a checked RichTextEmoji in the RichTextSectionElement role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.richTextEmojiAsRichTextSectionElement ::
+  Slackblocks.Models.RichTextEmoji
+  -> Slackblocks.Models.RichTextSectionElement
+```
+
+## richTextEmojiExtensions {#slackblocks-models-richtextemojiextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.richTextEmojiExtensions ::
+  Slackblocks.Models.RichTextEmojiFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## RichTextEmojiFields {#slackblocks-models-richtextemojifields}
+
+Editable construction input. Call [`buildRichTextEmoji`](/reference/haskell/objects#slackblocks-models-buildrichtextemoji) before encoding.
+
+```haskell
+Slackblocks.Models.RichTextEmojiFields ::
+  Data.Text.Text
+  -> Maybe Integer
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.RichTextEmojiFields
+
+type Slackblocks.Models.RichTextEmojiFields :: *
+```
+
+## richTextEmojiName {#slackblocks-models-richtextemojiname}
+
+Sets the emoji shortcode name, without colons. Required.
+
+```haskell
+Slackblocks.Models.richTextEmojiName ::
+  Slackblocks.Models.RichTextEmojiFields -> Data.Text.Text
+```
+
+## richTextEmojiSkinTone {#slackblocks-models-richtextemojiskintone}
+
+Sets the emoji skin tone, from 1 to 6. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.richTextEmojiSkinTone ::
+  Slackblocks.Models.RichTextEmojiFields -> Maybe Integer
+```
+
+## RichTextLink {#slackblocks-models-richtextlink}
+
+A hyperlink inside rich text.
+
+[https://docs.slack.dev/reference/block-kit/blocks/rich-text-block](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block)
+
+```haskell
+type Slackblocks.Models.RichTextLink :: *
+```
+
+## buildRichTextLink {#slackblocks-models-buildrichtextlink}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked RichTextLink.
+
+```haskell
+Slackblocks.Models.buildRichTextLink ::
+  Slackblocks.Models.RichTextLinkFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.RichTextLink
+```
+
+## inspectRichTextLink {#slackblocks-models-inspectrichtextlink}
+
+Inspect immutable construction fields. Rebuild edits with [`buildRichTextLink`](/reference/haskell/objects#slackblocks-models-buildrichtextlink) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectRichTextLink ::
+  Slackblocks.Models.RichTextLink
+  -> Slackblocks.Models.RichTextLinkFields
+```
+
+## richTextLink {#slackblocks-models-richtextlink-value}
+
+Start editable fields for RichTextLink; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildRichTextLink`](/reference/haskell/objects#slackblocks-models-buildrichtextlink) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.richTextLink ::
+  Data.Text.Text -> Slackblocks.Models.RichTextLinkFields
+```
+
+## richTextLinkAsRichTextSectionElement {#slackblocks-models-richtextlinkasrichtextsectionelement}
+
+Place a checked RichTextLink in the RichTextSectionElement role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.richTextLinkAsRichTextSectionElement ::
+  Slackblocks.Models.RichTextLink
+  -> Slackblocks.Models.RichTextSectionElement
+```
+
+## richTextLinkExtensions {#slackblocks-models-richtextlinkextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.richTextLinkExtensions ::
+  Slackblocks.Models.RichTextLinkFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## RichTextLinkFields {#slackblocks-models-richtextlinkfields}
+
+Editable construction input. Call [`buildRichTextLink`](/reference/haskell/objects#slackblocks-models-buildrichtextlink) before encoding.
+
+```haskell
+Slackblocks.Models.RichTextLinkFields ::
+  Data.Text.Text
+  -> Maybe Data.Text.Text
+  -> Maybe Slackblocks.Style.RichTextStyle
+  -> Maybe Bool
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.RichTextLinkFields
+
+type Slackblocks.Models.RichTextLinkFields :: *
+```
+
+## richTextLinkStyle {#slackblocks-models-richtextlinkstyle}
+
+Sets the visual style. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.richTextLinkStyle ::
+  Slackblocks.Models.RichTextLinkFields
+  -> Maybe Slackblocks.Style.RichTextStyle
+```
+
+## richTextLinkText {#slackblocks-models-richtextlinktext}
+
+Sets the visible link text. Slack shows the URL when omitted. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.richTextLinkText ::
+  Slackblocks.Models.RichTextLinkFields -> Maybe Data.Text.Text
+```
+
+## richTextLinkUnsafe {#slackblocks-models-richtextlinkunsafe}
+
+Sets whether Slack treats the link as unsafe. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.richTextLinkUnsafe ::
+  Slackblocks.Models.RichTextLinkFields -> Maybe Bool
+```
+
+## richTextLinkUrl {#slackblocks-models-richtextlinkurl}
+
+Sets the link target. Required.
+
+```haskell
+Slackblocks.Models.richTextLinkUrl ::
+  Slackblocks.Models.RichTextLinkFields -> Data.Text.Text
+```
+
+## RichTextList {#slackblocks-models-richtextlist}
+
+A bulleted or numbered list inside rich text.
+
+[https://docs.slack.dev/reference/block-kit/blocks/rich-text-block](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block)
+
+```haskell
+type Slackblocks.Models.RichTextList :: *
+```
+
+## buildRichTextList {#slackblocks-models-buildrichtextlist}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked RichTextList.
+
+```haskell
+Slackblocks.Models.buildRichTextList ::
+  Slackblocks.Models.RichTextListFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.RichTextList
+```
+
+## inspectRichTextList {#slackblocks-models-inspectrichtextlist}
+
+Inspect immutable construction fields. Rebuild edits with [`buildRichTextList`](/reference/haskell/objects#slackblocks-models-buildrichtextlist) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectRichTextList ::
+  Slackblocks.Models.RichTextList
+  -> Slackblocks.Models.RichTextListFields
+```
+
+## richTextList {#slackblocks-models-richtextlist-value}
+
+Start editable fields for RichTextList; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildRichTextList`](/reference/haskell/objects#slackblocks-models-buildrichtextlist) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.richTextList ::
+  Slackblocks.Models.RichTextListStyle
+  -> [Slackblocks.Models.RichTextSection]
+  -> Slackblocks.Models.RichTextListFields
+```
+
+## richTextListAsRichTextBlockElement {#slackblocks-models-richtextlistasrichtextblockelement}
+
+Place a checked RichTextList in the RichTextBlockElement role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.richTextListAsRichTextBlockElement ::
+  Slackblocks.Models.RichTextList
+  -> Slackblocks.Models.RichTextBlockElement
+```
+
+## richTextListBorder {#slackblocks-models-richtextlistborder}
+
+Sets the width of the left border, in pixels. Optional; Nothing omits the field. Factory default: `Nothing`. Shared limit: `rich_text_list.border` (min: 0, max: 1).
+
+```haskell
+Slackblocks.Models.richTextListBorder ::
+  Slackblocks.Models.RichTextListFields -> Maybe Integer
+```
+
+## richTextListElements {#slackblocks-models-richtextlistelements}
+
+Adds list items, one rich text section per item. Required.
+
+```haskell
+Slackblocks.Models.richTextListElements ::
+  Slackblocks.Models.RichTextListFields
+  -> [Slackblocks.Models.RichTextSection]
+```
+
+## richTextListExtensions {#slackblocks-models-richtextlistextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.richTextListExtensions ::
+  Slackblocks.Models.RichTextListFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## RichTextListFields {#slackblocks-models-richtextlistfields}
+
+Editable construction input. Call [`buildRichTextList`](/reference/haskell/objects#slackblocks-models-buildrichtextlist) before encoding.
+
+```haskell
+Slackblocks.Models.RichTextListFields ::
+  Slackblocks.Models.RichTextListStyle
+  -> [Slackblocks.Models.RichTextSection]
+  -> Maybe Integer
+  -> Maybe Integer
+  -> Maybe Integer
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.RichTextListFields
+
+type Slackblocks.Models.RichTextListFields :: *
+```
+
+## richTextListIndent {#slackblocks-models-richtextlistindent}
+
+Sets the list's indentation level. Optional; Nothing omits the field. Factory default: `Nothing`. Shared limit: `rich_text_list.indent` (min: 0, max: 8).
+
+```haskell
+Slackblocks.Models.richTextListIndent ::
+  Slackblocks.Models.RichTextListFields -> Maybe Integer
+```
+
+## richTextListOffset {#slackblocks-models-richtextlistoffset}
+
+Sets the number of items to skip when numbering an ordered list. Optional; Nothing omits the field. Factory default: `Nothing`. Shared limit: `rich_text_list.offset` (min: 0).
+
+```haskell
+Slackblocks.Models.richTextListOffset ::
+  Slackblocks.Models.RichTextListFields -> Maybe Integer
+```
+
+## RichTextListStyle {#slackblocks-models-richtextliststyle}
+
+Marker styles for rich text lists.
+
+```haskell
+type Slackblocks.Models.RichTextListStyle :: *
+```
+
+## richTextListStyle {#slackblocks-models-richtextliststyle-value}
+
+Sets whether the list is bulleted or numbered. Required.
+
+```haskell
+Slackblocks.Models.richTextListStyle ::
+  Slackblocks.Models.RichTextListFields
+  -> Slackblocks.Models.RichTextListStyle
+```
+
+## RichTextListStyleBullet {#slackblocks-models-richtextliststylebullet}
+
+Slack wire value: `bullet`.
+
+```haskell
+Slackblocks.Models.RichTextListStyleBullet ::
+  Slackblocks.Models.RichTextListStyle
+```
+
+## RichTextListStyleOrdered {#slackblocks-models-richtextliststyleordered}
+
+Slack wire value: `ordered`.
+
+```haskell
+Slackblocks.Models.RichTextListStyleOrdered ::
+  Slackblocks.Models.RichTextListStyle
+```
+
+## RichTextQuote {#slackblocks-models-richtextquote}
+
+A quotation inside rich text.
+
+[https://docs.slack.dev/reference/block-kit/blocks/rich-text-block](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block)
+
+```haskell
+type Slackblocks.Models.RichTextQuote :: *
+```
+
+## buildRichTextQuote {#slackblocks-models-buildrichtextquote}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked RichTextQuote.
+
+```haskell
+Slackblocks.Models.buildRichTextQuote ::
+  Slackblocks.Models.RichTextQuoteFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.RichTextQuote
+```
+
+## inspectRichTextQuote {#slackblocks-models-inspectrichtextquote}
+
+Inspect immutable construction fields. Rebuild edits with [`buildRichTextQuote`](/reference/haskell/objects#slackblocks-models-buildrichtextquote) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectRichTextQuote ::
+  Slackblocks.Models.RichTextQuote
+  -> Slackblocks.Models.RichTextQuoteFields
+```
+
+## richTextQuote {#slackblocks-models-richtextquote-value}
+
+Start editable fields for RichTextQuote; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildRichTextQuote`](/reference/haskell/objects#slackblocks-models-buildrichtextquote) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.richTextQuote ::
+  [Slackblocks.Models.RichTextSectionElement]
+  -> Slackblocks.Models.RichTextQuoteFields
+```
+
+## richTextQuoteAsRichTextBlockElement {#slackblocks-models-richtextquoteasrichtextblockelement}
+
+Place a checked RichTextQuote in the RichTextBlockElement role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.richTextQuoteAsRichTextBlockElement ::
+  Slackblocks.Models.RichTextQuote
+  -> Slackblocks.Models.RichTextBlockElement
+```
+
+## richTextQuoteBorder {#slackblocks-models-richtextquoteborder}
+
+Sets the width of the left border, in pixels. Optional; Nothing omits the field. Factory default: `Nothing`. Shared limit: `rich_text_quote.border` (min: 0, max: 1).
+
+```haskell
+Slackblocks.Models.richTextQuoteBorder ::
+  Slackblocks.Models.RichTextQuoteFields -> Maybe Integer
+```
+
+## richTextQuoteElements {#slackblocks-models-richtextquoteelements}
+
+Adds inline rich text elements in display order. Required.
+
+```haskell
+Slackblocks.Models.richTextQuoteElements ::
+  Slackblocks.Models.RichTextQuoteFields
+  -> [Slackblocks.Models.RichTextSectionElement]
+```
+
+## richTextQuoteExtensions {#slackblocks-models-richtextquoteextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.richTextQuoteExtensions ::
+  Slackblocks.Models.RichTextQuoteFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## RichTextQuoteFields {#slackblocks-models-richtextquotefields}
+
+Editable construction input. Call [`buildRichTextQuote`](/reference/haskell/objects#slackblocks-models-buildrichtextquote) before encoding.
+
+```haskell
+Slackblocks.Models.RichTextQuoteFields ::
+  [Slackblocks.Models.RichTextSectionElement]
+  -> Maybe Integer
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.RichTextQuoteFields
+
+type Slackblocks.Models.RichTextQuoteFields :: *
+```
+
+## RichTextSection {#slackblocks-models-richtextsection}
+
+A paragraph of inline rich text elements.
+
+[https://docs.slack.dev/reference/block-kit/blocks/rich-text-block](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block)
+
+```haskell
+type Slackblocks.Models.RichTextSection :: *
+```
+
+## buildRichTextSection {#slackblocks-models-buildrichtextsection}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked RichTextSection.
+
+```haskell
+Slackblocks.Models.buildRichTextSection ::
+  Slackblocks.Models.RichTextSectionFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.RichTextSection
+```
+
+## inspectRichTextSection {#slackblocks-models-inspectrichtextsection}
+
+Inspect immutable construction fields. Rebuild edits with [`buildRichTextSection`](/reference/haskell/objects#slackblocks-models-buildrichtextsection) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectRichTextSection ::
+  Slackblocks.Models.RichTextSection
+  -> Slackblocks.Models.RichTextSectionFields
+```
+
+## richTextSection {#slackblocks-models-richtextsection-value}
+
+Start editable fields for RichTextSection; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildRichTextSection`](/reference/haskell/objects#slackblocks-models-buildrichtextsection) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.richTextSection ::
+  [Slackblocks.Models.RichTextSectionElement]
+  -> Slackblocks.Models.RichTextSectionFields
+```
+
+## richTextSectionAsRichTextBlockElement {#slackblocks-models-richtextsectionasrichtextblockelement}
+
+Place a checked RichTextSection in the RichTextBlockElement role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.richTextSectionAsRichTextBlockElement ::
+  Slackblocks.Models.RichTextSection
+  -> Slackblocks.Models.RichTextBlockElement
+```
+
+## RichTextSectionElement {#slackblocks-models-richtextsectionelement}
+
+Closed role: only checked members may enter this position.
+
+```haskell
+type Slackblocks.Models.RichTextSectionElement :: *
+```
+
+## richTextSectionElements {#slackblocks-models-richtextsectionelements}
+
+Adds inline rich text elements in display order. Required.
+
+```haskell
+Slackblocks.Models.richTextSectionElements ::
+  Slackblocks.Models.RichTextSectionFields
+  -> [Slackblocks.Models.RichTextSectionElement]
+```
+
+## richTextSectionExtensions {#slackblocks-models-richtextsectionextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.richTextSectionExtensions ::
+  Slackblocks.Models.RichTextSectionFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## RichTextSectionFields {#slackblocks-models-richtextsectionfields}
+
+Editable construction input. Call [`buildRichTextSection`](/reference/haskell/objects#slackblocks-models-buildrichtextsection) before encoding.
+
+```haskell
+Slackblocks.Models.RichTextSectionFields ::
+  [Slackblocks.Models.RichTextSectionElement]
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.RichTextSectionFields
+
+type Slackblocks.Models.RichTextSectionFields :: *
+```
+
+## RichTextStyle {#slackblocks-style-richtextstyle}
+
+Style flags are optional: explicit false is preserved. Each receiving
+ element checks its own allowed flags, including flags supplied as false.
+
+```haskell
+Slackblocks.Style.RichTextStyle ::
+  Maybe Bool
+  -> Maybe Bool
+  -> Maybe Bool
+  -> Maybe Bool
+  -> Maybe Bool
+  -> Maybe Bool
+  -> Maybe Bool
+  -> Slackblocks.Style.RichTextStyle
+
+type Slackblocks.Style.RichTextStyle :: *
+```
+
+## richTextStyle {#slackblocks-style-richtextstyle-value}
+
+Empty style with every flag absent. Explicit Just False remains present; the receiving element validates allowed flags.
+
+```haskell
+Slackblocks.Style.richTextStyle :: Slackblocks.Style.RichTextStyle
+```
+
+## RichTextText {#slackblocks-models-richtexttext}
+
+A run of optionally styled text inside rich text.
+
+[https://docs.slack.dev/reference/block-kit/blocks/rich-text-block](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block)
+
+```haskell
+type Slackblocks.Models.RichTextText :: *
+```
+
+## buildRichTextText {#slackblocks-models-buildrichtexttext}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked RichTextText.
+
+```haskell
+Slackblocks.Models.buildRichTextText ::
+  Slackblocks.Models.RichTextTextFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.RichTextText
+```
+
+## inspectRichTextText {#slackblocks-models-inspectrichtexttext}
+
+Inspect immutable construction fields. Rebuild edits with [`buildRichTextText`](/reference/haskell/objects#slackblocks-models-buildrichtexttext) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectRichTextText ::
+  Slackblocks.Models.RichTextText
+  -> Slackblocks.Models.RichTextTextFields
+```
+
+## richTextText {#slackblocks-models-richtexttext-value}
+
+Start editable fields for RichTextText; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildRichTextText`](/reference/haskell/objects#slackblocks-models-buildrichtexttext) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.richTextText ::
+  Data.Text.Text -> Slackblocks.Models.RichTextTextFields
+```
+
+## richTextTextAsRichTextSectionElement {#slackblocks-models-richtexttextasrichtextsectionelement}
+
+Place a checked RichTextText in the RichTextSectionElement role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.richTextTextAsRichTextSectionElement ::
+  Slackblocks.Models.RichTextText
+  -> Slackblocks.Models.RichTextSectionElement
+```
+
+## richTextTextExtensions {#slackblocks-models-richtexttextextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.richTextTextExtensions ::
+  Slackblocks.Models.RichTextTextFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## RichTextTextFields {#slackblocks-models-richtexttextfields}
+
+Editable construction input. Call [`buildRichTextText`](/reference/haskell/objects#slackblocks-models-buildrichtexttext) before encoding.
+
+```haskell
+Slackblocks.Models.RichTextTextFields ::
+  Data.Text.Text
+  -> Maybe Slackblocks.Style.RichTextStyle
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.RichTextTextFields
+
+type Slackblocks.Models.RichTextTextFields :: *
+```
+
+## richTextTextStyle {#slackblocks-models-richtexttextstyle}
+
+Sets the visual style. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.richTextTextStyle ::
+  Slackblocks.Models.RichTextTextFields
+  -> Maybe Slackblocks.Style.RichTextStyle
+```
+
+## richTextTextText {#slackblocks-models-richtexttexttext}
+
+Sets the text content. Required.
+
+```haskell
+Slackblocks.Models.richTextTextText ::
+  Slackblocks.Models.RichTextTextFields -> Data.Text.Text
+```
+
+## RichTextUser {#slackblocks-models-richtextuser}
+
+A user mention inside rich text.
+
+[https://docs.slack.dev/reference/block-kit/blocks/rich-text-block](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block)
+
+```haskell
+type Slackblocks.Models.RichTextUser :: *
+```
+
+## buildRichTextUser {#slackblocks-models-buildrichtextuser}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked RichTextUser.
+
+```haskell
+Slackblocks.Models.buildRichTextUser ::
+  Slackblocks.Models.RichTextUserFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.RichTextUser
+```
+
+## inspectRichTextUser {#slackblocks-models-inspectrichtextuser}
+
+Inspect immutable construction fields. Rebuild edits with [`buildRichTextUser`](/reference/haskell/objects#slackblocks-models-buildrichtextuser) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectRichTextUser ::
+  Slackblocks.Models.RichTextUser
+  -> Slackblocks.Models.RichTextUserFields
+```
+
+## richTextUser {#slackblocks-models-richtextuser-value}
+
+Start editable fields for RichTextUser; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildRichTextUser`](/reference/haskell/objects#slackblocks-models-buildrichtextuser) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.richTextUser ::
+  Data.Text.Text -> Slackblocks.Models.RichTextUserFields
+```
+
+## richTextUserAsRichTextSectionElement {#slackblocks-models-richtextuserasrichtextsectionelement}
+
+Place a checked RichTextUser in the RichTextSectionElement role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.richTextUserAsRichTextSectionElement ::
+  Slackblocks.Models.RichTextUser
+  -> Slackblocks.Models.RichTextSectionElement
+```
+
+## richTextUserExtensions {#slackblocks-models-richtextuserextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.richTextUserExtensions ::
+  Slackblocks.Models.RichTextUserFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## RichTextUserFields {#slackblocks-models-richtextuserfields}
+
+Editable construction input. Call [`buildRichTextUser`](/reference/haskell/objects#slackblocks-models-buildrichtextuser) before encoding.
+
+```haskell
+Slackblocks.Models.RichTextUserFields ::
+  Data.Text.Text
+  -> Maybe Slackblocks.Style.RichTextStyle
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.RichTextUserFields
+
+type Slackblocks.Models.RichTextUserFields :: *
+```
+
+## richTextUserStyle {#slackblocks-models-richtextuserstyle}
+
+Sets the visual style. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.richTextUserStyle ::
+  Slackblocks.Models.RichTextUserFields
+  -> Maybe Slackblocks.Style.RichTextStyle
+```
+
+## richTextUserUserId {#slackblocks-models-richtextuseruserid}
+
+Sets the ID of the mentioned user. Required.
+
+```haskell
+Slackblocks.Models.richTextUserUserId ::
+  Slackblocks.Models.RichTextUserFields -> Data.Text.Text
+```
+
+## RichTextUserGroup {#slackblocks-models-richtextusergroup}
+
+A user group mention inside rich text.
+
+[https://docs.slack.dev/reference/block-kit/blocks/rich-text-block](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block)
+
+```haskell
+type Slackblocks.Models.RichTextUserGroup :: *
+```
+
+## buildRichTextUserGroup {#slackblocks-models-buildrichtextusergroup}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked RichTextUserGroup.
+
+```haskell
+Slackblocks.Models.buildRichTextUserGroup ::
+  Slackblocks.Models.RichTextUserGroupFields
+  -> Slackblocks.Validation.Result
+       Slackblocks.Models.RichTextUserGroup
+```
+
+## inspectRichTextUserGroup {#slackblocks-models-inspectrichtextusergroup}
+
+Inspect immutable construction fields. Rebuild edits with [`buildRichTextUserGroup`](/reference/haskell/objects#slackblocks-models-buildrichtextusergroup) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectRichTextUserGroup ::
+  Slackblocks.Models.RichTextUserGroup
+  -> Slackblocks.Models.RichTextUserGroupFields
+```
+
+## richTextUserGroup {#slackblocks-models-richtextusergroup-value}
+
+Start editable fields for RichTextUserGroup; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildRichTextUserGroup`](/reference/haskell/objects#slackblocks-models-buildrichtextusergroup) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.richTextUserGroup ::
+  Data.Text.Text -> Slackblocks.Models.RichTextUserGroupFields
+```
+
+## richTextUserGroupAsRichTextSectionElement {#slackblocks-models-richtextusergroupasrichtextsectionelement}
+
+Place a checked RichTextUserGroup in the RichTextSectionElement role. The receiving parent retains its contextual validation.
+
+```haskell
+Slackblocks.Models.richTextUserGroupAsRichTextSectionElement ::
+  Slackblocks.Models.RichTextUserGroup
+  -> Slackblocks.Models.RichTextSectionElement
+```
+
+## richTextUserGroupExtensions {#slackblocks-models-richtextusergroupextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.richTextUserGroupExtensions ::
+  Slackblocks.Models.RichTextUserGroupFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## RichTextUserGroupFields {#slackblocks-models-richtextusergroupfields}
+
+Editable construction input. Call [`buildRichTextUserGroup`](/reference/haskell/objects#slackblocks-models-buildrichtextusergroup) before encoding.
+
+```haskell
+Slackblocks.Models.RichTextUserGroupFields ::
+  Data.Text.Text
+  -> Maybe Slackblocks.Style.RichTextStyle
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.RichTextUserGroupFields
+
+type Slackblocks.Models.RichTextUserGroupFields :: *
+```
+
+## richTextUserGroupStyle {#slackblocks-models-richtextusergroupstyle}
+
+Sets the visual style. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.richTextUserGroupStyle ::
+  Slackblocks.Models.RichTextUserGroupFields
+  -> Maybe Slackblocks.Style.RichTextStyle
+```
+
+## richTextUserGroupUserGroupId {#slackblocks-models-richtextusergroupusergroupid}
+
+Sets the ID of the mentioned user group. Required.
+
+```haskell
+Slackblocks.Models.richTextUserGroupUserGroupId ::
+  Slackblocks.Models.RichTextUserGroupFields -> Data.Text.Text
+```
+
+## SelectOption {#slackblocks-models-selectoption}
+
+A selectable option for menus, checkboxes, radio buttons, and overflow menus.
+
+[https://docs.slack.dev/reference/block-kit/composition-objects/option-object](https://docs.slack.dev/reference/block-kit/composition-objects/option-object)
+
+```haskell
+type Slackblocks.Models.SelectOption :: *
+```
+
+## buildSelectOption {#slackblocks-models-buildselectoption}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked SelectOption.
+
+```haskell
+Slackblocks.Models.buildSelectOption ::
+  Slackblocks.Models.SelectOptionFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.SelectOption
+```
+
+## inspectSelectOption {#slackblocks-models-inspectselectoption}
+
+Inspect immutable construction fields. Rebuild edits with [`buildSelectOption`](/reference/haskell/objects#slackblocks-models-buildselectoption) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectSelectOption ::
+  Slackblocks.Models.SelectOption
+  -> Slackblocks.Models.SelectOptionFields
+```
+
+## selectOption {#slackblocks-models-selectoption-value}
+
+Start editable fields for SelectOption; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildSelectOption`](/reference/haskell/objects#slackblocks-models-buildselectoption) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.selectOption ::
+  Slackblocks.Models.TextObject
+  -> Data.Text.Text -> Slackblocks.Models.SelectOptionFields
+```
+
+## selectOptionDescription {#slackblocks-models-selectoptiondescription}
+
+Sets supporting text shown below the label. Only rendered by checkboxes and radio buttons. Optional; Nothing omits the field. Factory default: `Nothing`. Shared limit: `option.description` (max length: 75).
+
+```haskell
+Slackblocks.Models.selectOptionDescription ::
+  Slackblocks.Models.SelectOptionFields
+  -> Maybe Slackblocks.Models.TextObject
+```
+
+## selectOptionExtensions {#slackblocks-models-selectoptionextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.selectOptionExtensions ::
+  Slackblocks.Models.SelectOptionFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## SelectOptionFields {#slackblocks-models-selectoptionfields}
+
+Editable construction input. Call [`buildSelectOption`](/reference/haskell/objects#slackblocks-models-buildselectoption) before encoding.
+
+```haskell
+Slackblocks.Models.SelectOptionFields ::
+  Slackblocks.Models.TextObject
+  -> Data.Text.Text
+  -> Maybe Slackblocks.Models.TextObject
+  -> Maybe Data.Text.Text
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.SelectOptionFields
+
+type Slackblocks.Models.SelectOptionFields :: *
+```
+
+## selectOptionText {#slackblocks-models-selectoptiontext}
+
+Sets the option label shown to users. Required. Shared limit: `option.text` (max length: 75).
+
+```haskell
+Slackblocks.Models.selectOptionText ::
+  Slackblocks.Models.SelectOptionFields
+  -> Slackblocks.Models.TextObject
+```
+
+## selectOptionUrl {#slackblocks-models-selectoptionurl}
+
+Sets a URL loaded in the user's browser when an overflow menu option is chosen. Optional; Nothing omits the field. Factory default: `Nothing`. Shared limit: `option.url` (max length: 3000).
+
+```haskell
+Slackblocks.Models.selectOptionUrl ::
+  Slackblocks.Models.SelectOptionFields -> Maybe Data.Text.Text
+```
+
+## selectOptionValue {#slackblocks-models-selectoptionvalue}
+
+Sets the value sent in interaction payloads when this option is chosen. Required. Shared limit: `option.value` (max length: 150).
+
+```haskell
+Slackblocks.Models.selectOptionValue ::
+  Slackblocks.Models.SelectOptionFields -> Data.Text.Text
+```
+
+## SelectOptionGroup {#slackblocks-models-selectoptiongroup}
+
+A labelled group of options in a static select menu.
+
+[https://docs.slack.dev/reference/block-kit/composition-objects/option-group-object](https://docs.slack.dev/reference/block-kit/composition-objects/option-group-object)
+
+```haskell
+type Slackblocks.Models.SelectOptionGroup :: *
+```
+
+## buildSelectOptionGroup {#slackblocks-models-buildselectoptiongroup}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked SelectOptionGroup.
+
+```haskell
+Slackblocks.Models.buildSelectOptionGroup ::
+  Slackblocks.Models.SelectOptionGroupFields
+  -> Slackblocks.Validation.Result
+       Slackblocks.Models.SelectOptionGroup
+```
+
+## inspectSelectOptionGroup {#slackblocks-models-inspectselectoptiongroup}
+
+Inspect immutable construction fields. Rebuild edits with [`buildSelectOptionGroup`](/reference/haskell/objects#slackblocks-models-buildselectoptiongroup) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectSelectOptionGroup ::
+  Slackblocks.Models.SelectOptionGroup
+  -> Slackblocks.Models.SelectOptionGroupFields
+```
+
+## selectOptionGroup {#slackblocks-models-selectoptiongroup-value}
+
+Start editable fields for SelectOptionGroup; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildSelectOptionGroup`](/reference/haskell/objects#slackblocks-models-buildselectoptiongroup) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.selectOptionGroup ::
+  Slackblocks.Models.PlainText
+  -> [Slackblocks.Models.SelectOption]
+  -> Slackblocks.Models.SelectOptionGroupFields
+```
+
+## selectOptionGroupExtensions {#slackblocks-models-selectoptiongroupextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.selectOptionGroupExtensions ::
+  Slackblocks.Models.SelectOptionGroupFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## SelectOptionGroupFields {#slackblocks-models-selectoptiongroupfields}
+
+Editable construction input. Call [`buildSelectOptionGroup`](/reference/haskell/objects#slackblocks-models-buildselectoptiongroup) before encoding.
+
+```haskell
+Slackblocks.Models.SelectOptionGroupFields ::
+  Slackblocks.Models.PlainText
+  -> [Slackblocks.Models.SelectOption]
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.SelectOptionGroupFields
+
+type Slackblocks.Models.SelectOptionGroupFields :: *
+```
+
+## selectOptionGroupLabel {#slackblocks-models-selectoptiongrouplabel}
+
+Sets the group heading. Required. Shared limit: `option_group.label` (max length: 75).
+
+```haskell
+Slackblocks.Models.selectOptionGroupLabel ::
+  Slackblocks.Models.SelectOptionGroupFields
+  -> Slackblocks.Models.PlainText
+```
+
+## selectOptionGroupOptions {#slackblocks-models-selectoptiongroupoptions}
+
+Adds selectable options in display order. Required. Shared limit: `option_group.options` (min items: 1, max items: 100).
+
+```haskell
+Slackblocks.Models.selectOptionGroupOptions ::
+  Slackblocks.Models.SelectOptionGroupFields
+  -> [Slackblocks.Models.SelectOption]
+```
+
+## SlackFile {#slackblocks-models-slackfile}
+
+A reference to an image file hosted in Slack.
+
+[https://docs.slack.dev/reference/block-kit/composition-objects/slack-file-object](https://docs.slack.dev/reference/block-kit/composition-objects/slack-file-object)
+ Provide exactly one of an ID or a URL.
+ An ID must match ^F[A-Z0-9]&#123;8,&#125;$.
+
+```haskell
+type Slackblocks.Models.SlackFile :: *
+```
+
+## buildSlackFile {#slackblocks-models-buildslackfile}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked SlackFile.
+
+```haskell
+Slackblocks.Models.buildSlackFile ::
+  Slackblocks.Models.SlackFileFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.SlackFile
+```
+
+## inspectSlackFile {#slackblocks-models-inspectslackfile}
+
+Inspect immutable construction fields. Rebuild edits with [`buildSlackFile`](/reference/haskell/objects#slackblocks-models-buildslackfile) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectSlackFile ::
+  Slackblocks.Models.SlackFile -> Slackblocks.Models.SlackFileFields
+```
+
+## slackFile {#slackblocks-models-slackfile-value}
+
+Start editable fields for SlackFile; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildSlackFile`](/reference/haskell/objects#slackblocks-models-buildslackfile) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.slackFile :: Slackblocks.Models.SlackFileFields
+```
+
+## slackFileExtensions {#slackblocks-models-slackfileextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.slackFileExtensions ::
+  Slackblocks.Models.SlackFileFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## SlackFileFields {#slackblocks-models-slackfilefields}
+
+Editable construction input. Call [`buildSlackFile`](/reference/haskell/objects#slackblocks-models-buildslackfile) before encoding.
+
+```haskell
+Slackblocks.Models.SlackFileFields ::
+  Maybe Data.Text.Text
+  -> Maybe Data.Text.Text
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.SlackFileFields
+
+type Slackblocks.Models.SlackFileFields :: *
+```
+
+## slackFileId {#slackblocks-models-slackfileid}
+
+Sets the ID of a file previously uploaded to Slack. Cannot be combined with a URL. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.slackFileId ::
+  Slackblocks.Models.SlackFileFields -> Maybe Data.Text.Text
+```
+
+## slackFileUrl {#slackblocks-models-slackfileurl}
+
+Sets the URL of a file hosted in Slack. Cannot be combined with an ID. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.slackFileUrl ::
+  Slackblocks.Models.SlackFileFields -> Maybe Data.Text.Text
+```
+
+## SlackIcon {#slackblocks-models-slackicon}
+
+A Slack-provided icon, referenced by name.
+
+[https://docs.slack.dev/reference/block-kit/blocks/card-block](https://docs.slack.dev/reference/block-kit/blocks/card-block)
+
+```haskell
+type Slackblocks.Models.SlackIcon :: *
+```
+
+## buildSlackIcon {#slackblocks-models-buildslackicon}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked SlackIcon.
+
+```haskell
+Slackblocks.Models.buildSlackIcon ::
+  Slackblocks.Models.SlackIconFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.SlackIcon
+```
+
+## inspectSlackIcon {#slackblocks-models-inspectslackicon}
+
+Inspect immutable construction fields. Rebuild edits with [`buildSlackIcon`](/reference/haskell/objects#slackblocks-models-buildslackicon) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectSlackIcon ::
+  Slackblocks.Models.SlackIcon -> Slackblocks.Models.SlackIconFields
+```
+
+## slackIcon {#slackblocks-models-slackicon-value}
+
+Start editable fields for SlackIcon; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildSlackIcon`](/reference/haskell/objects#slackblocks-models-buildslackicon) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.slackIcon ::
+  Data.Text.Text -> Slackblocks.Models.SlackIconFields
+```
+
+## slackIconExtensions {#slackblocks-models-slackiconextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.slackIconExtensions ::
+  Slackblocks.Models.SlackIconFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## SlackIconFields {#slackblocks-models-slackiconfields}
+
+Editable construction input. Call [`buildSlackIcon`](/reference/haskell/objects#slackblocks-models-buildslackicon) before encoding.
+
+```haskell
+Slackblocks.Models.SlackIconFields ::
+  Data.Text.Text
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.SlackIconFields
+
+type Slackblocks.Models.SlackIconFields :: *
+```
+
+## slackIconName {#slackblocks-models-slackiconname}
+
+Sets the name of the Slack-provided icon, such as rocket. Required.
+
+```haskell
+Slackblocks.Models.slackIconName ::
+  Slackblocks.Models.SlackIconFields -> Data.Text.Text
+```
+
+## styleBold {#slackblocks-style-stylebold}
+
+Bold text. Nothing omits the flag.
+
+```haskell
+Slackblocks.Style.styleBold ::
+  Slackblocks.Style.RichTextStyle -> Maybe Bool
+```
+
+## styleClientHighlight {#slackblocks-style-styleclienthighlight}
+
+Client-specific highlighting on supported mentions. Nothing omits the flag.
+
+```haskell
+Slackblocks.Style.styleClientHighlight ::
+  Slackblocks.Style.RichTextStyle -> Maybe Bool
+```
+
+## styleCode {#slackblocks-style-stylecode}
+
+Inline code, where accepted by the receiving element. Nothing omits the flag.
+
+```haskell
+Slackblocks.Style.styleCode ::
+  Slackblocks.Style.RichTextStyle -> Maybe Bool
+```
+
+## styleHighlight {#slackblocks-style-stylehighlight}
+
+Highlight a supported mention. Nothing omits the flag.
+
+```haskell
+Slackblocks.Style.styleHighlight ::
+  Slackblocks.Style.RichTextStyle -> Maybe Bool
+```
+
+## styleItalic {#slackblocks-style-styleitalic}
+
+Italic text. Nothing omits the flag.
+
+```haskell
+Slackblocks.Style.styleItalic ::
+  Slackblocks.Style.RichTextStyle -> Maybe Bool
+```
+
+## styleStrike {#slackblocks-style-stylestrike}
+
+Strikethrough text. Nothing omits the flag.
+
+```haskell
+Slackblocks.Style.styleStrike ::
+  Slackblocks.Style.RichTextStyle -> Maybe Bool
+```
+
+## styleUnlink {#slackblocks-style-styleunlink}
+
+Disable linking on a supported mention. Nothing omits the flag.
+
+```haskell
+Slackblocks.Style.styleUnlink ::
+  Slackblocks.Style.RichTextStyle -> Maybe Bool
+```
+
+## Trigger {#slackblocks-models-trigger}
+
+A link trigger that starts a workflow.
+
+[https://docs.slack.dev/reference/block-kit/composition-objects/trigger-object](https://docs.slack.dev/reference/block-kit/composition-objects/trigger-object)
+
+```haskell
+type Slackblocks.Models.Trigger :: *
+```
+
+## buildTrigger {#slackblocks-models-buildtrigger}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked Trigger.
+
+```haskell
+Slackblocks.Models.buildTrigger ::
+  Slackblocks.Models.TriggerFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.Trigger
+```
+
+## inspectTrigger {#slackblocks-models-inspecttrigger}
+
+Inspect immutable construction fields. Rebuild edits with [`buildTrigger`](/reference/haskell/objects#slackblocks-models-buildtrigger) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectTrigger ::
+  Slackblocks.Models.Trigger -> Slackblocks.Models.TriggerFields
+```
+
+## trigger {#slackblocks-models-trigger-value}
+
+Start editable fields for Trigger; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildTrigger`](/reference/haskell/objects#slackblocks-models-buildtrigger) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.trigger ::
+  Data.Text.Text -> Slackblocks.Models.TriggerFields
+```
+
+## triggerCustomizableInputParameters {#slackblocks-models-triggercustomizableinputparameters}
+
+Adds the input values passed to the workflow's trigger. Optional; Nothing omits the field. Factory default: `Nothing`.
+
+```haskell
+Slackblocks.Models.triggerCustomizableInputParameters ::
+  Slackblocks.Models.TriggerFields
+  -> Maybe [Slackblocks.Models.InputParameter]
+```
+
+## triggerExtensions {#slackblocks-models-triggerextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.triggerExtensions ::
+  Slackblocks.Models.TriggerFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## TriggerFields {#slackblocks-models-triggerfields}
+
+Editable construction input. Call [`buildTrigger`](/reference/haskell/objects#slackblocks-models-buildtrigger) before encoding.
+
+```haskell
+Slackblocks.Models.TriggerFields ::
+  Data.Text.Text
+  -> Maybe [Slackblocks.Models.InputParameter]
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.TriggerFields
+
+type Slackblocks.Models.TriggerFields :: *
+```
+
+## triggerUrl {#slackblocks-models-triggerurl}
+
+Sets the link trigger URL. Required.
+
+```haskell
+Slackblocks.Models.triggerUrl ::
+  Slackblocks.Models.TriggerFields -> Data.Text.Text
+```
+
+## UrlSource {#slackblocks-models-urlsource}
+
+A linked source cited by a task card.
+
+[https://docs.slack.dev/reference/block-kit/blocks/task-card-block](https://docs.slack.dev/reference/block-kit/blocks/task-card-block)
+
+```haskell
+type Slackblocks.Models.UrlSource :: *
+```
+
+## buildUrlSource {#slackblocks-models-buildurlsource}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked UrlSource.
+
+```haskell
+Slackblocks.Models.buildUrlSource ::
+  Slackblocks.Models.UrlSourceFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.UrlSource
+```
+
+## inspectUrlSource {#slackblocks-models-inspecturlsource}
+
+Inspect immutable construction fields. Rebuild edits with [`buildUrlSource`](/reference/haskell/objects#slackblocks-models-buildurlsource) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectUrlSource ::
+  Slackblocks.Models.UrlSource -> Slackblocks.Models.UrlSourceFields
+```
+
+## urlSource {#slackblocks-models-urlsource-value}
+
+Start editable fields for UrlSource; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildUrlSource`](/reference/haskell/objects#slackblocks-models-buildurlsource) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.urlSource ::
+  Data.Text.Text
+  -> Data.Text.Text -> Slackblocks.Models.UrlSourceFields
+```
+
+## urlSourceExtensions {#slackblocks-models-urlsourceextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.urlSourceExtensions ::
+  Slackblocks.Models.UrlSourceFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## UrlSourceFields {#slackblocks-models-urlsourcefields}
+
+Editable construction input. Call [`buildUrlSource`](/reference/haskell/objects#slackblocks-models-buildurlsource) before encoding.
+
+```haskell
+Slackblocks.Models.UrlSourceFields ::
+  Data.Text.Text
+  -> Data.Text.Text
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.UrlSourceFields
+
+type Slackblocks.Models.UrlSourceFields :: *
+```
+
+## urlSourceText {#slackblocks-models-urlsourcetext}
+
+Sets the source link text. Required.
+
+```haskell
+Slackblocks.Models.urlSourceText ::
+  Slackblocks.Models.UrlSourceFields -> Data.Text.Text
+```
+
+## urlSourceUrl {#slackblocks-models-urlsourceurl}
+
+Sets the source URL. Required.
+
+```haskell
+Slackblocks.Models.urlSourceUrl ::
+  Slackblocks.Models.UrlSourceFields -> Data.Text.Text
+```
+
+## Workflow {#slackblocks-models-workflow}
+
+The workflow started by a workflow button.
+
+[https://docs.slack.dev/reference/block-kit/composition-objects/workflow-object](https://docs.slack.dev/reference/block-kit/composition-objects/workflow-object)
+
+```haskell
+type Slackblocks.Models.Workflow :: *
+```
+
+## buildWorkflow {#slackblocks-models-buildworkflow}
+
+Validate fields, extensions and receiving context. Return structured errors or a checked Workflow.
+
+```haskell
+Slackblocks.Models.buildWorkflow ::
+  Slackblocks.Models.WorkflowFields
+  -> Slackblocks.Validation.Result Slackblocks.Models.Workflow
+```
+
+## inspectWorkflow {#slackblocks-models-inspectworkflow}
+
+Inspect immutable construction fields. Rebuild edits with [`buildWorkflow`](/reference/haskell/objects#slackblocks-models-buildworkflow) to revalidate.
+
+```haskell
+Slackblocks.Models.inspectWorkflow ::
+  Slackblocks.Models.Workflow -> Slackblocks.Models.WorkflowFields
+```
+
+## workflow {#slackblocks-models-workflow-value}
+
+Start editable fields for Workflow; required arguments follow the signature.
+ Optional fields start absent except the explicit shared defaults; no block ID is invented.
+ Finish with [`buildWorkflow`](/reference/haskell/objects#slackblocks-models-buildworkflow) to validate before JSON encoding.
+
+```haskell
+Slackblocks.Models.workflow ::
+  Slackblocks.Models.Trigger -> Slackblocks.Models.WorkflowFields
+```
+
+## workflowExtensions {#slackblocks-models-workflowextensions}
+
+Unmodeled extension fields. Reserved and modeled keys are rejected.
+
+```haskell
+Slackblocks.Models.workflowExtensions ::
+  Slackblocks.Models.WorkflowFields
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+```
+
+## WorkflowFields {#slackblocks-models-workflowfields}
+
+Editable construction input. Call [`buildWorkflow`](/reference/haskell/objects#slackblocks-models-buildworkflow) before encoding.
+
+```haskell
+Slackblocks.Models.WorkflowFields ::
+  Slackblocks.Models.Trigger
+  -> Data.Map.Strict.Map Data.Text.Text Data.Aeson.Value
+  -> Slackblocks.Models.WorkflowFields
+
+type Slackblocks.Models.WorkflowFields :: *
+```
+
+## workflowTrigger {#slackblocks-models-workflowtrigger}
+
+Sets the link trigger that starts the workflow. Required.
+
+```haskell
+Slackblocks.Models.workflowTrigger ::
+  Slackblocks.Models.WorkflowFields -> Slackblocks.Models.Trigger
+```
+

@@ -2356,10 +2356,10 @@ Required: `rows`. Plain tables allow rows of different lengths. `column_settings
 
 For example, a native null slot followed by a left-aligned setting produces `[{},{"align":"left"}]`: the first column uses Slack’s defaults and the second is left-aligned. The native examples below retain their nullable inputs and produce this wire form.
 
-:::note Unreleased compatibility fix
-Slack’s [table reference](https://docs.slack.dev/reference/block-kit/blocks/table-block/) still permits null entries, but isolated checks on 4 December 2026 rejected them in both message/modal validation and actual message delivery. Equivalent default objects were accepted. Current development code therefore normalizes native null slots to `{}` in all ten languages, preserving their positions and explicit `false` values. Native readers remain nullable; supported checked parsers accept both forms and emit the canonical object form. Decoding canonical output gives default setting objects in those positions, so native object equality with the original nullable input is not guaranteed; the serialized payload is stable. Other null values are unaffected.
+:::note Compatibility fix in Slackblocks 4.0.1
+Slack’s [table reference](https://docs.slack.dev/reference/block-kit/blocks/table-block/) still permits null entries, but isolated checks on 4 December 2026 rejected them in both message/modal validation and actual message delivery. Equivalent default objects were accepted. Slackblocks 4.0.1 normalizes native null slots to `{}` in all ten languages, preserving their positions and explicit `false` values. Native readers remain nullable; supported checked parsers accept both forms and emit the canonical object form. Decoding canonical output gives default setting objects in those positions, so native object equality with the original nullable input is not guaranteed; the serialized payload is stable. Other null values are unaffected.
 
-Released 4.0.0 still emits null slots. Until upgrading, supply native default `ColumnSettings` objects in the other eight languages; Java and C# 4.0.0 also reject empty settings, so use explicit settings (for example, left alignment) for those columns. The development fix also allows empty default settings in Java and C#. This evidence confirms message delivery and modal schema acceptance, not visual rendering or actual modal publication. See `spec/evidence/table-sparse-defaults-20261204.json` for the sanitized controls.
+Released 4.0.0 still emits null slots. Until upgrading, supply native default `ColumnSettings` objects in the other eight languages; Java and C# 4.0.0 also reject empty settings, so use explicit settings (for example, left alignment) for those columns. The 4.0.1 fix also allows empty default settings in Java and C#. This evidence confirms message delivery and modal schema acceptance, not visual rendering or actual modal publication. See `spec/evidence/table-sparse-defaults-20261204.json` for the sanitized controls.
 :::
 
 :::note Shared contract 1.6.0 (Slackblocks 4.0.0)
@@ -5614,7 +5614,7 @@ from application state and validate its receiving surface after expanding helper
 
 ## Choosing a receiving surface
 
-The upcoming release extends these native block types in all ten languages:
+Slackblocks 4.0.1 supports these native block types in all ten languages:
 
 | Block | Messages | Modals | App Home |
 | --- | --- | --- | --- |
@@ -5623,7 +5623,7 @@ The upcoming release extends these native block types in all ten languages:
 | Alert | No | Yes | Yes |
 | Auth provider | No | Yes | Yes |
 
-These additions are unreleased; published 4.0.0 keeps its earlier surface rules.
+These additions require 4.0.1; the frozen [4.0.0 guide](/4.0.0/usage/using_blocks) describes the earlier surface rules.
 Use the same native block constructors inside your modal or Home view's block
 collection. A table is also valid in a modal layout child or fallback. An alert
 can be a Home layout child; Markdown remains invalid as a layout child.

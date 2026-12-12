@@ -3,15 +3,12 @@
 All notable changes to the C# package are documented here. C# versions move in
 lockstep with the Python, TypeScript, Go, and Java packages.
 
-## [Unreleased]
+## [4.0.1] — 2026-12-04
 
 - Add native auth-provider blocks for modals and App Home, including explicit connection state, plain-text fields, overflow interactions and stable fallback blocks.
-
 - Add optional rich-text channel tab links through native APIs. Existing channel mentions and positional arguments remain compatible.
-
-- Serialize native null slots in table `column_settings` as empty default-setting objects (`{}`), preserving column positions, nullable native readers and explicit wrapping/alignment values. Slack rejects literal null slots during message delivery. Supported checked parsers accept legacy nulls and emit canonical objects; native equality may differ after decoding, while wire round trips remain stable. Runtime floors and package versions are unchanged.
-
-- Accept Markdown blocks in modals and App Home, ordinary tables in modals, and alerts in App Home (shared contract 1.7.0). Preserve nested surface validation and the 200-character alert bound; enforce the documented 12,000-code-point Markdown total per view. Runtime floors and package version are unchanged.
+- Serialize native null slots in table `column_settings` as empty default-setting objects (`{}`), preserving column positions, nullable native readers and explicit wrapping/alignment values. Slack rejects literal null slots during message delivery. Supported checked parsers accept legacy nulls and emit canonical objects; native equality may differ after decoding, while wire round trips remain stable. Runtime floors remain unchanged.
+- Accept Markdown blocks in modals and App Home, ordinary tables in modals, and alerts in App Home (shared contract 1.7.0). Preserve nested surface validation and the 200-character alert bound; enforce the documented 12,000-code-point Markdown total per view. Runtime floors remain unchanged.
 
 ## [4.0.0] — 2026-11-14
 

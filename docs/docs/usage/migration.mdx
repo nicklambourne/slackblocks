@@ -5,7 +5,18 @@ import LanguageContent, { Haskell, Elixir, CSharp, Go, Java, Python, Ruby, Rust,
 
 # Migration
 
-## Unreleased: sparse table delivery compatibility
+## Upgrading to 4.0.1
+
+All ten implementations share version 4.0.1 and Block Kit contract 1.7.0.
+Runtime minimums and the Go `/v4` module path remain unchanged. The frozen
+[4.0.0 documentation](/4.0.0/usage/installation) preserves the outgoing release.
+
+This release adds [authentication provider blocks](auth-provider),
+[channel-tab links](channel-tabs), and the expanded Markdown, table and alert
+[surface support](using_blocks#choosing-a-receiving-surface). Slack app configuration,
+workspace rollout and access requirements still apply.
+
+### Sparse table delivery compatibility
 
 Native nullable column settings remain supported across all ten languages. Their
 serialized form changes from `[null, {"align":"right"}]` to
@@ -19,7 +30,7 @@ The 4.0.0 release does not contain this fix. On 4.0.0, use native default
 `ColumnSettings` objects for skipped positions in eight languages. Java and C#
 4.0.0 reject empty settings too: supply explicit settings such as left alignment
 for those columns until upgrading. See [Table Block](using_blocks#table-block)
-for the current development examples and the live evidence limitations.
+for the 4.0.1 examples and the live evidence limitations.
 
 ## Upgrading to 4.0.0
 
@@ -73,7 +84,7 @@ flattening the list, which would change column positions.
 
 Slack's reference permits null entries, but the stress workspace rejected them
 in message/modal validation and actual message delivery on 4 December 2026.
-Default objects such as `[{}, {"align": "right"}]` were accepted. The unreleased
+Default objects such as `[{}, {"align": "right"}]` were accepted. The 4.0.1
 fix above applies that normalization automatically; 4.0.0 callers must supply
 native setting objects themselves (explicit settings in Java and C#). These probes do not establish visual
 rendering or actual modal publication.
