@@ -4,35 +4,26 @@ declare(strict_types=1);
 
 namespace Slackblocks\Examples;
 
-use JoliCode\Slack\ClientFactory;
-use Psr\Http\Client\ClientInterface;
-use Psr\Http\Message\ResponseInterface;
 use Slackblocks\MessagePayload;
-use Symfony\Component\HttpClient\{HttpClient, Psr18Client};
+use Symfony\Component\HttpClient\HttpClient;
+use Symfony\Component\Notifier\Bridge\Slack\{SlackOptions, SlackSentMessage, SlackTransport};
+use Symfony\Component\Notifier\Message\ChatMessage;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /** Runnable sending examples; these are not dependencies or transport APIs of the core library. */
 final class Sending
 {
-    /**
-     * Send via the community JoliCode SDK. JSON fields bypass generated Block Kit models.
-     * An injected PSR-18 client must enforce its own timeouts and disable redirects.
-     * @return array<string, mixed> The checked Slack response.
-     */
-    public static function jolicode(MessagePayload $message, string $token, ?ClientInterface $http = null): array
+    /** Send through Symfony's Slack bridge and return the channel and message receipt. */
+    public static function symfony(MessagePayload $message, string $token, ?HttpClientInterface $http = null): SlackSentMessage
     {
-        $http ??= new Psr18Client(HttpClient::create(['timeout' => 5, 'max_duration' => 5, 'max_redirects' => 0]));
-        $client = ClientFactory::create($token, new RateLimitedClient($http));
-        $parameters = $message->toArray();
-        foreach (['blocks','attachments','metadata'] as $field) {
-            if (array_key_exists($field, $parameters)) {
-                $parameters[$field] = json_encode($parameters[$field], JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
-            }
+        $http ??= HttpClient::create(['timeout' => 5, 'max_duration' => 5, 'max_redirects' => 0]);
+        $payload = $message->toArray();
+        $transport = new SlackTransport($token, null, new RateLimitedClient($http, $payload));
+        $receipt = $transport->send(new ChatMessage($message->text ?? '', new SlackOptions($payload)));
+        if (!$receipt instanceof SlackSentMessage) {
+            throw new \RuntimeException('Expected a Slack message receipt');
         }
-        $response = $client->chatPostMessage($parameters, [], 'response');
-        if (!$response instanceof ResponseInterface) {
-            throw new \RuntimeException('Expected a raw SDK response');
-        }
-        return self::response($response->getStatusCode(), (string) $response->getBody());
+        return $receipt;
     }
 
     /**
