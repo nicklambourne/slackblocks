@@ -10,7 +10,7 @@ It does not format dates locally or change existing date-picker APIs.
 valid. `format` and each supplied optional string must be nonempty. Templates and
 timezone strings pass through unchanged for Slack to interpret; no local IANA
 zone lookup or token expansion occurs. Use the integer range of your language.
-TypeScript checks <code>Number.isSafeInteger</code> to prevent rounding Unix
+TypeScript checks `Number.isSafeInteger` to prevent rounding Unix
 seconds during JSON serialization.
 
 Date styles accept `bold`, `italic`, `strike`, `code`, `highlight`,
