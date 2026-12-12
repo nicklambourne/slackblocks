@@ -16,8 +16,7 @@ import java.util.Optional;
 /**
  * A severity-labelled alert, available in modals and App Home tabs.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code text}.
@@ -46,12 +45,12 @@ public final class AlertBlock implements Block, LayoutChild {
     return new Builder();
   }
 
+
   /**
    * Returns the alert message.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Text getText() {
     return TypedFields.requiredText(fields, "AlertBlock", "text", Text.class);
@@ -61,8 +60,7 @@ public final class AlertBlock implements Block, LayoutChild {
    * Returns the alert severity, which controls its color and icon.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<AlertLevel> getLevel() {
     return TypedFields.optionalEnum(fields, "AlertBlock", "level", AlertLevel::fromWireValue);
@@ -97,13 +95,14 @@ public final class AlertBlock implements Block, LayoutChild {
   public static final class Builder implements Buildable<AlertBlock> {
     private final BuilderState state = new BuilderState("AlertBlock", "alert");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets the alert message.
      *
-     * <p>Required. Slack allows at most 200 characters. The string is sent as a {@code mrkdwn} text
-     * object.
+     * <p>Required. Slack allows at most 200 characters. The string is sent as a {@code mrkdwn} text object.
      *
      * @param value text content
      * @return this builder
@@ -151,8 +150,7 @@ public final class AlertBlock implements Block, LayoutChild {
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
-     * stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *

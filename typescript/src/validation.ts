@@ -272,6 +272,9 @@ const REQUIRED_FIELDS: Record<string, readonly string[]> = {
   context_actions: ["elements"],
   data_table: ["rows", "caption"],
   data_visualization: ["title", "chart"],
+  color: ["value"],
+  rich_text_file: ["file_id"],
+  canvas_message_unfurl: ["root_message_ts", "root_message_channel"],
   date: ["timestamp", "format"],
   emoji: ["name"],
   feedback_buttons: ["positive_button", "negative_button"],
@@ -479,10 +482,11 @@ function validateKnownObject(
   object: JsonObject,
   path: string,
   key: string | undefined,
+  inline: boolean,
 ): void {
-  const type = object.type;
+  const type = inline && object.type === "file" ? "rich_text_file" : object.type;
   if (type === "rich_text_preformatted" && Array.isArray(object.elements)) {
-    object.elements.forEach((element, index) => { if (element && typeof element === "object" && !Array.isArray(element) && element.type === "date") throw new TypeMismatchError(child(path, `elements[${index}]`), "dates are not allowed in preformatted text"); });
+    object.elements.forEach((element, index) => { if (element && typeof element === "object" && !Array.isArray(element) && ["date", "color", "file", "canvas_message_unfurl"].includes(element.type as string)) throw new TypeMismatchError(child(path, `elements[${index}]`), "this inline element is not allowed in preformatted text"); });
   }
   if (["text", "link", "channel", "user", "usergroup"].includes(type as string) && object.style && typeof object.style === "object" && !Array.isArray(object.style) && object.style.underline !== undefined) {
     throw new TypeMismatchError(child(path, "style.underline"), "underline is not supported by this element");
@@ -559,6 +563,19 @@ function validateKnownObject(
   }
 
   switch (type) {
+    case "color":
+    case "rich_text_file":
+    case "canvas_message_unfurl": {
+      const fields = type === "color" ? ["value"] : type === "rich_text_file" ? ["file_id", "text", "url"] : ["root_message_ts", "root_message_channel"];
+      for (const field of fields) {
+        if (object[field] === undefined) continue;
+        if (typeof object[field] !== "string") throw new TypeMismatchError(child(path,field), "expected a string");
+        length(object[field] as string, child(path,field), 1);
+      }
+      if (type === "rich_text_file" && object.is_skill_invocation !== undefined && typeof object.is_skill_invocation !== "boolean") throw new TypeMismatchError(child(path,"is_skill_invocation"), "expected a boolean");
+      validateInlineStyle(object,path,["bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"]);
+      break;
+    }
     case "date":
       if (typeof object.timestamp !== "number" || !Number.isInteger(object.timestamp)) throw new TypeMismatchError(child(path, "timestamp"), "expected whole Unix seconds");
       for (const field of ["format", "timezone", "url", "fallback"] as const) {
@@ -1376,19 +1393,19 @@ function validateKnownObject(
 }
 
 // `key` is the field that holds a value; array items inherit their array's key.
-function visit(value: JsonValue, path: string, key?: string): void {
+function visit(value: JsonValue, path: string, key?: string, inline = false): void {
   if (typeof value === "number" && !Number.isFinite(value)) {
     throw new TypeMismatchError(path, "expected a finite number");
   }
   if (Array.isArray(value)) {
-    value.forEach((nested, index) => visit(nested, `${path}[${index}]`, key));
+    value.forEach((nested, index) => visit(nested, `${path}[${index}]`, key, inline));
     return;
   }
   if (value !== null && typeof value === "object") {
-    validateKnownObject(value, path, key);
+    validateKnownObject(value, path, key, inline);
     for (const [field, nested] of Object.entries(value)) {
       if (field === "event_payload") continue;
-      visit(nested, path ? `${path}.${field}` : field, field);
+      visit(nested, path ? `${path}.${field}` : field, field, field === "elements" && ["rich_text_section", "rich_text_quote", "rich_text_preformatted"].includes(value.type as string));
     }
   }
 }

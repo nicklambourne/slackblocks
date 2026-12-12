@@ -19,18 +19,15 @@ import java.util.Optional;
 /**
  * A titled group of blocks that can optionally collapse.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code childBlocks}.
  *   <li>Provide a title or a rich text title.
- *   <li>When a layout is nested, the combined layout/container depth cannot exceed two composite
- *       levels.
+ *   <li>When a layout is nested, the combined layout/container depth cannot exceed two composite levels.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/container-block">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/container-block">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class ContainerBlock implements Block, LayoutChild {
@@ -53,12 +50,12 @@ public final class ContainerBlock implements Block, LayoutChild {
     return new Builder();
   }
 
+
   /**
    * Returns the blocks grouped inside the container, in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<Block> getChildBlocks() {
     return TypedFields.list(fields, "ContainerBlock", "child_blocks", Block.class);
@@ -68,8 +65,7 @@ public final class ContainerBlock implements Block, LayoutChild {
    * Returns the container title. Provide either a title or a rich text title.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<PlainText> getTitle() {
     return TypedFields.optionalText(fields, "ContainerBlock", "title", PlainText.class);
@@ -79,8 +75,7 @@ public final class ContainerBlock implements Block, LayoutChild {
    * Returns a rich text block used as the title in place of a plain-text title.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<RichTextBlock> getRichTextTitle() {
     return TypedFields.optional(fields, "ContainerBlock", "rich_text_title", RichTextBlock.class);
@@ -90,8 +85,7 @@ public final class ContainerBlock implements Block, LayoutChild {
    * Returns the supporting text shown below the title.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Text> getSubtitle() {
     return TypedFields.optionalText(fields, "ContainerBlock", "subtitle", Text.class);
@@ -101,20 +95,17 @@ public final class ContainerBlock implements Block, LayoutChild {
    * Returns the horizontal width of the container.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<ContainerWidth> getWidth() {
-    return TypedFields.optionalEnum(
-        fields, "ContainerBlock", "width", ContainerWidth::fromWireValue);
+    return TypedFields.optionalEnum(fields, "ContainerBlock", "width", ContainerWidth::fromWireValue);
   }
 
   /**
    * Returns the image displayed beside the title.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<ImageElement> getIcon() {
     return TypedFields.optional(fields, "ContainerBlock", "icon", ImageElement.class);
@@ -124,32 +115,27 @@ public final class ContainerBlock implements Block, LayoutChild {
    * Returns whether users can collapse and expand the container.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getCollapsible() {
     return TypedFields.optional(fields, "ContainerBlock", "is_collapsible", Boolean.class);
   }
 
   /**
-   * Returns whether a collapsible container starts collapsed. Requires the container to be
-   * collapsible.
+   * Returns whether a collapsible container starts collapsed. Requires the container to be collapsible.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getDefaultCollapsed() {
     return TypedFields.optional(fields, "ContainerBlock", "default_collapsed", Boolean.class);
   }
 
   /**
-   * Returns whether Slack draws a divider below the container header. Only valid for
-   * non-collapsible containers.
+   * Returns whether Slack draws a divider below the container header. Only valid for non-collapsible containers.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getHasHeaderDivider() {
     return TypedFields.optional(fields, "ContainerBlock", "has_header_divider", Boolean.class);
@@ -184,13 +170,14 @@ public final class ContainerBlock implements Block, LayoutChild {
   public static final class Builder implements Buildable<ContainerBlock> {
     private final BuilderState state = new BuilderState("ContainerBlock", "container");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Adds the blocks grouped inside the container, in display order.
      *
-     * <p>Required. Must contain between 1 and 10 items. Each call appends to any values already
-     * added.
+     * <p>Required. Must contain between 1 and 10 items. Each call appends to any values already added.
      *
      * @param values {@link Block} values appended in order
      * @return this builder
@@ -203,8 +190,7 @@ public final class ContainerBlock implements Block, LayoutChild {
     /**
      * Sets the container title. Provide either a title or a rich text title.
      *
-     * <p>Slack allows at most 150 characters. The string is sent as a {@code plain_text} text
-     * object.
+     * <p>Slack allows at most 150 characters. The string is sent as a {@code plain_text} text object.
      *
      * @param value text content
      * @return this builder
@@ -298,8 +284,7 @@ public final class ContainerBlock implements Block, LayoutChild {
     }
 
     /**
-     * Sets whether a collapsible container starts collapsed. Requires the container to be
-     * collapsible.
+     * Sets whether a collapsible container starts collapsed. Requires the container to be collapsible.
      *
      * @param value value for Slack's {@code default_collapsed} field
      * @return this builder
@@ -310,8 +295,7 @@ public final class ContainerBlock implements Block, LayoutChild {
     }
 
     /**
-     * Sets whether Slack draws a divider below the container header. Only valid for non-collapsible
-     * containers.
+     * Sets whether Slack draws a divider below the container header. Only valid for non-collapsible containers.
      *
      * @param value value for Slack's {@code has_header_divider} field
      * @return this builder
@@ -322,8 +306,7 @@ public final class ContainerBlock implements Block, LayoutChild {
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
-     * stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *

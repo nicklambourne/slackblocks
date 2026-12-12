@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { RichTextDate, RichTextEmoji, richTextEmoji, richTextLink, assertValid, TypeMismatchError } from "../src/index.js";
+import { RichTextSection, RichTextColor, RichTextFile, RichTextCanvasMessageUnfurl, RichTextDate, RichTextEmoji, richTextEmoji, richTextLink, assertValid, TypeMismatchError } from "../src/index.js";
 it("retains legacy arguments and carries styled emoji through both native APIs", () => {
   expect(richTextEmoji("wave", {}, 2)).toEqual({type:"emoji",name:"wave",skin_tone:2});
   const value=RichTextEmoji().name("wave").skinTone(2).style({underline:true,clientHighlight:false,unlink:false}).build();
@@ -37,6 +37,15 @@ it("executes the literal date guide and compares its JSON", () => {
   const expected=JSON.parse(source.match(/\x60\x60\x60json\n([\s\S]*?)\n\x60\x60\x60/)![1]!);
   const output:string[]=[];
   new Function("RichTextDate","console",code.replace(/^import .*;$/m,""))(RichTextDate,{log:(value:string)=>output.push(value)});
+  expect(output.map(value=>JSON.parse(value))).toEqual([expected]);
+});
+
+it("executes the literal reference guide and compares its JSON", () => {
+  const source=readFileSync(new URL("../../docs/docs/usage/rich-text-references.mdx",import.meta.url),"utf8");
+  const code=source.match(/\x60\x60\x60typescript\n([\s\S]*?)\n\x60\x60\x60/)![1]!;
+  const expected=JSON.parse(source.match(/\x60\x60\x60json\n([\s\S]*?)\n\x60\x60\x60/)![1]!);
+  const output:string[]=[];
+  new Function("RichTextSection","RichTextColor","RichTextFile","RichTextCanvasMessageUnfurl","console",code.replace(/^import .*;$/m,""))(RichTextSection,RichTextColor,RichTextFile,RichTextCanvasMessageUnfurl,{log:(value:string)=>output.push(value)});
   expect(output.map(value=>JSON.parse(value))).toEqual([expected]);
 });
 

@@ -11,19 +11,18 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * A block that holds interactive elements such as buttons and menus.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code elements}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/actions-block">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/actions-block">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class ActionsBlock implements Block, LayoutChild {
@@ -46,12 +45,12 @@ public final class ActionsBlock implements Block, LayoutChild {
     return new Builder();
   }
 
+
   /**
    * Returns interactive elements in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<Element> getElements() {
     return TypedFields.list(fields, "ActionsBlock", "elements", Element.class);
@@ -86,7 +85,9 @@ public final class ActionsBlock implements Block, LayoutChild {
   public static final class Builder implements Buildable<ActionsBlock> {
     private final BuilderState state = new BuilderState("ActionsBlock", "actions");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Adds interactive elements in display order.
@@ -102,8 +103,7 @@ public final class ActionsBlock implements Block, LayoutChild {
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
-     * stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *

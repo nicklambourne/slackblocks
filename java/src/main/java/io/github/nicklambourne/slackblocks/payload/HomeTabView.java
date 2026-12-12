@@ -12,13 +12,13 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
  * The payload for publishing an App Home tab with views.publish.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code blocks}.
@@ -49,12 +49,12 @@ public final class HomeTabView implements SlackObject {
     return new Builder();
   }
 
+
   /**
    * Returns the blocks shown on the App Home tab, in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<Block> getBlocks() {
     return TypedFields.list(fields, "HomeTabView", "blocks", Block.class);
@@ -64,8 +64,7 @@ public final class HomeTabView implements SlackObject {
    * Returns application-defined data returned in view payloads.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getPrivateMetadata() {
     return TypedFields.optional(fields, "HomeTabView", "private_metadata", String.class);
@@ -75,8 +74,7 @@ public final class HomeTabView implements SlackObject {
    * Returns an identifier returned in view payloads so your app can recognize the view.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getCallbackId() {
     return TypedFields.optional(fields, "HomeTabView", "callback_id", String.class);
@@ -86,8 +84,7 @@ public final class HomeTabView implements SlackObject {
    * Returns a workspace-unique identifier you can use to update the view later.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getExternalId() {
     return TypedFields.optional(fields, "HomeTabView", "external_id", String.class);
@@ -122,7 +119,9 @@ public final class HomeTabView implements SlackObject {
   public static final class Builder implements Buildable<HomeTabView> {
     private final BuilderState state = new BuilderState("HomeTabView", "home");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Adds the blocks shown on the App Home tab, in display order.

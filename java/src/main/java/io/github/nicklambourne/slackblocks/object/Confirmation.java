@@ -17,16 +17,13 @@ import java.util.Optional;
 /**
  * A dialog that asks users to confirm an action before it is sent.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code title}, {@code text}, {@code confirm}, {@code deny}.
  * </ul>
  *
- * @see <a
- *     href="https://docs.slack.dev/reference/block-kit/composition-objects/confirmation-dialog-object">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/composition-objects/confirmation-dialog-object">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class Confirmation implements SlackObject {
@@ -49,12 +46,12 @@ public final class Confirmation implements SlackObject {
     return new Builder();
   }
 
+
   /**
    * Returns the dialog title.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public PlainText getTitle() {
     return TypedFields.requiredText(fields, "Confirmation", "title", PlainText.class);
@@ -64,8 +61,7 @@ public final class Confirmation implements SlackObject {
    * Returns the explanatory text in the dialog body.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Text getText() {
     return TypedFields.requiredText(fields, "Confirmation", "text", Text.class);
@@ -75,8 +71,7 @@ public final class Confirmation implements SlackObject {
    * Returns the label of the button that confirms the action.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public PlainText getConfirm() {
     return TypedFields.requiredText(fields, "Confirmation", "confirm", PlainText.class);
@@ -86,8 +81,7 @@ public final class Confirmation implements SlackObject {
    * Returns the label of the button that cancels the action.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public PlainText getDeny() {
     return TypedFields.requiredText(fields, "Confirmation", "deny", PlainText.class);
@@ -97,8 +91,7 @@ public final class Confirmation implements SlackObject {
    * Returns the emphasis of the confirm button.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<ButtonStyle> getStyle() {
     return TypedFields.optionalEnum(fields, "Confirmation", "style", ButtonStyle::fromWireValue);
@@ -133,13 +126,14 @@ public final class Confirmation implements SlackObject {
   public static final class Builder implements Buildable<Confirmation> {
     private final BuilderState state = new BuilderState("Confirmation", "");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets the dialog title.
      *
-     * <p>Required. Slack allows at most 100 characters. The string is sent as a {@code plain_text}
-     * text object.
+     * <p>Required. Slack allows at most 100 characters. The string is sent as a {@code plain_text} text object.
      *
      * @param value text content
      * @return this builder
@@ -165,8 +159,7 @@ public final class Confirmation implements SlackObject {
     /**
      * Sets the explanatory text in the dialog body.
      *
-     * <p>Required. Slack allows at most 300 characters. The string is sent as a {@code mrkdwn} text
-     * object.
+     * <p>Required. Slack allows at most 300 characters. The string is sent as a {@code mrkdwn} text object.
      *
      * @param value text content
      * @return this builder
@@ -205,15 +198,13 @@ public final class Confirmation implements SlackObject {
     /**
      * Sets the label of the button that confirms the action.
      *
-     * <p>Required. Slack allows at most 30 characters. The string is sent as a {@code plain_text}
-     * text object.
+     * <p>Required. Slack allows at most 30 characters. The string is sent as a {@code plain_text} text object.
      *
      * @param value text content
      * @return this builder
      */
     public Builder confirm(String value) {
-      state.set(
-          "confirm", WireObjects.text("plain_text", Objects.requireNonNull(value, "confirm")));
+      state.set("confirm", WireObjects.text("plain_text", Objects.requireNonNull(value, "confirm")));
       return this;
     }
 
@@ -233,8 +224,7 @@ public final class Confirmation implements SlackObject {
     /**
      * Sets the label of the button that cancels the action.
      *
-     * <p>Required. Slack allows at most 30 characters. The string is sent as a {@code plain_text}
-     * text object.
+     * <p>Required. Slack allows at most 30 characters. The string is sent as a {@code plain_text} text object.
      *
      * @param value text content
      * @return this builder

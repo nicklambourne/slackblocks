@@ -51,8 +51,8 @@ final class Rules
         $path = Codec::name($value);
         if ($value instanceof S\RichTextCodeBlock) {
             foreach ($wire->elements as $index => $element) {
-                if ($element->type === 'date') {
-                    Validator::fail(C::TypeMismatch, $path . '.elements[' . $index . ']', 'dates are not allowed in preformatted text');
+                if (in_array($element->type, ['date', 'color', 'file', 'canvas_message_unfurl'], true)) {
+                    Validator::fail(C::TypeMismatch, $path . '.elements[' . $index . ']', 'this inline element is not allowed in preformatted text');
                 }
             }
         }

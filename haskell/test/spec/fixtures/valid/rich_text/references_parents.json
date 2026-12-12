@@ -1,0 +1,66 @@
+{
+  "type": "rich_text",
+  "block_id": "references",
+  "elements": [
+    {
+      "type": "rich_text_section",
+      "elements": [
+        {
+          "type": "color",
+          "value": "#aBc"
+        },
+        {
+          "type": "file",
+          "file_id": "F12345678"
+        },
+        {
+          "type": "canvas_message_unfurl",
+          "root_message_ts": "1797026400.12345678901234567890",
+          "root_message_channel": "C12345678"
+        }
+      ]
+    },
+    {
+      "type": "rich_text_quote",
+      "elements": [
+        {
+          "type": "color",
+          "value": "#aBc"
+        },
+        {
+          "type": "file",
+          "file_id": "F12345678"
+        },
+        {
+          "type": "canvas_message_unfurl",
+          "root_message_ts": "1797026400.12345678901234567890",
+          "root_message_channel": "C12345678"
+        }
+      ]
+    },
+    {
+      "type": "rich_text_list",
+      "style": "bullet",
+      "elements": [
+        {
+          "type": "rich_text_section",
+          "elements": [
+            {
+              "type": "color",
+              "value": "#aBc"
+            },
+            {
+              "type": "file",
+              "file_id": "F12345678"
+            },
+            {
+              "type": "canvas_message_unfurl",
+              "root_message_ts": "1797026400.12345678901234567890",
+              "root_message_channel": "C12345678"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

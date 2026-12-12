@@ -15,8 +15,7 @@ import java.util.Objects;
 /**
  * Large, bold plain text that introduces a group of blocks.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code text}.
@@ -59,8 +58,7 @@ public final class HeaderBlock implements Block, LayoutChild, LayoutFallback, Au
    * Returns the header text, shown in a larger bold font.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public PlainText getText() {
     return TypedFields.requiredText(fields, "HeaderBlock", "text", PlainText.class);
@@ -95,13 +93,14 @@ public final class HeaderBlock implements Block, LayoutChild, LayoutFallback, Au
   public static final class Builder implements Buildable<HeaderBlock> {
     private final BuilderState state = new BuilderState("HeaderBlock", "header");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets the header text, shown in a larger bold font.
      *
-     * <p>Required. Slack allows at most 150 characters. The string is sent as a {@code plain_text}
-     * text object.
+     * <p>Required. Slack allows at most 150 characters. The string is sent as a {@code plain_text} text object.
      *
      * @param value text content
      * @return this builder
@@ -138,8 +137,7 @@ public final class HeaderBlock implements Block, LayoutChild, LayoutFallback, Au
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
-     * stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *

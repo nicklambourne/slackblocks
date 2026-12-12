@@ -9,20 +9,18 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
+import java.util.Objects;
 
 /**
- * Standard markdown rendered by Slack in messages, modals and App Home. Markdown text totals at
- * most 12,000 Unicode code points per payload.
+ * Standard markdown rendered by Slack in messages, modals and App Home. Markdown text totals at most 12,000 Unicode code points per payload.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code text}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/markdown-block">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/markdown-block">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class MarkdownBlock implements Block {
@@ -45,12 +43,12 @@ public final class MarkdownBlock implements Block {
     return new Builder();
   }
 
+
   /**
    * Returns standard markdown content, which Slack renders directly.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public String getText() {
     return TypedFields.required(fields, "MarkdownBlock", "text", String.class);
@@ -85,7 +83,9 @@ public final class MarkdownBlock implements Block {
   public static final class Builder implements Buildable<MarkdownBlock> {
     private final BuilderState state = new BuilderState("MarkdownBlock", "markdown");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets standard markdown content, which Slack renders directly.

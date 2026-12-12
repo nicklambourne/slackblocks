@@ -18,17 +18,14 @@ import java.util.Optional;
 /**
  * An input that accepts whole or decimal numbers.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code isDecimalAllowed}.
  *   <li>The minimum value cannot exceed the maximum value.
  * </ul>
  *
- * @see <a
- *     href="https://docs.slack.dev/reference/block-kit/block-elements/number-input-element">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/number-input-element">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class NumberInputElement extends BlockElement implements InputElement {
@@ -51,13 +48,12 @@ public final class NumberInputElement extends BlockElement implements InputEleme
     return new Builder();
   }
 
+
   /**
-   * Returns the identifier Slack returns in interaction payloads when a user acts on this element.
-   * It must be unique among the elements of its block.
+   * Returns the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
    *
    * @return the value
-   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a
-   *     value this type cannot represent
+   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a value this type cannot represent
    */
   public String getActionId() {
     return TypedFields.required(fields, "NumberInputElement", "action_id", String.class);
@@ -67,8 +63,7 @@ public final class NumberInputElement extends BlockElement implements InputEleme
    * Returns whether the input accepts decimal numbers.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getDecimalAllowed() {
     return TypedFields.optional(fields, "NumberInputElement", "is_decimal_allowed", Boolean.class);
@@ -78,32 +73,27 @@ public final class NumberInputElement extends BlockElement implements InputEleme
    * Returns the number present when the input loads, as a string such as 42 or 3.5.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getInitialValue() {
     return TypedFields.optional(fields, "NumberInputElement", "initial_value", String.class);
   }
 
   /**
-   * Returns the smallest accepted number. Sent as a finite numeric string; native numeric
-   * convenience arguments are converted to strings.
+   * Returns the smallest accepted number. Sent as a finite numeric string; native numeric convenience arguments are converted to strings.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getMinValue() {
     return TypedFields.optional(fields, "NumberInputElement", "min_value", String.class);
   }
 
   /**
-   * Returns the largest accepted number. Sent as a finite numeric string; native numeric
-   * convenience arguments are converted to strings.
+   * Returns the largest accepted number. Sent as a finite numeric string; native numeric convenience arguments are converted to strings.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getMaxValue() {
     return TypedFields.optional(fields, "NumberInputElement", "max_value", String.class);
@@ -113,21 +103,17 @@ public final class NumberInputElement extends BlockElement implements InputEleme
    * Returns which user interactions send a block_actions payload.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<DispatchActionConfiguration> getDispatchActionConfig() {
-    return TypedFields.optional(
-        fields, "NumberInputElement", "dispatch_action_config", DispatchActionConfiguration.class);
+    return TypedFields.optional(fields, "NumberInputElement", "dispatch_action_config", DispatchActionConfiguration.class);
   }
 
   /**
-   * Returns whether the element receives focus when the view opens. Only one element per view may
-   * do so.
+   * Returns whether the element receives focus when the view opens. Only one element per view may do so.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getFocusOnLoad() {
     return TypedFields.optional(fields, "NumberInputElement", "focus_on_load", Boolean.class);
@@ -137,8 +123,7 @@ public final class NumberInputElement extends BlockElement implements InputEleme
    * Returns the placeholder text shown before a value is chosen.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<PlainText> getPlaceholder() {
     return TypedFields.optionalText(fields, "NumberInputElement", "placeholder", PlainText.class);
@@ -151,8 +136,7 @@ public final class NumberInputElement extends BlockElement implements InputEleme
 
   @Override
   public boolean equals(Object other) {
-    return this == other
-        || (other instanceof NumberInputElement that && values.equals(that.values));
+    return this == other || (other instanceof NumberInputElement that && values.equals(that.values));
   }
 
   @Override
@@ -174,11 +158,12 @@ public final class NumberInputElement extends BlockElement implements InputEleme
   public static final class Builder implements Buildable<NumberInputElement> {
     private final BuilderState state = new BuilderState("NumberInputElement", "number_input");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
-     * Sets the identifier Slack returns in interaction payloads when a user acts on this element.
-     * It must be unique among the elements of its block.
+     * Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
      *
      * <p>Slack allows at most 255 characters.
      *
@@ -215,8 +200,7 @@ public final class NumberInputElement extends BlockElement implements InputEleme
     }
 
     /**
-     * Sets the smallest accepted number. Sent as a finite numeric string; native numeric
-     * convenience arguments are converted to strings.
+     * Sets the smallest accepted number. Sent as a finite numeric string; native numeric convenience arguments are converted to strings.
      *
      * @param value numeric string or numeric convenience value
      * @return this builder
@@ -227,8 +211,7 @@ public final class NumberInputElement extends BlockElement implements InputEleme
     }
 
     /**
-     * Sets the smallest accepted number. Sent as a finite numeric string; native numeric
-     * convenience arguments are converted to strings.
+     * Sets the smallest accepted number. Sent as a finite numeric string; native numeric convenience arguments are converted to strings.
      *
      * @param value numeric string or numeric convenience value
      * @return this builder
@@ -239,8 +222,7 @@ public final class NumberInputElement extends BlockElement implements InputEleme
     }
 
     /**
-     * Sets the smallest accepted number. Sent as a finite numeric string; native numeric
-     * convenience arguments are converted to strings.
+     * Sets the smallest accepted number. Sent as a finite numeric string; native numeric convenience arguments are converted to strings.
      *
      * @param value numeric string or numeric convenience value
      * @return this builder
@@ -251,8 +233,7 @@ public final class NumberInputElement extends BlockElement implements InputEleme
     }
 
     /**
-     * Sets the largest accepted number. Sent as a finite numeric string; native numeric convenience
-     * arguments are converted to strings.
+     * Sets the largest accepted number. Sent as a finite numeric string; native numeric convenience arguments are converted to strings.
      *
      * @param value numeric string or numeric convenience value
      * @return this builder
@@ -263,8 +244,7 @@ public final class NumberInputElement extends BlockElement implements InputEleme
     }
 
     /**
-     * Sets the largest accepted number. Sent as a finite numeric string; native numeric convenience
-     * arguments are converted to strings.
+     * Sets the largest accepted number. Sent as a finite numeric string; native numeric convenience arguments are converted to strings.
      *
      * @param value numeric string or numeric convenience value
      * @return this builder
@@ -275,8 +255,7 @@ public final class NumberInputElement extends BlockElement implements InputEleme
     }
 
     /**
-     * Sets the largest accepted number. Sent as a finite numeric string; native numeric convenience
-     * arguments are converted to strings.
+     * Sets the largest accepted number. Sent as a finite numeric string; native numeric convenience arguments are converted to strings.
      *
      * @param value numeric string or numeric convenience value
      * @return this builder
@@ -298,8 +277,7 @@ public final class NumberInputElement extends BlockElement implements InputEleme
     }
 
     /**
-     * Sets whether the element receives focus when the view opens. Only one element per view may do
-     * so.
+     * Sets whether the element receives focus when the view opens. Only one element per view may do so.
      *
      * @param value value for Slack's {@code focus_on_load} field
      * @return this builder
@@ -312,16 +290,13 @@ public final class NumberInputElement extends BlockElement implements InputEleme
     /**
      * Sets the placeholder text shown before a value is chosen.
      *
-     * <p>Slack allows at most 150 characters. The string is sent as a {@code plain_text} text
-     * object.
+     * <p>Slack allows at most 150 characters. The string is sent as a {@code plain_text} text object.
      *
      * @param value text content
      * @return this builder
      */
     public Builder placeholder(String value) {
-      state.set(
-          "placeholder",
-          WireObjects.text("plain_text", Objects.requireNonNull(value, "placeholder")));
+      state.set("placeholder", WireObjects.text("plain_text", Objects.requireNonNull(value, "placeholder")));
       return this;
     }
 

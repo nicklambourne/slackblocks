@@ -150,4 +150,21 @@ func NewLayoutRow() *LayoutRowBuilder { return newLayoutRowBuilder(newBuilder("L
 func NewLayoutItem() *LayoutItemBuilder { return newLayoutItemBuilder(newBuilder("LayoutItem", "")) }
 
 // NewRichTextDate creates a Slack-rendered date for rich-text sections, quotes and list items.
-func NewRichTextDate() *RichTextDateBuilder { return newRichTextDateBuilder(newBuilder("RichTextDate", "date")) }
+func NewRichTextDate() *RichTextDateBuilder {
+	return newRichTextDateBuilder(newBuilder("RichTextDate", "date"))
+}
+
+// NewRichTextColor creates a color swatch inside a rich-text section, quote or list item. Supply a hexadecimal color string; the original spelling is preserved.
+func NewRichTextColor() *RichTextColorBuilder {
+	return newRichTextColorBuilder(newBuilder("RichTextColor", "color"))
+}
+
+// NewRichTextFile creates an inline Slack file reference inside a rich-text section, quote or list item. This is distinct from the existing remote file block.
+func NewRichTextFile() *RichTextFileBuilder {
+	return newRichTextFileBuilder(newBuilder("RichTextFile", "file"))
+}
+
+// NewRichTextCanvasMessageUnfurl creates a canvas message reference inside a rich-text section, quote or list item. The timestamp remains a string, preserving every fractional digit.
+func NewRichTextCanvasMessageUnfurl() *RichTextCanvasMessageUnfurlBuilder {
+	return newRichTextCanvasMessageUnfurlBuilder(newBuilder("RichTextCanvasMessageUnfurl", "canvas_message_unfurl"))
+}

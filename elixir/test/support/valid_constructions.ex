@@ -4,18 +4,122 @@ defmodule Slackblocks.Test.ValidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"rich_text/color_minimal", fn -> RichText.Color.new!(value: "#aBc") end},
+      {"rich_text/color_full",
+       fn ->
+         RichText.Color.new!(
+           value: "#aBc",
+           style:
+             RichText.Style.new!(
+               bold: false,
+               italic: false,
+               strike: false,
+               highlight: false,
+               client_highlight: false,
+               underline: false,
+               unlink: false
+             )
+         )
+       end},
+      {"rich_text/file_minimal", fn -> RichText.File.new!(file_id: "F12345678") end},
+      {"rich_text/file_full",
+       fn ->
+         RichText.File.new!(
+           file_id: "F12345678",
+           style:
+             RichText.Style.new!(
+               bold: false,
+               italic: false,
+               strike: false,
+               highlight: false,
+               client_highlight: false,
+               underline: false,
+               unlink: false
+             ),
+           text: "Quarterly notes",
+           url: "https://example.com/file",
+           is_skill_invocation: false
+         )
+       end},
+      {"rich_text/canvas_message_unfurl_minimal",
+       fn ->
+         RichText.CanvasMessageUnfurl.new!(
+           root_message_ts: "1797026400.12345678901234567890",
+           root_message_channel: "C12345678"
+         )
+       end},
+      {"rich_text/canvas_message_unfurl_full",
+       fn ->
+         RichText.CanvasMessageUnfurl.new!(
+           root_message_ts: "1797026400.12345678901234567890",
+           root_message_channel: "C12345678",
+           style:
+             RichText.Style.new!(
+               bold: false,
+               italic: false,
+               strike: false,
+               highlight: false,
+               client_highlight: false,
+               underline: false,
+               unlink: false
+             )
+         )
+       end},
+      {"rich_text/references_parents",
+       fn ->
+         Blocks.RichText.new!(
+           block_id: "references",
+           elements: [
+             RichText.Section.new!(
+               elements: [
+                 RichText.Color.new!(value: "#aBc"),
+                 RichText.File.new!(file_id: "F12345678"),
+                 RichText.CanvasMessageUnfurl.new!(
+                   root_message_ts: "1797026400.12345678901234567890",
+                   root_message_channel: "C12345678"
+                 )
+               ]
+             ),
+             RichText.Quote.new!(
+               elements: [
+                 RichText.Color.new!(value: "#aBc"),
+                 RichText.File.new!(file_id: "F12345678"),
+                 RichText.CanvasMessageUnfurl.new!(
+                   root_message_ts: "1797026400.12345678901234567890",
+                   root_message_channel: "C12345678"
+                 )
+               ]
+             ),
+             RichText.List.new!(
+               style: :bullet,
+               elements: [
+                 RichText.Section.new!(
+                   elements: [
+                     RichText.Color.new!(value: "#aBc"),
+                     RichText.File.new!(file_id: "F12345678"),
+                     RichText.CanvasMessageUnfurl.new!(
+                       root_message_ts: "1797026400.12345678901234567890",
+                       root_message_channel: "C12345678"
+                     )
+                   ]
+                 )
+               ]
+             )
+           ]
+         )
+       end},
       {"rich_text/date_minimal",
-       fn -> Slackblocks.RichText.Date.new!(timestamp: 0, format: "{date_short}") end},
+       fn -> RichText.Date.new!(timestamp: 0, format: "{date_short}") end},
       {"rich_text/date_full",
        fn ->
-         Slackblocks.RichText.Date.new!(
+         RichText.Date.new!(
            timestamp: -1,
            format: "At {date_long_pretty} • {time_secs}",
            timezone: "Australia/Sydney",
            url: "https://example.com/event",
            fallback: "Before the epoch",
            style:
-             Slackblocks.RichText.Style.new!(
+             RichText.Style.new!(
                bold: false,
                italic: false,
                strike: false,
@@ -29,21 +133,21 @@ defmodule Slackblocks.Test.ValidConstructions do
        end},
       {"rich_text/date_parents",
        fn ->
-         Slackblocks.Blocks.RichText.new!(
+         Blocks.RichText.new!(
            block_id: "dates",
            elements: [
-             Slackblocks.RichText.Section.new!(
-               elements: [Slackblocks.RichText.Date.new!(timestamp: 0, format: "{date_short}")]
+             RichText.Section.new!(
+               elements: [RichText.Date.new!(timestamp: 0, format: "{date_short}")]
              ),
-             Slackblocks.RichText.Quote.new!(
-               elements: [Slackblocks.RichText.Date.new!(timestamp: 0, format: "{date_short}")]
+             RichText.Quote.new!(
+               elements: [RichText.Date.new!(timestamp: 0, format: "{date_short}")]
              ),
-             Slackblocks.RichText.List.new!(
+             RichText.List.new!(
                style: :bullet,
                elements: [
-                 Slackblocks.RichText.Section.new!(
+                 RichText.Section.new!(
                    elements: [
-                     Slackblocks.RichText.Date.new!(timestamp: 0, format: "{date_short}")
+                     RichText.Date.new!(timestamp: 0, format: "{date_short}")
                    ]
                  )
                ]
@@ -53,11 +157,11 @@ defmodule Slackblocks.Test.ValidConstructions do
        end},
       {"rich_text/rich_text_emoji_styled",
        fn ->
-         Slackblocks.RichText.Emoji.new!(
+         RichText.Emoji.new!(
            name: "wave",
            skin_tone: 2,
            style:
-             Slackblocks.RichText.Style.new!(
+             RichText.Style.new!(
                bold: true,
                italic: false,
                strike: true,
@@ -70,10 +174,10 @@ defmodule Slackblocks.Test.ValidConstructions do
        end},
       {"rich_text/rich_text_emoji_style_false",
        fn ->
-         Slackblocks.RichText.Emoji.new!(
+         RichText.Emoji.new!(
            name: "wave",
            style:
-             Slackblocks.RichText.Style.new!(
+             RichText.Style.new!(
                bold: false,
                italic: false,
                strike: false,
@@ -86,9 +190,9 @@ defmodule Slackblocks.Test.ValidConstructions do
        end},
       {"rich_text/rich_text_link_code_false",
        fn ->
-         Slackblocks.RichText.Link.new!(
+         RichText.Link.new!(
            url: "https://example.com",
-           style: Slackblocks.RichText.Style.new!(code: false)
+           style: RichText.Style.new!(code: false)
          )
        end},
       {"blocks/auth_provider_all_fallbacks",

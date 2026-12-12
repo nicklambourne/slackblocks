@@ -4,22 +4,58 @@ defmodule Slackblocks.Test.InvalidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
-      {"rich-text-date-format-empty",
-       fn -> Slackblocks.RichText.Date.new!(timestamp: 0, format: "") end},
+      {"rich-text-color-value-empty", fn -> RichText.Color.new!(value: "") end},
+      {"rich-text-color-preformatted",
+       fn ->
+         RichText.CodeBlock.new!(elements: [RichText.Color.new!(value: "#aBc")])
+       end},
+      {"rich-text-file-file-id-empty", fn -> RichText.File.new!(file_id: "") end},
+      {"rich-text-file-preformatted",
+       fn ->
+         RichText.CodeBlock.new!(elements: [RichText.File.new!(file_id: "F12345678")])
+       end},
+      {"rich-text-canvas-message-unfurl-root-message-ts-empty",
+       fn ->
+         RichText.CanvasMessageUnfurl.new!(
+           root_message_ts: "",
+           root_message_channel: "C12345678"
+         )
+       end},
+      {"rich-text-canvas-message-unfurl-root-message-channel-empty",
+       fn ->
+         RichText.CanvasMessageUnfurl.new!(
+           root_message_ts: "1797026400.12345678901234567890",
+           root_message_channel: ""
+         )
+       end},
+      {"rich-text-canvas-message-unfurl-preformatted",
+       fn ->
+         RichText.CodeBlock.new!(
+           elements: [
+             RichText.CanvasMessageUnfurl.new!(
+               root_message_ts: "1797026400.12345678901234567890",
+               root_message_channel: "C12345678"
+             )
+           ]
+         )
+       end},
+      {"rich-text-file-text-empty", fn -> RichText.File.new!(file_id: "F12345678", text: "") end},
+      {"rich-text-file-url-empty", fn -> RichText.File.new!(file_id: "F12345678", url: "") end},
+      {"rich-text-date-format-empty", fn -> RichText.Date.new!(timestamp: 0, format: "") end},
       {"rich-text-date-timezone-empty",
        fn ->
-         Slackblocks.RichText.Date.new!(timestamp: 0, format: "{date_short}", timezone: "")
+         RichText.Date.new!(timestamp: 0, format: "{date_short}", timezone: "")
        end},
       {"rich-text-date-url-empty",
-       fn -> Slackblocks.RichText.Date.new!(timestamp: 0, format: "{date_short}", url: "") end},
+       fn -> RichText.Date.new!(timestamp: 0, format: "{date_short}", url: "") end},
       {"rich-text-date-fallback-empty",
        fn ->
-         Slackblocks.RichText.Date.new!(timestamp: 0, format: "{date_short}", fallback: "")
+         RichText.Date.new!(timestamp: 0, format: "{date_short}", fallback: "")
        end},
       {"rich-text-date-preformatted",
        fn ->
-         Slackblocks.RichText.CodeBlock.new!(
-           elements: [Slackblocks.RichText.Date.new!(timestamp: 0, format: "{date_short}")]
+         RichText.CodeBlock.new!(
+           elements: [RichText.Date.new!(timestamp: 0, format: "{date_short}")]
          )
        end},
       {"auth-provider-value-empty",

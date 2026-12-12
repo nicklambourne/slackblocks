@@ -10,19 +10,18 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * A linked source cited by a task card.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code url}, {@code text}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/task-card-block">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/task-card-block">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class UrlSource implements SlackObject {
@@ -45,12 +44,12 @@ public final class UrlSource implements SlackObject {
     return new Builder();
   }
 
+
   /**
    * Returns the source URL.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public String getUrl() {
     return TypedFields.required(fields, "UrlSource", "url", String.class);
@@ -60,8 +59,7 @@ public final class UrlSource implements SlackObject {
    * Returns the source link text.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public String getText() {
     return TypedFields.required(fields, "UrlSource", "text", String.class);
@@ -96,7 +94,9 @@ public final class UrlSource implements SlackObject {
   public static final class Builder implements Buildable<UrlSource> {
     private final BuilderState state = new BuilderState("UrlSource", "url");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets the source URL.

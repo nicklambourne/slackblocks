@@ -10,6 +10,187 @@ pub struct ValidCase {
 
 pub const VALID: &[ValidCase] = &[
     ValidCase {
+        id: "rich_text/color_minimal",
+        build: || {
+            Ok(serde_json::to_value(RichTextColor::builder().value("#aBc").build()?).unwrap())
+        },
+        parse: |v| RichTextColor::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/color_full",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextColor::builder()
+                    .value("#aBc")
+                    .style(
+                        RichTextStyle::new()
+                            .bold(false)
+                            .italic(false)
+                            .strike(false)
+                            .highlight(false)
+                            .client_highlight(false)
+                            .underline(false)
+                            .unlink(false),
+                    )
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextColor::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/file_minimal",
+        build: || {
+            Ok(
+                serde_json::to_value(RichTextFile::builder().file_id("F12345678").build()?)
+                    .unwrap(),
+            )
+        },
+        parse: |v| RichTextFile::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/file_full",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextFile::builder()
+                    .file_id("F12345678")
+                    .style(
+                        RichTextStyle::new()
+                            .bold(false)
+                            .italic(false)
+                            .strike(false)
+                            .highlight(false)
+                            .client_highlight(false)
+                            .underline(false)
+                            .unlink(false),
+                    )
+                    .text("Quarterly notes")
+                    .url("https://example.com/file")
+                    .is_skill_invocation(false)
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextFile::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/canvas_message_unfurl_minimal",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextCanvasMessageUnfurl::builder()
+                    .root_message_ts("1797026400.12345678901234567890")
+                    .root_message_channel("C12345678")
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| {
+            RichTextCanvasMessageUnfurl::try_from(v).map(|v| serde_json::to_value(v).unwrap())
+        },
+    },
+    ValidCase {
+        id: "rich_text/canvas_message_unfurl_full",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextCanvasMessageUnfurl::builder()
+                    .root_message_ts("1797026400.12345678901234567890")
+                    .root_message_channel("C12345678")
+                    .style(
+                        RichTextStyle::new()
+                            .bold(false)
+                            .italic(false)
+                            .strike(false)
+                            .highlight(false)
+                            .client_highlight(false)
+                            .underline(false)
+                            .unlink(false),
+                    )
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| {
+            RichTextCanvasMessageUnfurl::try_from(v).map(|v| serde_json::to_value(v).unwrap())
+        },
+    },
+    ValidCase {
+        id: "rich_text/references_parents",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextBlock::builder()
+                    .block_id("references")
+                    .elements(vec![
+                        RichTextBlockElement::from(
+                            RichTextSection::builder()
+                                .elements(vec![
+                                    RichTextSectionElement::from(
+                                        RichTextColor::builder().value("#aBc").build()?,
+                                    ),
+                                    RichTextSectionElement::from(
+                                        RichTextFile::builder().file_id("F12345678").build()?,
+                                    ),
+                                    RichTextSectionElement::from(
+                                        RichTextCanvasMessageUnfurl::builder()
+                                            .root_message_ts("1797026400.12345678901234567890")
+                                            .root_message_channel("C12345678")
+                                            .build()?,
+                                    ),
+                                ])
+                                .build()?,
+                        ),
+                        RichTextBlockElement::from(
+                            RichTextQuote::builder()
+                                .elements(vec![
+                                    RichTextSectionElement::from(
+                                        RichTextColor::builder().value("#aBc").build()?,
+                                    ),
+                                    RichTextSectionElement::from(
+                                        RichTextFile::builder().file_id("F12345678").build()?,
+                                    ),
+                                    RichTextSectionElement::from(
+                                        RichTextCanvasMessageUnfurl::builder()
+                                            .root_message_ts("1797026400.12345678901234567890")
+                                            .root_message_channel("C12345678")
+                                            .build()?,
+                                    ),
+                                ])
+                                .build()?,
+                        ),
+                        RichTextBlockElement::from(
+                            RichTextList::builder()
+                                .style(RichTextListStyle::Bullet)
+                                .elements(vec![
+                                    RichTextSection::builder()
+                                        .elements(vec![
+                                            RichTextSectionElement::from(
+                                                RichTextColor::builder().value("#aBc").build()?,
+                                            ),
+                                            RichTextSectionElement::from(
+                                                RichTextFile::builder()
+                                                    .file_id("F12345678")
+                                                    .build()?,
+                                            ),
+                                            RichTextSectionElement::from(
+                                                RichTextCanvasMessageUnfurl::builder()
+                                                    .root_message_ts(
+                                                        "1797026400.12345678901234567890",
+                                                    )
+                                                    .root_message_channel("C12345678")
+                                                    .build()?,
+                                            ),
+                                        ])
+                                        .build()?,
+                                ])
+                                .build()?,
+                        ),
+                    ])
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextBlock::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
         id: "rich_text/date_minimal",
         build: || {
             Ok(serde_json::to_value(

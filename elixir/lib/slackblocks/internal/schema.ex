@@ -4121,6 +4121,171 @@ defmodule Slackblocks.Internal.Schema do
       ],
       :roles => ["RichTextSectionElement"]
     },
+    Slackblocks.RichText.Color => %{
+      :name => "RichTextColor",
+      :wire => "color",
+      :fields => [
+        %{
+          :key => :value,
+          :wire => "value",
+          :kind => :string,
+          :type => nil,
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.color.value",
+          :flags => []
+        },
+        %{
+          :key => :style,
+          :wire => "style",
+          :kind => :style,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => [
+            "bold",
+            "italic",
+            "strike",
+            "highlight",
+            "client_highlight",
+            "underline",
+            "unlink"
+          ]
+        }
+      ],
+      :roles => ["RichTextSectionElement"]
+    },
+    Slackblocks.RichText.File => %{
+      :name => "RichTextFile",
+      :wire => "file",
+      :fields => [
+        %{
+          :key => :file_id,
+          :wire => "file_id",
+          :kind => :string,
+          :type => nil,
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.file.file_id",
+          :flags => []
+        },
+        %{
+          :key => :text,
+          :wire => "text",
+          :kind => :string,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.file.text",
+          :flags => []
+        },
+        %{
+          :key => :url,
+          :wire => "url",
+          :kind => :string,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.file.url",
+          :flags => []
+        },
+        %{
+          :key => :is_skill_invocation,
+          :wire => "is_skill_invocation",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :style,
+          :wire => "style",
+          :kind => :style,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => [
+            "bold",
+            "italic",
+            "strike",
+            "highlight",
+            "client_highlight",
+            "underline",
+            "unlink"
+          ]
+        }
+      ],
+      :roles => ["RichTextSectionElement"]
+    },
+    Slackblocks.RichText.CanvasMessageUnfurl => %{
+      :name => "RichTextCanvasMessageUnfurl",
+      :wire => "canvas_message_unfurl",
+      :fields => [
+        %{
+          :key => :root_message_ts,
+          :wire => "root_message_ts",
+          :kind => :string,
+          :type => nil,
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.canvas_message_unfurl.root_message_ts",
+          :flags => []
+        },
+        %{
+          :key => :root_message_channel,
+          :wire => "root_message_channel",
+          :kind => :string,
+          :type => nil,
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.canvas_message_unfurl.root_message_channel",
+          :flags => []
+        },
+        %{
+          :key => :style,
+          :wire => "style",
+          :kind => :style,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => [
+            "bold",
+            "italic",
+            "strike",
+            "highlight",
+            "client_highlight",
+            "underline",
+            "unlink"
+          ]
+        }
+      ],
+      :roles => ["RichTextSectionElement"]
+    },
     Slackblocks.RichText.Emoji => %{
       :name => "RichTextEmoji",
       :wire => "emoji",
@@ -5496,6 +5661,9 @@ defmodule Slackblocks.Internal.Schema do
     "RichTextSectionElement" => [
       Slackblocks.RichText.Channel,
       Slackblocks.RichText.Date,
+      Slackblocks.RichText.Color,
+      Slackblocks.RichText.File,
+      Slackblocks.RichText.CanvasMessageUnfurl,
       Slackblocks.RichText.Emoji,
       Slackblocks.RichText.Link,
       Slackblocks.RichText.Text,
@@ -5576,6 +5744,12 @@ defmodule Slackblocks.Internal.Schema do
     "rich_text.date.timezone.min_length" => 1,
     "rich_text.date.url.min_length" => 1,
     "rich_text.date.fallback.min_length" => 1,
+    "rich_text.canvas_message_unfurl.root_message_ts.min_length" => 1,
+    "rich_text.canvas_message_unfurl.root_message_channel.min_length" => 1,
+    "rich_text.color.value.min_length" => 1,
+    "rich_text.file.file_id.min_length" => 1,
+    "rich_text.file.text.min_length" => 1,
+    "rich_text.file.url.min_length" => 1,
     "auth_provider.value.min_length" => 1,
     "auth_provider.value.max_length" => 150,
     "auth_provider.name.min_length" => 1,

@@ -20,8 +20,7 @@ import java.util.Optional;
 /**
  * A compact card with an image, text, and up to three buttons.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Provide at least one of a hero image, title, actions, or body.
@@ -51,12 +50,12 @@ public final class CardBlock implements Block, LayoutChild {
     return new Builder();
   }
 
+
   /**
    * Returns the image displayed prominently at the top of the card.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<ImageElement> getHeroImage() {
     return TypedFields.optional(fields, "CardBlock", "hero_image", ImageElement.class);
@@ -66,8 +65,7 @@ public final class CardBlock implements Block, LayoutChild {
    * Returns the image displayed beside the title.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<ImageElement> getIcon() {
     return TypedFields.optional(fields, "CardBlock", "icon", ImageElement.class);
@@ -77,8 +75,7 @@ public final class CardBlock implements Block, LayoutChild {
    * Returns the card title.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Text> getTitle() {
     return TypedFields.optionalText(fields, "CardBlock", "title", Text.class);
@@ -88,8 +85,7 @@ public final class CardBlock implements Block, LayoutChild {
    * Returns the supporting text shown below the title.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Text> getSubtitle() {
     return TypedFields.optionalText(fields, "CardBlock", "subtitle", Text.class);
@@ -99,33 +95,27 @@ public final class CardBlock implements Block, LayoutChild {
    * Returns the main body text of the card.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Text> getBody() {
     return TypedFields.optionalText(fields, "CardBlock", "body", Text.class);
   }
 
   /**
-   * Returns up to three buttons in serialization order. Slack controls their visual placement:
-   * buttons are right-aligned with primary last; a danger button precedes the other button in a
-   * two-button group, or sits at the card's far left with three buttons.
+   * Returns up to three buttons in serialization order. Slack controls their visual placement: buttons are right-aligned with primary last; a danger button precedes the other button in a two-button group, or sits at the card's far left with three buttons.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<ButtonElement> getActions() {
     return TypedFields.list(fields, "CardBlock", "actions", ButtonElement.class);
   }
 
   /**
-   * Returns a Slack-provided icon displayed beside the title. Cannot be combined with an image
-   * icon.
+   * Returns a Slack-provided icon displayed beside the title. Cannot be combined with an image icon.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<SlackIcon> getSlackIcon() {
     return TypedFields.optional(fields, "CardBlock", "slack_icon", SlackIcon.class);
@@ -135,8 +125,7 @@ public final class CardBlock implements Block, LayoutChild {
    * Returns the small print shown at the bottom of the card.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Text> getSubtext() {
     return TypedFields.optionalText(fields, "CardBlock", "subtext", Text.class);
@@ -171,7 +160,9 @@ public final class CardBlock implements Block, LayoutChild {
   public static final class Builder implements Buildable<CardBlock> {
     private final BuilderState state = new BuilderState("CardBlock", "card");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets the image displayed prominently at the top of the card.
@@ -274,9 +265,7 @@ public final class CardBlock implements Block, LayoutChild {
     }
 
     /**
-     * Adds up to three buttons in serialization order. Slack controls their visual placement:
-     * buttons are right-aligned with primary last; a danger button precedes the other button in a
-     * two-button group, or sits at the card's far left with three buttons.
+     * Adds up to three buttons in serialization order. Slack controls their visual placement: buttons are right-aligned with primary last; a danger button precedes the other button in a two-button group, or sits at the card's far left with three buttons.
      *
      * <p>Slack allows at most 3 items. Each call appends to any values already added.
      *
@@ -326,8 +315,7 @@ public final class CardBlock implements Block, LayoutChild {
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
-     * stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *

@@ -98,6 +98,25 @@ func copies[T any](count int, factory func(int) T) []T {
 
 func invalidConstruction(id string) error {
 	switch id {
+	case "rich-text-color-value-empty":
+		return buildError(slackblocks.NewRichTextColor().Value(""))
+	case "rich-text-color-preformatted":
+		return buildError(slackblocks.NewRichTextCodeBlock().Elements([]slackblocks.RichTextSectionElement{slackblocks.NewRichTextColor().Value("#aBc")}...))
+	case "rich-text-file-file-id-empty":
+		return buildError(slackblocks.NewRichTextFile().FileID(""))
+	case "rich-text-file-preformatted":
+		return buildError(slackblocks.NewRichTextCodeBlock().Elements([]slackblocks.RichTextSectionElement{slackblocks.NewRichTextFile().FileID("F12345678")}...))
+	case "rich-text-canvas-message-unfurl-root-message-ts-empty":
+		return buildError(slackblocks.NewRichTextCanvasMessageUnfurl().RootMessageTS("").RootMessageChannel("C12345678"))
+	case "rich-text-canvas-message-unfurl-root-message-channel-empty":
+		return buildError(slackblocks.NewRichTextCanvasMessageUnfurl().RootMessageTS("1797026400.12345678901234567890").RootMessageChannel(""))
+	case "rich-text-canvas-message-unfurl-preformatted":
+		return buildError(slackblocks.NewRichTextCodeBlock().Elements([]slackblocks.RichTextSectionElement{slackblocks.NewRichTextCanvasMessageUnfurl().RootMessageTS("1797026400.12345678901234567890").RootMessageChannel("C12345678")}...))
+	case "rich-text-file-text-empty":
+		return buildError(slackblocks.NewRichTextFile().FileID("F12345678").Text(""))
+	case "rich-text-file-url-empty":
+		return buildError(slackblocks.NewRichTextFile().FileID("F12345678").URL(""))
+
 	case "rich-text-date-format-empty":
 		return buildError(slackblocks.NewRichTextDate().Timestamp(0).Format(""))
 	case "rich-text-date-timezone-empty":

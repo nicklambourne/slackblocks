@@ -11,18 +11,16 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import io.github.nicklambourne.slackblocks.object.Confirmation;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalLong;
 
 /**
  * A combined date and time picker.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
- * @see <a
- *     href="https://docs.slack.dev/reference/block-kit/block-elements/datetime-picker-element">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/datetime-picker-element">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class DateTimePickerElement extends BlockElement implements InputElement {
@@ -45,13 +43,12 @@ public final class DateTimePickerElement extends BlockElement implements InputEl
     return new Builder();
   }
 
+
   /**
-   * Returns the identifier Slack returns in interaction payloads when a user acts on this element.
-   * It must be unique among the elements of its block.
+   * Returns the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
    *
    * @return the value
-   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a
-   *     value this type cannot represent
+   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a value this type cannot represent
    */
   public String getActionId() {
     return TypedFields.required(fields, "DateTimePickerElement", "action_id", String.class);
@@ -61,8 +58,7 @@ public final class DateTimePickerElement extends BlockElement implements InputEl
    * Returns the initially selected moment as a UNIX timestamp in seconds.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public OptionalLong getInitialDateTime() {
     return TypedFields.optionalLong(fields, "DateTimePickerElement", "initial_date_time");
@@ -72,20 +68,17 @@ public final class DateTimePickerElement extends BlockElement implements InputEl
    * Returns a confirmation dialog shown before the action is sent.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Confirmation> getConfirm() {
     return TypedFields.optional(fields, "DateTimePickerElement", "confirm", Confirmation.class);
   }
 
   /**
-   * Returns whether the element receives focus when the view opens. Only one element per view may
-   * do so.
+   * Returns whether the element receives focus when the view opens. Only one element per view may do so.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getFocusOnLoad() {
     return TypedFields.optional(fields, "DateTimePickerElement", "focus_on_load", Boolean.class);
@@ -98,8 +91,7 @@ public final class DateTimePickerElement extends BlockElement implements InputEl
 
   @Override
   public boolean equals(Object other) {
-    return this == other
-        || (other instanceof DateTimePickerElement that && values.equals(that.values));
+    return this == other || (other instanceof DateTimePickerElement that && values.equals(that.values));
   }
 
   @Override
@@ -121,11 +113,12 @@ public final class DateTimePickerElement extends BlockElement implements InputEl
   public static final class Builder implements Buildable<DateTimePickerElement> {
     private final BuilderState state = new BuilderState("DateTimePickerElement", "datetimepicker");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
-     * Sets the identifier Slack returns in interaction payloads when a user acts on this element.
-     * It must be unique among the elements of its block.
+     * Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
      *
      * <p>Slack allows at most 255 characters.
      *
@@ -160,8 +153,7 @@ public final class DateTimePickerElement extends BlockElement implements InputEl
     }
 
     /**
-     * Sets whether the element receives focus when the view opens. Only one element per view may do
-     * so.
+     * Sets whether the element receives focus when the view opens. Only one element per view may do so.
      *
      * @param value value for Slack's {@code focus_on_load} field
      * @return this builder

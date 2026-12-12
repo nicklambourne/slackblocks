@@ -73,6 +73,66 @@ final class InvalidConformanceTest {
 
   private static InvalidValue invalidValue(String id) {
     return switch (id) {
+      case "rich-text-color-value-empty" ->
+          invalid("RichTextColor", map("type", "color", "value", ""));
+      case "rich-text-color-preformatted" ->
+          invalid(
+              "RichTextCodeBlock",
+              map(
+                  "type",
+                  "rich_text_preformatted",
+                  "elements",
+                  List.of(map("type", "color", "value", "#aBc"))));
+      case "rich-text-file-file-id-empty" ->
+          invalid("RichTextFile", map("type", "file", "file_id", ""));
+      case "rich-text-file-preformatted" ->
+          invalid(
+              "RichTextCodeBlock",
+              map(
+                  "type",
+                  "rich_text_preformatted",
+                  "elements",
+                  List.of(map("type", "file", "file_id", "F12345678"))));
+      case "rich-text-canvas-message-unfurl-root-message-ts-empty" ->
+          invalid(
+              "RichTextCanvasMessageUnfurl",
+              map(
+                  "type",
+                  "canvas_message_unfurl",
+                  "root_message_ts",
+                  "",
+                  "root_message_channel",
+                  "C12345678"));
+      case "rich-text-canvas-message-unfurl-root-message-channel-empty" ->
+          invalid(
+              "RichTextCanvasMessageUnfurl",
+              map(
+                  "type",
+                  "canvas_message_unfurl",
+                  "root_message_ts",
+                  "1797026400.12345678901234567890",
+                  "root_message_channel",
+                  ""));
+      case "rich-text-canvas-message-unfurl-preformatted" ->
+          invalid(
+              "RichTextCodeBlock",
+              map(
+                  "type",
+                  "rich_text_preformatted",
+                  "elements",
+                  List.of(
+                      map(
+                          "type",
+                          "canvas_message_unfurl",
+                          "root_message_ts",
+                          "1797026400.12345678901234567890",
+                          "root_message_channel",
+                          "C12345678"))));
+      case "rich-text-file-text-empty" ->
+          invalid("RichTextFile", map("type", "file", "file_id", "F12345678", "text", ""));
+      case "rich-text-file-url-empty" ->
+          invalid("RichTextFile", map("type", "file", "file_id", "F12345678", "url", ""));
+
       case "rich-text-date-format-empty" ->
           invalid("RichTextDate", map("type", "date", "timestamp", 0, "format", ""));
       case "rich-text-date-timezone-empty" ->

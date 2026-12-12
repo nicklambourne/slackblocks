@@ -11,6 +11,18 @@ RICH_TEXT_DATE_TIMEZONE_MIN_LENGTH = 1
 RICH_TEXT_DATE_URL_MIN_LENGTH = 1
 # rich_text.date.fallback.min_length
 RICH_TEXT_DATE_FALLBACK_MIN_LENGTH = 1
+# rich_text.canvas_message_unfurl.root_message_ts.min_length
+RICH_TEXT_CANVAS_MESSAGE_UNFURL_ROOT_MESSAGE_TS_MIN_LENGTH = 1
+# rich_text.canvas_message_unfurl.root_message_channel.min_length
+RICH_TEXT_CANVAS_MESSAGE_UNFURL_ROOT_MESSAGE_CHANNEL_MIN_LENGTH = 1
+# rich_text.color.value.min_length
+RICH_TEXT_COLOR_VALUE_MIN_LENGTH = 1
+# rich_text.file.file_id.min_length
+RICH_TEXT_FILE_FILE_ID_MIN_LENGTH = 1
+# rich_text.file.text.min_length
+RICH_TEXT_FILE_TEXT_MIN_LENGTH = 1
+# rich_text.file.url.min_length
+RICH_TEXT_FILE_URL_MIN_LENGTH = 1
 # auth_provider.value.min_length
 AUTH_PROVIDER_VALUE_MIN_LENGTH = 1
 # auth_provider.value.max_length

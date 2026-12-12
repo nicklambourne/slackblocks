@@ -17,16 +17,14 @@ import java.util.Optional;
 /**
  * One task with its status, details, output, and sources.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code taskId}, {@code title}, {@code status}.
  *   <li>A standalone task card's status cannot be pending; pending is only valid for plan tasks.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/task-card-block">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/task-card-block">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class TaskCardBlock implements Block {
@@ -49,12 +47,12 @@ public final class TaskCardBlock implements Block {
     return new Builder();
   }
 
+
   /**
    * Returns the identifier of the task.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public String getTaskId() {
     return TypedFields.required(fields, "TaskCardBlock", "task_id", String.class);
@@ -64,8 +62,7 @@ public final class TaskCardBlock implements Block {
    * Returns the task title.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public String getTitle() {
     return TypedFields.required(fields, "TaskCardBlock", "title", String.class);
@@ -75,8 +72,7 @@ public final class TaskCardBlock implements Block {
    * Returns a rich text description of the task.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<RichTextBlock> getDetails() {
     return TypedFields.optional(fields, "TaskCardBlock", "details", RichTextBlock.class);
@@ -86,8 +82,7 @@ public final class TaskCardBlock implements Block {
    * Returns rich text describing the task's output.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<RichTextBlock> getOutput() {
     return TypedFields.optional(fields, "TaskCardBlock", "output", RichTextBlock.class);
@@ -97,8 +92,7 @@ public final class TaskCardBlock implements Block {
    * Returns links to the sources the task used, in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<UrlSource> getSources() {
     return TypedFields.list(fields, "TaskCardBlock", "sources", UrlSource.class);
@@ -108,8 +102,7 @@ public final class TaskCardBlock implements Block {
    * Returns the task's current state.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<TaskStatus> getStatus() {
     return TypedFields.optionalEnum(fields, "TaskCardBlock", "status", TaskStatus::fromWireValue);
@@ -144,7 +137,9 @@ public final class TaskCardBlock implements Block {
   public static final class Builder implements Buildable<TaskCardBlock> {
     private final BuilderState state = new BuilderState("TaskCardBlock", "task_card");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets the identifier of the task.
@@ -221,8 +216,7 @@ public final class TaskCardBlock implements Block {
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
-     * stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *

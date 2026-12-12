@@ -12,21 +12,20 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import io.github.nicklambourne.slackblocks.object.SlackFile;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
  * An image displayed inside a section, context, or card.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code altText}.
  *   <li>Provide exactly one of an image URL or a Slack file.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/image-element">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/image-element">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class ImageElement extends BlockElement implements Element, ContextElement {
@@ -49,12 +48,12 @@ public final class ImageElement extends BlockElement implements Element, Context
     return new Builder();
   }
 
+
   /**
    * Returns a plain-text summary of the image or video for assistive technology.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public String getAltText() {
     return TypedFields.required(fields, "ImageElement", "alt_text", String.class);
@@ -64,8 +63,7 @@ public final class ImageElement extends BlockElement implements Element, Context
    * Returns the publicly accessible URL of the image. Cannot be combined with a Slack file.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getImageUrl() {
     return TypedFields.optional(fields, "ImageElement", "image_url", String.class);
@@ -75,8 +73,7 @@ public final class ImageElement extends BlockElement implements Element, Context
    * Returns a file hosted in Slack as the image source. Cannot be combined with an image URL.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<SlackFile> getSlackFile() {
     return TypedFields.optional(fields, "ImageElement", "slack_file", SlackFile.class);
@@ -111,7 +108,9 @@ public final class ImageElement extends BlockElement implements Element, Context
   public static final class Builder implements Buildable<ImageElement> {
     private final BuilderState state = new BuilderState("ImageElement", "image");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets a plain-text summary of the image or video for assistive technology.

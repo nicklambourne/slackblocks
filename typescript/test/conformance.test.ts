@@ -75,6 +75,9 @@ import {
   richTextCodeBlock,
   richTextEmoji,
   richTextDate,
+  richTextColor,
+  richTextFile,
+  richTextCanvasMessageUnfurl,
   richTextInput,
   richTextLink,
   richTextList,
@@ -337,6 +340,9 @@ function constructRichText(input: FixtureInput): unknown {
     case "channel": return richTextChannel(value.channelId, value.style, {}, value.tabId);
     case "emoji": return richTextEmoji(value.name, {}, value.skinTone, value.style);
     case "date": return richTextDate(value);
+    case "color": return richTextColor(value);
+    case "file": return richTextFile(value);
+    case "canvas_message_unfurl": return richTextCanvasMessageUnfurl(value);
     case "rich_text": return richTextBlock(value);
     case "link": return richTextLink(value);
     case "rich_text_list": return richTextList(value);
@@ -528,6 +534,15 @@ const invalidCases: Record<string, () => unknown> = {
   "rich-text-date-url-empty": () => richTextDate({timestamp: 0, format: "{date_short}", url: ""}),
   "rich-text-date-fallback-empty": () => richTextDate({timestamp: 0, format: "{date_short}", fallback: ""}),
   "rich-text-date-preformatted": () => richTextCodeBlock([richTextDate({timestamp: 0, format: "{date_short}"})]),
+  "rich-text-color-value-empty": () => richTextColor({value: ""}),
+  "rich-text-color-preformatted": () => richTextCodeBlock([richTextColor({value: "#aBc"})]),
+  "rich-text-file-file-id-empty": () => richTextFile({fileId: ""}),
+  "rich-text-file-preformatted": () => richTextCodeBlock([richTextFile({fileId: "F12345678"})]),
+  "rich-text-canvas-message-unfurl-root-message-ts-empty": () => richTextCanvasMessageUnfurl({rootMessageTs: "", rootMessageChannel: "C12345678"}),
+  "rich-text-canvas-message-unfurl-root-message-channel-empty": () => richTextCanvasMessageUnfurl({rootMessageTs: "1797026400.12345678901234567890", rootMessageChannel: ""}),
+  "rich-text-canvas-message-unfurl-preformatted": () => richTextCodeBlock([richTextCanvasMessageUnfurl({rootMessageTs: "1797026400.12345678901234567890", rootMessageChannel: "C12345678"})]),
+  "rich-text-file-text-empty": () => richTextFile({fileId: "F12345678", text: ""}),
+  "rich-text-file-url-empty": () => richTextFile({fileId: "F12345678", url: ""}),
   "text-empty": () => plainText(""),
   "text-too-long": () => plainText("x".repeat(3001)),
   "button-agent-prompt-too-long": () => api.Button().text("A").agentPrompt("😀".repeat(4001)).build(),
@@ -1336,6 +1351,9 @@ const CAPABILITY_BY_FACTORY: Record<string, string> = {
   richTextCodeBlock: "rich_text.code_block",
   richTextEmoji: "rich_text.emoji",
   richTextDate: "rich_text.date",
+  richTextColor: "rich_text.color",
+  richTextFile: "rich_text.file",
+  richTextCanvasMessageUnfurl: "rich_text.canvas_message_unfurl",
   richTextLink: "rich_text.link",
   richTextList: "rich_text.list",
   richTextQuote: "rich_text.quote",

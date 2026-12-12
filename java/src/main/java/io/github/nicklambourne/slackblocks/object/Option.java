@@ -16,15 +16,13 @@ import java.util.Optional;
 /**
  * A selectable option for menus, checkboxes, radio buttons, and overflow menus.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code text}, {@code value}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/composition-objects/option-object">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/composition-objects/option-object">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class Option implements SlackObject {
@@ -62,8 +60,7 @@ public final class Option implements SlackObject {
    * Returns the option label shown to users.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Text getText() {
     return TypedFields.requiredText(fields, "Option", "text", Text.class);
@@ -73,8 +70,7 @@ public final class Option implements SlackObject {
    * Returns the value sent in interaction payloads when this option is chosen.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public String getValue() {
     return TypedFields.required(fields, "Option", "value", String.class);
@@ -84,8 +80,7 @@ public final class Option implements SlackObject {
    * Returns supporting text shown below the label. Only rendered by checkboxes and radio buttons.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Text> getDescription() {
     return TypedFields.optionalText(fields, "Option", "description", Text.class);
@@ -95,8 +90,7 @@ public final class Option implements SlackObject {
    * Returns a URL loaded in the user's browser when an overflow menu option is chosen.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getUrl() {
     return TypedFields.optional(fields, "Option", "url", String.class);
@@ -131,13 +125,14 @@ public final class Option implements SlackObject {
   public static final class Builder implements Buildable<Option> {
     private final BuilderState state = new BuilderState("Option", "");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets the option label shown to users.
      *
-     * <p>Required. Slack allows at most 75 characters. The string is sent as a {@code plain_text}
-     * text object.
+     * <p>Required. Slack allows at most 75 characters. The string is sent as a {@code plain_text} text object.
      *
      * @param value text content
      * @return this builder
@@ -189,16 +184,13 @@ public final class Option implements SlackObject {
     /**
      * Sets supporting text shown below the label. Only rendered by checkboxes and radio buttons.
      *
-     * <p>Slack allows at most 75 characters. The string is sent as a {@code plain_text} text
-     * object.
+     * <p>Slack allows at most 75 characters. The string is sent as a {@code plain_text} text object.
      *
      * @param value text content
      * @return this builder
      */
     public Builder description(String value) {
-      state.set(
-          "description",
-          WireObjects.text("plain_text", Objects.requireNonNull(value, "description")));
+      state.set("description", WireObjects.text("plain_text", Objects.requireNonNull(value, "description")));
       return this;
     }
 

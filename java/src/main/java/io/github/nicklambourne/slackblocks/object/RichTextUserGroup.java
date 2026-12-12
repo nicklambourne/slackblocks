@@ -9,20 +9,19 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
  * A user group mention inside rich text.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code userGroupId}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class RichTextUserGroup implements RichTextSectionElement {
@@ -45,12 +44,12 @@ public final class RichTextUserGroup implements RichTextSectionElement {
     return new Builder();
   }
 
+
   /**
    * Returns the ID of the mentioned user group.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public String getUserGroupId() {
     return TypedFields.required(fields, "RichTextUserGroup", "usergroup_id", String.class);
@@ -60,8 +59,7 @@ public final class RichTextUserGroup implements RichTextSectionElement {
    * Returns the visual style.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<RichTextStyle> getStyle() {
     return TypedFields.optionalStyle(fields, "RichTextUserGroup", "style");
@@ -96,7 +94,9 @@ public final class RichTextUserGroup implements RichTextSectionElement {
   public static final class Builder implements Buildable<RichTextUserGroup> {
     private final BuilderState state = new BuilderState("RichTextUserGroup", "usergroup");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets the ID of the mentioned user group.

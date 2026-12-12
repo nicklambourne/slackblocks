@@ -21,16 +21,13 @@ import java.util.Optional;
 /**
  * A menu for selecting one option defined in the payload.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Use options or option groups, not both.
  * </ul>
  *
- * @see <a
- *     href="https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class StaticSelectElement extends BlockElement implements InputElement {
@@ -53,13 +50,12 @@ public final class StaticSelectElement extends BlockElement implements InputElem
     return new Builder();
   }
 
+
   /**
-   * Returns the identifier Slack returns in interaction payloads when a user acts on this element.
-   * It must be unique among the elements of its block.
+   * Returns the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
    *
    * @return the value
-   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a
-   *     value this type cannot represent
+   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a value this type cannot represent
    */
   public String getActionId() {
     return TypedFields.required(fields, "StaticSelectElement", "action_id", String.class);
@@ -69,8 +65,7 @@ public final class StaticSelectElement extends BlockElement implements InputElem
    * Returns selectable options in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<Option> getOptions() {
     return TypedFields.list(fields, "StaticSelectElement", "options", Option.class);
@@ -80,8 +75,7 @@ public final class StaticSelectElement extends BlockElement implements InputElem
    * Returns labelled groups of options in display order. Cannot be combined with ungrouped options.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<OptionGroup> getOptionGroups() {
     return TypedFields.list(fields, "StaticSelectElement", "option_groups", OptionGroup.class);
@@ -91,8 +85,7 @@ public final class StaticSelectElement extends BlockElement implements InputElem
    * Returns the option selected when the element loads. It must match an option in the element.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Option> getInitialOption() {
     return TypedFields.optional(fields, "StaticSelectElement", "initial_option", Option.class);
@@ -102,20 +95,17 @@ public final class StaticSelectElement extends BlockElement implements InputElem
    * Returns a confirmation dialog shown before the action is sent.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Confirmation> getConfirm() {
     return TypedFields.optional(fields, "StaticSelectElement", "confirm", Confirmation.class);
   }
 
   /**
-   * Returns whether the element receives focus when the view opens. Only one element per view may
-   * do so.
+   * Returns whether the element receives focus when the view opens. Only one element per view may do so.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getFocusOnLoad() {
     return TypedFields.optional(fields, "StaticSelectElement", "focus_on_load", Boolean.class);
@@ -125,8 +115,7 @@ public final class StaticSelectElement extends BlockElement implements InputElem
    * Returns the placeholder text shown before a value is chosen.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<PlainText> getPlaceholder() {
     return TypedFields.optionalText(fields, "StaticSelectElement", "placeholder", PlainText.class);
@@ -139,8 +128,7 @@ public final class StaticSelectElement extends BlockElement implements InputElem
 
   @Override
   public boolean equals(Object other) {
-    return this == other
-        || (other instanceof StaticSelectElement that && values.equals(that.values));
+    return this == other || (other instanceof StaticSelectElement that && values.equals(that.values));
   }
 
   @Override
@@ -162,11 +150,12 @@ public final class StaticSelectElement extends BlockElement implements InputElem
   public static final class Builder implements Buildable<StaticSelectElement> {
     private final BuilderState state = new BuilderState("StaticSelectElement", "static_select");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
-     * Sets the identifier Slack returns in interaction payloads when a user acts on this element.
-     * It must be unique among the elements of its block.
+     * Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
      *
      * <p>Slack allows at most 255 characters.
      *
@@ -227,8 +216,7 @@ public final class StaticSelectElement extends BlockElement implements InputElem
     }
 
     /**
-     * Sets whether the element receives focus when the view opens. Only one element per view may do
-     * so.
+     * Sets whether the element receives focus when the view opens. Only one element per view may do so.
      *
      * @param value value for Slack's {@code focus_on_load} field
      * @return this builder
@@ -241,16 +229,13 @@ public final class StaticSelectElement extends BlockElement implements InputElem
     /**
      * Sets the placeholder text shown before a value is chosen.
      *
-     * <p>Slack allows at most 150 characters. The string is sent as a {@code plain_text} text
-     * object.
+     * <p>Slack allows at most 150 characters. The string is sent as a {@code plain_text} text object.
      *
      * @param value text content
      * @return this builder
      */
     public Builder placeholder(String value) {
-      state.set(
-          "placeholder",
-          WireObjects.text("plain_text", Objects.requireNonNull(value, "placeholder")));
+      state.set("placeholder", WireObjects.text("plain_text", Objects.requireNonNull(value, "placeholder")));
       return this;
     }
 

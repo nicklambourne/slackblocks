@@ -18,19 +18,15 @@ import java.util.Optional;
 /**
  * A payload for incoming webhooks.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Only blocks supported in messages are accepted.
- *   <li>Markdown block text is limited to 12,000 characters, and data table cell text to 20,000
- *       characters, across the whole message.
- *   <li>At most two data visualization blocks may be sent per message, across blocks and
- *       attachments after helper expansion (message.data_visualizations.max_items).
+ *   <li>Markdown block text is limited to 12,000 characters, and data table cell text to 20,000 characters, across the whole message.
+ *   <li>At most two data visualization blocks may be sent per message, across blocks and attachments after helper expansion (message.data_visualizations.max_items).
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class WebhookMessage implements SlackObject {
@@ -53,12 +49,12 @@ public final class WebhookMessage implements SlackObject {
     return new Builder();
   }
 
+
   /**
    * Returns the message blocks in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<Block> getBlocks() {
     return TypedFields.list(fields, "WebhookMessage", "blocks", Block.class);
@@ -68,8 +64,7 @@ public final class WebhookMessage implements SlackObject {
    * Returns legacy attachments in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<Attachment> getAttachments() {
     return TypedFields.list(fields, "WebhookMessage", "attachments", Attachment.class);
@@ -79,8 +74,7 @@ public final class WebhookMessage implements SlackObject {
    * Returns the fallback text used in notifications and by clients that cannot display blocks.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getText() {
     return TypedFields.optional(fields, "WebhookMessage", "text", String.class);
@@ -90,20 +84,17 @@ public final class WebhookMessage implements SlackObject {
    * Returns who can see the response.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<ResponseType> getResponseType() {
-    return TypedFields.optionalEnum(
-        fields, "WebhookMessage", "response_type", ResponseType::fromWireValue);
+    return TypedFields.optionalEnum(fields, "WebhookMessage", "response_type", ResponseType::fromWireValue);
   }
 
   /**
    * Returns whether the response replaces the message that triggered it.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getReplaceOriginal() {
     return TypedFields.optional(fields, "WebhookMessage", "replace_original", Boolean.class);
@@ -113,8 +104,7 @@ public final class WebhookMessage implements SlackObject {
    * Returns whether the response deletes the message that triggered it.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getDeleteOriginal() {
     return TypedFields.optional(fields, "WebhookMessage", "delete_original", Boolean.class);
@@ -124,8 +114,7 @@ public final class WebhookMessage implements SlackObject {
    * Returns whether Slack unfurls text-based links.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getUnfurlLinks() {
     return TypedFields.optional(fields, "WebhookMessage", "unfurl_links", Boolean.class);
@@ -135,8 +124,7 @@ public final class WebhookMessage implements SlackObject {
    * Returns whether Slack unfurls media links.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getUnfurlMedia() {
     return TypedFields.optional(fields, "WebhookMessage", "unfurl_media", Boolean.class);
@@ -146,8 +134,7 @@ public final class WebhookMessage implements SlackObject {
    * Returns message metadata as a JSON-compatible map, such as event_type and event_payload.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Map<String, Object>> getMetadata() {
     return TypedFields.optionalMap(values, "WebhookMessage", "metadata");
@@ -182,7 +169,9 @@ public final class WebhookMessage implements SlackObject {
   public static final class Builder implements Buildable<WebhookMessage> {
     private final BuilderState state = new BuilderState("WebhookMessage", "");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Adds the message blocks in display order.

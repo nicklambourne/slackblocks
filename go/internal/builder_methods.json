@@ -409,6 +409,11 @@
 		"Elements",
 		"BlockID"
 	],
+	"NewRichTextCanvasMessageUnfurl": [
+		"RootMessageTS",
+		"RootMessageChannel",
+		"Style"
+	],
 	"NewRichTextChannel": [
 		"ChannelID",
 		"Style",
@@ -417,6 +422,10 @@
 	"NewRichTextCodeBlock": [
 		"Elements",
 		"Border"
+	],
+	"NewRichTextColor": [
+		"Value",
+		"Style"
 	],
 	"NewRichTextDate": [
 		"Timestamp",
@@ -429,6 +438,13 @@
 	"NewRichTextEmoji": [
 		"Name",
 		"SkinTone",
+		"Style"
+	],
+	"NewRichTextFile": [
+		"FileID",
+		"Text",
+		"URL",
+		"IsSkillInvocation",
 		"Style"
 	],
 	"NewRichTextInput": [

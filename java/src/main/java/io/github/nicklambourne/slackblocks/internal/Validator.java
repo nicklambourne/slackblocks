@@ -28,6 +28,9 @@ public final class Validator {
           entry("context_actions", "elements"),
           entry("data_table", "rows", "caption"),
           entry("data_visualization", "title", "chart"),
+          entry("color", "value"),
+          entry("rich_text_file", "file_id"),
+          entry("canvas_message_unfurl", "root_message_ts", "root_message_channel"),
           entry("date", "timestamp", "format"),
           entry("emoji", "name"),
           entry("feedback_buttons", "positive_button", "negative_button"),
@@ -148,7 +151,7 @@ public final class Validator {
       fail(ErrorCategory.MISSING_REQUIRED, name, "expected at least one field");
     }
     validateBuilder(name, value);
-    validateObject(value, name);
+    validateObject(value, name, name.equals("RichTextFile"));
   }
 
   private static Map.Entry<String, List<String>> entry(String type, String... fields) {
@@ -209,8 +212,9 @@ public final class Validator {
     }
   }
 
-  private static void validateObject(Map<String, Object> value, String path) {
-    String type = value.get("type") instanceof String text ? text : "";
+  private static void validateObject(Map<String, Object> value, String path, boolean inline) {
+    String wireType = value.get("type") instanceof String text ? text : "";
+    String type = inline && wireType.equals("file") ? "rich_text_file" : wireType;
     for (String field : REQUIRED_FIELDS.getOrDefault(type, List.of())) {
       require(value, field, path);
     }
@@ -283,13 +287,51 @@ public final class Validator {
     if (type.equals("rich_text_preformatted")) {
       List<?> elements = listAt(value.get("elements"), child(path, "elements"));
       for (int i = 0; i < elements.size(); i++)
-        if (elements.get(i) instanceof Map<?, ?> element && "date".equals(element.get("type")))
+        if (elements.get(i) instanceof Map<?, ?> element
+            && Set.of("date", "color", "file", "canvas_message_unfurl")
+                .contains(element.get("type")))
           fail(
               ErrorCategory.TYPE_MISMATCH,
               child(path, "elements[" + i + "]"),
-              "dates are not allowed in preformatted text");
+              "this inline element is not allowed in preformatted text");
     }
     switch (type) {
+      case "color", "rich_text_file", "canvas_message_unfurl" -> {
+        List<String> fields =
+            switch (type) {
+              case "color" -> List.of("value");
+              case "rich_text_file" -> List.of("file_id", "text", "url");
+              default -> List.of("root_message_ts", "root_message_channel");
+            };
+        for (String field : fields) {
+          if (!value.containsKey(field)) continue;
+          if (!(value.get(field) instanceof String))
+            fail(ErrorCategory.TYPE_MISMATCH, child(path, field), "expected a string");
+          stringLength(
+              java.util.Objects.requireNonNull((String) value.get(field)),
+              child(path, field),
+              1,
+              Integer.MAX_VALUE);
+        }
+        if (type.equals("rich_text_file")
+            && value.containsKey("is_skill_invocation")
+            && !(value.get("is_skill_invocation") instanceof Boolean))
+          fail(
+              ErrorCategory.TYPE_MISMATCH,
+              child(path, "is_skill_invocation"),
+              "expected a boolean");
+        validateInlineStyle(
+            value,
+            path,
+            Set.of(
+                "bold",
+                "italic",
+                "strike",
+                "highlight",
+                "client_highlight",
+                "underline",
+                "unlink"));
+      }
       case "date" -> {
         Object timestamp = value.get("timestamp");
         if (!(timestamp instanceof Number number)
@@ -580,7 +622,10 @@ public final class Validator {
         validateNested(
             field.getValue(),
             child(path, field.getKey()),
-            type.equals("table") && field.getKey().equals("column_settings"));
+            type.equals("table") && field.getKey().equals("column_settings"),
+            field.getKey().equals("elements")
+                && Set.of("rich_text_section", "rich_text_quote", "rich_text_preformatted")
+                    .contains(type));
       }
     }
   }
@@ -1319,15 +1364,16 @@ public final class Validator {
     }
   }
 
-  private static void validateNested(@Nullable Object value, String path, boolean nullableItems) {
+  private static void validateNested(
+      @Nullable Object value, String path, boolean nullableItems, boolean inline) {
     if (value == null) {
       fail(ErrorCategory.TYPE_MISMATCH, path, "expected a value, not null");
     } else if (value instanceof Map<?, ?>) {
-      validateObject(objectAt(value, path), path);
+      validateObject(objectAt(value, path), path, inline);
     } else if (value instanceof List<?> list) {
       for (int index = 0; index < list.size(); index++) {
         if (list.get(index) == null && nullableItems) continue;
-        validateNested(list.get(index), path + "[" + index + "]", false);
+        validateNested(list.get(index), path + "[" + index + "]", false, inline);
       }
     } else if (value instanceof Double number && !Double.isFinite(number)) {
       fail(ErrorCategory.TYPE_MISMATCH, path, "expected a finite number");

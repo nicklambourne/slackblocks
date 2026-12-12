@@ -16,16 +16,13 @@ import java.util.Optional;
 /**
  * One button of a feedback buttons element.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code text}, {@code value}.
  * </ul>
  *
- * @see <a
- *     href="https://docs.slack.dev/reference/block-kit/block-elements/feedback-buttons-element">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/feedback-buttons-element">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class FeedbackButton implements SlackObject {
@@ -48,12 +45,12 @@ public final class FeedbackButton implements SlackObject {
     return new Builder();
   }
 
+
   /**
    * Returns the button label.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public PlainText getText() {
     return TypedFields.requiredText(fields, "FeedbackButton", "text", PlainText.class);
@@ -63,8 +60,7 @@ public final class FeedbackButton implements SlackObject {
    * Returns the application-defined value sent in interaction payloads.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public String getValue() {
     return TypedFields.required(fields, "FeedbackButton", "value", String.class);
@@ -74,8 +70,7 @@ public final class FeedbackButton implements SlackObject {
    * Returns the label read by screen readers in place of the visible text.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getAccessibilityLabel() {
     return TypedFields.optional(fields, "FeedbackButton", "accessibility_label", String.class);
@@ -110,13 +105,14 @@ public final class FeedbackButton implements SlackObject {
   public static final class Builder implements Buildable<FeedbackButton> {
     private final BuilderState state = new BuilderState("FeedbackButton", "");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets the button label.
      *
-     * <p>Required. Slack allows at most 75 characters. The string is sent as a {@code plain_text}
-     * text object.
+     * <p>Required. Slack allows at most 75 characters. The string is sent as a {@code plain_text} text object.
      *
      * @param value text content
      * @return this builder

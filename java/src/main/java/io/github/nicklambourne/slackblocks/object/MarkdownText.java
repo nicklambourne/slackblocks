@@ -17,15 +17,13 @@ import java.util.Optional;
 /**
  * A mrkdwn text composition object.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code text}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/composition-objects/text-object">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/composition-objects/text-object">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class MarkdownText extends TextObject implements Text, ContextElement {
@@ -63,8 +61,7 @@ public final class MarkdownText extends TextObject implements Text, ContextEleme
    * Returns whether Slack leaves URLs, mentions, and channel names unlinked.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getVerbatim() {
     return TypedFields.optional(fields, "MarkdownText", "verbatim", Boolean.class);
@@ -119,7 +116,9 @@ public final class MarkdownText extends TextObject implements Text, ContextEleme
   public static final class Builder implements Buildable<MarkdownText> {
     private final BuilderState state = new BuilderState("MarkdownText", "mrkdwn");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets the mrkdwn-formatted text content.

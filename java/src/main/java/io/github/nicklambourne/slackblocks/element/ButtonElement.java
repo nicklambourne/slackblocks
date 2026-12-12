@@ -18,16 +18,14 @@ import java.util.Optional;
 /**
  * An interactive button that sends a payload or opens a URL.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code text}.
  *   <li>A prompt display requires an agent prompt.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/button-element">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/button-element">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class ButtonElement extends BlockElement implements Element {
@@ -65,32 +63,27 @@ public final class ButtonElement extends BlockElement implements Element {
    * Returns the button label.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public PlainText getText() {
     return TypedFields.requiredText(fields, "ButtonElement", "text", PlainText.class);
   }
 
   /**
-   * Returns the identifier Slack returns in interaction payloads when a user acts on this element.
-   * It must be unique among the elements of its block.
+   * Returns the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
    *
    * @return the value
-   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a
-   *     value this type cannot represent
+   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a value this type cannot represent
    */
   public String getActionId() {
     return TypedFields.required(fields, "ButtonElement", "action_id", String.class);
   }
 
   /**
-   * Returns a URL opened in the user's browser when the button is clicked. Slack still sends an
-   * interaction payload.
+   * Returns a URL opened in the user's browser when the button is clicked. Slack still sends an interaction payload.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getUrl() {
     return TypedFields.optional(fields, "ButtonElement", "url", String.class);
@@ -100,8 +93,7 @@ public final class ButtonElement extends BlockElement implements Element {
    * Returns the application-defined value sent in interaction payloads.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getValue() {
     return TypedFields.optional(fields, "ButtonElement", "value", String.class);
@@ -111,8 +103,7 @@ public final class ButtonElement extends BlockElement implements Element {
    * Returns the button's emphasis. Omit it for the default neutral style.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<ButtonStyle> getStyle() {
     return TypedFields.optionalEnum(fields, "ButtonElement", "style", ButtonStyle::fromWireValue);
@@ -122,8 +113,7 @@ public final class ButtonElement extends BlockElement implements Element {
    * Returns a confirmation dialog shown before the action is sent.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Confirmation> getConfirm() {
     return TypedFields.optional(fields, "ButtonElement", "confirm", Confirmation.class);
@@ -133,32 +123,27 @@ public final class ButtonElement extends BlockElement implements Element {
    * Returns the label read by screen readers in place of the visible text.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getAccessibilityLabel() {
     return TypedFields.optional(fields, "ButtonElement", "accessibility_label", String.class);
   }
 
   /**
-   * Returns a prompt sent to Slackbot when AI is available to the clicking user. The app receives a
-   * block_actions payload in either case and must acknowledge it within three seconds.
+   * Returns a prompt sent to Slackbot when AI is available to the clicking user. The app receives a block_actions payload in either case and must acknowledge it within three seconds.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getAgentPrompt() {
     return TypedFields.optional(fields, "ButtonElement", "agent_prompt", String.class);
   }
 
   /**
-   * Returns the collapsed Slackbot message text in place of the full prompt. Requires agent_prompt.
-   * Omit this field to let Slack use the button text; the full prompt remains expandable.
+   * Returns the collapsed Slackbot message text in place of the full prompt. Requires agent_prompt. Omit this field to let Slack use the button text; the full prompt remains expandable.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getAgentPromptDisplay() {
     return TypedFields.optional(fields, "ButtonElement", "agent_prompt_display", String.class);
@@ -193,13 +178,14 @@ public final class ButtonElement extends BlockElement implements Element {
   public static final class Builder implements Buildable<ButtonElement> {
     private final BuilderState state = new BuilderState("ButtonElement", "button");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets the button label.
      *
-     * <p>Required. Slack allows at most 75 characters. The string is sent as a {@code plain_text}
-     * text object.
+     * <p>Required. Slack allows at most 75 characters. The string is sent as a {@code plain_text} text object.
      *
      * @param value text content
      * @return this builder
@@ -236,8 +222,7 @@ public final class ButtonElement extends BlockElement implements Element {
     }
 
     /**
-     * Sets the identifier Slack returns in interaction payloads when a user acts on this element.
-     * It must be unique among the elements of its block.
+     * Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
      *
      * <p>Slack allows at most 255 characters.
      *
@@ -250,8 +235,7 @@ public final class ButtonElement extends BlockElement implements Element {
     }
 
     /**
-     * Sets a URL opened in the user's browser when the button is clicked. Slack still sends an
-     * interaction payload.
+     * Sets a URL opened in the user's browser when the button is clicked. Slack still sends an interaction payload.
      *
      * <p>Slack allows at most 3000 characters.
      *
@@ -312,8 +296,7 @@ public final class ButtonElement extends BlockElement implements Element {
     }
 
     /**
-     * Sets a prompt sent to Slackbot when AI is available to the clicking user. The app receives a
-     * block_actions payload in either case and must acknowledge it within three seconds.
+     * Sets a prompt sent to Slackbot when AI is available to the clicking user. The app receives a block_actions payload in either case and must acknowledge it within three seconds.
      *
      * <p>Slack allows at most 4000 characters.
      *
@@ -326,8 +309,7 @@ public final class ButtonElement extends BlockElement implements Element {
     }
 
     /**
-     * Sets the collapsed Slackbot message text in place of the full prompt. Requires agent_prompt.
-     * Omit this field to let Slack use the button text; the full prompt remains expandable.
+     * Sets the collapsed Slackbot message text in place of the full prompt. Requires agent_prompt. Omit this field to let Slack use the button text; the full prompt remains expandable.
      *
      * @param value value for Slack's {@code agent_prompt_display} field
      * @return this builder

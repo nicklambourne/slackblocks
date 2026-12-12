@@ -18,20 +18,15 @@ import java.util.Optional;
 /**
  * A response body for slash commands and interaction response URLs.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Only blocks supported in messages are accepted.
- *   <li>Markdown block text is limited to 12,000 characters, and data table cell text to 20,000
- *       characters, across the whole message.
- *   <li>At most two data visualization blocks may be sent per message, across blocks and
- *       attachments after helper expansion (message.data_visualizations.max_items).
+ *   <li>Markdown block text is limited to 12,000 characters, and data table cell text to 20,000 characters, across the whole message.
+ *   <li>At most two data visualization blocks may be sent per message, across blocks and attachments after helper expansion (message.data_visualizations.max_items).
  * </ul>
  *
- * @see <a
- *     href="https://docs.slack.dev/interactivity/handling-user-interaction#message_responses">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/interactivity/handling-user-interaction#message_responses">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class MessageResponse implements SlackObject {
@@ -54,12 +49,12 @@ public final class MessageResponse implements SlackObject {
     return new Builder();
   }
 
+
   /**
    * Returns the response blocks in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<Block> getBlocks() {
     return TypedFields.list(fields, "MessageResponse", "blocks", Block.class);
@@ -69,8 +64,7 @@ public final class MessageResponse implements SlackObject {
    * Returns legacy attachments in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<Attachment> getAttachments() {
     return TypedFields.list(fields, "MessageResponse", "attachments", Attachment.class);
@@ -80,8 +74,7 @@ public final class MessageResponse implements SlackObject {
    * Returns the fallback text used in notifications and by clients that cannot display blocks.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getText() {
     return TypedFields.optional(fields, "MessageResponse", "text", String.class);
@@ -91,8 +84,7 @@ public final class MessageResponse implements SlackObject {
    * Returns whether Slack formats the top-level text as mrkdwn.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getMrkdwn() {
     return TypedFields.optional(fields, "MessageResponse", "mrkdwn", Boolean.class);
@@ -102,8 +94,7 @@ public final class MessageResponse implements SlackObject {
    * Returns whether the response replaces the message that triggered it.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getReplaceOriginal() {
     return TypedFields.optional(fields, "MessageResponse", "replace_original", Boolean.class);
@@ -113,12 +104,10 @@ public final class MessageResponse implements SlackObject {
    * Returns who can see the response.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<ResponseType> getResponseType() {
-    return TypedFields.optionalEnum(
-        fields, "MessageResponse", "response_type", ResponseType::fromWireValue);
+    return TypedFields.optionalEnum(fields, "MessageResponse", "response_type", ResponseType::fromWireValue);
   }
 
   @Override

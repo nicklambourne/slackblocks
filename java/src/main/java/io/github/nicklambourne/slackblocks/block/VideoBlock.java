@@ -16,8 +16,7 @@ import java.util.Optional;
 /**
  * An embedded video player.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code altText}, {@code thumbnailUrl}, {@code title}, {@code videoUrl}.
@@ -46,12 +45,12 @@ public final class VideoBlock implements Block, LayoutChild, LayoutFallback, Aut
     return new Builder();
   }
 
+
   /**
    * Returns a plain-text summary of the image or video for assistive technology.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public String getAltText() {
     return TypedFields.required(fields, "VideoBlock", "alt_text", String.class);
@@ -61,8 +60,7 @@ public final class VideoBlock implements Block, LayoutChild, LayoutFallback, Aut
    * Returns the URL of the image shown before the video plays.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public String getThumbnailUrl() {
     return TypedFields.required(fields, "VideoBlock", "thumbnail_url", String.class);
@@ -72,8 +70,7 @@ public final class VideoBlock implements Block, LayoutChild, LayoutFallback, Aut
    * Returns the video title.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public PlainText getTitle() {
     return TypedFields.requiredText(fields, "VideoBlock", "title", PlainText.class);
@@ -83,8 +80,7 @@ public final class VideoBlock implements Block, LayoutChild, LayoutFallback, Aut
    * Returns the embeddable URL of the video. The domain must be listed in the app's unfurl domains.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public String getVideoUrl() {
     return TypedFields.required(fields, "VideoBlock", "video_url", String.class);
@@ -94,8 +90,7 @@ public final class VideoBlock implements Block, LayoutChild, LayoutFallback, Aut
    * Returns the name of the video's author.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getAuthorName() {
     return TypedFields.optional(fields, "VideoBlock", "author_name", String.class);
@@ -105,8 +100,7 @@ public final class VideoBlock implements Block, LayoutChild, LayoutFallback, Aut
    * Returns the video description.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<PlainText> getDescription() {
     return TypedFields.optionalText(fields, "VideoBlock", "description", PlainText.class);
@@ -116,8 +110,7 @@ public final class VideoBlock implements Block, LayoutChild, LayoutFallback, Aut
    * Returns the URL of the video provider's icon.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getProviderIconUrl() {
     return TypedFields.optional(fields, "VideoBlock", "provider_icon_url", String.class);
@@ -127,8 +120,7 @@ public final class VideoBlock implements Block, LayoutChild, LayoutFallback, Aut
    * Returns the name of the video provider, such as YouTube.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getProviderName() {
     return TypedFields.optional(fields, "VideoBlock", "provider_name", String.class);
@@ -138,8 +130,7 @@ public final class VideoBlock implements Block, LayoutChild, LayoutFallback, Aut
    * Returns the HTTPS URL opened when the title is clicked.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getTitleUrl() {
     return TypedFields.optional(fields, "VideoBlock", "title_url", String.class);
@@ -174,7 +165,9 @@ public final class VideoBlock implements Block, LayoutChild, LayoutFallback, Aut
   public static final class Builder implements Buildable<VideoBlock> {
     private final BuilderState state = new BuilderState("VideoBlock", "video");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets a plain-text summary of the image or video for assistive technology.
@@ -205,8 +198,7 @@ public final class VideoBlock implements Block, LayoutChild, LayoutFallback, Aut
     /**
      * Sets the video title.
      *
-     * <p>Required. Slack allows at most 200 characters. The string is sent as a {@code plain_text}
-     * text object.
+     * <p>Required. Slack allows at most 200 characters. The string is sent as a {@code plain_text} text object.
      *
      * @param value text content
      * @return this builder
@@ -243,8 +235,7 @@ public final class VideoBlock implements Block, LayoutChild, LayoutFallback, Aut
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
-     * stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *
@@ -272,16 +263,13 @@ public final class VideoBlock implements Block, LayoutChild, LayoutFallback, Aut
     /**
      * Sets the video description.
      *
-     * <p>Slack allows at most 200 characters. The string is sent as a {@code plain_text} text
-     * object.
+     * <p>Slack allows at most 200 characters. The string is sent as a {@code plain_text} text object.
      *
      * @param value text content
      * @return this builder
      */
     public Builder description(String value) {
-      state.set(
-          "description",
-          WireObjects.text("plain_text", Objects.requireNonNull(value, "description")));
+      state.set("description", WireObjects.text("plain_text", Objects.requireNonNull(value, "description")));
       return this;
     }
 

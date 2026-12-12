@@ -42,7 +42,7 @@ module Slackblocks
       case klass.name.split("::").last
       when "RichTextCodeBlock"
         wire.fetch("elements").each_with_index do |element, index|
-          fail!("type-mismatch", "#{path}.elements[#{index}]", "dates are not allowed in preformatted text") if element["type"] == "date"
+          fail!("type-mismatch", "#{path}.elements[#{index}]", "this inline element is not allowed in preformatted text") if %w[date color file canvas_message_unfurl].include?(element["type"])
         end
       when "AuthProviderBlock"
         %w[icon_url auth_url disconnect_url].each do |key|

@@ -1,5 +1,10 @@
 # Spec changelog
 
+## 1.10.0 — unreleased
+
+- Add color, inline file and canvas message unfurl elements to all ten implementations. Keep file blocks distinct by native role, preserve timestamp strings and false flags, and reject empty supplied strings and preformatted placement.
+
+
 ## 1.9.0 — unreleased
 
 - Add native rich-text dates in all ten implementations; preserve integer seconds, optional fields and false flags, reject empty supplied strings and preformatted placement. See `evidence/rich-text-date-20261212.json`.

@@ -19,17 +19,13 @@ import java.util.OptionalInt;
 /**
  * A single-line or multi-line free-text input.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
- *   <li>When both min_length and max_length are supplied, min_length must not exceed max_length;
- *       otherwise the input cannot be satisfied.
+ *   <li>When both min_length and max_length are supplied, min_length must not exceed max_length; otherwise the input cannot be satisfied.
  * </ul>
  *
- * @see <a
- *     href="https://docs.slack.dev/reference/block-kit/block-elements/plain-text-input-element">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/plain-text-input-element">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class PlainTextInputElement extends BlockElement implements InputElement {
@@ -52,13 +48,12 @@ public final class PlainTextInputElement extends BlockElement implements InputEl
     return new Builder();
   }
 
+
   /**
-   * Returns the identifier Slack returns in interaction payloads when a user acts on this element.
-   * It must be unique among the elements of its block.
+   * Returns the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
    *
    * @return the value
-   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a
-   *     value this type cannot represent
+   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a value this type cannot represent
    */
   public String getActionId() {
     return TypedFields.required(fields, "PlainTextInputElement", "action_id", String.class);
@@ -68,8 +63,7 @@ public final class PlainTextInputElement extends BlockElement implements InputEl
    * Returns the value present when the input loads.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getInitialValue() {
     return TypedFields.optional(fields, "PlainTextInputElement", "initial_value", String.class);
@@ -79,8 +73,7 @@ public final class PlainTextInputElement extends BlockElement implements InputEl
    * Returns whether the input is a multi-line text area.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getMultiline() {
     return TypedFields.optional(fields, "PlainTextInputElement", "multiline", Boolean.class);
@@ -90,8 +83,7 @@ public final class PlainTextInputElement extends BlockElement implements InputEl
    * Returns the minimum number of characters the user must enter.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public OptionalInt getMinLength() {
     return TypedFields.optionalInt(fields, "PlainTextInputElement", "min_length");
@@ -101,8 +93,7 @@ public final class PlainTextInputElement extends BlockElement implements InputEl
    * Returns the maximum number of characters the user can enter.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public OptionalInt getMaxLength() {
     return TypedFields.optionalInt(fields, "PlainTextInputElement", "max_length");
@@ -112,24 +103,17 @@ public final class PlainTextInputElement extends BlockElement implements InputEl
    * Returns which user interactions send a block_actions payload.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<DispatchActionConfiguration> getDispatchActionConfig() {
-    return TypedFields.optional(
-        fields,
-        "PlainTextInputElement",
-        "dispatch_action_config",
-        DispatchActionConfiguration.class);
+    return TypedFields.optional(fields, "PlainTextInputElement", "dispatch_action_config", DispatchActionConfiguration.class);
   }
 
   /**
-   * Returns whether the element receives focus when the view opens. Only one element per view may
-   * do so.
+   * Returns whether the element receives focus when the view opens. Only one element per view may do so.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getFocusOnLoad() {
     return TypedFields.optional(fields, "PlainTextInputElement", "focus_on_load", Boolean.class);
@@ -139,12 +123,10 @@ public final class PlainTextInputElement extends BlockElement implements InputEl
    * Returns the placeholder text shown before a value is chosen.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<PlainText> getPlaceholder() {
-    return TypedFields.optionalText(
-        fields, "PlainTextInputElement", "placeholder", PlainText.class);
+    return TypedFields.optionalText(fields, "PlainTextInputElement", "placeholder", PlainText.class);
   }
 
   @Override
@@ -154,8 +136,7 @@ public final class PlainTextInputElement extends BlockElement implements InputEl
 
   @Override
   public boolean equals(Object other) {
-    return this == other
-        || (other instanceof PlainTextInputElement that && values.equals(that.values));
+    return this == other || (other instanceof PlainTextInputElement that && values.equals(that.values));
   }
 
   @Override
@@ -175,14 +156,14 @@ public final class PlainTextInputElement extends BlockElement implements InputEl
 
   /** Fluent builder for {@link PlainTextInputElement}. Builders are mutable and not thread-safe. */
   public static final class Builder implements Buildable<PlainTextInputElement> {
-    private final BuilderState state =
-        new BuilderState("PlainTextInputElement", "plain_text_input");
+    private final BuilderState state = new BuilderState("PlainTextInputElement", "plain_text_input");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
-     * Sets the identifier Slack returns in interaction payloads when a user acts on this element.
-     * It must be unique among the elements of its block.
+     * Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
      *
      * <p>Slack allows at most 255 characters.
      *
@@ -254,8 +235,7 @@ public final class PlainTextInputElement extends BlockElement implements InputEl
     }
 
     /**
-     * Sets whether the element receives focus when the view opens. Only one element per view may do
-     * so.
+     * Sets whether the element receives focus when the view opens. Only one element per view may do so.
      *
      * @param value value for Slack's {@code focus_on_load} field
      * @return this builder
@@ -268,16 +248,13 @@ public final class PlainTextInputElement extends BlockElement implements InputEl
     /**
      * Sets the placeholder text shown before a value is chosen.
      *
-     * <p>Slack allows at most 150 characters. The string is sent as a {@code plain_text} text
-     * object.
+     * <p>Slack allows at most 150 characters. The string is sent as a {@code plain_text} text object.
      *
      * @param value text content
      * @return this builder
      */
     public Builder placeholder(String value) {
-      state.set(
-          "placeholder",
-          WireObjects.text("plain_text", Objects.requireNonNull(value, "placeholder")));
+      state.set("placeholder", WireObjects.text("plain_text", Objects.requireNonNull(value, "placeholder")));
       return this;
     }
 

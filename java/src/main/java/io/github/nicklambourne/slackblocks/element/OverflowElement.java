@@ -13,21 +13,19 @@ import io.github.nicklambourne.slackblocks.object.Confirmation;
 import io.github.nicklambourne.slackblocks.object.Option;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
  * A compact menu of up to five options.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code options}.
  * </ul>
  *
- * @see <a
- *     href="https://docs.slack.dev/reference/block-kit/block-elements/overflow-menu-element">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/overflow-menu-element">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class OverflowElement extends BlockElement implements Element {
@@ -50,13 +48,12 @@ public final class OverflowElement extends BlockElement implements Element {
     return new Builder();
   }
 
+
   /**
-   * Returns the identifier Slack returns in interaction payloads when a user acts on this element.
-   * It must be unique among the elements of its block.
+   * Returns the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
    *
    * @return the value
-   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a
-   *     value this type cannot represent
+   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a value this type cannot represent
    */
   public String getActionId() {
     return TypedFields.required(fields, "OverflowElement", "action_id", String.class);
@@ -66,8 +63,7 @@ public final class OverflowElement extends BlockElement implements Element {
    * Returns selectable options in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<Option> getOptions() {
     return TypedFields.list(fields, "OverflowElement", "options", Option.class);
@@ -77,8 +73,7 @@ public final class OverflowElement extends BlockElement implements Element {
    * Returns a confirmation dialog shown before the action is sent.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Confirmation> getConfirm() {
     return TypedFields.optional(fields, "OverflowElement", "confirm", Confirmation.class);
@@ -113,11 +108,12 @@ public final class OverflowElement extends BlockElement implements Element {
   public static final class Builder implements Buildable<OverflowElement> {
     private final BuilderState state = new BuilderState("OverflowElement", "overflow");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
-     * Sets the identifier Slack returns in interaction payloads when a user acts on this element.
-     * It must be unique among the elements of its block.
+     * Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
      *
      * <p>Slack allows at most 255 characters.
      *
@@ -132,8 +128,7 @@ public final class OverflowElement extends BlockElement implements Element {
     /**
      * Adds selectable options in display order.
      *
-     * <p>Required. Must contain between 1 and 5 items. Each call appends to any values already
-     * added.
+     * <p>Required. Must contain between 1 and 5 items. Each call appends to any values already added.
      *
      * @param values {@link Option} values appended in order
      * @return this builder

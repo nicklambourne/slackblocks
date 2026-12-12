@@ -21,16 +21,13 @@ import java.util.OptionalInt;
 /**
  * A menu for selecting multiple options loaded from your app.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>focus_on_load is unsupported and must be omitted, including explicit false.
  * </ul>
  *
- * @see <a
- *     href="https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class ExternalMultiSelectElement extends BlockElement implements InputElement {
@@ -53,13 +50,12 @@ public final class ExternalMultiSelectElement extends BlockElement implements In
     return new Builder();
   }
 
+
   /**
-   * Returns the identifier Slack returns in interaction payloads when a user acts on this element.
-   * It must be unique among the elements of its block.
+   * Returns the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
    *
    * @return the value
-   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a
-   *     value this type cannot represent
+   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a value this type cannot represent
    */
   public String getActionId() {
     return TypedFields.required(fields, "ExternalMultiSelectElement", "action_id", String.class);
@@ -69,20 +65,17 @@ public final class ExternalMultiSelectElement extends BlockElement implements In
    * Returns how many characters the user must type before Slack queries your options endpoint.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public OptionalInt getMinQueryLength() {
     return TypedFields.optionalInt(fields, "ExternalMultiSelectElement", "min_query_length");
   }
 
   /**
-   * Returns options that are selected when the element loads. Each must match an option in the
-   * element.
+   * Returns options that are selected when the element loads. Each must match an option in the element.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<Option> getInitialOptions() {
     return TypedFields.list(fields, "ExternalMultiSelectElement", "initial_options", Option.class);
@@ -92,20 +85,17 @@ public final class ExternalMultiSelectElement extends BlockElement implements In
    * Returns a confirmation dialog shown before the action is sent.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Confirmation> getConfirm() {
-    return TypedFields.optional(
-        fields, "ExternalMultiSelectElement", "confirm", Confirmation.class);
+    return TypedFields.optional(fields, "ExternalMultiSelectElement", "confirm", Confirmation.class);
   }
 
   /**
    * Returns the maximum number of items a user can select.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public OptionalInt getMaxSelectedItems() {
     return TypedFields.optionalInt(fields, "ExternalMultiSelectElement", "max_selected_items");
@@ -115,24 +105,20 @@ public final class ExternalMultiSelectElement extends BlockElement implements In
    * Returns the {@code focus_on_load} field.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getFocusOnLoad() {
-    return TypedFields.optional(
-        fields, "ExternalMultiSelectElement", "focus_on_load", Boolean.class);
+    return TypedFields.optional(fields, "ExternalMultiSelectElement", "focus_on_load", Boolean.class);
   }
 
   /**
    * Returns the placeholder text shown before a value is chosen.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<PlainText> getPlaceholder() {
-    return TypedFields.optionalText(
-        fields, "ExternalMultiSelectElement", "placeholder", PlainText.class);
+    return TypedFields.optionalText(fields, "ExternalMultiSelectElement", "placeholder", PlainText.class);
   }
 
   @Override
@@ -142,8 +128,7 @@ public final class ExternalMultiSelectElement extends BlockElement implements In
 
   @Override
   public boolean equals(Object other) {
-    return this == other
-        || (other instanceof ExternalMultiSelectElement that && values.equals(that.values));
+    return this == other || (other instanceof ExternalMultiSelectElement that && values.equals(that.values));
   }
 
   @Override
@@ -161,19 +146,16 @@ public final class ExternalMultiSelectElement extends BlockElement implements In
     return toJson();
   }
 
-  /**
-   * Fluent builder for {@link ExternalMultiSelectElement}. Builders are mutable and not
-   * thread-safe.
-   */
+  /** Fluent builder for {@link ExternalMultiSelectElement}. Builders are mutable and not thread-safe. */
   public static final class Builder implements Buildable<ExternalMultiSelectElement> {
-    private final BuilderState state =
-        new BuilderState("ExternalMultiSelectElement", "multi_external_select");
+    private final BuilderState state = new BuilderState("ExternalMultiSelectElement", "multi_external_select");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
-     * Sets the identifier Slack returns in interaction payloads when a user acts on this element.
-     * It must be unique among the elements of its block.
+     * Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
      *
      * <p>Slack allows at most 255 characters.
      *
@@ -199,8 +181,7 @@ public final class ExternalMultiSelectElement extends BlockElement implements In
     }
 
     /**
-     * Adds options that are selected when the element loads. Each must match an option in the
-     * element.
+     * Adds options that are selected when the element loads. Each must match an option in the element.
      *
      * <p>Each call appends to any values already added.
      *
@@ -237,8 +218,7 @@ public final class ExternalMultiSelectElement extends BlockElement implements In
     }
 
     /**
-     * Deprecated compatibility parameter. Slack external multi-select menus do not support
-     * focus_on_load; omit it. Explicit true or false is rejected.
+     * Deprecated compatibility parameter. Slack external multi-select menus do not support focus_on_load; omit it. Explicit true or false is rejected.
      *
      * @param value value for Slack's {@code focus_on_load} field
      * @return this builder
@@ -251,16 +231,13 @@ public final class ExternalMultiSelectElement extends BlockElement implements In
     /**
      * Sets the placeholder text shown before a value is chosen.
      *
-     * <p>Slack allows at most 150 characters. The string is sent as a {@code plain_text} text
-     * object.
+     * <p>Slack allows at most 150 characters. The string is sent as a {@code plain_text} text object.
      *
      * @param value text content
      * @return this builder
      */
     public Builder placeholder(String value) {
-      state.set(
-          "placeholder",
-          WireObjects.text("plain_text", Objects.requireNonNull(value, "placeholder")));
+      state.set("placeholder", WireObjects.text("plain_text", Objects.requireNonNull(value, "placeholder")));
       return this;
     }
 

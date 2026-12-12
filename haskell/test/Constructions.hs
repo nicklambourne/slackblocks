@@ -874,7 +874,14 @@ valid112 = do
 
 validCases :: [(String, Result Value, Value -> Result Value)]
 validCases =
-  [ ("rich_text/date_minimal", validRichTextDate0, \value -> toJSON <$> (fromValue value :: Result RichTextDate)),
+  [ ("rich_text/color_minimal", validRichTextReferences0, \value -> toJSON <$> (fromValue value :: Result RichTextColor)),
+    ("rich_text/color_full", validRichTextReferences1, \value -> toJSON <$> (fromValue value :: Result RichTextColor)),
+    ("rich_text/file_minimal", validRichTextReferences2, \value -> toJSON <$> (fromValue value :: Result RichTextFile)),
+    ("rich_text/file_full", validRichTextReferences3, \value -> toJSON <$> (fromValue value :: Result RichTextFile)),
+    ("rich_text/canvas_message_unfurl_minimal", validRichTextReferences4, \value -> toJSON <$> (fromValue value :: Result RichTextCanvasMessageUnfurl)),
+    ("rich_text/canvas_message_unfurl_full", validRichTextReferences5, \value -> toJSON <$> (fromValue value :: Result RichTextCanvasMessageUnfurl)),
+    ("rich_text/references_parents", validRichTextReferences6, \value -> toJSON <$> (fromValue value :: Result RichTextBlock)),
+    ("rich_text/date_minimal", validRichTextDate0, \value -> toJSON <$> (fromValue value :: Result RichTextDate)),
     ("rich_text/date_full", validRichTextDate1, \value -> toJSON <$> (fromValue value :: Result RichTextDate)),
     ("rich_text/date_parents", validRichTextDate2, \value -> toJSON <$> (fromValue value :: Result RichTextBlock)),
     ("rich_text/rich_text_emoji_styled", validRichTextStyle0, \value -> toJSON <$> (fromValue value :: Result RichTextEmoji)),
@@ -2206,7 +2213,16 @@ invalid188 = do
 
 invalidCases :: [(String, Maybe (Result ()), Result ())]
 invalidCases =
-  [ ("rich-text-date-format-empty", Just invalidRichTextDate0, void (fromValue (object ["type" .= String "date", "timestamp" .= Number 0, "format" .= String ""]) :: Result RichTextDate)),
+  [ ("rich-text-color-value-empty", Just invalidRichTextReferences0, void (fromValue (object ["type" .= String "color", "value" .= String ""]) :: Result RichTextColor)),
+    ("rich-text-color-preformatted", Just invalidRichTextReferences1, void (fromValue (object ["type" .= String "rich_text_preformatted", "elements" .= toJSON ([object ["type" .= String "color", "value" .= String "#aBc"]] :: [Value])]) :: Result RichTextCodeBlock)),
+    ("rich-text-file-file-id-empty", Just invalidRichTextReferences3, void (fromValue (object ["type" .= String "file", "file_id" .= String ""]) :: Result RichTextFile)),
+    ("rich-text-file-preformatted", Just invalidRichTextReferences4, void (fromValue (object ["type" .= String "rich_text_preformatted", "elements" .= toJSON ([object ["type" .= String "file", "file_id" .= String "F12345678"]] :: [Value])]) :: Result RichTextCodeBlock)),
+    ("rich-text-canvas-message-unfurl-root-message-ts-empty", Just invalidRichTextReferences6, void (fromValue (object ["type" .= String "canvas_message_unfurl", "root_message_ts" .= String "", "root_message_channel" .= String "C12345678"]) :: Result RichTextCanvasMessageUnfurl)),
+    ("rich-text-canvas-message-unfurl-root-message-channel-empty", Just invalidRichTextReferences7, void (fromValue (object ["type" .= String "canvas_message_unfurl", "root_message_ts" .= String "1797026400.12345678901234567890", "root_message_channel" .= String ""]) :: Result RichTextCanvasMessageUnfurl)),
+    ("rich-text-canvas-message-unfurl-preformatted", Just invalidRichTextReferences8, void (fromValue (object ["type" .= String "rich_text_preformatted", "elements" .= toJSON ([object ["type" .= String "canvas_message_unfurl", "root_message_ts" .= String "1797026400.12345678901234567890", "root_message_channel" .= String "C12345678"]] :: [Value])]) :: Result RichTextCodeBlock)),
+    ("rich-text-file-text-empty", Just invalidRichTextReferences10, void (fromValue (object ["type" .= String "file", "file_id" .= String "F12345678", "text" .= String ""]) :: Result RichTextFile)),
+    ("rich-text-file-url-empty", Just invalidRichTextReferences11, void (fromValue (object ["type" .= String "file", "file_id" .= String "F12345678", "url" .= String ""]) :: Result RichTextFile)),
+    ("rich-text-date-format-empty", Just invalidRichTextDate0, void (fromValue (object ["type" .= String "date", "timestamp" .= Number 0, "format" .= String ""]) :: Result RichTextDate)),
     ("rich-text-date-timezone-empty", Just invalidRichTextDate1, void (fromValue (object ["type" .= String "date", "timestamp" .= Number 0, "format" .= String "{date_short}", "timezone" .= String ""]) :: Result RichTextDate)),
     ("rich-text-date-url-empty", Just invalidRichTextDate2, void (fromValue (object ["type" .= String "date", "timestamp" .= Number 0, "format" .= String "{date_short}", "url" .= String ""]) :: Result RichTextDate)),
     ("rich-text-date-fallback-empty", Just invalidRichTextDate3, void (fromValue (object ["type" .= String "date", "timestamp" .= Number 0, "format" .= String "{date_short}", "fallback" .= String ""]) :: Result RichTextDate)),
@@ -3285,48 +3301,144 @@ validRichTextStyle2 = do
 
 validRichTextDate0 :: Result Value
 validRichTextDate0 = do
-  v0 <- buildRichTextDate (richTextDate (0) ("{date_short}"))
+  v0 <- buildRichTextDate (richTextDate 0 "{date_short}")
   pure (toJSON v0)
 
 validRichTextDate1 :: Result Value
 validRichTextDate1 = do
-  v0 <- buildRichTextDate ((richTextDate (-1) ("At {date_long_pretty} • {time_secs}")) {richTextDateTimezone = Just ("Australia/Sydney"), richTextDateUrl = Just ("https://example.com/event"), richTextDateFallback = Just ("Before the epoch"), richTextDateStyle = Just (richTextElementStyle {elementStyleBold = Just False, elementStyleItalic = Just False, elementStyleStrike = Just False, elementStyleCode = Just False, elementStyleHighlight = Just False, elementStyleClientHighlight = Just False, elementStyleUnderline = Just False, elementStyleUnlink = Just False})})
+  v0 <- buildRichTextDate ((richTextDate (-1) "At {date_long_pretty} • {time_secs}") {richTextDateTimezone = Just "Australia/Sydney", richTextDateUrl = Just "https://example.com/event", richTextDateFallback = Just "Before the epoch", richTextDateStyle = Just (richTextElementStyle {elementStyleBold = Just False, elementStyleItalic = Just False, elementStyleStrike = Just False, elementStyleCode = Just False, elementStyleHighlight = Just False, elementStyleClientHighlight = Just False, elementStyleUnderline = Just False, elementStyleUnlink = Just False})})
   pure (toJSON v0)
 
 validRichTextDate2 :: Result Value
 validRichTextDate2 = do
-  v0 <- buildRichTextDate (richTextDate (0) ("{date_short}"))
-  v1 <- buildRichTextSection (richTextSection ([richTextDateAsRichTextSectionElement v0]))
-  v2 <- buildRichTextDate (richTextDate (0) ("{date_short}"))
-  v3 <- buildRichTextQuote (richTextQuote ([richTextDateAsRichTextSectionElement v2]))
-  v4 <- buildRichTextDate (richTextDate (0) ("{date_short}"))
-  v5 <- buildRichTextSection (richTextSection ([richTextDateAsRichTextSectionElement v4]))
-  v6 <- buildRichTextList (richTextList (RichTextListStyleBullet) ([v5]))
-  v7 <- buildRichTextBlock ((richTextBlock ([richTextSectionAsRichTextBlockElement v1, richTextQuoteAsRichTextBlockElement v3, richTextListAsRichTextBlockElement v6])) {richTextBlockBlockId = Just ("dates")})
+  v0 <- buildRichTextDate (richTextDate 0 "{date_short}")
+  v1 <- buildRichTextSection (richTextSection [richTextDateAsRichTextSectionElement v0])
+  v2 <- buildRichTextDate (richTextDate 0 "{date_short}")
+  v3 <- buildRichTextQuote (richTextQuote [richTextDateAsRichTextSectionElement v2])
+  v4 <- buildRichTextDate (richTextDate 0 "{date_short}")
+  v5 <- buildRichTextSection (richTextSection [richTextDateAsRichTextSectionElement v4])
+  v6 <- buildRichTextList (richTextList RichTextListStyleBullet [v5])
+  v7 <- buildRichTextBlock ((richTextBlock [richTextSectionAsRichTextBlockElement v1, richTextQuoteAsRichTextBlockElement v3, richTextListAsRichTextBlockElement v6]) {richTextBlockBlockId = Just "dates"})
   pure (toJSON v7)
 
 invalidRichTextDate0 :: Result ()
 invalidRichTextDate0 = do
-  v0 <- buildRichTextDate (richTextDate (0) (""))
+  v0 <- buildRichTextDate (richTextDate 0 "")
   v0 `seq` pure ()
 
 invalidRichTextDate1 :: Result ()
 invalidRichTextDate1 = do
-  v0 <- buildRichTextDate ((richTextDate (0) ("{date_short}")) {richTextDateTimezone = Just ("")})
+  v0 <- buildRichTextDate ((richTextDate 0 "{date_short}") {richTextDateTimezone = Just ""})
   v0 `seq` pure ()
 
 invalidRichTextDate2 :: Result ()
 invalidRichTextDate2 = do
-  v0 <- buildRichTextDate ((richTextDate (0) ("{date_short}")) {richTextDateUrl = Just ("")})
+  v0 <- buildRichTextDate ((richTextDate 0 "{date_short}") {richTextDateUrl = Just ""})
   v0 `seq` pure ()
 
 invalidRichTextDate3 :: Result ()
 invalidRichTextDate3 = do
-  v0 <- buildRichTextDate ((richTextDate (0) ("{date_short}")) {richTextDateFallback = Just ("")})
+  v0 <- buildRichTextDate ((richTextDate 0 "{date_short}") {richTextDateFallback = Just ""})
   v0 `seq` pure ()
 
 invalidRichTextDate4 :: Result ()
 invalidRichTextDate4 = do
-  v0 <- buildRichTextDate (richTextDate (0) ("{date_short}"))
-  v1 <- buildRichTextCodeBlock (richTextCodeBlock ([richTextDateAsRichTextSectionElement v0]))
+  v0 <- buildRichTextDate (richTextDate 0 "{date_short}")
+  v1 <- buildRichTextCodeBlock (richTextCodeBlock [richTextDateAsRichTextSectionElement v0])
   v1 `seq` pure ()
+
+validRichTextReferences0 :: Result Value
+validRichTextReferences0 = do
+  v0 <- buildRichTextColor (richTextColor "#aBc")
+  pure (toJSON v0)
+
+validRichTextReferences1 :: Result Value
+validRichTextReferences1 = do
+  v0 <- buildRichTextColor ((richTextColor "#aBc") {richTextColorStyle = Just (richTextElementStyle {elementStyleBold = Just False, elementStyleItalic = Just False, elementStyleStrike = Just False, elementStyleHighlight = Just False, elementStyleClientHighlight = Just False, elementStyleUnderline = Just False, elementStyleUnlink = Just False})})
+  pure (toJSON v0)
+
+validRichTextReferences2 :: Result Value
+validRichTextReferences2 = do
+  v0 <- buildRichTextFile (richTextFile "F12345678")
+  pure (toJSON v0)
+
+validRichTextReferences3 :: Result Value
+validRichTextReferences3 = do
+  v0 <- buildRichTextFile ((richTextFile "F12345678") {richTextFileStyle = Just (richTextElementStyle {elementStyleBold = Just False, elementStyleItalic = Just False, elementStyleStrike = Just False, elementStyleHighlight = Just False, elementStyleClientHighlight = Just False, elementStyleUnderline = Just False, elementStyleUnlink = Just False}), richTextFileText = Just "Quarterly notes", richTextFileUrl = Just "https://example.com/file", richTextFileIsSkillInvocation = Just False})
+  pure (toJSON v0)
+
+validRichTextReferences4 :: Result Value
+validRichTextReferences4 = do
+  v0 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.12345678901234567890" "C12345678")
+  pure (toJSON v0)
+
+validRichTextReferences5 :: Result Value
+validRichTextReferences5 = do
+  v0 <- buildRichTextCanvasMessageUnfurl ((richTextCanvasMessageUnfurl "1797026400.12345678901234567890" "C12345678") {richTextCanvasMessageUnfurlStyle = Just (richTextElementStyle {elementStyleBold = Just False, elementStyleItalic = Just False, elementStyleStrike = Just False, elementStyleHighlight = Just False, elementStyleClientHighlight = Just False, elementStyleUnderline = Just False, elementStyleUnlink = Just False})})
+  pure (toJSON v0)
+
+validRichTextReferences6 :: Result Value
+validRichTextReferences6 = do
+  v0 <- buildRichTextColor (richTextColor "#aBc")
+  v1 <- buildRichTextFile (richTextFile "F12345678")
+  v2 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.12345678901234567890" "C12345678")
+  v3 <- buildRichTextSection (richTextSection [richTextColorAsRichTextSectionElement v0, richTextFileAsRichTextSectionElement v1, richTextCanvasMessageUnfurlAsRichTextSectionElement v2])
+  v4 <- buildRichTextColor (richTextColor "#aBc")
+  v5 <- buildRichTextFile (richTextFile "F12345678")
+  v6 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.12345678901234567890" "C12345678")
+  v7 <- buildRichTextQuote (richTextQuote [richTextColorAsRichTextSectionElement v4, richTextFileAsRichTextSectionElement v5, richTextCanvasMessageUnfurlAsRichTextSectionElement v6])
+  v8 <- buildRichTextColor (richTextColor "#aBc")
+  v9 <- buildRichTextFile (richTextFile "F12345678")
+  v10 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.12345678901234567890" "C12345678")
+  v11 <- buildRichTextSection (richTextSection [richTextColorAsRichTextSectionElement v8, richTextFileAsRichTextSectionElement v9, richTextCanvasMessageUnfurlAsRichTextSectionElement v10])
+  v12 <- buildRichTextList (richTextList RichTextListStyleBullet [v11])
+  v13 <- buildRichTextBlock ((richTextBlock [richTextSectionAsRichTextBlockElement v3, richTextQuoteAsRichTextBlockElement v7, richTextListAsRichTextBlockElement v12]) {richTextBlockBlockId = Just "references"})
+  pure (toJSON v13)
+
+invalidRichTextReferences0 :: Result ()
+invalidRichTextReferences0 = do
+  v0 <- buildRichTextColor (richTextColor "")
+  v0 `seq` pure ()
+
+invalidRichTextReferences1 :: Result ()
+invalidRichTextReferences1 = do
+  v0 <- buildRichTextColor (richTextColor "#aBc")
+  v1 <- buildRichTextCodeBlock (richTextCodeBlock [richTextColorAsRichTextSectionElement v0])
+  v1 `seq` pure ()
+
+invalidRichTextReferences3 :: Result ()
+invalidRichTextReferences3 = do
+  v0 <- buildRichTextFile (richTextFile "")
+  v0 `seq` pure ()
+
+invalidRichTextReferences4 :: Result ()
+invalidRichTextReferences4 = do
+  v0 <- buildRichTextFile (richTextFile "F12345678")
+  v1 <- buildRichTextCodeBlock (richTextCodeBlock [richTextFileAsRichTextSectionElement v0])
+  v1 `seq` pure ()
+
+invalidRichTextReferences6 :: Result ()
+invalidRichTextReferences6 = do
+  v0 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "" "C12345678")
+  v0 `seq` pure ()
+
+invalidRichTextReferences7 :: Result ()
+invalidRichTextReferences7 = do
+  v0 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.12345678901234567890" "")
+  v0 `seq` pure ()
+
+invalidRichTextReferences8 :: Result ()
+invalidRichTextReferences8 = do
+  v0 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.12345678901234567890" "C12345678")
+  v1 <- buildRichTextCodeBlock (richTextCodeBlock [richTextCanvasMessageUnfurlAsRichTextSectionElement v0])
+  v1 `seq` pure ()
+
+invalidRichTextReferences10 :: Result ()
+invalidRichTextReferences10 = do
+  v0 <- buildRichTextFile ((richTextFile "F12345678") {richTextFileText = Just ""})
+  v0 `seq` pure ()
+
+invalidRichTextReferences11 :: Result ()
+invalidRichTextReferences11 = do
+  v0 <- buildRichTextFile ((richTextFile "F12345678") {richTextFileUrl = Just ""})
+  v0 `seq` pure ()

@@ -62,5 +62,11 @@ main = do
   assert "layout false preserved" $ layoutBlockIsLabelVisible (inspectLayoutBlock changed) == Just False
   assert "layout typed width" $ layoutItemWidth (inspectLayoutItem item) == Just LayoutWidthWide
   assert "layout native decoding" $ (fromValue (toJSON changed) :: Result LayoutBlock) == Right changed
-  assert "spec identity" $ specVersion == "1.9.0"
+  let badStyle = richTextElementStyle {elementStyleCode = Just False}
+  assert "color rejects unsupported code false" $ either (const True) (const False) $ buildRichTextColor ((richTextColor "#abc") {richTextColorStyle = Just badStyle})
+  assert "file rejects unsupported code false" $ either (const True) (const False) $ buildRichTextFile ((richTextFile "F12345678") {richTextFileStyle = Just badStyle})
+  assert "canvas rejects unsupported code false" $ either (const True) (const False) $ buildRichTextCanvasMessageUnfurl ((richTextCanvasMessageUnfurl "1.000000000000000001" "C12345678") {richTextCanvasMessageUnfurlStyle = Just badStyle})
+  assert "inline file cannot masquerade as a file block" $ either (const True) (const False) (fromValue (object ["type" .= ("file" :: T.Text), "file_id" .= ("F12345678" :: T.Text)]) :: Result FileBlock)
+  assert "remote file block cannot masquerade as inline" $ either (const True) (const False) (fromValue (object ["type" .= ("file" :: T.Text), "external_id" .= ("legacy" :: T.Text), "source" .= ("remote" :: T.Text)]) :: Result RichTextFile)
+  assert "spec identity" $ specVersion == "1.10.0"
   putStrLn "Foundation construction, wire, Unicode, editing and prompt controls passed."

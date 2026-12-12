@@ -4,6 +4,8 @@ require_relative "valid_constructions"
 
 class FixtureDriver
   ROOT_TYPES = {
+    "rich_text/file_" => "RichTextFile",
+    "blocks/file_" => "FileBlock",
     "attachments/" => "Attachment",
     "messages/message_response" => "MessageResponse",
     "messages/webhook_message" => "WebhookMessage",

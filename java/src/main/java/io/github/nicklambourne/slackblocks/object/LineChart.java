@@ -10,20 +10,19 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * A line chart for a data visualization block.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code series}, {@code axisConfig}.
  *   <li>Every series needs exactly one data point for each axis category.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class LineChart implements Chart {
@@ -46,12 +45,12 @@ public final class LineChart implements Chart {
     return new Builder();
   }
 
+
   /**
    * Returns data series in display order. Series names must be unique.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<DataSeries> getSeries() {
     return TypedFields.list(fields, "LineChart", "series", DataSeries.class);
@@ -61,8 +60,7 @@ public final class LineChart implements Chart {
    * Returns the axis categories and labels. Every series needs exactly one point per category.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public AxisConfig getAxisConfig() {
     return TypedFields.required(fields, "LineChart", "axis_config", AxisConfig.class);
@@ -97,13 +95,14 @@ public final class LineChart implements Chart {
   public static final class Builder implements Buildable<LineChart> {
     private final BuilderState state = new BuilderState("LineChart", "line");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Adds data series in display order. Series names must be unique.
      *
-     * <p>Required. Must contain between 1 and 12 items. Each call appends to any values already
-     * added.
+     * <p>Required. Must contain between 1 and 12 items. Each call appends to any values already added.
      *
      * @param values {@link DataSeries} values appended in order
      * @return this builder

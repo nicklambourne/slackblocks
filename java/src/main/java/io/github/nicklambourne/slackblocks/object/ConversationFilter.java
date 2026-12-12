@@ -11,22 +11,20 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
  * Limits which conversations a conversation menu offers.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Set at least one filter.
  *   <li>Include only im, mpim, private, and public.
  * </ul>
  *
- * @see <a
- *     href="https://docs.slack.dev/reference/block-kit/composition-objects/conversation-filter-object">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/composition-objects/conversation-filter-object">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class ConversationFilter implements SlackObject {
@@ -49,12 +47,12 @@ public final class ConversationFilter implements SlackObject {
     return new Builder();
   }
 
+
   /**
    * Returns conversation types to offer: im, mpim, private, or public.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<String> getInclude() {
     return TypedFields.list(fields, "ConversationFilter", "include", String.class);
@@ -64,20 +62,17 @@ public final class ConversationFilter implements SlackObject {
    * Returns whether externally shared channels are excluded.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getExcludeExternalSharedChannels() {
-    return TypedFields.optional(
-        fields, "ConversationFilter", "exclude_external_shared_channels", Boolean.class);
+    return TypedFields.optional(fields, "ConversationFilter", "exclude_external_shared_channels", Boolean.class);
   }
 
   /**
    * Returns whether bot users are excluded.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getExcludeBotUsers() {
     return TypedFields.optional(fields, "ConversationFilter", "exclude_bot_users", Boolean.class);
@@ -90,8 +85,7 @@ public final class ConversationFilter implements SlackObject {
 
   @Override
   public boolean equals(Object other) {
-    return this == other
-        || (other instanceof ConversationFilter that && values.equals(that.values));
+    return this == other || (other instanceof ConversationFilter that && values.equals(that.values));
   }
 
   @Override
@@ -113,7 +107,9 @@ public final class ConversationFilter implements SlackObject {
   public static final class Builder implements Buildable<ConversationFilter> {
     private final BuilderState state = new BuilderState("ConversationFilter", "");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Adds conversation types to offer: im, mpim, private, or public.

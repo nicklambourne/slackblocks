@@ -13,8 +13,13 @@ defmodule Slackblocks.Internal.Rules do
   end
 
   defp local("RichTextCodeBlock", w, p) do
-    for {element, index} <- Enum.with_index(w["elements"]), element["type"] == "date" do
-      fail(:type_mismatch, p ++ ["elements", index], "dates are not allowed in preformatted text")
+    for {element, index} <- Enum.with_index(w["elements"]),
+        element["type"] in ["date", "color", "file", "canvas_message_unfurl"] do
+      fail(
+        :type_mismatch,
+        p ++ ["elements", index],
+        "this inline element is not allowed in preformatted text"
+      )
     end
   end
 

@@ -12,21 +12,19 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
  * A complete payload for chat.postMessage and related Web API methods.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code channel}.
  *   <li>Only blocks supported in messages are accepted.
- *   <li>Markdown block text is limited to 12,000 characters, and data table cell text to 20,000
- *       characters, across the whole message.
- *   <li>At most two data visualization blocks may be sent per message, across blocks and
- *       attachments after helper expansion (message.data_visualizations.max_items).
+ *   <li>Markdown block text is limited to 12,000 characters, and data table cell text to 20,000 characters, across the whole message.
+ *   <li>At most two data visualization blocks may be sent per message, across blocks and attachments after helper expansion (message.data_visualizations.max_items).
  * </ul>
  *
  * @see <a href="https://docs.slack.dev/reference/methods/chat.postMessage">Slack reference</a>
@@ -52,12 +50,12 @@ public final class MessagePayload implements SlackObject {
     return new Builder();
   }
 
+
   /**
    * Returns the ID of the channel, private group, or conversation that receives the message.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public String getChannel() {
     return TypedFields.required(fields, "MessagePayload", "channel", String.class);
@@ -67,8 +65,7 @@ public final class MessagePayload implements SlackObject {
    * Returns the message blocks in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<Block> getBlocks() {
     return TypedFields.list(fields, "MessagePayload", "blocks", Block.class);
@@ -78,8 +75,7 @@ public final class MessagePayload implements SlackObject {
    * Returns legacy attachments in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<Attachment> getAttachments() {
     return TypedFields.list(fields, "MessagePayload", "attachments", Attachment.class);
@@ -89,8 +85,7 @@ public final class MessagePayload implements SlackObject {
    * Returns the fallback text used in notifications and by clients that cannot display blocks.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getText() {
     return TypedFields.optional(fields, "MessagePayload", "text", String.class);
@@ -100,8 +95,7 @@ public final class MessagePayload implements SlackObject {
    * Returns whether Slack formats the top-level text as mrkdwn.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getMrkdwn() {
     return TypedFields.optional(fields, "MessagePayload", "mrkdwn", Boolean.class);
@@ -111,8 +105,7 @@ public final class MessagePayload implements SlackObject {
    * Returns whether Slack unfurls text-based links.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getUnfurlLinks() {
     return TypedFields.optional(fields, "MessagePayload", "unfurl_links", Boolean.class);
@@ -122,8 +115,7 @@ public final class MessagePayload implements SlackObject {
    * Returns whether Slack unfurls media links.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getUnfurlMedia() {
     return TypedFields.optional(fields, "MessagePayload", "unfurl_media", Boolean.class);
@@ -133,8 +125,7 @@ public final class MessagePayload implements SlackObject {
    * Returns message metadata as a JSON-compatible map, such as event_type and event_payload.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Map<String, Object>> getMetadata() {
     return TypedFields.optionalMap(values, "MessagePayload", "metadata");

@@ -9,20 +9,19 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
  * A hyperlink inside rich text.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code url}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class RichTextLink implements RichTextSectionElement {
@@ -45,12 +44,12 @@ public final class RichTextLink implements RichTextSectionElement {
     return new Builder();
   }
 
+
   /**
    * Returns the link target.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public String getUrl() {
     return TypedFields.required(fields, "RichTextLink", "url", String.class);
@@ -60,8 +59,7 @@ public final class RichTextLink implements RichTextSectionElement {
    * Returns the visible link text. Slack shows the URL when omitted.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getText() {
     return TypedFields.optional(fields, "RichTextLink", "text", String.class);
@@ -71,8 +69,7 @@ public final class RichTextLink implements RichTextSectionElement {
    * Returns the visual style.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<RichTextStyle> getStyle() {
     return TypedFields.optionalStyle(fields, "RichTextLink", "style");
@@ -82,8 +79,7 @@ public final class RichTextLink implements RichTextSectionElement {
    * Returns whether Slack treats the link as unsafe.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getUnsafe() {
     return TypedFields.optional(fields, "RichTextLink", "unsafe", Boolean.class);
@@ -118,7 +114,9 @@ public final class RichTextLink implements RichTextSectionElement {
   public static final class Builder implements Buildable<RichTextLink> {
     private final BuilderState state = new BuilderState("RichTextLink", "link");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets the link target.

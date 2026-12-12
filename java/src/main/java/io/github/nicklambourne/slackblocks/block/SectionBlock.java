@@ -18,19 +18,16 @@ import java.util.Optional;
 /**
  * Text, a grid of fields, or both, with an optional accessory element.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Provide text, fields, or both.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/section-block">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/section-block">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
-public final class SectionBlock
-    implements Block, LayoutChild, LayoutFallback, AuthProviderFallback {
+public final class SectionBlock implements Block, LayoutChild, LayoutFallback, AuthProviderFallback {
   private final Map<String, Object> values;
   private final Map<String, Object> fields;
   private final int hash;
@@ -50,12 +47,12 @@ public final class SectionBlock
     return new Builder();
   }
 
+
   /**
    * Returns the main text of the section.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Text> getText() {
     return TypedFields.optionalText(fields, "SectionBlock", "text", Text.class);
@@ -65,8 +62,7 @@ public final class SectionBlock
    * Returns section fields, shown in a two-column grid, in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<Text> getFields() {
     return TypedFields.textList(fields, "SectionBlock", "fields", Text.class);
@@ -76,8 +72,7 @@ public final class SectionBlock
    * Returns the element displayed beside the section text.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Element> getAccessory() {
     return TypedFields.optional(fields, "SectionBlock", "accessory", Element.class);
@@ -112,7 +107,9 @@ public final class SectionBlock
   public static final class Builder implements Buildable<SectionBlock> {
     private final BuilderState state = new BuilderState("SectionBlock", "section");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets the main text of the section.
@@ -156,8 +153,7 @@ public final class SectionBlock
     /**
      * Adds section fields, shown in a two-column grid, in display order.
      *
-     * <p>Slack allows at most 10 items, each at most 2000 characters. Each call appends to any
-     * values already added.
+     * <p>Slack allows at most 10 items, each at most 2000 characters. Each call appends to any values already added.
      *
      * @param values {@link Text} objects appended in order
      * @return this builder
@@ -170,8 +166,7 @@ public final class SectionBlock
     /**
      * Adds section fields, shown in a two-column grid, in display order.
      *
-     * <p>Slack allows at most 10 items, each at most 2000 characters. Each string is sent as a
-     * {@code mrkdwn} text object.
+     * <p>Slack allows at most 10 items, each at most 2000 characters. Each string is sent as a {@code mrkdwn} text object.
      *
      * @param values strings appended in order
      * @return this builder
@@ -196,8 +191,7 @@ public final class SectionBlock
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
-     * stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *

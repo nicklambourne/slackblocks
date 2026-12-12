@@ -16,15 +16,13 @@ import java.util.OptionalInt;
 /**
  * A bulleted or numbered list inside rich text.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code style}, {@code elements}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class RichTextList implements RichTextBlockElement {
@@ -47,24 +45,22 @@ public final class RichTextList implements RichTextBlockElement {
     return new Builder();
   }
 
+
   /**
    * Returns whether the list is bulleted or numbered.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public RichTextListStyle getStyle() {
-    return TypedFields.requiredEnum(
-        fields, "RichTextList", "style", RichTextListStyle::fromWireValue);
+    return TypedFields.requiredEnum(fields, "RichTextList", "style", RichTextListStyle::fromWireValue);
   }
 
   /**
    * Returns list items, one rich text section per item.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<RichTextSection> getElements() {
     return TypedFields.list(fields, "RichTextList", "elements", RichTextSection.class);
@@ -74,8 +70,7 @@ public final class RichTextList implements RichTextBlockElement {
    * Returns the list's indentation level.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public OptionalInt getIndent() {
     return TypedFields.optionalInt(fields, "RichTextList", "indent");
@@ -85,8 +80,7 @@ public final class RichTextList implements RichTextBlockElement {
    * Returns the number of items to skip when numbering an ordered list.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public OptionalInt getOffset() {
     return TypedFields.optionalInt(fields, "RichTextList", "offset");
@@ -96,8 +90,7 @@ public final class RichTextList implements RichTextBlockElement {
    * Returns the width of the left border, in pixels.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public OptionalInt getBorder() {
     return TypedFields.optionalInt(fields, "RichTextList", "border");
@@ -132,7 +125,9 @@ public final class RichTextList implements RichTextBlockElement {
   public static final class Builder implements Buildable<RichTextList> {
     private final BuilderState state = new BuilderState("RichTextList", "rich_text_list");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets whether the list is bulleted or numbered.

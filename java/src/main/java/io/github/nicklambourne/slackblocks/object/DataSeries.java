@@ -11,19 +11,18 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * A named series of chart data points.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code name}, {@code data}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class DataSeries implements SlackObject {
@@ -46,12 +45,12 @@ public final class DataSeries implements SlackObject {
     return new Builder();
   }
 
+
   /**
    * Returns the series name shown in the legend.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public String getName() {
     return TypedFields.required(fields, "DataSeries", "name", String.class);
@@ -61,8 +60,7 @@ public final class DataSeries implements SlackObject {
    * Returns data points in axis-category order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<DataPoint> getData() {
     return TypedFields.list(fields, "DataSeries", "data", DataPoint.class);
@@ -97,7 +95,9 @@ public final class DataSeries implements SlackObject {
   public static final class Builder implements Buildable<DataSeries> {
     private final BuilderState state = new BuilderState("DataSeries", "");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets the series name shown in the legend.
@@ -115,8 +115,7 @@ public final class DataSeries implements SlackObject {
     /**
      * Adds data points in axis-category order.
      *
-     * <p>Required. Must contain between 1 and 20 items. Each call appends to any values already
-     * added.
+     * <p>Required. Must contain between 1 and 20 items. Each call appends to any values already added.
      *
      * @param values {@link DataPoint} values appended in order
      * @return this builder

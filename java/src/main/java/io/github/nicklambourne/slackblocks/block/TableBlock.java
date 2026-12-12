@@ -11,14 +11,13 @@ import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import io.github.nicklambourne.slackblocks.object.ColumnSettings;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import org.jspecify.annotations.Nullable;
 
 /**
- * A simple table for messages, modals and App Home. Cell text is limited to 10,000 Unicode code
- * points per table and across tables in a message.
+ * A simple table for messages, modals and App Home. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code rows}.
@@ -47,12 +46,12 @@ public final class TableBlock implements Block, LayoutChild, LayoutFallback, Aut
     return new Builder();
   }
 
+
   /**
    * Returns complete table rows in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<List<TableCell>> getRows() {
     return TypedFields.rows(fields, "TableBlock", "rows", TableCell.class);
@@ -62,8 +61,7 @@ public final class TableBlock implements Block, LayoutChild, LayoutFallback, Aut
    * Returns the {@code column_settings} field.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<@Nullable ColumnSettings> getColumnSettings() {
     return TypedFields.nullableList(fields, "TableBlock", "column_settings", ColumnSettings.class);
@@ -98,7 +96,9 @@ public final class TableBlock implements Block, LayoutChild, LayoutFallback, Aut
   public static final class Builder implements Buildable<TableBlock> {
     private final BuilderState state = new BuilderState("TableBlock", "table");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Adds complete table rows in display order.
@@ -116,8 +116,7 @@ public final class TableBlock implements Block, LayoutChild, LayoutFallback, Aut
     }
 
     /**
-     * Optional settings for leading columns, up to 20 entries. Native null slots serialize as empty
-     * default-setting objects without shifting later entries.
+     * Optional settings for leading columns, up to 20 entries. Native null slots serialize as empty default-setting objects without shifting later entries.
      *
      * <p>Slack allows at most 20 items. Each call appends to any values already added.
      *
@@ -130,8 +129,7 @@ public final class TableBlock implements Block, LayoutChild, LayoutFallback, Aut
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
-     * stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *

@@ -82,9 +82,12 @@ from slackblocks import (
 from slackblocks.errors import InvalidUsageError
 from slackblocks.rich_text import (
     RichText,
+    RichTextCanvasMessageUnfurl,
     RichTextChannel,
-    RichTextDate,
     RichTextCodeBlock,
+    RichTextColor,
+    RichTextDate,
+    RichTextFile,
     RichTextList,
     RichTextQuote,
     RichTextSection,
@@ -208,6 +211,31 @@ def data_table_with_content(length: int) -> DataTableBlock:
 
 
 INVALID_CASES: dict[str, Callable[[], object]] = {
+    "rich-text-color-value-empty": lambda: RichTextColor(value=""),
+    "rich-text-color-preformatted": lambda: RichTextCodeBlock(
+        elements=[RichTextColor(value="#aBc")]
+    ),
+    "rich-text-file-file-id-empty": lambda: RichTextFile(file_id=""),
+    "rich-text-file-preformatted": lambda: RichTextCodeBlock(
+        elements=[RichTextFile(file_id="F12345678")]
+    ),
+    "rich-text-canvas-message-unfurl-root-message-ts-empty": lambda: RichTextCanvasMessageUnfurl(
+        root_message_ts="", root_message_channel="C12345678"
+    ),
+    "rich-text-canvas-message-unfurl-root-message-channel-empty": lambda: (
+        RichTextCanvasMessageUnfurl(
+            root_message_ts="1797026400.12345678901234567890", root_message_channel=""
+        )
+    ),
+    "rich-text-canvas-message-unfurl-preformatted": lambda: RichTextCodeBlock(
+        elements=[
+            RichTextCanvasMessageUnfurl(
+                root_message_ts="1797026400.12345678901234567890", root_message_channel="C12345678"
+            )
+        ]
+    ),
+    "rich-text-file-text-empty": lambda: RichTextFile(file_id="F12345678", text=""),
+    "rich-text-file-url-empty": lambda: RichTextFile(file_id="F12345678", url=""),
     "rich-text-date-format-empty": lambda: RichTextDate(timestamp=0, format=""),
     "rich-text-date-timezone-empty": lambda: RichTextDate(
         timestamp=0, format="{date_short}", timezone=""

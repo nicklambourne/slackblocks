@@ -2166,6 +2166,69 @@
       ],
       "reason": "Jason dispatch delegates to checked output; direct protocol tests and native consumers cover it.",
       "kind": "protocol"
+    },
+    "Slackblocks.RichText.Color": {
+      "functions": [
+        "__struct__/0",
+        "__struct__/1",
+        "change!/2",
+        "change/2",
+        "new!/1",
+        "new/1"
+      ],
+      "reason": "Shared model; constructors and immutable edits checked by native conformance and API contract tests.",
+      "kind": "model",
+      "capability": "rich_text.color"
+    },
+    "Jason.Encoder.Slackblocks.RichText.Color": {
+      "functions": [
+        "__impl__/1",
+        "encode/2"
+      ],
+      "reason": "Jason dispatch delegates to checked output; direct protocol tests and native consumers cover it.",
+      "kind": "protocol"
+    },
+    "Slackblocks.RichText.File": {
+      "functions": [
+        "__struct__/0",
+        "__struct__/1",
+        "change!/2",
+        "change/2",
+        "new!/1",
+        "new/1"
+      ],
+      "reason": "Shared model; constructors and immutable edits checked by native conformance and API contract tests.",
+      "kind": "model",
+      "capability": "rich_text.file"
+    },
+    "Jason.Encoder.Slackblocks.RichText.File": {
+      "functions": [
+        "__impl__/1",
+        "encode/2"
+      ],
+      "reason": "Jason dispatch delegates to checked output; direct protocol tests and native consumers cover it.",
+      "kind": "protocol"
+    },
+    "Slackblocks.RichText.CanvasMessageUnfurl": {
+      "functions": [
+        "__struct__/0",
+        "__struct__/1",
+        "change!/2",
+        "change/2",
+        "new!/1",
+        "new/1"
+      ],
+      "reason": "Shared model; constructors and immutable edits checked by native conformance and API contract tests.",
+      "kind": "model",
+      "capability": "rich_text.canvas_message_unfurl"
+    },
+    "Jason.Encoder.Slackblocks.RichText.CanvasMessageUnfurl": {
+      "functions": [
+        "__impl__/1",
+        "encode/2"
+      ],
+      "reason": "Jason dispatch delegates to checked output; direct protocol tests and native consumers cover it.",
+      "kind": "protocol"
     }
   },
   "schema_version": 1

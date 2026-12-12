@@ -10,19 +10,18 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * A pie chart for a data visualization block.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code segments}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class PieChart implements Chart {
@@ -45,12 +44,12 @@ public final class PieChart implements Chart {
     return new Builder();
   }
 
+
   /**
    * Returns pie segments in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<ChartSegment> getSegments() {
     return TypedFields.list(fields, "PieChart", "segments", ChartSegment.class);
@@ -85,13 +84,14 @@ public final class PieChart implements Chart {
   public static final class Builder implements Buildable<PieChart> {
     private final BuilderState state = new BuilderState("PieChart", "pie");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Adds pie segments in display order.
      *
-     * <p>Required. Must contain between 1 and 12 items. Each call appends to any values already
-     * added.
+     * <p>Required. Must contain between 1 and 12 items. Each call appends to any values already added.
      *
      * @param values {@link ChartSegment} values appended in order
      * @return this builder

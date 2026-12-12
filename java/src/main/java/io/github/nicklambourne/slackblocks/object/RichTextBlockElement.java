@@ -6,7 +6,6 @@ import io.github.nicklambourne.slackblocks.SlackObject;
 /**
  * A top-level element of a rich text block: a section, list, preformatted block, or quote.
  *
- * <p>Implemented by {@link RichTextCodeBlock}, {@link RichTextList}, {@link RichTextQuote}, {@link
- * RichTextSection}.
+ * <p>Implemented by {@link RichTextCodeBlock}, {@link RichTextList}, {@link RichTextQuote}, {@link RichTextSection}.
  */
 public interface RichTextBlockElement extends SlackObject {}

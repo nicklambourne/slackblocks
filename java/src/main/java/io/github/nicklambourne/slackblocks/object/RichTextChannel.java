@@ -9,20 +9,19 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
  * A channel mention inside rich text, optionally linking to a channel tab.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code channelId}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class RichTextChannel implements RichTextSectionElement {
@@ -45,12 +44,12 @@ public final class RichTextChannel implements RichTextSectionElement {
     return new Builder();
   }
 
+
   /**
    * Returns the ID of the mentioned channel.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public String getChannelId() {
     return TypedFields.required(fields, "RichTextChannel", "channel_id", String.class);
@@ -60,20 +59,17 @@ public final class RichTextChannel implements RichTextSectionElement {
    * Returns the mention style.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<RichTextStyle> getStyle() {
     return TypedFields.optionalStyle(fields, "RichTextChannel", "style");
   }
 
   /**
-   * Returns the returned channel view_id, or code for the built-in Code tab. Availability and
-   * access are checked by Slack.
+   * Returns the returned channel view_id, or code for the built-in Code tab. Availability and access are checked by Slack.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<String> getTabId() {
     return TypedFields.optional(fields, "RichTextChannel", "tab_id", String.class);
@@ -108,7 +104,9 @@ public final class RichTextChannel implements RichTextSectionElement {
   public static final class Builder implements Buildable<RichTextChannel> {
     private final BuilderState state = new BuilderState("RichTextChannel", "channel");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Sets the ID of the mentioned channel.
@@ -203,8 +201,7 @@ public final class RichTextChannel implements RichTextSectionElement {
     }
 
     /**
-     * Sets the returned channel view_id, or code for the built-in Code tab. Availability and access
-     * are checked by Slack.
+     * Sets the returned channel view_id, or code for the built-in Code tab. Availability and access are checked by Slack.
      *
      * <p>Must not be empty.
      *

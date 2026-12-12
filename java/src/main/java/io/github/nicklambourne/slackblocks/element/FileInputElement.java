@@ -11,16 +11,15 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.OptionalInt;
 
 /**
  * An input that lets users upload files.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/file-input-element">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/file-input-element">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class FileInputElement extends BlockElement implements InputElement {
@@ -43,13 +42,12 @@ public final class FileInputElement extends BlockElement implements InputElement
     return new Builder();
   }
 
+
   /**
-   * Returns the identifier Slack returns in interaction payloads when a user acts on this element.
-   * It must be unique among the elements of its block.
+   * Returns the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
    *
    * @return the value
-   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a
-   *     value this type cannot represent
+   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a value this type cannot represent
    */
   public String getActionId() {
     return TypedFields.required(fields, "FileInputElement", "action_id", String.class);
@@ -59,8 +57,7 @@ public final class FileInputElement extends BlockElement implements InputElement
    * Returns accepted file extensions, such as pdf or png.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<String> getFiletypes() {
     return TypedFields.list(fields, "FileInputElement", "filetypes", String.class);
@@ -70,8 +67,7 @@ public final class FileInputElement extends BlockElement implements InputElement
    * Returns the maximum number of files a user can upload.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public OptionalInt getMaxFiles() {
     return TypedFields.optionalInt(fields, "FileInputElement", "max_files");
@@ -106,11 +102,12 @@ public final class FileInputElement extends BlockElement implements InputElement
   public static final class Builder implements Buildable<FileInputElement> {
     private final BuilderState state = new BuilderState("FileInputElement", "file_input");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
-     * Sets the identifier Slack returns in interaction payloads when a user acts on this element.
-     * It must be unique among the elements of its block.
+     * Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
      *
      * <p>Slack allows at most 255 characters.
      *

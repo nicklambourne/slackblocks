@@ -125,11 +125,14 @@ pub(crate) fn validate(kind: &str, v: &Value, path: &str) -> Result<(), Validati
     match kind {
         "RichTextCodeBlock" => {
             for (index, element) in array(&v["elements"]).iter().enumerate() {
-                if element["type"] == "date" {
+                if matches!(
+                    element["type"].as_str(),
+                    Some("date" | "color" | "file" | "canvas_message_unfurl")
+                ) {
                     return Err(fail(
                         C::TypeMismatch,
                         &format!("{path}.elements[{index}]"),
-                        "dates are not allowed in preformatted text",
+                        "this inline element is not allowed in preformatted text",
                     ));
                 }
             }

@@ -8,19 +8,17 @@ import io.github.nicklambourne.slackblocks.internal.BuilderState;
 import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * A horizontal rule that separates blocks.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/divider-block">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/divider-block">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
-public final class DividerBlock
-    implements Block, LayoutChild, LayoutFallback, AuthProviderFallback {
+public final class DividerBlock implements Block, LayoutChild, LayoutFallback, AuthProviderFallback {
   private final Map<String, Object> values;
   private final int hash;
 
@@ -47,6 +45,7 @@ public final class DividerBlock
   public static DividerBlock create() {
     return builder().build();
   }
+
 
   @Override
   public Map<String, Object> toMap() {
@@ -77,11 +76,12 @@ public final class DividerBlock
   public static final class Builder implements Buildable<DividerBlock> {
     private final BuilderState state = new BuilderState("DividerBlock", "divider");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
-     * stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *

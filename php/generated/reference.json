@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.9.0",
+  "spec_version": "1.10.0",
   "types": [
     {
       "name": "ActionsBlock",
@@ -3637,6 +3637,158 @@
             "unlink"
           ],
           "description": "Sets date styling, including code and underline. Explicit false is preserved."
+        }
+      ],
+      "rules": []
+    },
+    {
+      "name": "RichTextColor",
+      "package": "object",
+      "goConstructor": "NewRichTextColor",
+      "wireType": "color",
+      "description": "A color swatch inside a rich-text section, quote or list item. Supply a hexadecimal color string; the original spelling is preserved.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/color-element",
+      "implements": [
+        "RichTextSectionElement"
+      ],
+      "defaults": {},
+      "fields": [
+        {
+          "method": "value",
+          "goMethod": "Value",
+          "wire": "value",
+          "kind": "string",
+          "description": "Sets the nonempty color value unchanged. Slack documents hexadecimal values without specifying a required length or prefix.",
+          "required": true,
+          "limits": "rich_text.color.value"
+        },
+        {
+          "method": "style",
+          "goMethod": "Style",
+          "wire": "style",
+          "kind": "style",
+          "flags": [
+            "bold",
+            "italic",
+            "strike",
+            "highlight",
+            "client_highlight",
+            "underline",
+            "unlink"
+          ],
+          "description": "Sets inline styling. Explicit false is preserved; code is not supported by this element."
+        }
+      ],
+      "rules": []
+    },
+    {
+      "name": "RichTextFile",
+      "package": "object",
+      "goConstructor": "NewRichTextFile",
+      "wireType": "file",
+      "description": "An inline Slack file reference inside a rich-text section, quote or list item. This is distinct from the existing remote file block.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/file-element",
+      "implements": [
+        "RichTextSectionElement"
+      ],
+      "defaults": {},
+      "fields": [
+        {
+          "method": "fileId",
+          "goMethod": "FileID",
+          "wire": "file_id",
+          "kind": "string",
+          "description": "Sets the nonempty Slack file identifier without changing its spelling.",
+          "required": true,
+          "limits": "rich_text.file.file_id"
+        },
+        {
+          "method": "text",
+          "goMethod": "Text",
+          "wire": "text",
+          "kind": "string",
+          "description": "Sets optional nonempty display text.",
+          "limits": "rich_text.file.text"
+        },
+        {
+          "method": "url",
+          "goMethod": "URL",
+          "wire": "url",
+          "kind": "string",
+          "description": "Sets an optional nonempty file URL.",
+          "limits": "rich_text.file.url"
+        },
+        {
+          "method": "isSkillInvocation",
+          "goMethod": "IsSkillInvocation",
+          "wire": "is_skill_invocation",
+          "kind": "boolean",
+          "description": "Sets the optional skill invocation flag, preserving explicit false."
+        },
+        {
+          "method": "style",
+          "goMethod": "Style",
+          "wire": "style",
+          "kind": "style",
+          "flags": [
+            "bold",
+            "italic",
+            "strike",
+            "highlight",
+            "client_highlight",
+            "underline",
+            "unlink"
+          ],
+          "description": "Sets inline styling. Explicit false is preserved; code is not supported by this element."
+        }
+      ],
+      "rules": []
+    },
+    {
+      "name": "RichTextCanvasMessageUnfurl",
+      "package": "object",
+      "goConstructor": "NewRichTextCanvasMessageUnfurl",
+      "wireType": "canvas_message_unfurl",
+      "description": "A canvas message reference inside a rich-text section, quote or list item. The timestamp remains a string, preserving every fractional digit.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element",
+      "implements": [
+        "RichTextSectionElement"
+      ],
+      "defaults": {},
+      "fields": [
+        {
+          "method": "rootMessageTs",
+          "goMethod": "RootMessageTS",
+          "wire": "root_message_ts",
+          "kind": "string",
+          "description": "Sets the nonempty root message timestamp verbatim as a string, never as a floating-point number.",
+          "required": true,
+          "limits": "rich_text.canvas_message_unfurl.root_message_ts"
+        },
+        {
+          "method": "rootMessageChannel",
+          "goMethod": "RootMessageChannel",
+          "wire": "root_message_channel",
+          "kind": "string",
+          "description": "Sets the nonempty root message channel identifier.",
+          "required": true,
+          "limits": "rich_text.canvas_message_unfurl.root_message_channel"
+        },
+        {
+          "method": "style",
+          "goMethod": "Style",
+          "wire": "style",
+          "kind": "style",
+          "flags": [
+            "bold",
+            "italic",
+            "strike",
+            "highlight",
+            "client_highlight",
+            "underline",
+            "unlink"
+          ],
+          "description": "Sets inline styling. Explicit false is preserved; code is not supported by this element."
         }
       ],
       "rules": []

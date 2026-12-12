@@ -11,23 +11,21 @@ import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import io.github.nicklambourne.slackblocks.object.RichTextBlockElement;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * Formatted text built from sections, lists, preformatted blocks, and quotes.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code elements}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
-public final class RichTextBlock
-    implements Block, TableCell, DataTableCell, LayoutChild, LayoutFallback {
+public final class RichTextBlock implements Block, TableCell, DataTableCell, LayoutChild, LayoutFallback {
   private final Map<String, Object> values;
   private final Map<String, Object> fields;
   private final int hash;
@@ -47,12 +45,12 @@ public final class RichTextBlock
     return new Builder();
   }
 
+
   /**
    * Returns sections, lists, preformatted blocks, and quotes in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<RichTextBlockElement> getElements() {
     return TypedFields.list(fields, "RichTextBlock", "elements", RichTextBlockElement.class);
@@ -87,7 +85,9 @@ public final class RichTextBlock
   public static final class Builder implements Buildable<RichTextBlock> {
     private final BuilderState state = new BuilderState("RichTextBlock", "rich_text");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Adds sections, lists, preformatted blocks, and quotes in display order.
@@ -103,8 +103,7 @@ public final class RichTextBlock
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
-     * stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *

@@ -9,6 +9,129 @@ pub struct InvalidCase {
 }
 pub const INVALID: &[InvalidCase] = &[
     InvalidCase {
+        id: "rich-text-color-value-empty",
+        build: || {
+            RichTextColor::builder().value("").build()?;
+            Ok(())
+        },
+        parse: || {
+            RichTextColor::try_from(serde_json::json!({"type": "color", "value": ""})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "rich-text-color-preformatted",
+        build: || {
+            RichTextCodeBlock::builder()
+                .elements(vec![RichTextSectionElement::from(
+                    RichTextColor::builder().value("#aBc").build()?,
+                )])
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            RichTextCodeBlock::try_from(serde_json::json!({"type": "rich_text_preformatted", "elements": [{"type": "color", "value": "#aBc"}]})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "rich-text-file-file-id-empty",
+        build: || {
+            RichTextFile::builder().file_id("").build()?;
+            Ok(())
+        },
+        parse: || {
+            RichTextFile::try_from(serde_json::json!({"type": "file", "file_id": ""})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "rich-text-file-preformatted",
+        build: || {
+            RichTextCodeBlock::builder()
+                .elements(vec![RichTextSectionElement::from(
+                    RichTextFile::builder().file_id("F12345678").build()?,
+                )])
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            RichTextCodeBlock::try_from(serde_json::json!({"type": "rich_text_preformatted", "elements": [{"type": "file", "file_id": "F12345678"}]})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "rich-text-canvas-message-unfurl-root-message-ts-empty",
+        build: || {
+            RichTextCanvasMessageUnfurl::builder()
+                .root_message_ts("")
+                .root_message_channel("C12345678")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            RichTextCanvasMessageUnfurl::try_from(serde_json::json!({"type": "canvas_message_unfurl", "root_message_ts": "", "root_message_channel": "C12345678"})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "rich-text-canvas-message-unfurl-root-message-channel-empty",
+        build: || {
+            RichTextCanvasMessageUnfurl::builder()
+                .root_message_ts("1797026400.12345678901234567890")
+                .root_message_channel("")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            RichTextCanvasMessageUnfurl::try_from(serde_json::json!({"type": "canvas_message_unfurl", "root_message_ts": "1797026400.12345678901234567890", "root_message_channel": ""})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "rich-text-canvas-message-unfurl-preformatted",
+        build: || {
+            RichTextCodeBlock::builder()
+                .elements(vec![RichTextSectionElement::from(
+                    RichTextCanvasMessageUnfurl::builder()
+                        .root_message_ts("1797026400.12345678901234567890")
+                        .root_message_channel("C12345678")
+                        .build()?,
+                )])
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            RichTextCodeBlock::try_from(serde_json::json!({"type": "rich_text_preformatted", "elements": [{"type": "canvas_message_unfurl", "root_message_ts": "1797026400.12345678901234567890", "root_message_channel": "C12345678"}]})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "rich-text-file-text-empty",
+        build: || {
+            RichTextFile::builder()
+                .file_id("F12345678")
+                .text("")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            RichTextFile::try_from(
+                serde_json::json!({"type": "file", "file_id": "F12345678", "text": ""}),
+            )
+            .map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "rich-text-file-url-empty",
+        build: || {
+            RichTextFile::builder()
+                .file_id("F12345678")
+                .url("")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            RichTextFile::try_from(
+                serde_json::json!({"type": "file", "file_id": "F12345678", "url": ""}),
+            )
+            .map(|_| ())
+        },
+    },
+    InvalidCase {
         id: "rich-text-date-format-empty",
         build: || {
             RichTextDate::builder().timestamp(0).format("").build()?;

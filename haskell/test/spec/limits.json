@@ -18,6 +18,30 @@
       "fallback": {
         "min_length": 1
       }
+    },
+    "canvas_message_unfurl": {
+      "root_message_ts": {
+        "min_length": 1
+      },
+      "root_message_channel": {
+        "min_length": 1
+      }
+    },
+    "color": {
+      "value": {
+        "min_length": 1
+      }
+    },
+    "file": {
+      "file_id": {
+        "min_length": 1
+      },
+      "text": {
+        "min_length": 1
+      },
+      "url": {
+        "min_length": 1
+      }
     }
   },
   "auth_provider": {

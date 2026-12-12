@@ -7,7 +7,7 @@
  * @module rich-text
  */
 import type { RichTextChannelMention, RichTextEmoji as SlackRichTextEmoji } from "@slack/types";
-import { create } from "../internal.js";
+import { createInline, create } from "../internal.js";
 import type { FactorySettings, JsonObject, SlackWire } from "../types.js";
 
 /** Inline formatting supported by rich-text text, links, and users. */
@@ -271,4 +271,84 @@ export type RichTextDateWire = SlackWire<Omit<RichTextDateInput, "style"> & {
  */
 export function richTextDate(input: RichTextDateInput, settings: FactorySettings = {}): RichTextDateWire {
   return create("date", { ...input }, settings) as RichTextDateWire;
+}
+
+/** A color swatch inside a rich-text section, quote or list item. Supply a hexadecimal color string; the original spelling is preserved. */
+export interface RichTextColorInput {
+  /** Sets the nonempty color value unchanged. Slack documents hexadecimal values without specifying a required length or prefix. */
+  value: string;
+  /** Optional inline style, preserving false flags. */
+  style?: RichTextElementStyle;
+}
+/** Wire payload for color, including snake_case keys. */
+export type RichTextColorWire = SlackWire<Omit<RichTextColorInput, "style"> & {
+  /** Slack wire discriminator. */
+  type: "color";
+  /** Wire-format inline styling. */
+  style?: Omit<RichTextElementStyle, "clientHighlight"> & {client_highlight?: boolean};
+}>;
+/**
+ * A color swatch inside a rich-text section, quote or list item. Supply a hexadecimal color string; the original spelling is preserved.
+ * @param input - Required identity fields and optional display/style values.
+ * @param settings - Per-call validation settings.
+ * @returns A validated native inline element payload.
+ */
+export function richTextColor(input: RichTextColorInput, settings: FactorySettings = {}): RichTextColorWire {
+  return createInline("color", {...input}, settings) as RichTextColorWire;
+}
+
+/** An inline Slack file reference inside a rich-text section, quote or list item. This is distinct from the existing remote file block. */
+export interface RichTextFileInput {
+  /** Sets the nonempty Slack file identifier without changing its spelling. */
+  fileId: string;
+  /** Sets optional nonempty display text. */
+  text?: string;
+  /** Sets an optional nonempty file URL. */
+  url?: string;
+  /** Sets the optional skill invocation flag, preserving explicit false. */
+  isSkillInvocation?: boolean;
+  /** Optional inline style, preserving false flags. */
+  style?: RichTextElementStyle;
+}
+/** Wire payload for file, including snake_case keys. */
+export type RichTextFileWire = SlackWire<Omit<RichTextFileInput, "style"> & {
+  /** Slack wire discriminator. */
+  type: "file";
+  /** Wire-format inline styling. */
+  style?: Omit<RichTextElementStyle, "clientHighlight"> & {client_highlight?: boolean};
+}>;
+/**
+ * An inline Slack file reference inside a rich-text section, quote or list item. This is distinct from the existing remote file block.
+ * @param input - Required identity fields and optional display/style values.
+ * @param settings - Per-call validation settings.
+ * @returns A validated native inline element payload.
+ */
+export function richTextFile(input: RichTextFileInput, settings: FactorySettings = {}): RichTextFileWire {
+  return createInline("file", {...input}, settings) as RichTextFileWire;
+}
+
+/** A canvas message reference inside a rich-text section, quote or list item. The timestamp remains a string, preserving every fractional digit. */
+export interface RichTextCanvasMessageUnfurlInput {
+  /** Sets the nonempty root message timestamp verbatim as a string, never as a floating-point number. */
+  rootMessageTs: string;
+  /** Sets the nonempty root message channel identifier. */
+  rootMessageChannel: string;
+  /** Optional inline style, preserving false flags. */
+  style?: RichTextElementStyle;
+}
+/** Wire payload for canvas_message_unfurl, including snake_case keys. */
+export type RichTextCanvasMessageUnfurlWire = SlackWire<Omit<RichTextCanvasMessageUnfurlInput, "style"> & {
+  /** Slack wire discriminator. */
+  type: "canvas_message_unfurl";
+  /** Wire-format inline styling. */
+  style?: Omit<RichTextElementStyle, "clientHighlight"> & {client_highlight?: boolean};
+}>;
+/**
+ * A canvas message reference inside a rich-text section, quote or list item. The timestamp remains a string, preserving every fractional digit.
+ * @param input - Required identity fields and optional display/style values.
+ * @param settings - Per-call validation settings.
+ * @returns A validated native inline element payload.
+ */
+export function richTextCanvasMessageUnfurl(input: RichTextCanvasMessageUnfurlInput, settings: FactorySettings = {}): RichTextCanvasMessageUnfurlWire {
+  return createInline("canvas_message_unfurl", {...input}, settings) as RichTextCanvasMessageUnfurlWire;
 }

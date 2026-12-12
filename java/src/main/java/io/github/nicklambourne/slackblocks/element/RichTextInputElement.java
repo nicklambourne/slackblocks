@@ -20,16 +20,13 @@ import java.util.OptionalInt;
 /**
  * An input that accepts formatted rich text.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code actionId}.
  * </ul>
  *
- * @see <a
- *     href="https://docs.slack.dev/reference/block-kit/block-elements/rich-text-input-element">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/rich-text-input-element">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class RichTextInputElement extends BlockElement implements InputElement {
@@ -52,13 +49,12 @@ public final class RichTextInputElement extends BlockElement implements InputEle
     return new Builder();
   }
 
+
   /**
-   * Returns the identifier Slack returns in interaction payloads when a user acts on this element.
-   * It must be unique among the elements of its block.
+   * Returns the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public String getActionId() {
     return TypedFields.required(fields, "RichTextInputElement", "action_id", String.class);
@@ -68,36 +64,27 @@ public final class RichTextInputElement extends BlockElement implements InputEle
    * Returns the rich text present when the input loads.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<RichTextBlock> getInitialValue() {
-    return TypedFields.optional(
-        fields, "RichTextInputElement", "initial_value", RichTextBlock.class);
+    return TypedFields.optional(fields, "RichTextInputElement", "initial_value", RichTextBlock.class);
   }
 
   /**
    * Returns which user interactions send a block_actions payload.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<DispatchActionConfiguration> getDispatchActionConfig() {
-    return TypedFields.optional(
-        fields,
-        "RichTextInputElement",
-        "dispatch_action_config",
-        DispatchActionConfiguration.class);
+    return TypedFields.optional(fields, "RichTextInputElement", "dispatch_action_config", DispatchActionConfiguration.class);
   }
 
   /**
-   * Returns whether the element receives focus when the view opens. Only one element per view may
-   * do so.
+   * Returns whether the element receives focus when the view opens. Only one element per view may do so.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<Boolean> getFocusOnLoad() {
     return TypedFields.optional(fields, "RichTextInputElement", "focus_on_load", Boolean.class);
@@ -107,8 +94,7 @@ public final class RichTextInputElement extends BlockElement implements InputEle
    * Returns the placeholder text shown before a value is chosen.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public Optional<PlainText> getPlaceholder() {
     return TypedFields.optionalText(fields, "RichTextInputElement", "placeholder", PlainText.class);
@@ -118,8 +104,7 @@ public final class RichTextInputElement extends BlockElement implements InputEle
    * Returns the minimum visible height of the input, in lines.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public OptionalInt getMinLines() {
     return TypedFields.optionalInt(fields, "RichTextInputElement", "min_lines");
@@ -129,8 +114,7 @@ public final class RichTextInputElement extends BlockElement implements InputEle
    * Returns the maximum visible height of the input, in lines.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public OptionalInt getMaxLines() {
     return TypedFields.optionalInt(fields, "RichTextInputElement", "max_lines");
@@ -143,8 +127,7 @@ public final class RichTextInputElement extends BlockElement implements InputEle
 
   @Override
   public boolean equals(Object other) {
-    return this == other
-        || (other instanceof RichTextInputElement that && values.equals(that.values));
+    return this == other || (other instanceof RichTextInputElement that && values.equals(that.values));
   }
 
   @Override
@@ -166,11 +149,12 @@ public final class RichTextInputElement extends BlockElement implements InputEle
   public static final class Builder implements Buildable<RichTextInputElement> {
     private final BuilderState state = new BuilderState("RichTextInputElement", "rich_text_input");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
-     * Sets the identifier Slack returns in interaction payloads when a user acts on this element.
-     * It must be unique among the elements of its block.
+     * Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
      *
      * <p>Required. Slack allows at most 255 characters.
      *
@@ -205,8 +189,7 @@ public final class RichTextInputElement extends BlockElement implements InputEle
     }
 
     /**
-     * Sets whether the element receives focus when the view opens. Only one element per view may do
-     * so.
+     * Sets whether the element receives focus when the view opens. Only one element per view may do so.
      *
      * @param value value for Slack's {@code focus_on_load} field
      * @return this builder
@@ -219,16 +202,13 @@ public final class RichTextInputElement extends BlockElement implements InputEle
     /**
      * Sets the placeholder text shown before a value is chosen.
      *
-     * <p>Slack allows at most 150 characters. The string is sent as a {@code plain_text} text
-     * object.
+     * <p>Slack allows at most 150 characters. The string is sent as a {@code plain_text} text object.
      *
      * @param value text content
      * @return this builder
      */
     public Builder placeholder(String value) {
-      state.set(
-          "placeholder",
-          WireObjects.text("plain_text", Objects.requireNonNull(value, "placeholder")));
+      state.set("placeholder", WireObjects.text("plain_text", Objects.requireNonNull(value, "placeholder")));
       return this;
     }
 

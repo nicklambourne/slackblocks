@@ -41,6 +41,9 @@ internal static partial class Validator
         ["context_actions"] = ["elements"],
         ["data_table"] = ["rows", "caption"],
         ["data_visualization"] = ["title", "chart"],
+        ["color"] = ["value"],
+        ["rich_text_file"] = ["file_id"],
+        ["canvas_message_unfurl"] = ["root_message_ts", "root_message_channel"],
         ["date"] = ["timestamp", "format"],
         ["emoji"] = ["name"],
         ["feedback_buttons"] = ["positive_button", "negative_button"],
@@ -149,7 +152,7 @@ internal static partial class Validator
         }
 
         ValidateType(name, value);
-        ValidateObject(value, name);
+        ValidateObject(value, name, name == "RichTextFile");
     }
 
     [GeneratedRegex("^#[0-9a-fA-F]{6}$", RegexOptions.CultureInvariant)]
@@ -240,9 +243,10 @@ internal static partial class Validator
         }
     }
 
-    private static void ValidateObject(JsonObject value, string path)
+    private static void ValidateObject(JsonObject value, string path, bool inline = false)
     {
-        var type = ObjectType(value);
+        var wireType = ObjectType(value);
+        var type = inline && wireType == "file" ? "rich_text_file" : wireType;
         if (RequiredFields.TryGetValue(type, out var required))
         {
             foreach (var field in required)
@@ -303,18 +307,32 @@ internal static partial class Validator
         if (type is "text" or "link" or "channel" or "user" or "usergroup" && value["style"] is JsonObject inlineStyle && inlineStyle.ContainsKey("underline"))
             Fail(ErrorCategory.TypeMismatch, Child(path, "style.underline"), "underline is not supported by this element");
         if (type == "rich_text_preformatted" && value["elements"] is JsonArray inlineElements)
-            for (var i=0;i<inlineElements.Count;i++)
-                if (inlineElements[i] is JsonObject element && element["type"]?.GetValue<string>() == "date") Fail(ErrorCategory.TypeMismatch, Child(path,$"elements[{i}]"), "dates are not allowed in preformatted text");
+            for (var i = 0; i < inlineElements.Count; i++)
+                if (inlineElements[i] is JsonObject element && element["type"]?.GetValue<string>() is "date" or "color" or "file" or "canvas_message_unfurl") Fail(ErrorCategory.TypeMismatch, Child(path, $"elements[{i}]"), "this inline element is not allowed in preformatted text");
         switch (type)
         {
-            case "date":
-                if (value["timestamp"] is not JsonValue stamp || !stamp.TryGetValue<long>(out _)) Fail(ErrorCategory.TypeMismatch, Child(path,"timestamp"), "expected whole Unix seconds");
-                foreach (var field in new[]{"format", "timezone", "url", "fallback"}) {
-                    if (!value.ContainsKey(field) && field != "format") continue;
-                    if (value[field] is not JsonValue text || !text.TryGetValue<string>(out _)) Fail(ErrorCategory.TypeMismatch, Child(path,field), "expected a string");
-                    StringLength(value[field]!.GetValue<string>(),Child(path,field),1,int.MaxValue);
+            case "color":
+            case "rich_text_file":
+            case "canvas_message_unfurl":
+                var referenceFields = type switch { "color" => new[] { "value" }, "rich_text_file" => new[] { "file_id", "text", "url" }, _ => new[] { "root_message_ts", "root_message_channel" } };
+                foreach (var field in referenceFields)
+                {
+                    if (!value.ContainsKey(field)) continue;
+                    if (value[field] is not JsonValue text || !text.TryGetValue<string>(out _)) Fail(ErrorCategory.TypeMismatch, Child(path, field), "expected a string");
+                    StringLength(value[field]!.GetValue<string>(), Child(path, field), 1, int.MaxValue);
                 }
-                ValidateInlineStyle(value,path,Set("bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", "unlink"));
+                if (type == "rich_text_file" && value.ContainsKey("is_skill_invocation") && (value["is_skill_invocation"] is not JsonValue invocation || !invocation.TryGetValue<bool>(out _))) Fail(ErrorCategory.TypeMismatch, Child(path, "is_skill_invocation"), "expected a boolean");
+                ValidateInlineStyle(value, path, Set("bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"));
+                break;
+            case "date":
+                if (value["timestamp"] is not JsonValue stamp || !stamp.TryGetValue<long>(out _)) Fail(ErrorCategory.TypeMismatch, Child(path, "timestamp"), "expected whole Unix seconds");
+                foreach (var field in new[] { "format", "timezone", "url", "fallback" })
+                {
+                    if (!value.ContainsKey(field) && field != "format") continue;
+                    if (value[field] is not JsonValue text || !text.TryGetValue<string>(out _)) Fail(ErrorCategory.TypeMismatch, Child(path, field), "expected a string");
+                    StringLength(value[field]!.GetValue<string>(), Child(path, field), 1, int.MaxValue);
+                }
+                ValidateInlineStyle(value, path, Set("bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", "unlink"));
                 break;
             case "emoji":
                 ValidateInlineStyle(value, path, Set("bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"));
@@ -555,7 +573,7 @@ internal static partial class Validator
         {
             if (key != "type" && key != "event_payload")
             {
-                ValidateNested(nested, Child(path, key), type == "table" && key == "column_settings");
+                ValidateNested(nested, Child(path, key), type == "table" && key == "column_settings", key == "elements" && type is "rich_text_section" or "rich_text_quote" or "rich_text_preformatted");
             }
         }
     }
@@ -1287,7 +1305,7 @@ internal static partial class Validator
         }
     }
 
-    private static void ValidateNested(JsonNode? value, string path, bool nullableItems = false)
+    private static void ValidateNested(JsonNode? value, string path, bool nullableItems = false, bool inline = false)
     {
         switch (value)
         {
@@ -1295,13 +1313,13 @@ internal static partial class Validator
                 Fail(ErrorCategory.TypeMismatch, path, "expected a value, not null");
                 break;
             case JsonObject obj:
-                ValidateObject(obj, path);
+                ValidateObject(obj, path, inline);
                 break;
             case JsonArray array:
                 for (var index = 0; index < array.Count; index++)
                 {
                     if (array[index] is null && nullableItems) continue;
-                    ValidateNested(array[index], $"{path}[{index}]");
+                    ValidateNested(array[index], $"{path}[{index}]", false, inline);
                 }
 
                 break;

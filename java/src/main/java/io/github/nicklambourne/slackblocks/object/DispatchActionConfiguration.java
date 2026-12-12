@@ -11,16 +11,14 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * Chooses which interactions with an input send a block_actions payload.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
- * @see <a
- *     href="https://docs.slack.dev/reference/block-kit/composition-objects/dispatch-action-configuration-object">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/composition-objects/dispatch-action-configuration-object">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class DispatchActionConfiguration implements SlackObject {
@@ -43,16 +41,15 @@ public final class DispatchActionConfiguration implements SlackObject {
     return new Builder();
   }
 
+
   /**
    * Returns the interactions that send a payload: on_enter_pressed or on_character_entered.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<String> getTriggerActionsOn() {
-    return TypedFields.list(
-        fields, "DispatchActionConfiguration", "trigger_actions_on", String.class);
+    return TypedFields.list(fields, "DispatchActionConfiguration", "trigger_actions_on", String.class);
   }
 
   @Override
@@ -62,8 +59,7 @@ public final class DispatchActionConfiguration implements SlackObject {
 
   @Override
   public boolean equals(Object other) {
-    return this == other
-        || (other instanceof DispatchActionConfiguration that && values.equals(that.values));
+    return this == other || (other instanceof DispatchActionConfiguration that && values.equals(that.values));
   }
 
   @Override
@@ -81,14 +77,13 @@ public final class DispatchActionConfiguration implements SlackObject {
     return toJson();
   }
 
-  /**
-   * Fluent builder for {@link DispatchActionConfiguration}. Builders are mutable and not
-   * thread-safe.
-   */
+  /** Fluent builder for {@link DispatchActionConfiguration}. Builders are mutable and not thread-safe. */
   public static final class Builder implements Buildable<DispatchActionConfiguration> {
     private final BuilderState state = new BuilderState("DispatchActionConfiguration", "");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Adds the interactions that send a payload: on_enter_pressed or on_character_entered.

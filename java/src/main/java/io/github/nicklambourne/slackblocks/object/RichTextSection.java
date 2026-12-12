@@ -10,19 +10,18 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * A paragraph of inline rich text elements.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
- * Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code elements}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack
- *     reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class RichTextSection implements RichTextBlockElement {
@@ -45,12 +44,12 @@ public final class RichTextSection implements RichTextBlockElement {
     return new Builder();
   }
 
+
   /**
    * Returns inline rich text elements in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this
-   *     type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
    */
   public List<RichTextSectionElement> getElements() {
     return TypedFields.list(fields, "RichTextSection", "elements", RichTextSectionElement.class);
@@ -85,7 +84,9 @@ public final class RichTextSection implements RichTextBlockElement {
   public static final class Builder implements Buildable<RichTextSection> {
     private final BuilderState state = new BuilderState("RichTextSection", "rich_text_section");
 
-    private Builder() {}
+    private Builder() {
+
+    }
 
     /**
      * Adds inline rich text elements in display order.

@@ -10,6 +10,8 @@ public sealed class ConformanceTests
 {
     private static readonly (string Prefix, string Type)[] UntypedRoots =
     [
+        ("rich_text/file_", "RichTextFile"),
+        ("blocks/file_", "FileBlock"),
         ("attachments/", "Attachment"),
         ("messages/message_response", "MessageResponse"),
         ("messages/webhook_message", "WebhookMessage"),
