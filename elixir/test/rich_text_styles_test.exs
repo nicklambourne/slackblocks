@@ -1,12 +1,12 @@
 defmodule Slackblocks.RichTextStylesTest do
   use ExUnit.Case, async: true
-  alias Slackblocks.RichText.{Emoji, Style}
+  alias Slackblocks.RichText.{CodeBlock, Emoji, Style}
 
   test "preformatted rejects styled emoji only" do
     plain = Emoji.new!(name: "wave")
-    assert {:ok, _} = Slackblocks.RichText.CodeBlock.new(elements: [plain])
+    assert {:ok, _} = CodeBlock.new(elements: [plain])
     styled = Emoji.new!(name: "wave", style: Style.new!(underline: false))
-    assert {:error, _} = Slackblocks.RichText.CodeBlock.new(elements: [styled])
+    assert {:error, _} = CodeBlock.new(elements: [styled])
   end
 
   test "native emoji style preserves false and rejects unsupported flags" do
