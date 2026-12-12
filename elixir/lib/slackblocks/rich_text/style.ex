@@ -1,7 +1,7 @@
 defmodule Slackblocks.RichText.Style do
   @moduledoc "Optional rich-text flags. Unsupported flags are rejected by their receiving field."
   alias Slackblocks.Internal.Value
-  defstruct [:bold, :italic, :strike, :code, :highlight, :client_highlight, :unlink]
+  defstruct [:bold, :italic, :strike, :code, :highlight, :client_highlight, :unlink, :underline]
 
   @type t :: %__MODULE__{
           bold: boolean() | nil,
@@ -10,9 +10,10 @@ defmodule Slackblocks.RichText.Style do
           code: boolean() | nil,
           highlight: boolean() | nil,
           client_highlight: boolean() | nil,
-          unlink: boolean() | nil
+          unlink: boolean() | nil,
+          underline: boolean() | nil
         }
-  @flags ~w(bold italic strike code highlight client_highlight unlink)a
+  @flags ~w(bold italic strike code highlight client_highlight unlink underline)a
 
   @doc "Constructs boolean style flags; nil omits a flag and false is preserved."
   @spec new(keyword()) :: {:ok, t()} | {:error, Slackblocks.ValidationError.t()}
@@ -75,7 +76,7 @@ end
 
 defimpl Jason.Encoder, for: Slackblocks.RichText.Style do
   def encode(value, options) do
-    flags = ~w(bold italic strike code highlight client_highlight unlink)
+    flags = ~w(bold italic strike code highlight client_highlight unlink underline)
     Jason.Encode.map(Slackblocks.RichText.Style.wire(value, flags, []), options)
   end
 end

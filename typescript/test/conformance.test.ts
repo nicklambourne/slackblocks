@@ -334,7 +334,7 @@ function constructRichText(input: FixtureInput): unknown {
   const value = withoutType(input);
   switch (input.type) {
     case "channel": return richTextChannel(value.channelId, value.style, {}, value.tabId);
-    case "emoji": return richTextEmoji(value.name);
+    case "emoji": return richTextEmoji(value.name, {}, value.skinTone, value.style);
     case "link": return richTextLink(value);
     case "rich_text_list": return richTextList(value);
     case "rich_text_preformatted": return richTextCodeBlock(value.elements, { border: value.border });

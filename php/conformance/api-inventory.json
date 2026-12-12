@@ -6283,6 +6283,10 @@
             "skinTone": {
                 "type": "?int",
                 "readonly": true
+            },
+            "style": {
+                "type": "?Slackblocks\\RichTextStyle",
+                "readonly": true
             }
         },
         "methods": {
@@ -6308,6 +6312,14 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "style": {
+                        "type": "?Slackblocks\\RichTextStyle",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -6797,6 +6809,10 @@
             "unlink": {
                 "type": "?bool",
                 "readonly": true
+            },
+            "underline": {
+                "type": "?bool",
+                "readonly": true
             }
         },
         "methods": {
@@ -6854,6 +6870,14 @@
                         "default": null
                     },
                     "unlink": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "underline": {
                         "type": "?bool",
                         "optional": true,
                         "variadic": false,
@@ -8330,7 +8354,7 @@
         "methods": [],
         "constants": {
             "PACKAGE": "4.0.0",
-            "SPEC": "1.7.0"
+            "SPEC": "1.8.0"
         }
     },
     "VideoBlock": {

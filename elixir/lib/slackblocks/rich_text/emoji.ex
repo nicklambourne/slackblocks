@@ -3,17 +3,23 @@ defmodule Slackblocks.RichText.Emoji do
   @moduledoc """
   An emoji inside rich text.
 
-  Slack reference: https://docs.slack.dev/reference/block-kit/blocks/rich-text-block
+  Slack reference: https://docs.slack.dev/reference/block-kit/block-elements/emoji-element
 
   ## Fields
 
   * `name` — Sets the emoji shortcode name, without colons. Required.
   * `skin_tone` — Sets the emoji skin tone, from 1 to 6. Optional; `nil` omits the field.
+  * `style` — Sets the emoji style. Explicit false flags are preserved. Optional; `nil` omits the field.
   """
   alias Slackblocks.Internal.Value
   @enforce_keys [:name]
-  defstruct name: nil, skin_tone: nil
-  @type t :: %__MODULE__{name: binary(), skin_tone: integer() | nil}
+  defstruct name: nil, skin_tone: nil, style: nil
+
+  @type t :: %__MODULE__{
+          name: binary(),
+          skin_tone: integer() | nil,
+          style: Slackblocks.RichText.Style.t() | nil
+        }
 
   @doc "Constructs and validates a value. Text conveniences apply to keyword input."
   @spec new(keyword()) :: {:ok, t()} | {:error, Slackblocks.ValidationError.t()}

@@ -14,6 +14,15 @@ import {
 import { validateSurfaceBlocks } from "./surfaces.js";
 import type { BlockKitPayload, JsonObject, JsonValue } from "./types.js";
 
+function validateInlineStyle(value: JsonObject, path: string, allowed: string[]): void {
+  if (value.style === undefined) return;
+  const stylePath = child(path, "style");
+  for (const [flag, enabled] of Object.entries(objectAt(value.style, stylePath))) {
+    if (!allowed.includes(flag) || typeof enabled !== "boolean")
+      throw new TypeMismatchError(child(stylePath, flag), "unsupported or non-boolean style flag");
+  }
+}
+
 function textValue(value: unknown): string | undefined {
   if (typeof value === "string") return value;
   if (
@@ -543,6 +552,9 @@ function validateKnownObject(
   }
 
   switch (type) {
+    case "emoji":
+      validateInlineStyle(object, path, ["bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"]);
+      break;
     case "channel":
       if (object.tab_id !== undefined) {
         if (typeof object.tab_id !== "string") throw new TypeMismatchError(child(path, "tab_id"), "expected a string");

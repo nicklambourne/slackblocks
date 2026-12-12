@@ -1104,6 +1104,7 @@
       "Slackblocks.Models.richTextEmojiExtensions",
       "Slackblocks.Models.richTextEmojiName",
       "Slackblocks.Models.richTextEmojiSkinTone",
+      "Slackblocks.Models.richTextEmojiStyle",
       "Slackblocks.Models.richTextInputElement",
       "Slackblocks.Models.richTextInputElementActionId",
       "Slackblocks.Models.richTextInputElementAsElement",
@@ -1297,6 +1298,7 @@
       "Slackblocks.Models.webhookMessageText",
       "Slackblocks.Models.webhookMessageUnfurlLinks",
       "Slackblocks.Models.webhookMessageUnfurlMedia",
+      "Slackblocks.Models.withRichTextEmojiStyle",
       "Slackblocks.Models.workflow",
       "Slackblocks.Models.workflowButtonElement",
       "Slackblocks.Models.workflowButtonElementAccessibilityLabel",
@@ -1309,7 +1311,18 @@
       "Slackblocks.Models.workflowButtonElementWorkflow",
       "Slackblocks.Models.workflowExtensions",
       "Slackblocks.Models.workflowTrigger",
+      "Slackblocks.Style.RichTextElementStyle",
       "Slackblocks.Style.RichTextStyle",
+      "Slackblocks.Style.elementStyleBold",
+      "Slackblocks.Style.elementStyleClientHighlight",
+      "Slackblocks.Style.elementStyleCode",
+      "Slackblocks.Style.elementStyleHighlight",
+      "Slackblocks.Style.elementStyleItalic",
+      "Slackblocks.Style.elementStyleStrike",
+      "Slackblocks.Style.elementStyleUnderline",
+      "Slackblocks.Style.elementStyleUnlink",
+      "Slackblocks.Style.fromRichTextStyle",
+      "Slackblocks.Style.richTextElementStyle",
       "Slackblocks.Style.richTextStyle",
       "Slackblocks.Style.styleBold",
       "Slackblocks.Style.styleClientHighlight",
@@ -2424,6 +2437,7 @@
       "Slackblocks.Models.richTextEmojiExtensions",
       "Slackblocks.Models.richTextEmojiName",
       "Slackblocks.Models.richTextEmojiSkinTone",
+      "Slackblocks.Models.richTextEmojiStyle",
       "Slackblocks.Models.richTextInputElement",
       "Slackblocks.Models.richTextInputElementActionId",
       "Slackblocks.Models.richTextInputElementAsElement",
@@ -2617,6 +2631,7 @@
       "Slackblocks.Models.webhookMessageText",
       "Slackblocks.Models.webhookMessageUnfurlLinks",
       "Slackblocks.Models.webhookMessageUnfurlMedia",
+      "Slackblocks.Models.withRichTextEmojiStyle",
       "Slackblocks.Models.workflow",
       "Slackblocks.Models.workflowButtonElement",
       "Slackblocks.Models.workflowButtonElementAccessibilityLabel",
@@ -2638,7 +2653,18 @@
       "Slackblocks.Json.fromValue"
     ],
     "Slackblocks.Style": [
+      "Slackblocks.Style.RichTextElementStyle",
       "Slackblocks.Style.RichTextStyle",
+      "Slackblocks.Style.elementStyleBold",
+      "Slackblocks.Style.elementStyleClientHighlight",
+      "Slackblocks.Style.elementStyleCode",
+      "Slackblocks.Style.elementStyleHighlight",
+      "Slackblocks.Style.elementStyleItalic",
+      "Slackblocks.Style.elementStyleStrike",
+      "Slackblocks.Style.elementStyleUnderline",
+      "Slackblocks.Style.elementStyleUnlink",
+      "Slackblocks.Style.fromRichTextStyle",
+      "Slackblocks.Style.richTextElementStyle",
       "Slackblocks.Style.richTextStyle",
       "Slackblocks.Style.styleBold",
       "Slackblocks.Style.styleClientHighlight",
@@ -3113,6 +3139,13 @@
         "bin/check layout compile-fail controls"
       ],
       "api": "Slackblocks.Models layout roles/enums"
+    },
+    {
+      "reason": "Additive typed inline styling preserves the legacy style and emoji field constructors; checked emoji style replacement, inspection and round trips.",
+      "tests": [
+        "test/Boundaries.hs",
+        "test/Constructions.hs"
+      ]
     }
   ]
 }

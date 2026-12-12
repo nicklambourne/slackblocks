@@ -329,6 +329,10 @@ func validateObject(object Object, path string) error {
 		}
 	}
 	switch typeName {
+	case "emoji":
+		if err := validateInlineStyle(object, path, "bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"); err != nil {
+			return err
+		}
 	case "channel":
 		if raw, present := object["tab_id"]; present {
 			value, ok := raw.(string)
@@ -1616,3 +1620,28 @@ func validateAuthProvider(object Object, path string) error {
 
 var authProviderURL = regexp.MustCompile(`^(https://[^/?#@\x00-\x20\x7f]+|http://(?:localhost|127\.0\.0\.1)(?::[0-9]+)?)(?:[/?#][^\x00-\x20\x7f]*)?$`)
 var authProviderIconURL = regexp.MustCompile(`^https://[^/?#@\x00-\x20\x7f]+(?:[/?#][^\x00-\x20\x7f]*)?$`)
+
+// validateInlineStyle checks the receiving element's complete flag set, including false.
+func validateInlineStyle(value Object, path string, allowed ...string) error {
+	raw, present := value["style"]
+	if !present {
+		return nil
+	}
+	style, err := objectAt(raw, child(path, "style"))
+	if err != nil {
+		return err
+	}
+	for flag, enabled := range style {
+		valid := false
+		for _, candidate := range allowed {
+			if flag == candidate {
+				valid = true
+				break
+			}
+		}
+		if _, ok := enabled.(bool); !valid || !ok {
+			return validationError(TypeMismatch, child(child(path, "style"), flag), "unsupported or non-boolean style flag")
+		}
+	}
+	return nil
+}

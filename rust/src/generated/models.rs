@@ -17988,12 +17988,13 @@ impl<'de> Deserialize<'de> for RichTextCodeBlock {
 
 /// An emoji inside rich text.
 ///
-/// [Slack reference](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block).
+/// [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/emoji-element).
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct RichTextEmoji {
     name: String,
     skin_tone: Option<i64>,
+    style: Option<RichTextStyle>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`RichTextEmoji`]. Validation runs in [`Self::build`].
@@ -18001,6 +18002,7 @@ pub struct RichTextEmoji {
 pub struct RichTextEmojiBuilder {
     name: Option<String>,
     skin_tone: Option<i64>,
+    style: Option<RichTextStyle>,
     extensions: Map<String, Value>,
 }
 impl Default for RichTextEmojiBuilder {
@@ -18008,6 +18010,7 @@ impl Default for RichTextEmojiBuilder {
         Self {
             name: None,
             skin_tone: None,
+            style: None,
             extensions: Map::new(),
         }
     }
@@ -18022,6 +18025,7 @@ impl RichTextEmoji {
         RichTextEmojiBuilder {
             name: Some(self.name),
             skin_tone: self.skin_tone,
+            style: self.style,
             extensions: self.extensions,
         }
     }
@@ -18033,6 +18037,10 @@ impl RichTextEmoji {
     pub fn skin_tone(&self) -> Option<i64> {
         self.skin_tone
     }
+    /// Borrows or copies `style`. Sets the emoji style. Explicit false flags are preserved.
+    pub fn style(&self) -> Option<&RichTextStyle> {
+        self.style.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -18043,6 +18051,9 @@ impl RichTextEmoji {
         map.serialize_entry("name", &self.name)?;
         if let Some(value) = &self.skin_tone {
             map.serialize_entry("skin_tone", value)?;
+        }
+        if let Some(value) = &self.style {
+            map.serialize_entry("style", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -18066,6 +18077,16 @@ impl RichTextEmojiBuilder {
         self.skin_tone = None;
         self
     }
+    /// Sets the emoji style. Explicit false flags are preserved.
+    pub fn style(mut self, value: RichTextStyle) -> Self {
+        self.style = Some(value);
+        self
+    }
+    /// Omits `style`, including any model default.
+    pub fn clear_style(mut self) -> Self {
+        self.style = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -18079,12 +18100,33 @@ impl RichTextEmojiBuilder {
     pub fn build(self) -> Result<RichTextEmoji, ValidationError> {
         let name = wire::required(self.name, "RichTextEmoji.name")?;
         let skin_tone = self.skin_tone;
-        wire::extensions(&self.extensions, &["name", "skin_tone"], "RichTextEmoji")?;
+        let style = self.style;
+        wire::extensions(
+            &self.extensions,
+            &["name", "skin_tone", "style"],
+            "RichTextEmoji",
+        )?;
         let value = RichTextEmoji {
             name,
             skin_tone,
+            style,
             extensions: self.extensions,
         };
+        if let Some(v) = &value.style {
+            crate::rules::style(
+                v,
+                &[
+                    "bold",
+                    "italic",
+                    "strike",
+                    "highlight",
+                    "client_highlight",
+                    "underline",
+                    "unlink",
+                ],
+                "RichTextEmoji.style",
+            )?;
+        }
         Ok(value)
     }
 }
@@ -18098,9 +18140,11 @@ impl FromWire for RichTextEmoji {
         let mut map = wire::object(value, "emoji", path)?;
         let name = wire::field::<String>(&mut map, "name", path)?;
         let skin_tone = wire::field::<i64>(&mut map, "skin_tone", path)?;
+        let style = wire::field::<RichTextStyle>(&mut map, "style", path)?;
         RichTextEmojiBuilder {
             name,
             skin_tone,
+            style,
             extensions: map,
         }
         .build()

@@ -272,6 +272,18 @@ public final class Validator {
     }
 
     switch (type) {
+      case "emoji" ->
+          validateInlineStyle(
+              value,
+              path,
+              Set.of(
+                  "bold",
+                  "italic",
+                  "strike",
+                  "highlight",
+                  "client_highlight",
+                  "underline",
+                  "unlink"));
       case "channel" -> {
         if (value.containsKey("tab_id")) {
           stringLength(
@@ -1664,4 +1676,17 @@ public final class Validator {
           "\\A(https://[^/?#@\\x00-\\x20\\x7f]+|http://(?:localhost|127\\.0\\.0\\.1)(?::[0-9]+)?)(?:[/?#][^\\x00-\\x20\\x7f]*)?\\z");
   private static final Pattern AUTH_PROVIDER_ICON_URL =
       Pattern.compile("\\Ahttps://[^/?#@\\x00-\\x20\\x7f]+(?:[/?#][^\\x00-\\x20\\x7f]*)?\\z");
+
+  private static void validateInlineStyle(
+      Map<String, Object> value, String path, Set<String> allowed) {
+    if (!value.containsKey("style")) return;
+    String stylePath = child(path, "style");
+    for (Map.Entry<String, Object> flag : objectAt(value.get("style"), stylePath).entrySet()) {
+      if (!allowed.contains(flag.getKey()) || !(flag.getValue() instanceof Boolean))
+        fail(
+            ErrorCategory.TYPE_MISMATCH,
+            child(stylePath, flag.getKey()),
+            "unsupported or non-boolean style flag");
+    }
+  }
 }

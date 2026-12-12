@@ -2637,20 +2637,21 @@ def to_json: (?untyped options) -> String
 
 An emoji inside rich text.
 
-See the [Slack reference](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block).
+See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/emoji-element).
 
 ### .new
 
 Construct an immutable, validated value with keyword arguments. Required keywords: name.
 
 ```ruby
-def self.new: (name: String, ?skin_tone: (Integer)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextEmoji
+def self.new: (name: String, ?skin_tone: (Integer)?, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextEmoji
 ```
 
 | Parameter | Description |
 | --- | --- |
 | `name` | Sets the emoji shortcode name, without colons. |
 | `skin_tone` | Sets the emoji skin tone, from 1 to 6. |
+| `style` | Sets the emoji style. Explicit false flags are preserved. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** RichTextEmoji
@@ -2659,19 +2660,19 @@ def self.new: (name: String, ?skin_tone: (Integer)?, ?additional_fields: Hash[St
 | --- | --- |
 | [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
 
-**Related types:** [`RichTextEmoji`](/reference/ruby/objects#richtextemoji)
+**Related types:** [`RichTextEmoji`](/reference/ruby/objects#richtextemoji), [`RichTextStyle`](/reference/ruby/objects#richtextstyle)
 
 ### .[]
 
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (name: String, ?skin_tone: (Integer)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextEmoji
+def self.[]: (name: String, ?skin_tone: (Integer)?, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextEmoji
 ```
 
 **Returns:** RichTextEmoji
 
-**Related types:** [`RichTextEmoji`](/reference/ruby/objects#richtextemoji)
+**Related types:** [`RichTextEmoji`](/reference/ruby/objects#richtextemoji), [`RichTextStyle`](/reference/ruby/objects#richtextstyle)
 
 ### name
 
@@ -2692,6 +2693,18 @@ def skin_tone: () -> (Integer)?
 ```
 
 **Returns:** (Integer)?
+
+### style
+
+Sets the emoji style. Explicit false flags are preserved. Wire key: style.
+
+```ruby
+def style: () -> (RichTextStyle)?
+```
+
+**Returns:** (RichTextStyle)?
+
+**Related types:** [`RichTextStyle`](/reference/ruby/objects#richtextstyle)
 
 ### additional_fields
 
@@ -3227,7 +3240,7 @@ Immutable rich text style flags. The owning rich text element limits which flags
 Create a style with permitted boolean flags.
 
 ```ruby
-def self.new: (?bold: bool?, ?client_highlight: bool?, ?code: bool?, ?highlight: bool?, ?italic: bool?, ?strike: bool?, ?unlink: bool?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextStyle
+def self.new: (?bold: bool?, ?client_highlight: bool?, ?code: bool?, ?highlight: bool?, ?italic: bool?, ?strike: bool?, ?underline: bool?, ?unlink: bool?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextStyle
 ```
 
 | Parameter | Description |
@@ -3238,6 +3251,7 @@ def self.new: (?bold: bool?, ?client_highlight: bool?, ?code: bool?, ?highlight:
 | `highlight` | Optional style flag. |
 | `italic` | Optional style flag. |
 | `strike` | Optional style flag. |
+| `underline` | Optional style flag. |
 | `unlink` | Optional style flag. |
 
 **Returns:** RichTextStyle
@@ -3249,7 +3263,7 @@ def self.new: (?bold: bool?, ?client_highlight: bool?, ?code: bool?, ?highlight:
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?bold: bool?, ?client_highlight: bool?, ?code: bool?, ?highlight: bool?, ?italic: bool?, ?strike: bool?, ?unlink: bool?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextStyle
+def self.[]: (?bold: bool?, ?client_highlight: bool?, ?code: bool?, ?highlight: bool?, ?italic: bool?, ?strike: bool?, ?underline: bool?, ?unlink: bool?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextStyle
 ```
 
 **Returns:** RichTextStyle
@@ -3312,6 +3326,16 @@ Read the optional style flag.
 
 ```ruby
 def strike: () -> bool?
+```
+
+**Returns:** bool?
+
+### underline
+
+Read the optional style flag.
+
+```ruby
+def underline: () -> bool?
 ```
 
 **Returns:** bool?

@@ -14,6 +14,17 @@ namespace Slackblocks.Internal;
 /// </summary>
 internal static partial class Validator
 {
+    private static void ValidateInlineStyle(JsonObject value, string path, FrozenSet<string> allowed)
+    {
+        if (!value.ContainsKey("style")) return;
+        var stylePath = Child(path, "style");
+        foreach (var flag in ObjectAt(value["style"], stylePath))
+        {
+            if (!allowed.Contains(flag.Key) || flag.Value is not JsonValue scalar || !scalar.TryGetValue<bool>(out _))
+                Fail(ErrorCategory.TypeMismatch, Child(stylePath, flag.Key), "unsupported or non-boolean style flag");
+        }
+    }
+
     private static readonly FrozenDictionary<string, string[]> RequiredFields = new Dictionary<string, string[]>
     {
         ["actions"] = ["elements"],
@@ -290,6 +301,9 @@ internal static partial class Validator
 
         switch (type)
         {
+            case "emoji":
+                ValidateInlineStyle(value, path, Set("bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"));
+                break;
             case "channel":
                 if (value.ContainsKey("tab_id"))
                     StringLength(StringAt(value["tab_id"], Child(path, "tab_id")), Child(path, "tab_id"), SlackLimits.RichTextChannelTabIdMinLength, 0);

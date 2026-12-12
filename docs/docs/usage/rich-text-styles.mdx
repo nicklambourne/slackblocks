@@ -1,0 +1,187 @@
+import LanguageContent, { Python, TypeScript, Go, Java, CSharp, Ruby, Rust, PHP, Elixir, Haskell } from '@site/src/components/LanguageContent';
+
+# Styling rich-text emoji
+
+Emoji styling is unreleased. These additions preserve existing constructors,
+defaults and runtime requirements in all ten languages.
+
+Slack now documents seven optional emoji style flags: `bold`, `italic`,
+`strike`, `highlight`, `client_highlight`, `underline`, and `unlink`.
+Omitted flags remain absent; explicit false remains present. A shared style
+helper may expose flags for several element types, but the receiving emoji rejects
+unsupported flags, including `code: false`. Links already support `code`;
+their existing API and wire output remain unchanged.
+
+Put emoji inside a rich-text section or quote, or inside sections within a
+rich-text list, then place that container inside a rich-text block. The new style
+does not make emoji valid as a top-level block, section accessory or preformatted
+text. Messages, modals and Home tabs accept the rich-text block. Client rendering
+and access-sensitive behavior are controlled by Slack.
+
+Each native example below emits the same styled emoji:
+
+<LanguageContent>
+
+<Python>
+
+```python
+from slackblocks import RichTextEmoji
+
+print(RichTextEmoji("wave", underline=True, unlink=False))
+```
+
+</Python>
+
+<TypeScript>
+
+```typescript
+import { RichTextEmoji } from "@nicklambourne/slackblocks";
+
+console.log(JSON.stringify(RichTextEmoji().name("wave").style({ underline: true, unlink: false }).build()));
+```
+
+</TypeScript>
+
+<Go>
+
+```go
+package main
+
+import (
+ "encoding/json"
+ "fmt"
+ slackblocks "github.com/nicklambourne/slackblocks/go/v4"
+)
+
+func main() {
+ emoji, err := slackblocks.NewRichTextEmoji().Name("wave").
+  Style(slackblocks.RichTextStyle{"underline": true, "unlink": false}).Build()
+ if err != nil { panic(err) }
+ wire, err := json.Marshal(emoji)
+ if err != nil { panic(err) }
+ fmt.Println(string(wire))
+}
+```
+
+</Go>
+
+<Java>
+
+```java
+import io.github.nicklambourne.slackblocks.object.RichTextEmoji;
+
+public final class Example {
+ public static void main(String[] args) {
+  System.out.println(RichTextEmoji.builder().name("wave").underline(true).unlink(false).build().toJson());
+ }
+}
+```
+
+</Java>
+
+<CSharp>
+
+```csharp
+using Slackblocks.Objects;
+
+System.Console.WriteLine(new RichTextEmoji("wave", style: new RichTextStyle(underline: true, unlink: false)).ToJson());
+```
+
+</CSharp>
+
+<Ruby>
+
+```ruby
+require "slackblocks"
+
+style = Slackblocks::RichTextStyle.new(underline: true, unlink: false)
+puts Slackblocks::RichTextEmoji.new(name: "wave", style: style).to_json
+```
+
+</Ruby>
+
+<Rust>
+
+```rust
+use slackblocks::{RichTextEmoji, RichTextStyle};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+ let emoji = RichTextEmoji::builder().name("wave")
+  .style(RichTextStyle::new().underline(true).unlink(false)).build()?;
+ println!("{}", serde_json::to_string(&emoji)?);
+ Ok(())
+}
+```
+
+</Rust>
+
+<PHP>
+
+```php
+<?php
+require "vendor/autoload.php";
+
+$style = new Slackblocks\RichTextStyle(underline: true, unlink: false);
+echo (new Slackblocks\RichTextEmoji("wave", style: $style))->toJson(), "\n";
+```
+
+</PHP>
+
+<Elixir>
+
+```elixir
+style = Slackblocks.RichText.Style.new!(underline: true, unlink: false)
+emoji = Slackblocks.RichText.Emoji.new!(name: "wave", style: style)
+IO.puts(Slackblocks.encode!(emoji))
+```
+
+</Elixir>
+
+<Haskell>
+
+```haskell
+{-# LANGUAGE OverloadedStrings #-}
+import Slackblocks
+import Data.Aeson (encode)
+import qualified Data.ByteString.Lazy.Char8 as BL
+
+main :: IO ()
+main = case styled of
+ Left err -> fail (show err)
+ Right emoji -> BL.putStrLn (encode emoji)
+ where
+  styled = do
+   emoji <- buildRichTextEmoji (richTextEmoji "wave")
+   withRichTextEmojiStyle
+    (Just (richTextElementStyle {elementStyleUnderline = Just True, elementStyleUnlink = Just False}))
+    emoji
+```
+
+</Haskell>
+</LanguageContent>
+
+```json
+{"type":"emoji","name":"wave","style":{"underline":true,"unlink":false}}
+```
+
+Existing Python `name, skin_tone`, TypeScript `name, settings, skinTone`,
+C# `name, skinTone, additionalFields`, and PHP `name, skinTone, extensions`
+positions are unchanged. TypeScript's optional style is the fourth factory
+argument or the fluent `style(...)` setter. C# retains its original CLR
+constructors for already compiled callers.
+
+Haskell retains the existing seven-field `RichTextStyle` and three-field
+`RichTextEmojiFields` constructors. New inline styling uses
+`RichTextElementStyle`, initialized with `richTextElementStyle`; use
+`fromRichTextStyle` to copy an existing style. `withRichTextEmojiStyle` validates
+a replacement style, `richTextEmojiStyle` reads it, and passing `Nothing` removes
+it. The legacy `inspectRichTextEmoji` projection preserves style in its extension
+map so an old record edit followed by `buildRichTextEmoji` does not lose styling;
+new code should use the typed style helpers.
+
+The [official emoji reference](https://docs.slack.dev/reference/block-kit/block-elements/emoji-element)
+and [link reference](https://docs.slack.dev/reference/block-kit/block-elements/link-element)
+were checked on 12 December 2026. Slack `blocks.validate` accepted styled emoji
+in messages, modals, Home tabs, quotes, lists and rich-text table cells, and
+rejected `code: false` and preformatted placement. These are schema checks,
+not visual or message-delivery tests.

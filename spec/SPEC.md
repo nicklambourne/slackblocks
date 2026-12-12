@@ -1,6 +1,6 @@
 # slackblocks conformance specification
 
-Version 1.7.0 defines the language-neutral contract for slackblocks implementations.
+Version 1.8.0 defines the language-neutral contract for slackblocks implementations.
 
 For the end-to-end maintenance workflow, follow
 [Adding New Block Kit Features](../docs/docs/contributing/maintaining-block-kit.mdx),
@@ -93,3 +93,12 @@ handles it when AI is available to the clicking user, and the app receives
 `block_actions` in either case. Applications must acknowledge that interaction
 within three seconds. A custom display replaces the collapsed prompt text;
 the complete prompt remains expandable. See [official-source evidence](evidence/button-agent-prompt.json).
+
+
+### Rich-text emoji styling (1.8.0)
+
+Emoji accepts optional boolean bold, italic, strike, highlight, client_highlight,
+underline and unlink flags. Explicit false is retained; unsupported flags and
+non-booleans are rejected. Existing link code styling remains supported, including
+false. Native public constructors and runtime floors remain compatible.
+See `evidence/rich-text-styles-20261212.json` for official references and schema probes.

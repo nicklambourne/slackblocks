@@ -1087,10 +1087,11 @@ module Slackblocks
     include RichTextSectionElement
     attr_reader name: String
     attr_reader skin_tone: (Integer)?
+    attr_reader style: (RichTextStyle)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (name: String, ?skin_tone: (Integer)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (name: String, ?skin_tone: (Integer)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextEmoji
-    def self.[]: (name: String, ?skin_tone: (Integer)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextEmoji
+    def initialize: (name: String, ?skin_tone: (Integer)?, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (name: String, ?skin_tone: (Integer)?, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextEmoji
+    def self.[]: (name: String, ?skin_tone: (Integer)?, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextEmoji
   end
 
   class RichTextLink
@@ -1378,10 +1379,11 @@ module Slackblocks
     attr_reader highlight: bool?
     attr_reader italic: bool?
     attr_reader strike: bool?
+    attr_reader underline: bool?
     attr_reader unlink: bool?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?bold: bool?, ?client_highlight: bool?, ?code: bool?, ?highlight: bool?, ?italic: bool?, ?strike: bool?, ?unlink: bool?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?bold: bool?, ?client_highlight: bool?, ?code: bool?, ?highlight: bool?, ?italic: bool?, ?strike: bool?, ?unlink: bool?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextStyle
-    def self.[]: (?bold: bool?, ?client_highlight: bool?, ?code: bool?, ?highlight: bool?, ?italic: bool?, ?strike: bool?, ?unlink: bool?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextStyle
+    def initialize: (?bold: bool?, ?client_highlight: bool?, ?code: bool?, ?highlight: bool?, ?italic: bool?, ?strike: bool?, ?underline: bool?, ?unlink: bool?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?bold: bool?, ?client_highlight: bool?, ?code: bool?, ?highlight: bool?, ?italic: bool?, ?strike: bool?, ?underline: bool?, ?unlink: bool?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextStyle
+    def self.[]: (?bold: bool?, ?client_highlight: bool?, ?code: bool?, ?highlight: bool?, ?italic: bool?, ?strike: bool?, ?underline: bool?, ?unlink: bool?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextStyle
   end
 end
