@@ -1,9 +1,12 @@
 <?php
 
 declare(strict_types=1);
+
 namespace Slackblocks\Tests;
+
 use PHPUnit\Framework\TestCase;
 use Slackblocks as S;
+
 final class RichTextReferencesTest extends TestCase
 {
     public function testFileContextAndStyles(): void

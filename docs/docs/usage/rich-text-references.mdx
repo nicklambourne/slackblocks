@@ -149,10 +149,10 @@ puts section.to_json
 <Rust>
 
 ```rust
-use slackblocks::{RichTextSection, RichTextColor, RichTextFile, RichTextCanvasMessageUnfurl, RichTextStyle};
+use slackblocks::{RichTextSection, RichTextSectionElement, RichTextColor, RichTextFile, RichTextCanvasMessageUnfurl, RichTextStyle};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
- let section = RichTextSection::builder().elements(vec![
+ let section = RichTextSection::builder().elements::<Vec<RichTextSectionElement>, RichTextSectionElement>(vec![
   RichTextColor::builder().value("#aBc").style(RichTextStyle::new().underline(false)).build()?.into(),
   RichTextFile::builder().file_id("F12345678").text("Quarterly notes").is_skill_invocation(false).build()?.into(),
   RichTextCanvasMessageUnfurl::builder().root_message_ts("1797026400.12345678901234567890").root_message_channel("C12345678").build()?.into(),

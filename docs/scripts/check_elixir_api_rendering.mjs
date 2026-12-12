@@ -13,7 +13,7 @@ const pages = await Promise.all(domains.map(domain => read(`docs/docs/reference/
 const text = pages.join("\n");
 const expected = Object.entries(inventory).filter(([, entry]) => !["internal", "protocol"].includes(entry.kind)).map(([name]) => name).sort();
 assert.deepEqual(reference.modules.map(entry => entry.module).sort(), expected);
-assert.equal(expected.length, 101);
+assert.equal(expected.length, 105);
 assert.ok(expected.includes("Slackblocks.Blocks.AuthProvider"));
 assert.deepEqual([...text.matchAll(/^## (Slackblocks\S*) \{#/gm)].map(match => match[1]).sort(), expected);
 // Compiler-generated struct/exception functions and these explicitly internal
