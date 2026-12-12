@@ -50,7 +50,7 @@ your tests, rather than in production.
   pass a payload directly to [`@slack/web-api`](https://www.npmjs.com/package/@slack/web-api),
   pass Go block builders directly to [`slack-go/slack`](https://github.com/slack-go/slack),
   pass Java blocks directly to the [official Slack Java SDK](https://slack.dev/java-slack-sdk/),
-  serialize C# values with `System.Text.Json`, call `to_json` on Ruby values, use Serde with Rust values, pass PHP JSON to JoliCode, cURL or Laravel, or send Elixir maps with Req or the community Slack client.
+  serialize C# values with `System.Text.Json`, call `to_json` on Ruby values, use Serde with Rust values, send PHP payloads with Symfony, cURL or Laravel, or send Elixir maps with Req or the community Slack client.
 - **One contract across ten implementations** — the same blocks, validation rules, and version
   numbers in Python, TypeScript, Go, Java, C#, Ruby, Rust, PHP, Elixir, and Haskell. A shared conformance corpus keeps the implementations emitting the same Slack JSON. Haskell joins the coordinated 3.1.0 release.
 - **Everything Block Kit ships today** — all current blocks and elements, rich text,
