@@ -150,4 +150,6 @@ func NewLayoutRow() *LayoutRowBuilder { return newLayoutRowBuilder(newBuilder("L
 func NewLayoutItem() *LayoutItemBuilder { return newLayoutItemBuilder(newBuilder("LayoutItem", "")) }
 
 // NewRichTextDate creates a Slack-rendered date for rich-text sections, quotes and list items.
-func NewRichTextDate() *RichTextDateBuilder { return newRichTextDateBuilder(newBuilder("RichTextDate", "date")) }
+func NewRichTextDate() *RichTextDateBuilder {
+	return newRichTextDateBuilder(newBuilder("RichTextDate", "date"))
+}
