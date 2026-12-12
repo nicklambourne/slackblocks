@@ -9,19 +9,21 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
- * An inline Slack file reference inside a rich-text section, quote or list item. This is distinct from the existing remote file block.
+ * An inline Slack file reference inside a rich-text section, quote or list item. This is distinct
+ * from the existing remote file block.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code fileId}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/file-element">Slack reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/file-element">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class RichTextFile implements RichTextSectionElement {
@@ -44,12 +46,12 @@ public final class RichTextFile implements RichTextSectionElement {
     return new Builder();
   }
 
-
   /**
    * Returns the nonempty Slack file identifier without changing its spelling.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public String getFileId() {
     return TypedFields.required(fields, "RichTextFile", "file_id", String.class);
@@ -59,7 +61,8 @@ public final class RichTextFile implements RichTextSectionElement {
    * Returns optional nonempty display text.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getText() {
     return TypedFields.optional(fields, "RichTextFile", "text", String.class);
@@ -69,7 +72,8 @@ public final class RichTextFile implements RichTextSectionElement {
    * Returns an optional nonempty file URL.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getUrl() {
     return TypedFields.optional(fields, "RichTextFile", "url", String.class);
@@ -79,7 +83,8 @@ public final class RichTextFile implements RichTextSectionElement {
    * Returns the optional skill invocation flag, preserving explicit false.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<Boolean> getSkillInvocation() {
     return TypedFields.optional(fields, "RichTextFile", "is_skill_invocation", Boolean.class);
@@ -89,7 +94,8 @@ public final class RichTextFile implements RichTextSectionElement {
    * Returns inline styling. Explicit false is preserved; code is not supported by this element.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<RichTextStyle> getStyle() {
     return TypedFields.optionalStyle(fields, "RichTextFile", "style");
@@ -124,9 +130,7 @@ public final class RichTextFile implements RichTextSectionElement {
   public static final class Builder implements Buildable<RichTextFile> {
     private final BuilderState state = new BuilderState("RichTextFile", "file");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the nonempty Slack file identifier without changing its spelling.

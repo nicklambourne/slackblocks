@@ -10,21 +10,23 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * A block of small, secondary images and text.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code elements}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/context-block">Slack reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/context-block">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
-public final class ContextBlock implements Block, LayoutChild, LayoutFallback, AuthProviderFallback {
+public final class ContextBlock
+    implements Block, LayoutChild, LayoutFallback, AuthProviderFallback {
   private final Map<String, Object> values;
   private final Map<String, Object> fields;
   private final int hash;
@@ -44,12 +46,12 @@ public final class ContextBlock implements Block, LayoutChild, LayoutFallback, A
     return new Builder();
   }
 
-
   /**
    * Returns images and text in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public List<ContextElement> getElements() {
     return TypedFields.list(fields, "ContextBlock", "elements", ContextElement.class);
@@ -84,9 +86,7 @@ public final class ContextBlock implements Block, LayoutChild, LayoutFallback, A
   public static final class Builder implements Buildable<ContextBlock> {
     private final BuilderState state = new BuilderState("ContextBlock", "context");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Adds images and text in display order.
@@ -102,7 +102,8 @@ public final class ContextBlock implements Block, LayoutChild, LayoutFallback, A
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
+     * stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *

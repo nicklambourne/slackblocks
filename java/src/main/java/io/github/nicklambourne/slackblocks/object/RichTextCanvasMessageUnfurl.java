@@ -9,19 +9,22 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
- * A canvas message reference inside a rich-text section, quote or list item. The timestamp remains a string, preserving every fractional digit.
+ * A canvas message reference inside a rich-text section, quote or list item. The timestamp remains
+ * a string, preserving every fractional digit.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code rootMessageTs}, {@code rootMessageChannel}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element">Slack reference</a>
+ * @see <a
+ *     href="https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class RichTextCanvasMessageUnfurl implements RichTextSectionElement {
@@ -44,32 +47,37 @@ public final class RichTextCanvasMessageUnfurl implements RichTextSectionElement
     return new Builder();
   }
 
-
   /**
-   * Returns the nonempty root message timestamp verbatim as a string, never as a floating-point number.
+   * Returns the nonempty root message timestamp verbatim as a string, never as a floating-point
+   * number.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public String getRootMessageTs() {
-    return TypedFields.required(fields, "RichTextCanvasMessageUnfurl", "root_message_ts", String.class);
+    return TypedFields.required(
+        fields, "RichTextCanvasMessageUnfurl", "root_message_ts", String.class);
   }
 
   /**
    * Returns the nonempty root message channel identifier.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public String getRootMessageChannel() {
-    return TypedFields.required(fields, "RichTextCanvasMessageUnfurl", "root_message_channel", String.class);
+    return TypedFields.required(
+        fields, "RichTextCanvasMessageUnfurl", "root_message_channel", String.class);
   }
 
   /**
    * Returns inline styling. Explicit false is preserved; code is not supported by this element.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<RichTextStyle> getStyle() {
     return TypedFields.optionalStyle(fields, "RichTextCanvasMessageUnfurl", "style");
@@ -82,7 +90,8 @@ public final class RichTextCanvasMessageUnfurl implements RichTextSectionElement
 
   @Override
   public boolean equals(Object other) {
-    return this == other || (other instanceof RichTextCanvasMessageUnfurl that && values.equals(that.values));
+    return this == other
+        || (other instanceof RichTextCanvasMessageUnfurl that && values.equals(that.values));
   }
 
   @Override
@@ -100,16 +109,19 @@ public final class RichTextCanvasMessageUnfurl implements RichTextSectionElement
     return toJson();
   }
 
-  /** Fluent builder for {@link RichTextCanvasMessageUnfurl}. Builders are mutable and not thread-safe. */
+  /**
+   * Fluent builder for {@link RichTextCanvasMessageUnfurl}. Builders are mutable and not
+   * thread-safe.
+   */
   public static final class Builder implements Buildable<RichTextCanvasMessageUnfurl> {
-    private final BuilderState state = new BuilderState("RichTextCanvasMessageUnfurl", "canvas_message_unfurl");
+    private final BuilderState state =
+        new BuilderState("RichTextCanvasMessageUnfurl", "canvas_message_unfurl");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
-     * Sets the nonempty root message timestamp verbatim as a string, never as a floating-point number.
+     * Sets the nonempty root message timestamp verbatim as a string, never as a floating-point
+     * number.
      *
      * <p>Required. Must not be empty.
      *

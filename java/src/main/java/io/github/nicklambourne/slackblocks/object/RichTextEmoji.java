@@ -9,20 +9,21 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalInt;
 
 /**
  * An emoji inside rich text.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code name}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/emoji-element">Slack reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/emoji-element">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class RichTextEmoji implements RichTextSectionElement {
@@ -45,12 +46,12 @@ public final class RichTextEmoji implements RichTextSectionElement {
     return new Builder();
   }
 
-
   /**
    * Returns the emoji shortcode name, without colons.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public String getName() {
     return TypedFields.required(fields, "RichTextEmoji", "name", String.class);
@@ -60,7 +61,8 @@ public final class RichTextEmoji implements RichTextSectionElement {
    * Returns the emoji skin tone, from 1 to 6.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public OptionalInt getSkinTone() {
     return TypedFields.optionalInt(fields, "RichTextEmoji", "skin_tone");
@@ -70,7 +72,8 @@ public final class RichTextEmoji implements RichTextSectionElement {
    * Returns the emoji style. Explicit false flags are preserved.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<RichTextStyle> getStyle() {
     return TypedFields.optionalStyle(fields, "RichTextEmoji", "style");
@@ -105,9 +108,7 @@ public final class RichTextEmoji implements RichTextSectionElement {
   public static final class Builder implements Buildable<RichTextEmoji> {
     private final BuilderState state = new BuilderState("RichTextEmoji", "emoji");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the emoji shortcode name, without colons.

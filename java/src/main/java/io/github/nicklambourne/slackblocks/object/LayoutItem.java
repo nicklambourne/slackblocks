@@ -19,7 +19,8 @@ import java.util.Optional;
 /**
  * One supported child block with a proportional width and optional direction-aware alignment.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code block}.
@@ -48,12 +49,12 @@ public final class LayoutItem implements SlackObject {
     return new Builder();
   }
 
-
   /**
    * Returns the child block. Direct nested layouts and markdown blocks are not supported.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public LayoutChild getBlock() {
     return TypedFields.required(fields, "LayoutItem", "block", LayoutChild.class);
@@ -63,7 +64,8 @@ public final class LayoutItem implements SlackObject {
    * Returns the relative row weight: narrow 1, standard 2 (default), wide 3. Full is not supported.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<LayoutWidth> getWidth() {
     return TypedFields.optionalEnum(fields, "LayoutItem", "width", LayoutWidth::fromWireValue);
@@ -73,10 +75,12 @@ public final class LayoutItem implements SlackObject {
    * Returns the {@code horizontal_alignment} field.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<LayoutAlignment> getHorizontalAlignment() {
-    return TypedFields.optionalEnum(fields, "LayoutItem", "horizontal_alignment", LayoutAlignment::fromWireValue);
+    return TypedFields.optionalEnum(
+        fields, "LayoutItem", "horizontal_alignment", LayoutAlignment::fromWireValue);
   }
 
   @Override
@@ -108,9 +112,7 @@ public final class LayoutItem implements SlackObject {
   public static final class Builder implements Buildable<LayoutItem> {
     private final BuilderState state = new BuilderState("LayoutItem", "");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the child block. Direct nested layouts and markdown blocks are not supported.
@@ -143,7 +145,8 @@ public final class LayoutItem implements SlackObject {
      * @return this builder
      */
     public Builder horizontalAlignment(LayoutAlignment value) {
-      state.set("horizontal_alignment", Objects.requireNonNull(value, "horizontalAlignment").wireValue());
+      state.set(
+          "horizontal_alignment", Objects.requireNonNull(value, "horizontalAlignment").wireValue());
       return this;
     }
 

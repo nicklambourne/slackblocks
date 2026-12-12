@@ -11,18 +11,19 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * A numeric table or data table cell with display text.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code value}, {@code text}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/data-table-block">Slack reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/data-table-block">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class RawNumber implements TableCell, DataTableCell {
@@ -45,12 +46,12 @@ public final class RawNumber implements TableCell, DataTableCell {
     return new Builder();
   }
 
-
   /**
    * Returns the numeric value used for sorting.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Number getValue() {
     return TypedFields.required(fields, "RawNumber", "value", Number.class);
@@ -60,7 +61,8 @@ public final class RawNumber implements TableCell, DataTableCell {
    * Returns the formatted text displayed for the number, such as 1,234.5.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public String getText() {
     return TypedFields.required(fields, "RawNumber", "text", String.class);
@@ -95,9 +97,7 @@ public final class RawNumber implements TableCell, DataTableCell {
   public static final class Builder implements Buildable<RawNumber> {
     private final BuilderState state = new BuilderState("RawNumber", "raw_number");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the numeric value used for sorting.

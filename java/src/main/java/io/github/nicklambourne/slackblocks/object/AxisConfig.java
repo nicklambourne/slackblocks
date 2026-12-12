@@ -11,19 +11,20 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
  * The categories and labels shared by bar, area, and line chart axes.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code categories}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block">Slack reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class AxisConfig implements SlackObject {
@@ -46,12 +47,12 @@ public final class AxisConfig implements SlackObject {
     return new Builder();
   }
 
-
   /**
    * Returns axis categories in display order. Labels must be unique.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public List<String> getCategories() {
     return TypedFields.list(fields, "AxisConfig", "categories", String.class);
@@ -61,7 +62,8 @@ public final class AxisConfig implements SlackObject {
    * Returns the horizontal axis label.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getXLabel() {
     return TypedFields.optional(fields, "AxisConfig", "x_label", String.class);
@@ -71,7 +73,8 @@ public final class AxisConfig implements SlackObject {
    * Returns the vertical axis label.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getYLabel() {
     return TypedFields.optional(fields, "AxisConfig", "y_label", String.class);
@@ -106,14 +109,13 @@ public final class AxisConfig implements SlackObject {
   public static final class Builder implements Buildable<AxisConfig> {
     private final BuilderState state = new BuilderState("AxisConfig", "");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Adds axis categories in display order. Labels must be unique.
      *
-     * <p>Required. Must contain between 1 and 20 items. Each call appends to any values already added.
+     * <p>Required. Must contain between 1 and 20 items. Each call appends to any values already
+     * added.
      *
      * @param values values appended in order
      * @return this builder

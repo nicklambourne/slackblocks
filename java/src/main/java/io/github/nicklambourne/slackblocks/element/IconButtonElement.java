@@ -20,16 +20,20 @@ import java.util.Optional;
 /**
  * A button that shows an icon instead of text.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code text}, {@code icon}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/icon-button-element">Slack reference</a>
+ * @see <a
+ *     href="https://docs.slack.dev/reference/block-kit/block-elements/icon-button-element">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
-public final class IconButtonElement extends BlockElement implements Element, ContextActionsElement {
+public final class IconButtonElement extends BlockElement
+    implements Element, ContextActionsElement {
   private final Map<String, Object> values;
   private final Map<String, Object> fields;
   private final int hash;
@@ -49,12 +53,12 @@ public final class IconButtonElement extends BlockElement implements Element, Co
     return new Builder();
   }
 
-
   /**
    * Returns the text used as the button's accessible name.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public PlainText getText() {
     return TypedFields.requiredText(fields, "IconButtonElement", "text", PlainText.class);
@@ -64,17 +68,21 @@ public final class IconButtonElement extends BlockElement implements Element, Co
    * Returns the icon shown on the button.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<IconButtonIcon> getIcon() {
-    return TypedFields.optionalEnum(fields, "IconButtonElement", "icon", IconButtonIcon::fromWireValue);
+    return TypedFields.optionalEnum(
+        fields, "IconButtonElement", "icon", IconButtonIcon::fromWireValue);
   }
 
   /**
-   * Returns the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
+   * Returns the identifier Slack returns in interaction payloads when a user acts on this element.
+   * It must be unique among the elements of its block.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getActionId() {
     return TypedFields.optional(fields, "IconButtonElement", "action_id", String.class);
@@ -84,7 +92,8 @@ public final class IconButtonElement extends BlockElement implements Element, Co
    * Returns the application-defined value sent in interaction payloads.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getValue() {
     return TypedFields.optional(fields, "IconButtonElement", "value", String.class);
@@ -94,7 +103,8 @@ public final class IconButtonElement extends BlockElement implements Element, Co
    * Returns a confirmation dialog shown before the action is sent.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<Confirmation> getConfirm() {
     return TypedFields.optional(fields, "IconButtonElement", "confirm", Confirmation.class);
@@ -104,7 +114,8 @@ public final class IconButtonElement extends BlockElement implements Element, Co
    * Returns the label read by screen readers in place of the visible text.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getAccessibilityLabel() {
     return TypedFields.optional(fields, "IconButtonElement", "accessibility_label", String.class);
@@ -114,7 +125,8 @@ public final class IconButtonElement extends BlockElement implements Element, Co
    * Returns the IDs of users who can see this button.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public List<String> getVisibleToUserIds() {
     return TypedFields.list(fields, "IconButtonElement", "visible_to_user_ids", String.class);
@@ -206,7 +218,8 @@ public final class IconButtonElement extends BlockElement implements Element, Co
     }
 
     /**
-     * Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
+     * Sets the identifier Slack returns in interaction payloads when a user acts on this element.
+     * It must be unique among the elements of its block.
      *
      * <p>Slack allows at most 255 characters.
      *

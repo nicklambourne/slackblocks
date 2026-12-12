@@ -10,20 +10,22 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
  * A reference to an image file hosted in Slack.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Provide exactly one of an ID or a URL.
  *   <li>An ID must match ^F[A-Z0-9]{8,}$.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/composition-objects/slack-file-object">Slack reference</a>
+ * @see <a
+ *     href="https://docs.slack.dev/reference/block-kit/composition-objects/slack-file-object">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class SlackFile implements SlackObject {
@@ -46,12 +48,12 @@ public final class SlackFile implements SlackObject {
     return new Builder();
   }
 
-
   /**
    * Returns the ID of a file previously uploaded to Slack. Cannot be combined with a URL.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getId() {
     return TypedFields.optional(fields, "SlackFile", "id", String.class);
@@ -61,7 +63,8 @@ public final class SlackFile implements SlackObject {
    * Returns the URL of a file hosted in Slack. Cannot be combined with an ID.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getUrl() {
     return TypedFields.optional(fields, "SlackFile", "url", String.class);
@@ -96,9 +99,7 @@ public final class SlackFile implements SlackObject {
   public static final class Builder implements Buildable<SlackFile> {
     private final BuilderState state = new BuilderState("SlackFile", "");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the ID of a file previously uploaded to Slack. Cannot be combined with a URL.

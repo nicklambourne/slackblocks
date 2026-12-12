@@ -10,13 +10,13 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
  * A Slack-provided icon, referenced by name.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code name}.
@@ -45,12 +45,12 @@ public final class SlackIcon implements SlackObject {
     return new Builder();
   }
 
-
   /**
    * Returns the name of the Slack-provided icon, such as rocket.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getName() {
     return TypedFields.optional(fields, "SlackIcon", "name", String.class);
@@ -85,9 +85,7 @@ public final class SlackIcon implements SlackObject {
   public static final class Builder implements Buildable<SlackIcon> {
     private final BuilderState state = new BuilderState("SlackIcon", "icon");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the name of the Slack-provided icon, such as rocket.

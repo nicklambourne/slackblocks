@@ -12,22 +12,25 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import io.github.nicklambourne.slackblocks.object.FeedbackButton;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
  * A pair of thumbs-up and thumbs-down feedback buttons.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code positiveButton}, {@code negativeButton}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/feedback-buttons-element">Slack reference</a>
+ * @see <a
+ *     href="https://docs.slack.dev/reference/block-kit/block-elements/feedback-buttons-element">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
-public final class FeedbackButtonsElement extends BlockElement implements Element, ContextActionsElement {
+public final class FeedbackButtonsElement extends BlockElement
+    implements Element, ContextActionsElement {
   private final Map<String, Object> values;
   private final Map<String, Object> fields;
   private final int hash;
@@ -47,32 +50,37 @@ public final class FeedbackButtonsElement extends BlockElement implements Elemen
     return new Builder();
   }
 
-
   /**
    * Returns the button for positive feedback.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public FeedbackButton getPositiveButton() {
-    return TypedFields.required(fields, "FeedbackButtonsElement", "positive_button", FeedbackButton.class);
+    return TypedFields.required(
+        fields, "FeedbackButtonsElement", "positive_button", FeedbackButton.class);
   }
 
   /**
    * Returns the button for negative feedback.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public FeedbackButton getNegativeButton() {
-    return TypedFields.required(fields, "FeedbackButtonsElement", "negative_button", FeedbackButton.class);
+    return TypedFields.required(
+        fields, "FeedbackButtonsElement", "negative_button", FeedbackButton.class);
   }
 
   /**
-   * Returns the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
+   * Returns the identifier Slack returns in interaction payloads when a user acts on this element.
+   * It must be unique among the elements of its block.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getActionId() {
     return TypedFields.optional(fields, "FeedbackButtonsElement", "action_id", String.class);
@@ -85,7 +93,8 @@ public final class FeedbackButtonsElement extends BlockElement implements Elemen
 
   @Override
   public boolean equals(Object other) {
-    return this == other || (other instanceof FeedbackButtonsElement that && values.equals(that.values));
+    return this == other
+        || (other instanceof FeedbackButtonsElement that && values.equals(that.values));
   }
 
   @Override
@@ -103,13 +112,14 @@ public final class FeedbackButtonsElement extends BlockElement implements Elemen
     return toJson();
   }
 
-  /** Fluent builder for {@link FeedbackButtonsElement}. Builders are mutable and not thread-safe. */
+  /**
+   * Fluent builder for {@link FeedbackButtonsElement}. Builders are mutable and not thread-safe.
+   */
   public static final class Builder implements Buildable<FeedbackButtonsElement> {
-    private final BuilderState state = new BuilderState("FeedbackButtonsElement", "feedback_buttons");
+    private final BuilderState state =
+        new BuilderState("FeedbackButtonsElement", "feedback_buttons");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the button for positive feedback.
@@ -138,7 +148,8 @@ public final class FeedbackButtonsElement extends BlockElement implements Elemen
     }
 
     /**
-     * Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
+     * Sets the identifier Slack returns in interaction payloads when a user acts on this element.
+     * It must be unique among the elements of its block.
      *
      * <p>Slack allows at most 255 characters.
      *

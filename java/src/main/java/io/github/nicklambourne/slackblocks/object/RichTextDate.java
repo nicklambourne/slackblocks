@@ -9,20 +9,22 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalLong;
 
 /**
- * A date rendered by Slack from a Unix timestamp and token template inside a rich-text section, quote or list item.
+ * A date rendered by Slack from a Unix timestamp and token template inside a rich-text section,
+ * quote or list item.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code timestamp}, {@code format}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/date-element">Slack reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/date-element">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class RichTextDate implements RichTextSectionElement {
@@ -45,12 +47,13 @@ public final class RichTextDate implements RichTextSectionElement {
     return new Builder();
   }
 
-
   /**
-   * Returns the Unix timestamp in whole seconds, including zero or negative values. Slack renders the date; this library does not reformat it.
+   * Returns the Unix timestamp in whole seconds, including zero or negative values. Slack renders
+   * the date; this library does not reformat it.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public OptionalLong getTimestamp() {
     return TypedFields.optionalLong(fields, "RichTextDate", "timestamp");
@@ -60,7 +63,8 @@ public final class RichTextDate implements RichTextSectionElement {
    * Returns the nonempty Slack token template, preserved verbatim.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public String getFormat() {
     return TypedFields.required(fields, "RichTextDate", "format", String.class);
@@ -70,7 +74,8 @@ public final class RichTextDate implements RichTextSectionElement {
    * Returns the nonempty timezone supplied to Slack; omitted by default.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getTimezone() {
     return TypedFields.optional(fields, "RichTextDate", "timezone", String.class);
@@ -80,7 +85,8 @@ public final class RichTextDate implements RichTextSectionElement {
    * Returns a nonempty URL to link the rendered date.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getUrl() {
     return TypedFields.optional(fields, "RichTextDate", "url", String.class);
@@ -90,7 +96,8 @@ public final class RichTextDate implements RichTextSectionElement {
    * Returns nonempty fallback text for clients that cannot render the date.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getFallback() {
     return TypedFields.optional(fields, "RichTextDate", "fallback", String.class);
@@ -100,7 +107,8 @@ public final class RichTextDate implements RichTextSectionElement {
    * Returns date styling, including code and underline. Explicit false is preserved.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<RichTextStyle> getStyle() {
     return TypedFields.optionalStyle(fields, "RichTextDate", "style");
@@ -135,12 +143,11 @@ public final class RichTextDate implements RichTextSectionElement {
   public static final class Builder implements Buildable<RichTextDate> {
     private final BuilderState state = new BuilderState("RichTextDate", "date");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
-     * Sets the Unix timestamp in whole seconds, including zero or negative values. Slack renders the date; this library does not reformat it.
+     * Sets the Unix timestamp in whole seconds, including zero or negative values. Slack renders
+     * the date; this library does not reformat it.
      *
      * <p>Required.
      *

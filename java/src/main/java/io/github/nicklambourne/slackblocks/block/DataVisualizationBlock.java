@@ -10,18 +10,19 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import io.github.nicklambourne.slackblocks.object.Chart;
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * A titled pie, bar, area, or line chart.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code title}, {@code chart}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block">Slack reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class DataVisualizationBlock implements Block, LayoutChild {
@@ -44,12 +45,12 @@ public final class DataVisualizationBlock implements Block, LayoutChild {
     return new Builder();
   }
 
-
   /**
    * Returns the chart title.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public String getTitle() {
     return TypedFields.required(fields, "DataVisualizationBlock", "title", String.class);
@@ -59,7 +60,8 @@ public final class DataVisualizationBlock implements Block, LayoutChild {
    * Returns the chart to display.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Chart getChart() {
     return TypedFields.required(fields, "DataVisualizationBlock", "chart", Chart.class);
@@ -72,7 +74,8 @@ public final class DataVisualizationBlock implements Block, LayoutChild {
 
   @Override
   public boolean equals(Object other) {
-    return this == other || (other instanceof DataVisualizationBlock that && values.equals(that.values));
+    return this == other
+        || (other instanceof DataVisualizationBlock that && values.equals(that.values));
   }
 
   @Override
@@ -90,13 +93,14 @@ public final class DataVisualizationBlock implements Block, LayoutChild {
     return toJson();
   }
 
-  /** Fluent builder for {@link DataVisualizationBlock}. Builders are mutable and not thread-safe. */
+  /**
+   * Fluent builder for {@link DataVisualizationBlock}. Builders are mutable and not thread-safe.
+   */
   public static final class Builder implements Buildable<DataVisualizationBlock> {
-    private final BuilderState state = new BuilderState("DataVisualizationBlock", "data_visualization");
+    private final BuilderState state =
+        new BuilderState("DataVisualizationBlock", "data_visualization");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the chart title.
@@ -125,7 +129,8 @@ public final class DataVisualizationBlock implements Block, LayoutChild {
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
+     * stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *

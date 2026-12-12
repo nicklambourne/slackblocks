@@ -17,7 +17,8 @@ import java.util.Optional;
 /**
  * A standalone image with alternative text and an optional title.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code altText}.
@@ -62,7 +63,8 @@ public final class ImageBlock implements Block, LayoutChild, LayoutFallback, Aut
    * Returns the publicly accessible URL of the image. Cannot be combined with a Slack file.
    *
    * @return the value
-   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a
+   *     value this type cannot represent
    */
   public String getImageUrl() {
     return TypedFields.required(fields, "ImageBlock", "image_url", String.class);
@@ -72,7 +74,8 @@ public final class ImageBlock implements Block, LayoutChild, LayoutFallback, Aut
    * Returns a file hosted in Slack as the image source. Cannot be combined with an image URL.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<SlackFile> getSlackFile() {
     return TypedFields.optional(fields, "ImageBlock", "slack_file", SlackFile.class);
@@ -82,7 +85,8 @@ public final class ImageBlock implements Block, LayoutChild, LayoutFallback, Aut
    * Returns a plain-text summary of the image or video for assistive technology.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public String getAltText() {
     return TypedFields.required(fields, "ImageBlock", "alt_text", String.class);
@@ -92,7 +96,8 @@ public final class ImageBlock implements Block, LayoutChild, LayoutFallback, Aut
    * Returns the title shown above the image.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<PlainText> getTitle() {
     return TypedFields.optionalText(fields, "ImageBlock", "title", PlainText.class);
@@ -127,9 +132,7 @@ public final class ImageBlock implements Block, LayoutChild, LayoutFallback, Aut
   public static final class Builder implements Buildable<ImageBlock> {
     private final BuilderState state = new BuilderState("ImageBlock", "image");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the publicly accessible URL of the image. Cannot be combined with a Slack file.
@@ -171,7 +174,8 @@ public final class ImageBlock implements Block, LayoutChild, LayoutFallback, Aut
     /**
      * Sets the title shown above the image.
      *
-     * <p>Slack allows at most 2000 characters. The string is sent as a {@code plain_text} text object.
+     * <p>Slack allows at most 2000 characters. The string is sent as a {@code plain_text} text
+     * object.
      *
      * @param value text content
      * @return this builder
@@ -195,7 +199,8 @@ public final class ImageBlock implements Block, LayoutChild, LayoutFallback, Aut
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
+     * stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *

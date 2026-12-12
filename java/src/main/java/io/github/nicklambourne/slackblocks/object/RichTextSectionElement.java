@@ -6,6 +6,8 @@ import io.github.nicklambourne.slackblocks.SlackObject;
 /**
  * An inline rich text element: text, a link, an emoji, or a channel, user, or user group mention.
  *
- * <p>Implemented by {@link RichTextCanvasMessageUnfurl}, {@link RichTextChannel}, {@link RichTextColor}, {@link RichTextDate}, {@link RichTextEmoji}, {@link RichTextFile}, {@link RichTextLink}, {@link RichTextText}, {@link RichTextUser}, {@link RichTextUserGroup}.
+ * <p>Implemented by {@link RichTextCanvasMessageUnfurl}, {@link RichTextChannel}, {@link
+ * RichTextColor}, {@link RichTextDate}, {@link RichTextEmoji}, {@link RichTextFile}, {@link
+ * RichTextLink}, {@link RichTextText}, {@link RichTextUser}, {@link RichTextUserGroup}.
  */
 public interface RichTextSectionElement extends SlackObject {}

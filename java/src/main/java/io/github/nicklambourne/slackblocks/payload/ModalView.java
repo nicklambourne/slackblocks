@@ -19,7 +19,8 @@ import java.util.Optional;
 /**
  * The view payload for views.open, views.push, and views.update.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code title}, {@code blocks}.
@@ -51,12 +52,12 @@ public final class ModalView implements SlackObject {
     return new Builder();
   }
 
-
   /**
    * Returns the title in the modal's top bar.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public PlainText getTitle() {
     return TypedFields.requiredText(fields, "ModalView", "title", PlainText.class);
@@ -66,7 +67,8 @@ public final class ModalView implements SlackObject {
    * Returns the blocks shown in the modal, in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public List<Block> getBlocks() {
     return TypedFields.list(fields, "ModalView", "blocks", Block.class);
@@ -76,7 +78,8 @@ public final class ModalView implements SlackObject {
    * Returns the label of the button that closes the modal.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<PlainText> getClose() {
     return TypedFields.optionalText(fields, "ModalView", "close", PlainText.class);
@@ -86,7 +89,8 @@ public final class ModalView implements SlackObject {
    * Returns the label of the button that submits the modal.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<PlainText> getSubmit() {
     return TypedFields.optionalText(fields, "ModalView", "submit", PlainText.class);
@@ -96,7 +100,8 @@ public final class ModalView implements SlackObject {
    * Returns application-defined data returned in view payloads.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getPrivateMetadata() {
     return TypedFields.optional(fields, "ModalView", "private_metadata", String.class);
@@ -106,7 +111,8 @@ public final class ModalView implements SlackObject {
    * Returns an identifier returned in view payloads so your app can recognize the view.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getCallbackId() {
     return TypedFields.optional(fields, "ModalView", "callback_id", String.class);
@@ -116,7 +122,8 @@ public final class ModalView implements SlackObject {
    * Returns whether closing this modal closes every view in its stack.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<Boolean> getClearOnClose() {
     return TypedFields.optional(fields, "ModalView", "clear_on_close", Boolean.class);
@@ -126,7 +133,8 @@ public final class ModalView implements SlackObject {
    * Returns whether Slack sends a view_closed event when the user closes the modal.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<Boolean> getNotifyOnClose() {
     return TypedFields.optional(fields, "ModalView", "notify_on_close", Boolean.class);
@@ -136,17 +144,21 @@ public final class ModalView implements SlackObject {
    * Returns a workspace-unique identifier you can use to update the view later.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getExternalId() {
     return TypedFields.optional(fields, "ModalView", "external_id", String.class);
   }
 
   /**
-   * Returns whether the submit button starts disabled in workflow configuration modals only. Omit this field for ordinary views.open/views.push modals, including when false. The general ModalView value cannot infer its receiving workflow context.
+   * Returns whether the submit button starts disabled in workflow configuration modals only. Omit
+   * this field for ordinary views.open/views.push modals, including when false. The general
+   * ModalView value cannot infer its receiving workflow context.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<Boolean> getSubmitDisabled() {
     return TypedFields.optional(fields, "ModalView", "submit_disabled", Boolean.class);
@@ -181,14 +193,13 @@ public final class ModalView implements SlackObject {
   public static final class Builder implements Buildable<ModalView> {
     private final BuilderState state = new BuilderState("ModalView", "modal");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the title in the modal's top bar.
      *
-     * <p>Required. Slack allows at most 24 characters. The string is sent as a {@code plain_text} text object.
+     * <p>Required. Slack allows at most 24 characters. The string is sent as a {@code plain_text}
+     * text object.
      *
      * @param value text content
      * @return this builder
@@ -227,7 +238,8 @@ public final class ModalView implements SlackObject {
     /**
      * Sets the label of the button that closes the modal.
      *
-     * <p>Slack allows at most 24 characters. The string is sent as a {@code plain_text} text object.
+     * <p>Slack allows at most 24 characters. The string is sent as a {@code plain_text} text
+     * object.
      *
      * @param value text content
      * @return this builder
@@ -253,7 +265,8 @@ public final class ModalView implements SlackObject {
     /**
      * Sets the label of the button that submits the modal.
      *
-     * <p>Slack allows at most 24 characters. The string is sent as a {@code plain_text} text object.
+     * <p>Slack allows at most 24 characters. The string is sent as a {@code plain_text} text
+     * object.
      *
      * @param value text content
      * @return this builder
@@ -338,7 +351,9 @@ public final class ModalView implements SlackObject {
     }
 
     /**
-     * Sets whether the submit button starts disabled in workflow configuration modals only. Omit this field for ordinary views.open/views.push modals, including when false. The general ModalView value cannot infer its receiving workflow context.
+     * Sets whether the submit button starts disabled in workflow configuration modals only. Omit
+     * this field for ordinary views.open/views.push modals, including when false. The general
+     * ModalView value cannot infer its receiving workflow context.
      *
      * @param value value for Slack's {@code submit_disabled} field
      * @return this builder

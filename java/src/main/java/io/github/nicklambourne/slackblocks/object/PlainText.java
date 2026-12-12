@@ -17,13 +17,15 @@ import java.util.Optional;
 /**
  * A plain-text composition object.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code text}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/composition-objects/text-object">Slack reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/composition-objects/text-object">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class PlainText extends TextObject implements Text, ContextElement {
@@ -61,7 +63,8 @@ public final class PlainText extends TextObject implements Text, ContextElement 
    * Returns whether emoji shortcodes such as :tada: are rendered as emoji.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<Boolean> getEmoji() {
     return TypedFields.optional(fields, "PlainText", "emoji", Boolean.class);
@@ -116,9 +119,7 @@ public final class PlainText extends TextObject implements Text, ContextElement 
   public static final class Builder implements Buildable<PlainText> {
     private final BuilderState state = new BuilderState("PlainText", "plain_text");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the text content.

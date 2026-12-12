@@ -17,7 +17,8 @@ import java.util.Optional;
 /**
  * A labelled input that collects a value in a modal, App Home, or message.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code label}, {@code element}.
@@ -46,12 +47,12 @@ public final class InputBlock implements Block, LayoutChild {
     return new Builder();
   }
 
-
   /**
    * Returns the label shown above the input.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public PlainText getLabel() {
     return TypedFields.requiredText(fields, "InputBlock", "label", PlainText.class);
@@ -61,7 +62,8 @@ public final class InputBlock implements Block, LayoutChild {
    * Returns the input element that collects the user's value.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public InputElement getElement() {
     return TypedFields.required(fields, "InputBlock", "element", InputElement.class);
@@ -71,7 +73,8 @@ public final class InputBlock implements Block, LayoutChild {
    * Returns whether changing the element sends a block_actions payload immediately.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<Boolean> getDispatchAction() {
     return TypedFields.optional(fields, "InputBlock", "dispatch_action", Boolean.class);
@@ -81,7 +84,8 @@ public final class InputBlock implements Block, LayoutChild {
    * Returns helper text shown below the input.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<PlainText> getHint() {
     return TypedFields.optionalText(fields, "InputBlock", "hint", PlainText.class);
@@ -91,7 +95,8 @@ public final class InputBlock implements Block, LayoutChild {
    * Returns whether the modal can be submitted when this input is empty.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<Boolean> getOptional() {
     return TypedFields.optional(fields, "InputBlock", "optional", Boolean.class);
@@ -126,14 +131,13 @@ public final class InputBlock implements Block, LayoutChild {
   public static final class Builder implements Buildable<InputBlock> {
     private final BuilderState state = new BuilderState("InputBlock", "input");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the label shown above the input.
      *
-     * <p>Required. Slack allows at most 2000 characters. The string is sent as a {@code plain_text} text object.
+     * <p>Required. Slack allows at most 2000 characters. The string is sent as a {@code plain_text}
+     * text object.
      *
      * @param value text content
      * @return this builder
@@ -181,7 +185,8 @@ public final class InputBlock implements Block, LayoutChild {
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
+     * stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *
@@ -196,7 +201,8 @@ public final class InputBlock implements Block, LayoutChild {
     /**
      * Sets helper text shown below the input.
      *
-     * <p>Slack allows at most 2000 characters. The string is sent as a {@code plain_text} text object.
+     * <p>Slack allows at most 2000 characters. The string is sent as a {@code plain_text} text
+     * object.
      *
      * @param value text content
      * @return this builder

@@ -16,17 +16,21 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * An authentication-provider connection card for modals and App Home tabs. App configuration, URL host registration and recipient eligibility are verified by Slack.
+ * An authentication-provider connection card for modals and App Home tabs. App configuration, URL
+ * host registration and recipient eligibility are verified by Slack.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code value}, {@code name}, {@code isConnected}.
- *   <li>Icon URLs require HTTPS; auth and disconnect URLs require HTTPS or HTTP localhost/127.0.0.1 development URLs.
+ *   <li>Icon URLs require HTTPS; auth and disconnect URLs require HTTPS or HTTP localhost/127.0.0.1
+ *       development URLs.
  *   <li>Accessory action IDs cannot use auth_provider_connect or auth_provider_disconnect.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block">Slack reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class AuthProviderBlock implements Block {
@@ -49,12 +53,12 @@ public final class AuthProviderBlock implements Block {
     return new Builder();
   }
 
-
   /**
    * Returns the {@code value} field.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public String getValue() {
     return TypedFields.required(fields, "AuthProviderBlock", "value", String.class);
@@ -64,7 +68,8 @@ public final class AuthProviderBlock implements Block {
    * Returns the plain-text provider name.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public PlainText getName() {
     return TypedFields.requiredText(fields, "AuthProviderBlock", "name", PlainText.class);
@@ -74,7 +79,8 @@ public final class AuthProviderBlock implements Block {
    * Returns the connection state explicitly; false is preserved.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Boolean getConnected() {
     return TypedFields.required(fields, "AuthProviderBlock", "is_connected", Boolean.class);
@@ -84,7 +90,8 @@ public final class AuthProviderBlock implements Block {
    * Returns plain text shown while disconnected.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<PlainText> getDescription() {
     return TypedFields.optionalText(fields, "AuthProviderBlock", "description", PlainText.class);
@@ -94,67 +101,81 @@ public final class AuthProviderBlock implements Block {
    * Returns an HTTPS icon URL; omission uses the app avatar.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getIconUrl() {
     return TypedFields.optional(fields, "AuthProviderBlock", "icon_url", String.class);
   }
 
   /**
-   * Returns the HTTPS connection URL on a registered auth host, or a permitted development localhost URL.
+   * Returns the HTTPS connection URL on a registered auth host, or a permitted development
+   * localhost URL.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getAuthUrl() {
     return TypedFields.optional(fields, "AuthProviderBlock", "auth_url", String.class);
   }
 
   /**
-   * Returns the HTTPS disconnection URL on a registered auth host, or a permitted development localhost URL.
+   * Returns the HTTPS disconnection URL on a registered auth host, or a permitted development
+   * localhost URL.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getDisconnectUrl() {
     return TypedFields.optional(fields, "AuthProviderBlock", "disconnect_url", String.class);
   }
 
   /**
-   * Returns the connected account name. Slack retains it for up to an hour; resend on every view update.
+   * Returns the connected account name. Slack retains it for up to an hour; resend on every view
+   * update.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<PlainText> getConnectedIdentity() {
-    return TypedFields.optionalText(fields, "AuthProviderBlock", "connected_identity", PlainText.class);
+    return TypedFields.optionalText(
+        fields, "AuthProviderBlock", "connected_identity", PlainText.class);
   }
 
   /**
    * Returns the connected organisation or workspace. Resend on every view update.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<PlainText> getConnectedContext() {
-    return TypedFields.optionalText(fields, "AuthProviderBlock", "connected_context", PlainText.class);
+    return TypedFields.optionalText(
+        fields, "AuthProviderBlock", "connected_context", PlainText.class);
   }
 
   /**
-   * Returns the connected-state overflow. Slack prepends Disconnect and shows at most four custom options. Use a distinct, non-reserved action ID.
+   * Returns the connected-state overflow. Slack prepends Disconnect and shows at most four custom
+   * options. Use a distinct, non-reserved action ID.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<OverflowElement> getAccessory() {
     return TypedFields.optional(fields, "AuthProviderBlock", "accessory", OverflowElement.class);
   }
 
   /**
-   * Returns a nonempty list of supported stable blocks for older clients; omission provides no fallback.
+   * Returns a nonempty list of supported stable blocks for older clients; omission provides no
+   * fallback.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public List<AuthProviderFallback> getFallback() {
     return TypedFields.list(fields, "AuthProviderBlock", "fallback", AuthProviderFallback.class);
@@ -189,9 +210,7 @@ public final class AuthProviderBlock implements Block {
   public static final class Builder implements Buildable<AuthProviderBlock> {
     private final BuilderState state = new BuilderState("AuthProviderBlock", "auth_provider");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Identifies the provider in Connect and standalone Disconnect interactions.
@@ -209,7 +228,8 @@ public final class AuthProviderBlock implements Block {
     /**
      * Sets the plain-text provider name.
      *
-     * <p>Required. Must be between 1 and 75 characters. The string is sent as a {@code plain_text} text object.
+     * <p>Required. Must be between 1 and 75 characters. The string is sent as a {@code plain_text}
+     * text object.
      *
      * @param value text content
      * @return this builder
@@ -248,13 +268,16 @@ public final class AuthProviderBlock implements Block {
     /**
      * Sets plain text shown while disconnected.
      *
-     * <p>Must be between 1 and 150 characters. The string is sent as a {@code plain_text} text object.
+     * <p>Must be between 1 and 150 characters. The string is sent as a {@code plain_text} text
+     * object.
      *
      * @param value text content
      * @return this builder
      */
     public Builder description(String value) {
-      state.set("description", WireObjects.text("plain_text", Objects.requireNonNull(value, "description")));
+      state.set(
+          "description",
+          WireObjects.text("plain_text", Objects.requireNonNull(value, "description")));
       return this;
     }
 
@@ -285,7 +308,8 @@ public final class AuthProviderBlock implements Block {
     }
 
     /**
-     * Sets the HTTPS connection URL on a registered auth host, or a permitted development localhost URL.
+     * Sets the HTTPS connection URL on a registered auth host, or a permitted development localhost
+     * URL.
      *
      * <p>Must be between 1 and 3000 characters.
      *
@@ -298,7 +322,8 @@ public final class AuthProviderBlock implements Block {
     }
 
     /**
-     * Sets the HTTPS disconnection URL on a registered auth host, or a permitted development localhost URL.
+     * Sets the HTTPS disconnection URL on a registered auth host, or a permitted development
+     * localhost URL.
      *
      * <p>Must be between 1 and 3000 characters.
      *
@@ -311,20 +336,25 @@ public final class AuthProviderBlock implements Block {
     }
 
     /**
-     * Sets the connected account name. Slack retains it for up to an hour; resend on every view update.
+     * Sets the connected account name. Slack retains it for up to an hour; resend on every view
+     * update.
      *
-     * <p>Must be between 1 and 75 characters. The string is sent as a {@code plain_text} text object.
+     * <p>Must be between 1 and 75 characters. The string is sent as a {@code plain_text} text
+     * object.
      *
      * @param value text content
      * @return this builder
      */
     public Builder connectedIdentity(String value) {
-      state.set("connected_identity", WireObjects.text("plain_text", Objects.requireNonNull(value, "connectedIdentity")));
+      state.set(
+          "connected_identity",
+          WireObjects.text("plain_text", Objects.requireNonNull(value, "connectedIdentity")));
       return this;
     }
 
     /**
-     * Sets the connected account name. Slack retains it for up to an hour; resend on every view update.
+     * Sets the connected account name. Slack retains it for up to an hour; resend on every view
+     * update.
      *
      * <p>Must be between 1 and 75 characters.
      *
@@ -339,13 +369,16 @@ public final class AuthProviderBlock implements Block {
     /**
      * Sets the connected organisation or workspace. Resend on every view update.
      *
-     * <p>Must be between 1 and 75 characters. The string is sent as a {@code plain_text} text object.
+     * <p>Must be between 1 and 75 characters. The string is sent as a {@code plain_text} text
+     * object.
      *
      * @param value text content
      * @return this builder
      */
     public Builder connectedContext(String value) {
-      state.set("connected_context", WireObjects.text("plain_text", Objects.requireNonNull(value, "connectedContext")));
+      state.set(
+          "connected_context",
+          WireObjects.text("plain_text", Objects.requireNonNull(value, "connectedContext")));
       return this;
     }
 
@@ -363,7 +396,8 @@ public final class AuthProviderBlock implements Block {
     }
 
     /**
-     * Sets the connected-state overflow. Slack prepends Disconnect and shows at most four custom options. Use a distinct, non-reserved action ID.
+     * Sets the connected-state overflow. Slack prepends Disconnect and shows at most four custom
+     * options. Use a distinct, non-reserved action ID.
      *
      * @param value nested {@link OverflowElement}
      * @return this builder
@@ -374,7 +408,8 @@ public final class AuthProviderBlock implements Block {
     }
 
     /**
-     * Sets a nonempty list of supported stable blocks for older clients; omission provides no fallback.
+     * Sets a nonempty list of supported stable blocks for older clients; omission provides no
+     * fallback.
      *
      * <p>Must contain at least 1 items. Each call appends to any values already added.
      *

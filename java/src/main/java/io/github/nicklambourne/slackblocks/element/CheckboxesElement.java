@@ -13,19 +13,20 @@ import io.github.nicklambourne.slackblocks.object.Confirmation;
 import io.github.nicklambourne.slackblocks.object.Option;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
  * A group of checkboxes.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code options}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/checkboxes-element">Slack reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/checkboxes-element">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class CheckboxesElement extends BlockElement implements InputElement {
@@ -48,12 +49,13 @@ public final class CheckboxesElement extends BlockElement implements InputElemen
     return new Builder();
   }
 
-
   /**
-   * Returns the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
+   * Returns the identifier Slack returns in interaction payloads when a user acts on this element.
+   * It must be unique among the elements of its block.
    *
    * @return the value
-   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field is not set, or was set through a raw wire field to a
+   *     value this type cannot represent
    */
   public String getActionId() {
     return TypedFields.required(fields, "CheckboxesElement", "action_id", String.class);
@@ -63,17 +65,20 @@ public final class CheckboxesElement extends BlockElement implements InputElemen
    * Returns selectable options in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public List<Option> getOptions() {
     return TypedFields.list(fields, "CheckboxesElement", "options", Option.class);
   }
 
   /**
-   * Returns options that are selected when the element loads. Each must match an option in the element.
+   * Returns options that are selected when the element loads. Each must match an option in the
+   * element.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public List<Option> getInitialOptions() {
     return TypedFields.list(fields, "CheckboxesElement", "initial_options", Option.class);
@@ -83,17 +88,20 @@ public final class CheckboxesElement extends BlockElement implements InputElemen
    * Returns a confirmation dialog shown before the action is sent.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<Confirmation> getConfirm() {
     return TypedFields.optional(fields, "CheckboxesElement", "confirm", Confirmation.class);
   }
 
   /**
-   * Returns whether the element receives focus when the view opens. Only one element per view may do so.
+   * Returns whether the element receives focus when the view opens. Only one element per view may
+   * do so.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<Boolean> getFocusOnLoad() {
     return TypedFields.optional(fields, "CheckboxesElement", "focus_on_load", Boolean.class);
@@ -128,12 +136,11 @@ public final class CheckboxesElement extends BlockElement implements InputElemen
   public static final class Builder implements Buildable<CheckboxesElement> {
     private final BuilderState state = new BuilderState("CheckboxesElement", "checkboxes");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
-     * Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
+     * Sets the identifier Slack returns in interaction payloads when a user acts on this element.
+     * It must be unique among the elements of its block.
      *
      * <p>Slack allows at most 255 characters.
      *
@@ -148,7 +155,8 @@ public final class CheckboxesElement extends BlockElement implements InputElemen
     /**
      * Adds selectable options in display order.
      *
-     * <p>Required. Must contain between 1 and 10 items. Each call appends to any values already added.
+     * <p>Required. Must contain between 1 and 10 items. Each call appends to any values already
+     * added.
      *
      * @param values {@link Option} values appended in order
      * @return this builder
@@ -159,7 +167,8 @@ public final class CheckboxesElement extends BlockElement implements InputElemen
     }
 
     /**
-     * Adds options that are selected when the element loads. Each must match an option in the element.
+     * Adds options that are selected when the element loads. Each must match an option in the
+     * element.
      *
      * <p>Each call appends to any values already added.
      *
@@ -183,7 +192,8 @@ public final class CheckboxesElement extends BlockElement implements InputElemen
     }
 
     /**
-     * Sets whether the element receives focus when the view opens. Only one element per view may do so.
+     * Sets whether the element receives focus when the view opens. Only one element per view may do
+     * so.
      *
      * @param value value for Slack's {@code focus_on_load} field
      * @return this builder

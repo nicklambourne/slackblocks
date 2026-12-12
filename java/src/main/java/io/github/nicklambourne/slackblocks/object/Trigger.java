@@ -11,18 +11,20 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * A link trigger that starts a workflow.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code url}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/composition-objects/trigger-object">Slack reference</a>
+ * @see <a
+ *     href="https://docs.slack.dev/reference/block-kit/composition-objects/trigger-object">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class Trigger implements SlackObject {
@@ -45,12 +47,12 @@ public final class Trigger implements SlackObject {
     return new Builder();
   }
 
-
   /**
    * Returns the link trigger URL.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public String getUrl() {
     return TypedFields.required(fields, "Trigger", "url", String.class);
@@ -60,10 +62,12 @@ public final class Trigger implements SlackObject {
    * Returns the input values passed to the workflow's trigger.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public List<InputParameter> getCustomizableInputParameters() {
-    return TypedFields.list(fields, "Trigger", "customizable_input_parameters", InputParameter.class);
+    return TypedFields.list(
+        fields, "Trigger", "customizable_input_parameters", InputParameter.class);
   }
 
   @Override
@@ -95,9 +99,7 @@ public final class Trigger implements SlackObject {
   public static final class Builder implements Buildable<Trigger> {
     private final BuilderState state = new BuilderState("Trigger", "");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the link trigger URL.

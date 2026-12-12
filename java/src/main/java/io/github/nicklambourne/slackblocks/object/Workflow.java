@@ -10,18 +10,20 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * The workflow started by a workflow button.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code trigger}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/composition-objects/workflow-object">Slack reference</a>
+ * @see <a
+ *     href="https://docs.slack.dev/reference/block-kit/composition-objects/workflow-object">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class Workflow implements SlackObject {
@@ -44,12 +46,12 @@ public final class Workflow implements SlackObject {
     return new Builder();
   }
 
-
   /**
    * Returns the link trigger that starts the workflow.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Trigger getTrigger() {
     return TypedFields.required(fields, "Workflow", "trigger", Trigger.class);
@@ -84,9 +86,7 @@ public final class Workflow implements SlackObject {
   public static final class Builder implements Buildable<Workflow> {
     private final BuilderState state = new BuilderState("Workflow", "");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the link trigger that starts the workflow.

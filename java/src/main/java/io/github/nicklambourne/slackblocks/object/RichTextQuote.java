@@ -10,19 +10,20 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.OptionalInt;
 
 /**
  * A quotation inside rich text.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code elements}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class RichTextQuote implements RichTextBlockElement {
@@ -45,12 +46,12 @@ public final class RichTextQuote implements RichTextBlockElement {
     return new Builder();
   }
 
-
   /**
    * Returns inline rich text elements in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public List<RichTextSectionElement> getElements() {
     return TypedFields.list(fields, "RichTextQuote", "elements", RichTextSectionElement.class);
@@ -60,7 +61,8 @@ public final class RichTextQuote implements RichTextBlockElement {
    * Returns the width of the left border, in pixels.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public OptionalInt getBorder() {
     return TypedFields.optionalInt(fields, "RichTextQuote", "border");
@@ -95,9 +97,7 @@ public final class RichTextQuote implements RichTextBlockElement {
   public static final class Builder implements Buildable<RichTextQuote> {
     private final BuilderState state = new BuilderState("RichTextQuote", "rich_text_quote");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Adds inline rich text elements in display order.

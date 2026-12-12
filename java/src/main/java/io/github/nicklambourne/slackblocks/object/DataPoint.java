@@ -10,18 +10,19 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * One value of a chart series, keyed by axis category.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code label}, {@code value}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block">Slack reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class DataPoint implements SlackObject {
@@ -44,12 +45,12 @@ public final class DataPoint implements SlackObject {
     return new Builder();
   }
 
-
   /**
    * Returns the axis category this point belongs to.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public String getLabel() {
     return TypedFields.required(fields, "DataPoint", "label", String.class);
@@ -59,7 +60,8 @@ public final class DataPoint implements SlackObject {
    * Returns the point's value.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Number getValue() {
     return TypedFields.required(fields, "DataPoint", "value", Number.class);
@@ -94,9 +96,7 @@ public final class DataPoint implements SlackObject {
   public static final class Builder implements Buildable<DataPoint> {
     private final BuilderState state = new BuilderState("DataPoint", "");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the axis category this point belongs to.

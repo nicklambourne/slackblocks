@@ -10,21 +10,23 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.OptionalInt;
 
 /**
  * A sortable, paginated table of raw text, numbers, and rich text.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code rows}, {@code caption}.
  *   <li>The first row is the header row and cannot contain rich text.
- *   <li>Every row must have the same number of cells, and all cell text together is limited to 20,000 characters.
+ *   <li>Every row must have the same number of cells, and all cell text together is limited to
+ *       20,000 characters.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/data-table-block">Slack reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/data-table-block">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class DataTableBlock implements Block, LayoutChild {
@@ -47,12 +49,12 @@ public final class DataTableBlock implements Block, LayoutChild {
     return new Builder();
   }
 
-
   /**
    * Returns complete table rows in display order. Every row must have the same number of cells.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public List<List<DataTableCell>> getRows() {
     return TypedFields.rows(fields, "DataTableBlock", "rows", DataTableCell.class);
@@ -62,7 +64,8 @@ public final class DataTableBlock implements Block, LayoutChild {
    * Returns the caption that describes the table's contents.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public String getCaption() {
     return TypedFields.required(fields, "DataTableBlock", "caption", String.class);
@@ -72,7 +75,8 @@ public final class DataTableBlock implements Block, LayoutChild {
    * Returns how many rows Slack shows per page.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public OptionalInt getPageSize() {
     return TypedFields.optionalInt(fields, "DataTableBlock", "page_size");
@@ -82,7 +86,8 @@ public final class DataTableBlock implements Block, LayoutChild {
    * Returns the zero-based index of the column whose cells act as row headers.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public OptionalInt getRowHeaderColumnIndex() {
     return TypedFields.optionalInt(fields, "DataTableBlock", "row_header_column_index");
@@ -125,7 +130,8 @@ public final class DataTableBlock implements Block, LayoutChild {
     /**
      * Adds complete table rows in display order. Every row must have the same number of cells.
      *
-     * <p>Required. Must contain between 2 and 201 items. Each call appends to any rows already added.
+     * <p>Required. Must contain between 2 and 201 items. Each call appends to any rows already
+     * added.
      *
      * @param rows rows of {@link DataTableCell} values, in display order
      * @return this builder
@@ -177,7 +183,8 @@ public final class DataTableBlock implements Block, LayoutChild {
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
+     * stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *

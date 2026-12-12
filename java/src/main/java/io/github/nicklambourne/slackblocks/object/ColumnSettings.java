@@ -16,7 +16,8 @@ import java.util.Optional;
 /**
  * Alignment and wrapping settings for one table column.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/table-block">Slack reference</a>
  */
@@ -41,12 +42,12 @@ public final class ColumnSettings implements SlackObject {
     return new Builder();
   }
 
-
   /**
    * Returns how cell content in the column is aligned.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<ColumnAlign> getAlign() {
     return TypedFields.optionalEnum(fields, "ColumnSettings", "align", ColumnAlign::fromWireValue);
@@ -56,7 +57,8 @@ public final class ColumnSettings implements SlackObject {
    * Returns whether long cell content wraps instead of being truncated.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<Boolean> getWrapped() {
     return TypedFields.optional(fields, "ColumnSettings", "is_wrapped", Boolean.class);
@@ -91,9 +93,7 @@ public final class ColumnSettings implements SlackObject {
   public static final class Builder implements Buildable<ColumnSettings> {
     private final BuilderState state = new BuilderState("ColumnSettings", "");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets how cell content in the column is aligned.

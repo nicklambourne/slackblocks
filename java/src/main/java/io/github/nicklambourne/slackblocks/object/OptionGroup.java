@@ -16,13 +16,16 @@ import java.util.Objects;
 /**
  * A labelled group of options in a static select menu.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code label}, {@code options}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/composition-objects/option-group-object">Slack reference</a>
+ * @see <a
+ *     href="https://docs.slack.dev/reference/block-kit/composition-objects/option-group-object">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class OptionGroup implements SlackObject {
@@ -45,12 +48,12 @@ public final class OptionGroup implements SlackObject {
     return new Builder();
   }
 
-
   /**
    * Returns the group heading.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public PlainText getLabel() {
     return TypedFields.requiredText(fields, "OptionGroup", "label", PlainText.class);
@@ -60,7 +63,8 @@ public final class OptionGroup implements SlackObject {
    * Returns selectable options in display order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public List<Option> getOptions() {
     return TypedFields.list(fields, "OptionGroup", "options", Option.class);
@@ -95,14 +99,13 @@ public final class OptionGroup implements SlackObject {
   public static final class Builder implements Buildable<OptionGroup> {
     private final BuilderState state = new BuilderState("OptionGroup", "");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the group heading.
      *
-     * <p>Required. Slack allows at most 75 characters. The string is sent as a {@code plain_text} text object.
+     * <p>Required. Slack allows at most 75 characters. The string is sent as a {@code plain_text}
+     * text object.
      *
      * @param value text content
      * @return this builder
@@ -128,7 +131,8 @@ public final class OptionGroup implements SlackObject {
     /**
      * Adds selectable options in display order.
      *
-     * <p>Required. Must contain between 1 and 100 items. Each call appends to any values already added.
+     * <p>Required. Must contain between 1 and 100 items. Each call appends to any values already
+     * added.
      *
      * @param values {@link Option} values appended in order
      * @return this builder

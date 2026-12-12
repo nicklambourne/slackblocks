@@ -15,15 +15,18 @@ import java.util.Objects;
 import java.util.Optional;
 
 /**
- * A visual grid of one to five rows on messages, modals, and App Home. Supply fallback content for older clients.
+ * A visual grid of one to five rows on messages, modals, and App Home. Supply fallback content for
+ * older clients.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code label}, {@code rows}.
  *   <li>Children must be valid on the receiving surface.
  *   <li>Layout and container nesting is limited to two composite levels.
- *   <li>Existing message and view limits count top-level blocks; no unconfirmed nested-block counting formula is imposed.
+ *   <li>Existing message and view limits count top-level blocks; no unconfirmed nested-block
+ *       counting formula is imposed.
  * </ul>
  *
  * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/layout-block">Slack reference</a>
@@ -49,12 +52,12 @@ public final class LayoutBlock implements Block {
     return new Builder();
   }
 
-
   /**
    * Returns the {@code label} field.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public String getLabel() {
     return TypedFields.required(fields, "LayoutBlock", "label", String.class);
@@ -64,7 +67,8 @@ public final class LayoutBlock implements Block {
    * Returns one to five rows in source and reading order.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public List<LayoutRow> getRows() {
     return TypedFields.list(fields, "LayoutBlock", "rows", LayoutRow.class);
@@ -74,27 +78,33 @@ public final class LayoutBlock implements Block {
    * Returns the {@code is_label_visible} field.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<Boolean> getLabelVisible() {
     return TypedFields.optional(fields, "LayoutBlock", "is_label_visible", Boolean.class);
   }
 
   /**
-   * Returns outer borders and horizontal row dividers. Slack defaults to none; there are no vertical dividers.
+   * Returns outer borders and horizontal row dividers. Slack defaults to none; there are no
+   * vertical dividers.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<LayoutGridLines> getGridLines() {
-    return TypedFields.optionalEnum(fields, "LayoutBlock", "grid_lines", LayoutGridLines::fromWireValue);
+    return TypedFields.optionalEnum(
+        fields, "LayoutBlock", "grid_lines", LayoutGridLines::fromWireValue);
   }
 
   /**
-   * Returns stable blocks rendered in place of the layout on older clients. Omission is allowed; Slack normalizes it to an empty array and does not synthesize content.
+   * Returns stable blocks rendered in place of the layout on older clients. Omission is allowed;
+   * Slack normalizes it to an empty array and does not synthesize content.
    *
    * @return the values in order, or an empty list when none were set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public List<LayoutFallback> getFallback() {
     return TypedFields.list(fields, "LayoutBlock", "fallback", LayoutFallback.class);
@@ -129,9 +139,7 @@ public final class LayoutBlock implements Block {
   public static final class Builder implements Buildable<LayoutBlock> {
     private final BuilderState state = new BuilderState("LayoutBlock", "layout");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Describes the layout. A visible label is bold text, not a semantic heading.
@@ -149,7 +157,8 @@ public final class LayoutBlock implements Block {
     /**
      * Adds one to five rows in source and reading order.
      *
-     * <p>Required. Must contain between 1 and 5 items. Each call appends to any values already added.
+     * <p>Required. Must contain between 1 and 5 items. Each call appends to any values already
+     * added.
      *
      * @param values {@link LayoutRow} values appended in order
      * @return this builder
@@ -160,7 +169,8 @@ public final class LayoutBlock implements Block {
     }
 
     /**
-     * Shows the label above the grid. Slack defaults to false; hidden labels are not exposed to screen readers.
+     * Shows the label above the grid. Slack defaults to false; hidden labels are not exposed to
+     * screen readers.
      *
      * @param value value for Slack's {@code is_label_visible} field
      * @return this builder
@@ -171,7 +181,8 @@ public final class LayoutBlock implements Block {
     }
 
     /**
-     * Sets outer borders and horizontal row dividers. Slack defaults to none; there are no vertical dividers.
+     * Sets outer borders and horizontal row dividers. Slack defaults to none; there are no vertical
+     * dividers.
      *
      * @param value value for Slack's {@code grid_lines} field
      * @return this builder
@@ -182,7 +193,8 @@ public final class LayoutBlock implements Block {
     }
 
     /**
-     * Adds stable blocks rendered in place of the layout on older clients. Omission is allowed; Slack normalizes it to an empty array and does not synthesize content.
+     * Adds stable blocks rendered in place of the layout on older clients. Omission is allowed;
+     * Slack normalizes it to an empty array and does not synthesize content.
      *
      * <p>Each call appends to any values already added.
      *
@@ -195,7 +207,8 @@ public final class LayoutBlock implements Block {
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
+     * stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *

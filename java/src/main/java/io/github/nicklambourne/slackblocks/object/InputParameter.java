@@ -10,18 +10,20 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * A named value passed to a workflow trigger.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code name}, {@code value}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/composition-objects/trigger-object">Slack reference</a>
+ * @see <a
+ *     href="https://docs.slack.dev/reference/block-kit/composition-objects/trigger-object">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class InputParameter implements SlackObject {
@@ -44,12 +46,12 @@ public final class InputParameter implements SlackObject {
     return new Builder();
   }
 
-
   /**
    * Returns the workflow input parameter name.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public String getName() {
     return TypedFields.required(fields, "InputParameter", "name", String.class);
@@ -59,7 +61,8 @@ public final class InputParameter implements SlackObject {
    * Returns the value passed to the workflow input.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public String getValue() {
     return TypedFields.required(fields, "InputParameter", "value", String.class);
@@ -94,9 +97,7 @@ public final class InputParameter implements SlackObject {
   public static final class Builder implements Buildable<InputParameter> {
     private final BuilderState state = new BuilderState("InputParameter", "");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the workflow input parameter name.

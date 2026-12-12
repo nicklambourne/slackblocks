@@ -9,19 +9,21 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
- * A color swatch inside a rich-text section, quote or list item. Supply a hexadecimal color string; the original spelling is preserved.
+ * A color swatch inside a rich-text section, quote or list item. Supply a hexadecimal color string;
+ * the original spelling is preserved.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code value}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/color-element">Slack reference</a>
+ * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/color-element">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class RichTextColor implements RichTextSectionElement {
@@ -44,12 +46,13 @@ public final class RichTextColor implements RichTextSectionElement {
     return new Builder();
   }
 
-
   /**
-   * Returns the nonempty color value unchanged. Slack documents hexadecimal values without specifying a required length or prefix.
+   * Returns the nonempty color value unchanged. Slack documents hexadecimal values without
+   * specifying a required length or prefix.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public String getValue() {
     return TypedFields.required(fields, "RichTextColor", "value", String.class);
@@ -59,7 +62,8 @@ public final class RichTextColor implements RichTextSectionElement {
    * Returns inline styling. Explicit false is preserved; code is not supported by this element.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<RichTextStyle> getStyle() {
     return TypedFields.optionalStyle(fields, "RichTextColor", "style");
@@ -94,12 +98,11 @@ public final class RichTextColor implements RichTextSectionElement {
   public static final class Builder implements Buildable<RichTextColor> {
     private final BuilderState state = new BuilderState("RichTextColor", "color");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
-     * Sets the nonempty color value unchanged. Slack documents hexadecimal values without specifying a required length or prefix.
+     * Sets the nonempty color value unchanged. Slack documents hexadecimal values without
+     * specifying a required length or prefix.
      *
      * <p>Required. Must not be empty.
      *

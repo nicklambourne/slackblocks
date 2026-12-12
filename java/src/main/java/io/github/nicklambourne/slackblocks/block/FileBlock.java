@@ -9,13 +9,14 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
- * A retrieved remote-file representation. Register and share files through the files.remote API; Slack does not accept directly posting file blocks.
+ * A retrieved remote-file representation. Register and share files through the files.remote API;
+ * Slack does not accept directly posting file blocks.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code externalId}, {@code source}.
@@ -44,12 +45,12 @@ public final class FileBlock implements Block, LayoutChild {
     return new Builder();
   }
 
-
   /**
    * Returns the external identifier of a remote file previously added with the files.remote API.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public String getExternalId() {
     return TypedFields.required(fields, "FileBlock", "external_id", String.class);
@@ -59,7 +60,8 @@ public final class FileBlock implements Block, LayoutChild {
    * Returns the file source. Slack currently supports only remote files.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getSource() {
     return TypedFields.optional(fields, "FileBlock", "source", String.class);
@@ -125,7 +127,8 @@ public final class FileBlock implements Block, LayoutChild {
     }
 
     /**
-     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
+     * Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a
+     * stable value when you need to find the block again.
      *
      * <p>Slack allows at most 255 characters.
      *

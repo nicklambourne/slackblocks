@@ -19,13 +19,16 @@ import java.util.Optional;
 /**
  * A button that starts a workflow through a link trigger.
  *
- * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link Builder#build()} to validate and create an immutable value.
+ * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
+ * Builder#build()} to validate and create an immutable value.
  *
  * <ul>
  *   <li>Required: {@code text}, {@code workflow}, {@code actionId}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/workflow-button-element">Slack reference</a>
+ * @see <a
+ *     href="https://docs.slack.dev/reference/block-kit/block-elements/workflow-button-element">Slack
+ *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
 public final class WorkflowButtonElement extends BlockElement implements Element {
@@ -48,12 +51,12 @@ public final class WorkflowButtonElement extends BlockElement implements Element
     return new Builder();
   }
 
-
   /**
    * Returns the button label.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public PlainText getText() {
     return TypedFields.requiredText(fields, "WorkflowButtonElement", "text", PlainText.class);
@@ -63,17 +66,20 @@ public final class WorkflowButtonElement extends BlockElement implements Element
    * Returns the workflow started when the button is clicked.
    *
    * @return the value
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Workflow getWorkflow() {
     return TypedFields.required(fields, "WorkflowButtonElement", "workflow", Workflow.class);
   }
 
   /**
-   * Returns the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
+   * Returns the identifier Slack returns in interaction payloads when a user acts on this element.
+   * It must be unique among the elements of its block.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getActionId() {
     return TypedFields.optional(fields, "WorkflowButtonElement", "action_id", String.class);
@@ -83,7 +89,8 @@ public final class WorkflowButtonElement extends BlockElement implements Element
    * Returns a confirmation dialog shown before the action is sent.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<Confirmation> getConfirm() {
     return TypedFields.optional(fields, "WorkflowButtonElement", "confirm", Confirmation.class);
@@ -93,20 +100,24 @@ public final class WorkflowButtonElement extends BlockElement implements Element
    * Returns the button's emphasis. Omit it for the default neutral style.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<ButtonStyle> getStyle() {
-    return TypedFields.optionalEnum(fields, "WorkflowButtonElement", "style", ButtonStyle::fromWireValue);
+    return TypedFields.optionalEnum(
+        fields, "WorkflowButtonElement", "style", ButtonStyle::fromWireValue);
   }
 
   /**
    * Returns the label read by screen readers in place of the visible text.
    *
    * @return the value, or an empty optional when it was not set
-   * @throws IllegalStateException if the field was set through a raw wire field to a value this type cannot represent
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
    */
   public Optional<String> getAccessibilityLabel() {
-    return TypedFields.optional(fields, "WorkflowButtonElement", "accessibility_label", String.class);
+    return TypedFields.optional(
+        fields, "WorkflowButtonElement", "accessibility_label", String.class);
   }
 
   @Override
@@ -116,7 +127,8 @@ public final class WorkflowButtonElement extends BlockElement implements Element
 
   @Override
   public boolean equals(Object other) {
-    return this == other || (other instanceof WorkflowButtonElement that && values.equals(that.values));
+    return this == other
+        || (other instanceof WorkflowButtonElement that && values.equals(that.values));
   }
 
   @Override
@@ -138,14 +150,13 @@ public final class WorkflowButtonElement extends BlockElement implements Element
   public static final class Builder implements Buildable<WorkflowButtonElement> {
     private final BuilderState state = new BuilderState("WorkflowButtonElement", "workflow_button");
 
-    private Builder() {
-
-    }
+    private Builder() {}
 
     /**
      * Sets the button label.
      *
-     * <p>Required. Slack allows at most 75 characters. The string is sent as a {@code plain_text} text object.
+     * <p>Required. Slack allows at most 75 characters. The string is sent as a {@code plain_text}
+     * text object.
      *
      * @param value text content
      * @return this builder
@@ -195,7 +206,8 @@ public final class WorkflowButtonElement extends BlockElement implements Element
     }
 
     /**
-     * Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
+     * Sets the identifier Slack returns in interaction payloads when a user acts on this element.
+     * It must be unique among the elements of its block.
      *
      * <p>Required. Slack allows at most 255 characters.
      *
