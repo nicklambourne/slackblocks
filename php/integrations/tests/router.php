@@ -29,6 +29,15 @@ if ($case === 'malformed') {
     echo 'not-json';
     return;
 }
+if ($case === 'bad-ok') {
+    echo '{"ok":"false","channel":"C123","ts":"123.456"}';
+    return;
+}
+if ($case === 'no-delay') {
+    http_response_code(429);
+    echo '{"ok":false,"error":"ratelimited"}';
+    return;
+}
 if ($case === 'limit' || $case === 'long-limit' || ($case === 'retry' && $count < 3)) {
     http_response_code(429);
     header('Retry-After: ' . ($case === 'long-limit' ? '60' : '0'));
