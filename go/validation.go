@@ -323,6 +323,14 @@ func validateBuilder(name string, object Object) error {
 
 func validateObject(object Object, path string) error {
 	typeName, _ := object["type"].(string)
+	switch typeName {
+	case "text", "link", "channel", "user", "usergroup":
+		if style, ok := object["style"].(Object); ok {
+			if _, present := style["underline"]; present {
+				return validationError(TypeMismatch, child(path, "style.underline"), "underline is not supported by this element")
+			}
+		}
+	}
 	for _, field := range requiredFields[typeName] {
 		if _, ok := object[field]; !ok {
 			return validationError(MissingRequired, path, "expected %s", field)

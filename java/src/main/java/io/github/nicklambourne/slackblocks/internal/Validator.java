@@ -271,6 +271,14 @@ public final class Validator {
           objectAt(value.get("filter"), child(path, "filter")), child(path, "filter"));
     }
 
+    if (Set.of("text", "link", "channel", "user", "usergroup").contains(type)
+        && value.get("style") instanceof Map<?, ?> style
+        && style.containsKey("underline")) {
+      fail(
+          ErrorCategory.TYPE_MISMATCH,
+          child(path, "style.underline"),
+          "underline is not supported by this element");
+    }
     switch (type) {
       case "emoji" ->
           validateInlineStyle(

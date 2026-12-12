@@ -299,6 +299,8 @@ internal static partial class Validator
             ValidateConversationFilter(ObjectAt(value["filter"], Child(path, "filter")), Child(path, "filter"));
         }
 
+        if (type is "text" or "link" or "channel" or "user" or "usergroup" && value["style"] is JsonObject inlineStyle && inlineStyle.ContainsKey("underline"))
+            Fail(ErrorCategory.TypeMismatch, Child(path, "style.underline"), "underline is not supported by this element");
         switch (type)
         {
             case "emoji":

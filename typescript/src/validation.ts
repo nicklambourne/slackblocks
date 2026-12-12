@@ -480,6 +480,9 @@ function validateKnownObject(
   key: string | undefined,
 ): void {
   const type = object.type;
+  if (["text", "link", "channel", "user", "usergroup"].includes(type as string) && object.style && typeof object.style === "object" && !Array.isArray(object.style) && object.style.underline !== undefined) {
+    throw new TypeMismatchError(child(path, "style.underline"), "underline is not supported by this element");
+  }
   if (type === "multi_external_select" && object.focus_on_load !== undefined) {
     throw new InvalidUsageError(child(path, "focus_on_load"), "unsupported for external multi-select menus; omit this field");
   }

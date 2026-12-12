@@ -20,4 +20,6 @@ public sealed class RichTextStylesTests
   Assert.Equal(ErrorCategory.TypeMismatch,failure.Category);
   Assert.EndsWith(".style.code",failure.Path);
  }
+ [Fact] public void UnderlineDoesNotExpandLegacyLinkStyles()
+ { Assert.Throws<ValidationException>(() => new RichTextLink("https://example.com", style: new RichTextStyle(underline:false))); }
 }

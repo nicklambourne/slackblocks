@@ -30,3 +30,5 @@ it("executes the literal style guide and compares its JSON", () => {
   new Function("RichTextEmoji","console",code.replace(/^import .*;$/m,""))(RichTextEmoji,{log:(value:string)=>output.push(value)});
   expect(output.map(value=>JSON.parse(value))).toEqual([expected]);
 });
+
+it("keeps underline out of legacy link styles", () => { expect(() => assertValid({type:"link",url:"https://example.com",style:{underline:false}})).toThrow(TypeMismatchError); });
