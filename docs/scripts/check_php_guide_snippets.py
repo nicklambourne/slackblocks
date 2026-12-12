@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 files = [ROOT / "README.md", ROOT / "php/README.md"] + sorted((ROOT / "docs/docs").rglob("*.mdx"))
-sending = {f"php/integrations/examples/{name}.php" for name in ("jolicode", "curl", "laravel")}
+sending = {f"php/integrations/examples/{name}.php" for name in ("symfony", "curl", "laravel")}
 seen = set()
 cases = []
 for file in files:

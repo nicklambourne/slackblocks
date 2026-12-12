@@ -42,11 +42,11 @@ Properties are readonly. `$section->with(text: 'Updated')` creates a validated c
 - [PHP API reference](https://nicklambourne.github.io/slackblocks/reference/php)
 - [Installation and support](https://nicklambourne.github.io/slackblocks/usage/installation?language=php)
 - [Recipes](https://nicklambourne.github.io/slackblocks/usage/recipes?language=php)
-- [Tested JoliCode, native cURL and Laravel adapters](https://github.com/nicklambourne/slackblocks/tree/master/php/integrations)
+- [Tested Symfony Slack, native cURL and Laravel adapters](https://github.com/nicklambourne/slackblocks/tree/master/php/integrations)
 
 The package is [nicklambourne/slackblocks on Packagist](https://packagist.org/packages/nicklambourne/slackblocks).
-HTTP examples are a separate project; `Slackblocks\Examples` is not a core namespace. Full payloads work through
-JoliCode/cURL; Laravel's template bridge accepts blocks and checks for lossy JSON.
+The separate HTTP examples send complete payloads via Symfony's Slack bridge or
+native cURL. Laravel's template bridge accepts blocks and checks for lossy JSON.
 
 ## Development and checks
 
