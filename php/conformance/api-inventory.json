@@ -6154,6 +6154,68 @@
         },
         "constants": []
     },
+    "RichTextCanvasMessageUnfurl": {
+        "kind": "class",
+        "readonly": true,
+        "interfaces": [
+            "JsonSerializable",
+            "Slackblocks\\RichTextSectionElement"
+        ],
+        "properties": {
+            "rootMessageTs": {
+                "type": "string",
+                "readonly": true
+            },
+            "rootMessageChannel": {
+                "type": "string",
+                "readonly": true
+            },
+            "style": {
+                "type": "?Slackblocks\\RichTextStyle",
+                "readonly": true
+            }
+        },
+        "methods": {
+            "__construct": {
+                "static": false,
+                "return": "",
+                "byReference": false,
+                "parameters": {
+                    "rootMessageTs": {
+                        "type": "string",
+                        "optional": false,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": false
+                    },
+                    "rootMessageChannel": {
+                        "type": "string",
+                        "optional": false,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": false
+                    },
+                    "style": {
+                        "type": "?Slackblocks\\RichTextStyle",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "extensions": {
+                        "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    }
+                }
+            }
+        },
+        "constants": []
+    },
     "RichTextChannel": {
         "kind": "class",
         "readonly": true,
@@ -6249,6 +6311,57 @@
                     },
                     "border": {
                         "type": "?int",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "extensions": {
+                        "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    }
+                }
+            }
+        },
+        "constants": []
+    },
+    "RichTextColor": {
+        "kind": "class",
+        "readonly": true,
+        "interfaces": [
+            "JsonSerializable",
+            "Slackblocks\\RichTextSectionElement"
+        ],
+        "properties": {
+            "value": {
+                "type": "string",
+                "readonly": true
+            },
+            "style": {
+                "type": "?Slackblocks\\RichTextStyle",
+                "readonly": true
+            }
+        },
+        "methods": {
+            "__construct": {
+                "static": false,
+                "return": "",
+                "byReference": false,
+                "parameters": {
+                    "value": {
+                        "type": "string",
+                        "optional": false,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": false
+                    },
+                    "style": {
+                        "type": "?Slackblocks\\RichTextStyle",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -6418,6 +6531,93 @@
                     },
                     "style": {
                         "type": "?Slackblocks\\RichTextStyle",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    }
+                }
+            }
+        },
+        "constants": []
+    },
+    "RichTextFile": {
+        "kind": "class",
+        "readonly": true,
+        "interfaces": [
+            "JsonSerializable",
+            "Slackblocks\\RichTextSectionElement"
+        ],
+        "properties": {
+            "fileId": {
+                "type": "string",
+                "readonly": true
+            },
+            "text": {
+                "type": "?string",
+                "readonly": true
+            },
+            "url": {
+                "type": "?string",
+                "readonly": true
+            },
+            "isSkillInvocation": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "style": {
+                "type": "?Slackblocks\\RichTextStyle",
+                "readonly": true
+            }
+        },
+        "methods": {
+            "__construct": {
+                "static": false,
+                "return": "",
+                "byReference": false,
+                "parameters": {
+                    "fileId": {
+                        "type": "string",
+                        "optional": false,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": false
+                    },
+                    "text": {
+                        "type": "?string",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "url": {
+                        "type": "?string",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "isSkillInvocation": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "style": {
+                        "type": "?Slackblocks\\RichTextStyle",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "extensions": {
+                        "type": "?Slackblocks\\JsonObject",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -8452,7 +8652,7 @@
         "methods": [],
         "constants": {
             "PACKAGE": "4.0.0",
-            "SPEC": "1.9.0"
+            "SPEC": "1.10.0"
         }
     },
     "VideoBlock": {

@@ -123,6 +123,22 @@ public sealed partial class DocsSnippetTests
     }
 
     [Fact]
+    public async System.Threading.Tasks.Task RichTextReferencesGuideMatchesItsJson()
+    {
+        var output = new StringWriter();
+        var original = Console.Out;
+        Console.SetOut(output);
+        try
+        {
+            await (System.Threading.Tasks.Task)Snippets.Value.Assembly!.GetType("RichTextReferencesGuide")!.GetMethod("Run")!.Invoke(null, null)!;
+        }
+        finally { Console.SetOut(original); }
+        var source = ReadDocument(Repository.PathTo("docs", "docs", "usage", "rich-text-references.mdx"));
+        var expected = Regex.Match(source, "```json\\n([\\s\\S]*?)\\n```").Groups[1].Value;
+        Assert.Equal(FixtureDriver.Canonical(JsonNode.Parse(expected)), FixtureDriver.Canonical(JsonNode.Parse(output.ToString())));
+    }
+
+    [Fact]
     public void EveryBlockSectionHasACSharpExample() => Assert.True(UsingBlocks().Count >= 21);
 
     private static Compiled Compile()
@@ -151,6 +167,8 @@ public sealed partial class DocsSnippetTests
         sources.Add(Wrap("RichTextStyleGuide", CSharpFence().Match(styledSource).Groups[1].Value, "rich-text-styles.mdx"));
         var dateSource = ReadDocument(Repository.PathTo("docs", "docs", "usage", "rich-text-dates.mdx"));
         sources.Add(Wrap("RichTextDateGuide", CSharpFence().Match(dateSource).Groups[1].Value, "rich-text-dates.mdx"));
+        var referenceSource = ReadDocument(Repository.PathTo("docs", "docs", "usage", "rich-text-references.mdx"));
+        sources.Add(Wrap("RichTextReferencesGuide", CSharpFence().Match(referenceSource).Groups[1].Value, "rich-text-references.mdx"));
 
         foreach (var (title, section) in UsingBlocks())
         {

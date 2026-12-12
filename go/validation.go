@@ -10,6 +10,7 @@ import (
 )
 
 var requiredFields = map[string][]string{
+	"color": {"value"}, "rich_text_file": {"file_id"}, "canvas_message_unfurl": {"root_message_ts", "root_message_channel"},
 	"date":                   {"timestamp", "format"},
 	"actions":                {"elements"},
 	"alert":                  {"text"},
@@ -323,7 +324,14 @@ func validateBuilder(name string, object Object) error {
 }
 
 func validateObject(object Object, path string) error {
+	return validateObjectContext(object, path, false)
+}
+
+func validateObjectContext(object Object, path string, inline bool) error {
 	typeName, _ := object["type"].(string)
+	if inline && typeName == "file" {
+		typeName = "rich_text_file"
+	}
 	switch typeName {
 	case "text", "link", "channel", "user", "usergroup":
 		if style, ok := object["style"].(Object); ok {
@@ -349,12 +357,41 @@ func validateObject(object Object, path string) error {
 				return err
 			}
 			kind := objectType(element)
-			if kind == "date" || (kind == "emoji" && element["style"] != nil) {
+			if kind == "date" || kind == "color" || kind == "file" || kind == "canvas_message_unfurl" || (kind == "emoji" && element["style"] != nil) {
 				return validationError(TypeMismatch, location, "inline elements require a rich text section or quote")
 			}
 		}
 	}
 	switch typeName {
+	case "color", "rich_text_file", "canvas_message_unfurl":
+		fields := []string{"value"}
+		if typeName == "rich_text_file" {
+			fields = []string{"file_id", "text", "url"}
+		}
+		if typeName == "canvas_message_unfurl" {
+			fields = []string{"root_message_ts", "root_message_channel"}
+		}
+		for _, field := range fields {
+			raw, present := object[field]
+			if !present {
+				continue
+			}
+			text, ok := raw.(string)
+			if !ok {
+				return validationError(TypeMismatch, child(path, field), "expected a string")
+			}
+			if err := stringLength(text, child(path, field), 1, 0); err != nil {
+				return err
+			}
+		}
+		if raw, present := object["is_skill_invocation"]; present && typeName == "rich_text_file" {
+			if _, ok := raw.(bool); !ok {
+				return validationError(TypeMismatch, child(path, "is_skill_invocation"), "expected a boolean")
+			}
+		}
+		if err := validateInlineStyle(object, path, "bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"); err != nil {
+			return err
+		}
 	case "date":
 		timestamp, ok := number(object["timestamp"])
 		if !ok || math.IsNaN(timestamp) || math.IsInf(timestamp, 0) || math.Trunc(timestamp) != timestamp {
@@ -1018,20 +1055,20 @@ func validateObject(object Object, path string) error {
 			continue
 		}
 		value := object[field]
-		if err := validateNested(value, child(path, field)); err != nil {
+		if err := validateNestedContext(value, child(path, field), field == "elements" && (typeName == "rich_text_section" || typeName == "rich_text_quote" || typeName == "rich_text_preformatted")); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-func validateNested(value any, path string) error {
+func validateNestedContext(value any, path string, inline bool) error {
 	switch typed := value.(type) {
 	case Object:
-		return validateObject(typed, path)
+		return validateObjectContext(typed, path, inline)
 	case []any:
 		for index, nested := range typed {
-			if err := validateNested(nested, fmt.Sprintf("%s[%d]", path, index)); err != nil {
+			if err := validateNestedContext(nested, fmt.Sprintf("%s[%d]", path, index), inline); err != nil {
 				return err
 			}
 		}
@@ -1567,7 +1604,7 @@ func textCharacterCount(value any) int {
 	switch typed := value.(type) {
 	case Object:
 		switch objectType(typed) {
-		case "raw_text", "raw_number", "text", "link":
+		case "raw_text", "raw_number", "text", "link", "file":
 			text, _ := typed["text"].(string)
 			return utf8.RuneCountInString(text)
 		case "rich_text", "rich_text_section", "rich_text_list", "rich_text_quote", "rich_text_preformatted":

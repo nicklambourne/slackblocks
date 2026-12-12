@@ -1097,6 +1097,43 @@ module Slackblocks
     def self.[]: (timestamp: Integer, format: String, ?timezone: (String)?, ?url: (String)?, ?fallback: (String)?, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextDate
   end
 
+  class RichTextColor
+    include Value
+    include RichTextSectionElement
+    attr_reader value: String
+    attr_reader style: (RichTextStyle)?
+    attr_reader additional_fields: Hash[String, untyped]
+    def initialize: (value: String, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (value: String, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextColor
+    def self.[]: (value: String, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextColor
+  end
+
+  class RichTextFile
+    include Value
+    include RichTextSectionElement
+    attr_reader file_id: String
+    attr_reader text: (String)?
+    attr_reader url: (String)?
+    attr_reader is_skill_invocation: (bool)?
+    attr_reader style: (RichTextStyle)?
+    attr_reader additional_fields: Hash[String, untyped]
+    def initialize: (file_id: String, ?text: (String)?, ?url: (String)?, ?is_skill_invocation: (bool)?, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (file_id: String, ?text: (String)?, ?url: (String)?, ?is_skill_invocation: (bool)?, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextFile
+    def self.[]: (file_id: String, ?text: (String)?, ?url: (String)?, ?is_skill_invocation: (bool)?, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextFile
+  end
+
+  class RichTextCanvasMessageUnfurl
+    include Value
+    include RichTextSectionElement
+    attr_reader root_message_ts: String
+    attr_reader root_message_channel: String
+    attr_reader style: (RichTextStyle)?
+    attr_reader additional_fields: Hash[String, untyped]
+    def initialize: (root_message_ts: String, root_message_channel: String, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (root_message_ts: String, root_message_channel: String, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextCanvasMessageUnfurl
+    def self.[]: (root_message_ts: String, root_message_channel: String, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextCanvasMessageUnfurl
+  end
+
   class RichTextEmoji
     include Value
     include RichTextSectionElement

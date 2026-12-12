@@ -461,7 +461,7 @@ main = either (fail . show) (LBS.putStrLn . encode) $ do
 
 Rich text carries formatted content built from sections, lists, preformatted code, and quotes. Inline elements add bold, italic, strikethrough, and code styling, along with links, emoji, and user, channel, or user group mentions.
 
-For unreleased additions, see [styling emoji](rich-text-styles) and [formatting dates](rich-text-dates). Both guides include examples for all ten languages.
+For unreleased additions, see [styling emoji](rich-text-styles), [formatting dates](rich-text-dates) and [using color, file and canvas references](rich-text-references). All three guides include examples for all ten languages.
 
 Required: `elements`.
 
@@ -2373,6 +2373,8 @@ Displayed cell text is limited to 10,000 Unicode code points per table and acros
 
 Slack’s [table reference](https://docs.slack.dev/reference/block-kit/blocks/table-block/) specifies these limits. Structural checks on 2026-11-14 accepted 10,001-character inputs; the library follows the stricter published contract. Those checks establish neither message delivery nor rendering. This support is included in 4.0.0 and is absent from 3.2.0. See the [4.0.0 migration notes](migration#upgrading-to-400) before upgrading.
 :::
+
+In the unreleased [inline file support](rich-text-references), a file's display text counts toward this limit. Its ID and URL do not.
 
 <Tabs>
 <TabItem value={"slackblocks"} label={"slackblocks"}>
@@ -4306,6 +4308,8 @@ main = either (fail . show) (LBS.putStrLn . encode) $ do
 Data tables support raw text, sortable raw numbers, and rich-text body cells. They require a header plus at least one data row.
 
 Required: `rows` and `caption`. Tables hold up to 200 data rows, every row must have the same number of cells, and all cell text together is limited to 20,000 characters.
+
+The header counts toward that total. With the unreleased [inline file support](rich-text-references), the total also includes file display text in body cells.
 
 <Tabs>
 <TabItem value={"slackblocks"} label={"slackblocks"}>

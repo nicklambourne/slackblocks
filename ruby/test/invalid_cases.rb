@@ -2,6 +2,16 @@
 # Each case is constructed through the public Ruby API by FixtureDriver.
 module InvalidCases
   IDS = %w[
+    rich-text-color-value-empty
+    rich-text-color-preformatted
+    rich-text-file-file-id-empty
+    rich-text-file-preformatted
+    rich-text-canvas-message-unfurl-root-message-ts-empty
+    rich-text-canvas-message-unfurl-root-message-channel-empty
+    rich-text-canvas-message-unfurl-preformatted
+    rich-text-file-text-empty
+    rich-text-file-url-empty
+
     rich-text-date-format-empty
     rich-text-date-timezone-empty
     rich-text-date-url-empty
@@ -271,6 +281,16 @@ module InvalidCases
 
   def for(id)
     case id
+    when "rich-text-color-value-empty" then invalid_case("RichTextColor", {"type" => "color", "value" => ""})
+    when "rich-text-color-preformatted" then invalid_case("RichTextCodeBlock", {"type" => "rich_text_preformatted", "elements" => [{"type" => "color", "value" => "#aBc"}]})
+    when "rich-text-file-file-id-empty" then invalid_case("RichTextFile", {"type" => "file", "file_id" => ""})
+    when "rich-text-file-preformatted" then invalid_case("RichTextCodeBlock", {"type" => "rich_text_preformatted", "elements" => [{"type" => "file", "file_id" => "F12345678"}]})
+    when "rich-text-canvas-message-unfurl-root-message-ts-empty" then invalid_case("RichTextCanvasMessageUnfurl", {"type" => "canvas_message_unfurl", "root_message_ts" => "", "root_message_channel" => "C12345678"})
+    when "rich-text-canvas-message-unfurl-root-message-channel-empty" then invalid_case("RichTextCanvasMessageUnfurl", {"type" => "canvas_message_unfurl", "root_message_ts" => "1797026400.123456", "root_message_channel" => ""})
+    when "rich-text-canvas-message-unfurl-preformatted" then invalid_case("RichTextCodeBlock", {"type" => "rich_text_preformatted", "elements" => [{"type" => "canvas_message_unfurl", "root_message_ts" => "1797026400.123456", "root_message_channel" => "C12345678"}]})
+    when "rich-text-file-text-empty" then invalid_case("RichTextFile", {"type" => "file", "file_id" => "F12345678", "text" => ""})
+    when "rich-text-file-url-empty" then invalid_case("RichTextFile", {"type" => "file", "file_id" => "F12345678", "url" => ""})
+
     when "rich-text-date-format-empty" then invalid_case("RichTextDate", {"type" => "date", "timestamp" => 0, "format" => ""})
     when "rich-text-date-timezone-empty" then invalid_case("RichTextDate", {"type" => "date", "timestamp" => 0, "format" => "{date_short}", "timezone" => ""})
     when "rich-text-date-url-empty" then invalid_case("RichTextDate", {"type" => "date", "timestamp" => 0, "format" => "{date_short}", "url" => ""})

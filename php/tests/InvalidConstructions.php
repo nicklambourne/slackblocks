@@ -13,6 +13,16 @@ final class InvalidConstructions
     public static function all(): array
     {
         return [
+            "rich-text-color-value-empty" => static fn(): S\Value => new S\RichTextColor(value: ""),
+            "rich-text-color-preformatted" => static fn(): S\Value => new S\RichTextCodeBlock(elements: [new S\RichTextColor(value: "#aBc")]),
+            "rich-text-file-file-id-empty" => static fn(): S\Value => new S\RichTextFile(fileId: ""),
+            "rich-text-file-preformatted" => static fn(): S\Value => new S\RichTextCodeBlock(elements: [new S\RichTextFile(fileId: "F12345678")]),
+            "rich-text-canvas-message-unfurl-root-message-ts-empty" => static fn(): S\Value => new S\RichTextCanvasMessageUnfurl(rootMessageTs: "", rootMessageChannel: "C12345678"),
+            "rich-text-canvas-message-unfurl-root-message-channel-empty" => static fn(): S\Value => new S\RichTextCanvasMessageUnfurl(rootMessageTs: "1797026400.123456", rootMessageChannel: ""),
+            "rich-text-canvas-message-unfurl-preformatted" => static fn(): S\Value => new S\RichTextCodeBlock(elements: [new S\RichTextCanvasMessageUnfurl(rootMessageTs: "1797026400.123456", rootMessageChannel: "C12345678")]),
+            "rich-text-file-text-empty" => static fn(): S\Value => new S\RichTextFile(fileId: "F12345678", text: ""),
+            "rich-text-file-url-empty" => static fn(): S\Value => new S\RichTextFile(fileId: "F12345678", url: ""),
+
             "rich-text-date-format-empty" => static fn(): S\Value => new S\RichTextDate(timestamp: 0, format: ""),
             "rich-text-date-timezone-empty" => static fn(): S\Value => new S\RichTextDate(timestamp: 0, format: "{date_short}", timezone: ""),
             "rich-text-date-url-empty" => static fn(): S\Value => new S\RichTextDate(timestamp: 0, format: "{date_short}", url: ""),

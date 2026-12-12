@@ -19,6 +19,12 @@ flag is false. For compatibility it still accepts legacy unstyled emoji there
 locally. Use a section or quote for messages, modals and Home tabs. Client rendering
 and access-sensitive behavior are controlled by Slack.
 
+For App Home, omit `unlink` on emoji. In a test workspace,
+[`views.publish`](https://docs.slack.dev/reference/methods/views.publish/)
+returned `internal_error` for both `true` and `false`, even though Slack stored
+the view. Check the current view before retrying. The other six flags worked
+individually. Messages accepted both values of `unlink`.
+
 Each native example below emits the same styled emoji:
 
 <LanguageContent>
@@ -28,7 +34,7 @@ Each native example below emits the same styled emoji:
 ```python
 from slackblocks import RichTextEmoji
 
-print(RichTextEmoji("wave", underline=True, unlink=False))
+print(RichTextEmoji("wave", underline=True, bold=False))
 ```
 
 </Python>
@@ -38,7 +44,7 @@ print(RichTextEmoji("wave", underline=True, unlink=False))
 ```typescript
 import { RichTextEmoji } from "@nicklambourne/slackblocks";
 
-console.log(JSON.stringify(RichTextEmoji().name("wave").style({ underline: true, unlink: false }).build()));
+console.log(JSON.stringify(RichTextEmoji().name("wave").style({ underline: true, bold: false }).build()));
 ```
 
 </TypeScript>
@@ -56,7 +62,7 @@ import (
 
 func main() {
  emoji, err := slackblocks.NewRichTextEmoji().Name("wave").
-  Style(slackblocks.RichTextStyle{"underline": true, "unlink": false}).Build()
+  Style(slackblocks.RichTextStyle{"underline": true, "bold": false}).Build()
  if err != nil { panic(err) }
  wire, err := json.Marshal(emoji)
  if err != nil { panic(err) }
@@ -73,7 +79,7 @@ import io.github.nicklambourne.slackblocks.object.RichTextEmoji;
 
 public final class Example {
  public static void main(String[] args) {
-  System.out.println(RichTextEmoji.builder().name("wave").underline(true).unlink(false).build().toJson());
+  System.out.println(RichTextEmoji.builder().name("wave").underline(true).bold(false).build().toJson());
  }
 }
 ```
@@ -85,7 +91,7 @@ public final class Example {
 ```csharp
 using Slackblocks.Objects;
 
-System.Console.WriteLine(new RichTextEmoji("wave", style: new RichTextStyle(underline: true, unlink: false)).ToJson());
+System.Console.WriteLine(new RichTextEmoji("wave", style: new RichTextStyle(underline: true, bold: false)).ToJson());
 ```
 
 </CSharp>
@@ -95,7 +101,7 @@ System.Console.WriteLine(new RichTextEmoji("wave", style: new RichTextStyle(unde
 ```ruby
 require "slackblocks"
 
-style = Slackblocks::RichTextStyle.new(underline: true, unlink: false)
+style = Slackblocks::RichTextStyle.new(underline: true, bold: false)
 puts Slackblocks::RichTextEmoji.new(name: "wave", style: style).to_json
 ```
 
@@ -108,7 +114,7 @@ use slackblocks::{RichTextEmoji, RichTextStyle};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
  let emoji = RichTextEmoji::builder().name("wave")
-  .style(RichTextStyle::new().underline(true).unlink(false)).build()?;
+  .style(RichTextStyle::new().underline(true).bold(false)).build()?;
  println!("{}", serde_json::to_string(&emoji)?);
  Ok(())
 }
@@ -122,7 +128,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 <?php
 require "vendor/autoload.php";
 
-$style = new Slackblocks\RichTextStyle(underline: true, unlink: false);
+$style = new Slackblocks\RichTextStyle(underline: true, bold: false);
 echo (new Slackblocks\RichTextEmoji("wave", style: $style))->toJson(), "\n";
 ```
 
@@ -131,7 +137,7 @@ echo (new Slackblocks\RichTextEmoji("wave", style: $style))->toJson(), "\n";
 <Elixir>
 
 ```elixir
-style = Slackblocks.RichText.Style.new!(underline: true, unlink: false)
+style = Slackblocks.RichText.Style.new!(underline: true, bold: false)
 emoji = Slackblocks.RichText.Emoji.new!(name: "wave", style: style)
 Slackblocks.to_map!(emoji)
 ```
@@ -154,7 +160,7 @@ main = case styled of
   styled = do
    emoji <- buildRichTextEmoji (richTextEmoji "wave")
    withRichTextEmojiStyle
-    (Just (richTextElementStyle {elementStyleUnderline = Just True, elementStyleUnlink = Just False}))
+    (Just (richTextElementStyle {elementStyleUnderline = Just True, elementStyleBold = Just False}))
     emoji
 ```
 
@@ -162,7 +168,7 @@ main = case styled of
 </LanguageContent>
 
 ```json
-{"type":"emoji","name":"wave","style":{"underline":true,"unlink":false}}
+{"type":"emoji","name":"wave","style":{"underline":true,"bold":false}}
 ```
 
 Existing Python `name, skin_tone`, TypeScript `name, settings, skinTone`,
@@ -184,5 +190,5 @@ The [official emoji reference](https://docs.slack.dev/reference/block-kit/block-
 and [link reference](https://docs.slack.dev/reference/block-kit/block-elements/link-element)
 were checked on 12 December 2026. Slack `blocks.validate` accepted styled emoji
 in messages, modals, Home tabs, quotes, lists and rich-text table cells, and
-rejected `code: false` and preformatted placement. These are schema checks,
-not visual or message-delivery tests.
+rejected `code: false` and preformatted placement. Live message tests also preserved
+explicit false flags. Appearance depends on the Slack client.

@@ -5,6 +5,8 @@ in lockstep with the Python, TypeScript, and Go packages.
 
 ## [Unreleased]
 
+- Add native rich-text color, file and canvas message references, with exact timestamp strings, seven style flags and context-aware file validation. Existing file blocks, APIs and runtime floors remain unchanged (spec 1.10.0).
+
 - Add native rich-text dates with whole-second timestamps, Slack token templates, timezone/URL/fallback fields and eight style flags. Preserve existing APIs and runtime floors (spec 1.9.0).
 
 - Add native emoji styling with underline and explicit-false preservation. Existing constructors, positional arguments and runtime floors remain unchanged. Shared contract 1.8.0.

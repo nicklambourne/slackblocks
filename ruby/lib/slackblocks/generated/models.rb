@@ -867,6 +867,36 @@ module Slackblocks
   RichTextDate.const_set(:DEFAULTS, Value.deep_freeze({}))
   RichTextDate.singleton_class.prepend(KeywordOnly)
 
+  class RichTextColor
+    include Value
+    include RichTextSectionElement
+    attr_reader :value, :style, :additional_fields
+  end
+  RichTextColor.const_set(:WIRE_TYPE, "color")
+  RichTextColor.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "value", "wire" => "value", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.color.value", "required" => true}, {"name" => "style", "wire" => "style", "kind" => "style", "target" => nil, "coerce" => nil, "flags" => ["bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"], "limits" => nil, "required" => false}]))
+  RichTextColor.const_set(:DEFAULTS, Value.deep_freeze({}))
+  RichTextColor.singleton_class.prepend(KeywordOnly)
+
+  class RichTextFile
+    include Value
+    include RichTextSectionElement
+    attr_reader :file_id, :text, :url, :is_skill_invocation, :style, :additional_fields
+  end
+  RichTextFile.const_set(:WIRE_TYPE, "file")
+  RichTextFile.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "file_id", "wire" => "file_id", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.file.file_id", "required" => true}, {"name" => "text", "wire" => "text", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.file.text", "required" => false}, {"name" => "url", "wire" => "url", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.file.url", "required" => false}, {"name" => "is_skill_invocation", "wire" => "is_skill_invocation", "kind" => "boolean", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => false}, {"name" => "style", "wire" => "style", "kind" => "style", "target" => nil, "coerce" => nil, "flags" => ["bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"], "limits" => nil, "required" => false}]))
+  RichTextFile.const_set(:DEFAULTS, Value.deep_freeze({}))
+  RichTextFile.singleton_class.prepend(KeywordOnly)
+
+  class RichTextCanvasMessageUnfurl
+    include Value
+    include RichTextSectionElement
+    attr_reader :root_message_ts, :root_message_channel, :style, :additional_fields
+  end
+  RichTextCanvasMessageUnfurl.const_set(:WIRE_TYPE, "canvas_message_unfurl")
+  RichTextCanvasMessageUnfurl.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "root_message_ts", "wire" => "root_message_ts", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.canvas_message_unfurl.root_message_ts", "required" => true}, {"name" => "root_message_channel", "wire" => "root_message_channel", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.canvas_message_unfurl.root_message_channel", "required" => true}, {"name" => "style", "wire" => "style", "kind" => "style", "target" => nil, "coerce" => nil, "flags" => ["bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"], "limits" => nil, "required" => false}]))
+  RichTextCanvasMessageUnfurl.const_set(:DEFAULTS, Value.deep_freeze({}))
+  RichTextCanvasMessageUnfurl.singleton_class.prepend(KeywordOnly)
+
   class RichTextEmoji
     include Value
     include RichTextSectionElement

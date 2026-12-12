@@ -370,6 +370,21 @@ module Slackblocks.Models
     richTextDate,
     buildRichTextDate,
     inspectRichTextDate,
+    RichTextColor,
+    RichTextColorFields (..),
+    richTextColor,
+    buildRichTextColor,
+    inspectRichTextColor,
+    RichTextFile,
+    RichTextFileFields (..),
+    richTextFile,
+    buildRichTextFile,
+    inspectRichTextFile,
+    RichTextCanvasMessageUnfurl,
+    RichTextCanvasMessageUnfurlFields (..),
+    richTextCanvasMessageUnfurl,
+    buildRichTextCanvasMessageUnfurl,
+    inspectRichTextCanvasMessageUnfurl,
     RichTextEmoji,
     RichTextEmojiFields (..),
     richTextEmoji,
@@ -689,6 +704,12 @@ module Slackblocks.Models
     matchRichTextSectionElementRichTextChannel,
     richTextDateAsRichTextSectionElement,
     matchRichTextSectionElementRichTextDate,
+    richTextColorAsRichTextSectionElement,
+    matchRichTextSectionElementRichTextColor,
+    richTextFileAsRichTextSectionElement,
+    matchRichTextSectionElementRichTextFile,
+    richTextCanvasMessageUnfurlAsRichTextSectionElement,
+    matchRichTextSectionElementRichTextCanvasMessageUnfurl,
     richTextEmojiAsRichTextSectionElement,
     matchRichTextSectionElementRichTextEmoji,
     richTextLinkAsRichTextSectionElement,
@@ -788,7 +809,7 @@ specVersion :: Text
 
 packageVersion = "4.0.0"
 
-specVersion = "1.9.0"
+specVersion = "1.10.0"
 
 -- | Severity levels supported by alert blocks.
 data AlertLevel
@@ -5044,6 +5065,165 @@ instance FromSlackJSON RichTextDate where
 
 instance FromJSON RichTextDate where parseJSON = checkedParser
 
+-- | A color swatch inside a rich-text section, quote or list item. Supply a hexadecimal color string; the original spelling is preserved.
+--
+-- <https://docs.slack.dev/reference/block-kit/block-elements/color-element>
+newtype RichTextColor = CheckedRichTextColor RichTextColorFields deriving (Eq, Show)
+
+-- | Editable construction input. Call 'buildRichTextColor' before encoding.
+data RichTextColorFields = RichTextColorFields
+  { -- | Sets the nonempty color value unchanged. Slack documents hexadecimal values without specifying a required length or prefix. Required. Shared limit: @rich_text.color.value@.
+    richTextColorValue :: Text,
+    -- | Sets inline styling. Explicit false is preserved; code is not supported by this element. Optional; Nothing omits the field. Factory default: @Nothing@.
+    richTextColorStyle :: Maybe (RichTextElementStyle),
+    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    richTextColorExtensions :: Map Text Value
+  }
+  deriving (Eq, Show)
+
+-- | Start editable fields for RichTextColor; required arguments follow the signature.
+-- Optional fields start absent except the explicit shared defaults; no block ID is invented.
+-- Finish with 'buildRichTextColor' to validate before JSON encoding.
+richTextColor :: Text -> RichTextColorFields
+richTextColor arg0 = RichTextColorFields (arg0) (Nothing) (Map.empty)
+
+-- | Inspect immutable construction fields. Rebuild edits with 'buildRichTextColor' to revalidate.
+inspectRichTextColor :: RichTextColor -> RichTextColorFields
+inspectRichTextColor (CheckedRichTextColor fields) = fields
+
+-- | Validate fields, extensions and receiving context. Return structured errors or a checked RichTextColor.
+buildRichTextColor :: RichTextColorFields -> Result RichTextColor
+buildRichTextColor fields = do
+  checkExtensions ["value", "style"] (richTextColorExtensions fields)
+  validateFields "RichTextColor" (wireRichTextColor fields)
+  pure (CheckedRichTextColor fields)
+
+wireRichTextColor :: RichTextColorFields -> Value
+wireRichTextColor fields =
+  object $
+    ["type" .= ("color" :: Text)] <> ["value" .= (richTextColorValue fields)] <> optional "style" (richTextColorStyle fields) <> extensionPairs (richTextColorExtensions fields)
+
+instance ToJSON RichTextColor where toJSON (CheckedRichTextColor fields) = wireRichTextColor fields
+
+instance FromSlackJSON RichTextColor where
+  fromSlackJSON value = do
+    fields <- wireObject "color" value
+    parsedValue <- required "value" fields
+    parsedStyle <- optionalField "style" fields
+    buildRichTextColor (RichTextColorFields parsedValue parsedStyle (remaining ["value", "style"] fields))
+
+instance FromJSON RichTextColor where parseJSON = checkedParser
+
+-- | An inline Slack file reference inside a rich-text section, quote or list item. This is distinct from the existing remote file block.
+--
+-- <https://docs.slack.dev/reference/block-kit/block-elements/file-element>
+newtype RichTextFile = CheckedRichTextFile RichTextFileFields deriving (Eq, Show)
+
+-- | Editable construction input. Call 'buildRichTextFile' before encoding.
+data RichTextFileFields = RichTextFileFields
+  { -- | Sets the nonempty Slack file identifier without changing its spelling. Required. Shared limit: @rich_text.file.file_id@.
+    richTextFileFileId :: Text,
+    -- | Sets optional nonempty display text. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text.file.text@.
+    richTextFileText :: Maybe (Text),
+    -- | Sets an optional nonempty file URL. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text.file.url@.
+    richTextFileUrl :: Maybe (Text),
+    -- | Sets the optional skill invocation flag, preserving explicit false. Optional; Nothing omits the field. Factory default: @Nothing@.
+    richTextFileIsSkillInvocation :: Maybe (Bool),
+    -- | Sets inline styling. Explicit false is preserved; code is not supported by this element. Optional; Nothing omits the field. Factory default: @Nothing@.
+    richTextFileStyle :: Maybe (RichTextElementStyle),
+    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    richTextFileExtensions :: Map Text Value
+  }
+  deriving (Eq, Show)
+
+-- | Start editable fields for RichTextFile; required arguments follow the signature.
+-- Optional fields start absent except the explicit shared defaults; no block ID is invented.
+-- Finish with 'buildRichTextFile' to validate before JSON encoding.
+richTextFile :: Text -> RichTextFileFields
+richTextFile arg0 = RichTextFileFields (arg0) (Nothing) (Nothing) (Nothing) (Nothing) (Map.empty)
+
+-- | Inspect immutable construction fields. Rebuild edits with 'buildRichTextFile' to revalidate.
+inspectRichTextFile :: RichTextFile -> RichTextFileFields
+inspectRichTextFile (CheckedRichTextFile fields) = fields
+
+-- | Validate fields, extensions and receiving context. Return structured errors or a checked RichTextFile.
+buildRichTextFile :: RichTextFileFields -> Result RichTextFile
+buildRichTextFile fields = do
+  checkExtensions ["file_id", "text", "url", "is_skill_invocation", "style"] (richTextFileExtensions fields)
+  validateFields "RichTextFile" (wireRichTextFile fields)
+  pure (CheckedRichTextFile fields)
+
+wireRichTextFile :: RichTextFileFields -> Value
+wireRichTextFile fields =
+  object $
+    ["type" .= ("file" :: Text)] <> ["file_id" .= (richTextFileFileId fields)] <> optional "text" (richTextFileText fields) <> optional "url" (richTextFileUrl fields) <> optional "is_skill_invocation" (richTextFileIsSkillInvocation fields) <> optional "style" (richTextFileStyle fields) <> extensionPairs (richTextFileExtensions fields)
+
+instance ToJSON RichTextFile where toJSON (CheckedRichTextFile fields) = wireRichTextFile fields
+
+instance FromSlackJSON RichTextFile where
+  fromSlackJSON value = do
+    fields <- wireObject "file" value
+    parsedFileId <- required "file_id" fields
+    parsedText <- optionalField "text" fields
+    parsedUrl <- optionalField "url" fields
+    parsedIsSkillInvocation <- optionalField "is_skill_invocation" fields
+    parsedStyle <- optionalField "style" fields
+    buildRichTextFile (RichTextFileFields parsedFileId parsedText parsedUrl parsedIsSkillInvocation parsedStyle (remaining ["file_id", "text", "url", "is_skill_invocation", "style"] fields))
+
+instance FromJSON RichTextFile where parseJSON = checkedParser
+
+-- | A canvas message reference inside a rich-text section, quote or list item. The timestamp remains a string, preserving every fractional digit.
+--
+-- <https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element>
+newtype RichTextCanvasMessageUnfurl = CheckedRichTextCanvasMessageUnfurl RichTextCanvasMessageUnfurlFields deriving (Eq, Show)
+
+-- | Editable construction input. Call 'buildRichTextCanvasMessageUnfurl' before encoding.
+data RichTextCanvasMessageUnfurlFields = RichTextCanvasMessageUnfurlFields
+  { -- | Sets the nonempty root message timestamp verbatim as a string, never as a floating-point number. Required. Shared limit: @rich_text.canvas_message_unfurl.root_message_ts@.
+    richTextCanvasMessageUnfurlRootMessageTs :: Text,
+    -- | Sets the nonempty root message channel identifier. Required. Shared limit: @rich_text.canvas_message_unfurl.root_message_channel@.
+    richTextCanvasMessageUnfurlRootMessageChannel :: Text,
+    -- | Sets inline styling. Explicit false is preserved; code is not supported by this element. Optional; Nothing omits the field. Factory default: @Nothing@.
+    richTextCanvasMessageUnfurlStyle :: Maybe (RichTextElementStyle),
+    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    richTextCanvasMessageUnfurlExtensions :: Map Text Value
+  }
+  deriving (Eq, Show)
+
+-- | Start editable fields for RichTextCanvasMessageUnfurl; required arguments follow the signature.
+-- Optional fields start absent except the explicit shared defaults; no block ID is invented.
+-- Finish with 'buildRichTextCanvasMessageUnfurl' to validate before JSON encoding.
+richTextCanvasMessageUnfurl :: Text -> Text -> RichTextCanvasMessageUnfurlFields
+richTextCanvasMessageUnfurl arg0 arg1 = RichTextCanvasMessageUnfurlFields (arg0) (arg1) (Nothing) (Map.empty)
+
+-- | Inspect immutable construction fields. Rebuild edits with 'buildRichTextCanvasMessageUnfurl' to revalidate.
+inspectRichTextCanvasMessageUnfurl :: RichTextCanvasMessageUnfurl -> RichTextCanvasMessageUnfurlFields
+inspectRichTextCanvasMessageUnfurl (CheckedRichTextCanvasMessageUnfurl fields) = fields
+
+-- | Validate fields, extensions and receiving context. Return structured errors or a checked RichTextCanvasMessageUnfurl.
+buildRichTextCanvasMessageUnfurl :: RichTextCanvasMessageUnfurlFields -> Result RichTextCanvasMessageUnfurl
+buildRichTextCanvasMessageUnfurl fields = do
+  checkExtensions ["root_message_ts", "root_message_channel", "style"] (richTextCanvasMessageUnfurlExtensions fields)
+  validateFields "RichTextCanvasMessageUnfurl" (wireRichTextCanvasMessageUnfurl fields)
+  pure (CheckedRichTextCanvasMessageUnfurl fields)
+
+wireRichTextCanvasMessageUnfurl :: RichTextCanvasMessageUnfurlFields -> Value
+wireRichTextCanvasMessageUnfurl fields =
+  object $
+    ["type" .= ("canvas_message_unfurl" :: Text)] <> ["root_message_ts" .= (richTextCanvasMessageUnfurlRootMessageTs fields)] <> ["root_message_channel" .= (richTextCanvasMessageUnfurlRootMessageChannel fields)] <> optional "style" (richTextCanvasMessageUnfurlStyle fields) <> extensionPairs (richTextCanvasMessageUnfurlExtensions fields)
+
+instance ToJSON RichTextCanvasMessageUnfurl where toJSON (CheckedRichTextCanvasMessageUnfurl fields) = wireRichTextCanvasMessageUnfurl fields
+
+instance FromSlackJSON RichTextCanvasMessageUnfurl where
+  fromSlackJSON value = do
+    fields <- wireObject "canvas_message_unfurl" value
+    parsedRootMessageTs <- required "root_message_ts" fields
+    parsedRootMessageChannel <- required "root_message_channel" fields
+    parsedStyle <- optionalField "style" fields
+    buildRichTextCanvasMessageUnfurl (RichTextCanvasMessageUnfurlFields parsedRootMessageTs parsedRootMessageChannel parsedStyle (remaining ["root_message_ts", "root_message_channel", "style"] fields))
+
+instance FromJSON RichTextCanvasMessageUnfurl where parseJSON = checkedParser
+
 -- | An emoji inside rich text. Supports an optional checked inline style.
 data RichTextEmoji = CheckedRichTextEmoji RichTextEmojiFields (Maybe RichTextElementStyle) deriving (Eq, Show)
 
@@ -7512,11 +7692,14 @@ matchRichTextBlockElementRichTextSection (RichTextBlockElementRichTextSection va
 matchRichTextBlockElementRichTextSection _ = Nothing
 
 -- | Closed role: only checked members may enter this position.
-data RichTextSectionElement = RichTextSectionElementRichTextChannel RichTextChannel | RichTextSectionElementRichTextDate RichTextDate | RichTextSectionElementRichTextEmoji RichTextEmoji | RichTextSectionElementRichTextLink RichTextLink | RichTextSectionElementRichTextText RichTextText | RichTextSectionElementRichTextUser RichTextUser | RichTextSectionElementRichTextUserGroup RichTextUserGroup deriving (Eq, Show)
+data RichTextSectionElement = RichTextSectionElementRichTextChannel RichTextChannel | RichTextSectionElementRichTextDate RichTextDate | RichTextSectionElementRichTextColor RichTextColor | RichTextSectionElementRichTextFile RichTextFile | RichTextSectionElementRichTextCanvasMessageUnfurl RichTextCanvasMessageUnfurl | RichTextSectionElementRichTextEmoji RichTextEmoji | RichTextSectionElementRichTextLink RichTextLink | RichTextSectionElementRichTextText RichTextText | RichTextSectionElementRichTextUser RichTextUser | RichTextSectionElementRichTextUserGroup RichTextUserGroup deriving (Eq, Show)
 
 instance ToJSON RichTextSectionElement where
   toJSON (RichTextSectionElementRichTextChannel value) = toJSON value
   toJSON (RichTextSectionElementRichTextDate value) = toJSON value
+  toJSON (RichTextSectionElementRichTextColor value) = toJSON value
+  toJSON (RichTextSectionElementRichTextFile value) = toJSON value
+  toJSON (RichTextSectionElementRichTextCanvasMessageUnfurl value) = toJSON value
   toJSON (RichTextSectionElementRichTextEmoji value) = toJSON value
   toJSON (RichTextSectionElementRichTextLink value) = toJSON value
   toJSON (RichTextSectionElementRichTextText value) = toJSON value
@@ -7529,6 +7712,9 @@ instance FromSlackJSON RichTextSectionElement where
     case tag of
       "channel" -> RichTextSectionElementRichTextChannel <$> fromSlackJSON value
       "date" -> RichTextSectionElementRichTextDate <$> fromSlackJSON value
+      "color" -> RichTextSectionElementRichTextColor <$> fromSlackJSON value
+      "file" -> RichTextSectionElementRichTextFile <$> fromSlackJSON value
+      "canvas_message_unfurl" -> RichTextSectionElementRichTextCanvasMessageUnfurl <$> fromSlackJSON value
       "emoji" -> RichTextSectionElementRichTextEmoji <$> fromSlackJSON value
       "link" -> RichTextSectionElementRichTextLink <$> fromSlackJSON value
       "text" -> RichTextSectionElementRichTextText <$> fromSlackJSON value
@@ -7555,6 +7741,33 @@ richTextDateAsRichTextSectionElement = RichTextSectionElementRichTextDate
 matchRichTextSectionElementRichTextDate :: RichTextSectionElement -> Maybe RichTextDate
 matchRichTextSectionElementRichTextDate (RichTextSectionElementRichTextDate value) = Just value
 matchRichTextSectionElementRichTextDate _ = Nothing
+
+-- | Place a checked RichTextColor in the RichTextSectionElement role. The receiving parent retains its contextual validation.
+richTextColorAsRichTextSectionElement :: RichTextColor -> RichTextSectionElement
+richTextColorAsRichTextSectionElement = RichTextSectionElementRichTextColor
+
+-- | Return the RichTextColor member when present, otherwise Nothing; no unchecked cast.
+matchRichTextSectionElementRichTextColor :: RichTextSectionElement -> Maybe RichTextColor
+matchRichTextSectionElementRichTextColor (RichTextSectionElementRichTextColor value) = Just value
+matchRichTextSectionElementRichTextColor _ = Nothing
+
+-- | Place a checked RichTextFile in the RichTextSectionElement role. The receiving parent retains its contextual validation.
+richTextFileAsRichTextSectionElement :: RichTextFile -> RichTextSectionElement
+richTextFileAsRichTextSectionElement = RichTextSectionElementRichTextFile
+
+-- | Return the RichTextFile member when present, otherwise Nothing; no unchecked cast.
+matchRichTextSectionElementRichTextFile :: RichTextSectionElement -> Maybe RichTextFile
+matchRichTextSectionElementRichTextFile (RichTextSectionElementRichTextFile value) = Just value
+matchRichTextSectionElementRichTextFile _ = Nothing
+
+-- | Place a checked RichTextCanvasMessageUnfurl in the RichTextSectionElement role. The receiving parent retains its contextual validation.
+richTextCanvasMessageUnfurlAsRichTextSectionElement :: RichTextCanvasMessageUnfurl -> RichTextSectionElement
+richTextCanvasMessageUnfurlAsRichTextSectionElement = RichTextSectionElementRichTextCanvasMessageUnfurl
+
+-- | Return the RichTextCanvasMessageUnfurl member when present, otherwise Nothing; no unchecked cast.
+matchRichTextSectionElementRichTextCanvasMessageUnfurl :: RichTextSectionElement -> Maybe RichTextCanvasMessageUnfurl
+matchRichTextSectionElementRichTextCanvasMessageUnfurl (RichTextSectionElementRichTextCanvasMessageUnfurl value) = Just value
+matchRichTextSectionElementRichTextCanvasMessageUnfurl _ = Nothing
 
 -- | Place a checked RichTextEmoji in the RichTextSectionElement role. The receiving parent retains its contextual validation.
 richTextEmojiAsRichTextSectionElement :: RichTextEmoji -> RichTextSectionElement

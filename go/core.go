@@ -218,7 +218,7 @@ func (b *builder) Build() (Object, error) {
 	if err := validateBuilder(b.name, object); err != nil {
 		return nil, err
 	}
-	if err := Validate(object); err != nil {
+	if err := validateObjectContext(object, "", b.name == "RichTextFile"); err != nil {
 		return nil, err
 	}
 	if b.name == "TableBlock" {

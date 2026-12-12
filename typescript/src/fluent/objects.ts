@@ -45,6 +45,9 @@ import {
   richTextCodeBlock as createRichTextCodeBlock,
   richTextEmoji as createRichTextEmoji,
   richTextDate as createRichTextDate,
+  richTextColor as createRichTextColor,
+  richTextFile as createRichTextFile,
+  richTextCanvasMessageUnfurl as createRichTextCanvasMessageUnfurl,
   richTextLink as createRichTextLink,
   richTextList as createRichTextList,
   richTextQuote as createRichTextQuote,
@@ -550,4 +553,19 @@ export function RichTextQuote(): FluentBuilder<RichTextLayoutBuilderInput, JsonO
 /** Creates a date for rich-text sections, quotes and list items. Slack renders its integer timestamp using the supplied token template and optional timezone. */
 export function RichTextDate(): FluentBuilder<FirstInput<typeof createRichTextDate>, ReturnType<typeof createRichTextDate>> {
   return createFluentBuilder(createRichTextDate, {fields: ["timestamp", "format", "timezone", "url", "fallback", "style"]});
+}
+
+/** A color swatch inside a rich-text section, quote or list item. Supply a hexadecimal color string; the original spelling is preserved. */
+export function RichTextColor(): FluentBuilder<FirstInput<typeof createRichTextColor>, ReturnType<typeof createRichTextColor>> {
+  return createFluentBuilder(createRichTextColor, {fields: ["value", "style"]});
+}
+
+/** An inline Slack file reference inside a rich-text section, quote or list item. This is distinct from the existing remote file block. */
+export function RichTextFile(): FluentBuilder<FirstInput<typeof createRichTextFile>, ReturnType<typeof createRichTextFile>> {
+  return createFluentBuilder(createRichTextFile, {fields: ["fileId", "text", "url", "isSkillInvocation", "style"]});
+}
+
+/** A canvas message reference inside a rich-text section, quote or list item. The timestamp remains a string, preserving every fractional digit. */
+export function RichTextCanvasMessageUnfurl(): FluentBuilder<FirstInput<typeof createRichTextCanvasMessageUnfurl>, ReturnType<typeof createRichTextCanvasMessageUnfurl>> {
+  return createFluentBuilder(createRichTextCanvasMessageUnfurl, {fields: ["rootMessageTs", "rootMessageChannel", "style"]});
 }

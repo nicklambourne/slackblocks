@@ -2157,6 +2157,27 @@
     "variant Quote (RichTextQuote)",
     "variant Section (RichTextSection)"
   ],
+  "RichTextCanvasMessageUnfurl": [
+    "fn builder () -> RichTextCanvasMessageUnfurlBuilder",
+    "fn extensions (& self) -> & Map < String , Value >",
+    "fn into_builder (self) -> RichTextCanvasMessageUnfurlBuilder",
+    "fn root_message_channel (& self) -> & str",
+    "fn root_message_ts (& self) -> & str",
+    "fn style (& self) -> Option < & RichTextStyle >",
+    "impl Deserialize < 'de >",
+    "impl FromWire",
+    "impl Serialize",
+    "impl TryFrom < Value >"
+  ],
+  "RichTextCanvasMessageUnfurlBuilder": [
+    "fn build (self) -> Result < RichTextCanvasMessageUnfurl , ValidationError >",
+    "fn clear_style (mut self) -> Self",
+    "fn extension (mut self , key : impl Into < String > , value : impl Into < Value >) -> Self",
+    "fn root_message_channel (mut self , value : impl Into < String >) -> Self",
+    "fn root_message_ts (mut self , value : impl Into < String >) -> Self",
+    "fn style (mut self , value : RichTextStyle) -> Self",
+    "impl Default"
+  ],
   "RichTextChannel": [
     "fn builder () -> RichTextChannelBuilder",
     "fn channel_id (& self) -> & str",
@@ -2197,6 +2218,25 @@
     "fn element (mut self , value : impl Into < RichTextSectionElement >) -> Self",
     "fn elements < I , T > (mut self , values : I) -> Self where I : IntoIterator < Item = T > , T : Into < RichTextSectionElement > ,",
     "fn extension (mut self , key : impl Into < String > , value : impl Into < Value >) -> Self",
+    "impl Default"
+  ],
+  "RichTextColor": [
+    "fn builder () -> RichTextColorBuilder",
+    "fn extensions (& self) -> & Map < String , Value >",
+    "fn into_builder (self) -> RichTextColorBuilder",
+    "fn style (& self) -> Option < & RichTextStyle >",
+    "fn value (& self) -> & str",
+    "impl Deserialize < 'de >",
+    "impl FromWire",
+    "impl Serialize",
+    "impl TryFrom < Value >"
+  ],
+  "RichTextColorBuilder": [
+    "fn build (self) -> Result < RichTextColor , ValidationError >",
+    "fn clear_style (mut self) -> Self",
+    "fn extension (mut self , key : impl Into < String > , value : impl Into < Value >) -> Self",
+    "fn style (mut self , value : RichTextStyle) -> Self",
+    "fn value (mut self , value : impl Into < String >) -> Self",
     "impl Default"
   ],
   "RichTextDate": [
@@ -2249,6 +2289,34 @@
     "fn name (mut self , value : impl Into < String >) -> Self",
     "fn skin_tone (mut self , value : i64) -> Self",
     "fn style (mut self , value : RichTextStyle) -> Self",
+    "impl Default"
+  ],
+  "RichTextFile": [
+    "fn builder () -> RichTextFileBuilder",
+    "fn extensions (& self) -> & Map < String , Value >",
+    "fn file_id (& self) -> & str",
+    "fn into_builder (self) -> RichTextFileBuilder",
+    "fn is_skill_invocation (& self) -> Option < bool >",
+    "fn style (& self) -> Option < & RichTextStyle >",
+    "fn text (& self) -> Option < & str >",
+    "fn url (& self) -> Option < & str >",
+    "impl Deserialize < 'de >",
+    "impl FromWire",
+    "impl Serialize",
+    "impl TryFrom < Value >"
+  ],
+  "RichTextFileBuilder": [
+    "fn build (self) -> Result < RichTextFile , ValidationError >",
+    "fn clear_is_skill_invocation (mut self) -> Self",
+    "fn clear_style (mut self) -> Self",
+    "fn clear_text (mut self) -> Self",
+    "fn clear_url (mut self) -> Self",
+    "fn extension (mut self , key : impl Into < String > , value : impl Into < Value >) -> Self",
+    "fn file_id (mut self , value : impl Into < String >) -> Self",
+    "fn is_skill_invocation (mut self , value : bool) -> Self",
+    "fn style (mut self , value : RichTextStyle) -> Self",
+    "fn text (mut self , value : impl Into < String >) -> Self",
+    "fn url (mut self , value : impl Into < String >) -> Self",
     "impl Default"
   ],
   "RichTextInputElement": [
@@ -2388,9 +2456,12 @@
   ],
   "RichTextSectionElement": [
     "impl Deserialize < 'de >",
+    "impl From < RichTextCanvasMessageUnfurl >",
     "impl From < RichTextChannel >",
+    "impl From < RichTextColor >",
     "impl From < RichTextDate >",
     "impl From < RichTextEmoji >",
+    "impl From < RichTextFile >",
     "impl From < RichTextLink >",
     "impl From < RichTextText >",
     "impl From < RichTextUser >",
@@ -2398,9 +2469,12 @@
     "impl FromWire",
     "impl Serialize",
     "impl TryFrom < Value >",
+    "variant CanvasMessageUnfurl (RichTextCanvasMessageUnfurl)",
     "variant Channel (RichTextChannel)",
+    "variant Color (RichTextColor)",
     "variant Date (RichTextDate)",
     "variant Emoji (RichTextEmoji)",
+    "variant File (RichTextFile)",
     "variant Link (RichTextLink)",
     "variant Text (RichTextText)",
     "variant User (RichTextUser)",

@@ -1886,6 +1886,12 @@ pub enum RichTextSectionElement {
     Channel(RichTextChannel),
     /// A date rendered by Slack from a Unix timestamp and token template inside a rich-text section, quote or list item.
     Date(RichTextDate),
+    /// A color swatch inside a rich-text section, quote or list item. Supply a hexadecimal color string; the original spelling is preserved.
+    Color(RichTextColor),
+    /// An inline Slack file reference inside a rich-text section, quote or list item. This is distinct from the existing remote file block.
+    File(RichTextFile),
+    /// A canvas message reference inside a rich-text section, quote or list item. The timestamp remains a string, preserving every fractional digit.
+    CanvasMessageUnfurl(RichTextCanvasMessageUnfurl),
     /// An emoji inside rich text.
     Emoji(RichTextEmoji),
     /// A hyperlink inside rich text.
@@ -1902,6 +1908,9 @@ impl Serialize for RichTextSectionElement {
         match self {
             Self::Channel(v) => v.serialize(s),
             Self::Date(v) => v.serialize(s),
+            Self::Color(v) => v.serialize(s),
+            Self::File(v) => v.serialize(s),
+            Self::CanvasMessageUnfurl(v) => v.serialize(s),
             Self::Emoji(v) => v.serialize(s),
             Self::Link(v) => v.serialize(s),
             Self::Text(v) => v.serialize(s),
@@ -1915,6 +1924,11 @@ impl FromWire for RichTextSectionElement {
         match value.get("type").and_then(Value::as_str) {
             Some("channel") => RichTextChannel::from_wire(value, path).map(Into::into),
             Some("date") => RichTextDate::from_wire(value, path).map(Into::into),
+            Some("color") => RichTextColor::from_wire(value, path).map(Into::into),
+            Some("file") => RichTextFile::from_wire(value, path).map(Into::into),
+            Some("canvas_message_unfurl") => {
+                RichTextCanvasMessageUnfurl::from_wire(value, path).map(Into::into)
+            }
             Some("emoji") => RichTextEmoji::from_wire(value, path).map(Into::into),
             Some("link") => RichTextLink::from_wire(value, path).map(Into::into),
             Some("text") => RichTextText::from_wire(value, path).map(Into::into),
@@ -1947,6 +1961,21 @@ impl From<RichTextChannel> for RichTextSectionElement {
 impl From<RichTextDate> for RichTextSectionElement {
     fn from(value: RichTextDate) -> Self {
         Self::Date(value)
+    }
+}
+impl From<RichTextColor> for RichTextSectionElement {
+    fn from(value: RichTextColor) -> Self {
+        Self::Color(value)
+    }
+}
+impl From<RichTextFile> for RichTextSectionElement {
+    fn from(value: RichTextFile) -> Self {
+        Self::File(value)
+    }
+}
+impl From<RichTextCanvasMessageUnfurl> for RichTextSectionElement {
+    fn from(value: RichTextCanvasMessageUnfurl) -> Self {
+        Self::CanvasMessageUnfurl(value)
     }
 }
 impl From<RichTextEmoji> for RichTextSectionElement {
@@ -18264,6 +18293,589 @@ impl TryFrom<Value> for RichTextDate {
     }
 }
 impl<'de> Deserialize<'de> for RichTextDate {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        Self::try_from(Value::deserialize(deserializer)?).map_err(serde::de::Error::custom)
+    }
+}
+
+/// A color swatch inside a rich-text section, quote or list item. Supply a hexadecimal color string; the original spelling is preserved.
+///
+/// [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/color-element).
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct RichTextColor {
+    value: String,
+    style: Option<RichTextStyle>,
+    extensions: Map<String, Value>,
+}
+/// Consuming builder for [`RichTextColor`]. Validation runs in [`Self::build`].
+#[derive(Clone, Debug)]
+pub struct RichTextColorBuilder {
+    value: Option<String>,
+    style: Option<RichTextStyle>,
+    extensions: Map<String, Value>,
+}
+impl Default for RichTextColorBuilder {
+    fn default() -> Self {
+        Self {
+            value: None,
+            style: None,
+            extensions: Map::new(),
+        }
+    }
+}
+impl RichTextColor {
+    /// Starts a builder with the documented model defaults.
+    pub fn builder() -> RichTextColorBuilder {
+        RichTextColorBuilder::default()
+    }
+    /// Moves every field into an editable builder, preserving explicit omissions.
+    pub fn into_builder(self) -> RichTextColorBuilder {
+        RichTextColorBuilder {
+            value: Some(self.value),
+            style: self.style,
+            extensions: self.extensions,
+        }
+    }
+    /// Borrows or copies `value`. Sets the nonempty color value unchanged. Slack documents hexadecimal values without specifying a required length or prefix.
+    pub fn value(&self) -> &str {
+        &self.value
+    }
+    /// Borrows or copies `style`. Sets inline styling. Explicit false is preserved; code is not supported by this element.
+    pub fn style(&self) -> Option<&RichTextStyle> {
+        self.style.as_ref()
+    }
+    /// Borrows checked, unmodeled JSON extension fields.
+    pub fn extensions(&self) -> &Map<String, Value> {
+        &self.extensions
+    }
+    fn serialize_value<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut map = serializer.serialize_map(None)?;
+        map.serialize_entry("type", "color")?;
+        map.serialize_entry("value", &self.value)?;
+        if let Some(value) = &self.style {
+            map.serialize_entry("style", value)?;
+        }
+        for (key, value) in &self.extensions {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl RichTextColorBuilder {
+    /// Sets the nonempty color value unchanged. Slack documents hexadecimal values without specifying a required length or prefix.
+    pub fn value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+    /// Sets inline styling. Explicit false is preserved; code is not supported by this element.
+    pub fn style(mut self, value: RichTextStyle) -> Self {
+        self.style = Some(value);
+        self
+    }
+    /// Omits `style`, including any model default.
+    pub fn clear_style(mut self) -> Self {
+        self.style = None;
+        self
+    }
+    /// Adds or replaces an unmodeled extension; reserved names fail at build time.
+    pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
+        self.extensions.insert(key.into(), value.into());
+        self
+    }
+    /// Validates all fields and their receiving context.
+    ///
+    /// # Errors
+    /// Returns a [`ValidationError`] for missing fields, invalid values, reserved
+    /// extension names, or unsupported field combinations and child contexts.
+    pub fn build(self) -> Result<RichTextColor, ValidationError> {
+        let value = wire::required(self.value, "RichTextColor.value")?;
+        let style = self.style;
+        wire::extensions(&self.extensions, &["value", "style"], "RichTextColor")?;
+        let value = RichTextColor {
+            value,
+            style,
+            extensions: self.extensions,
+        };
+        {
+            let v = &value.value;
+            crate::rules::length(v.chars().count(), Some(1), None, "RichTextColor.value")?;
+        }
+        if let Some(v) = &value.style {
+            crate::rules::style(
+                v,
+                &[
+                    "bold",
+                    "italic",
+                    "strike",
+                    "highlight",
+                    "client_highlight",
+                    "underline",
+                    "unlink",
+                ],
+                "RichTextColor.style",
+            )?;
+        }
+        Ok(value)
+    }
+}
+impl Serialize for RichTextColor {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        self.serialize_value(s)
+    }
+}
+impl FromWire for RichTextColor {
+    fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {
+        let mut map = wire::object(value, "color", path)?;
+        let value = wire::field::<String>(&mut map, "value", path)?;
+        let style = wire::field::<RichTextStyle>(&mut map, "style", path)?;
+        RichTextColorBuilder {
+            value,
+            style,
+            extensions: map,
+        }
+        .build()
+        .map_err(|e| e.at(path))
+    }
+}
+impl TryFrom<Value> for RichTextColor {
+    type Error = ValidationError;
+    fn try_from(value: Value) -> Result<Self, ValidationError> {
+        Self::from_wire(value, "RichTextColor")
+    }
+}
+impl<'de> Deserialize<'de> for RichTextColor {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        Self::try_from(Value::deserialize(deserializer)?).map_err(serde::de::Error::custom)
+    }
+}
+
+/// An inline Slack file reference inside a rich-text section, quote or list item. This is distinct from the existing remote file block.
+///
+/// [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/file-element).
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct RichTextFile {
+    file_id: String,
+    text: Option<String>,
+    url: Option<String>,
+    is_skill_invocation: Option<bool>,
+    style: Option<RichTextStyle>,
+    extensions: Map<String, Value>,
+}
+/// Consuming builder for [`RichTextFile`]. Validation runs in [`Self::build`].
+#[derive(Clone, Debug)]
+pub struct RichTextFileBuilder {
+    file_id: Option<String>,
+    text: Option<String>,
+    url: Option<String>,
+    is_skill_invocation: Option<bool>,
+    style: Option<RichTextStyle>,
+    extensions: Map<String, Value>,
+}
+impl Default for RichTextFileBuilder {
+    fn default() -> Self {
+        Self {
+            file_id: None,
+            text: None,
+            url: None,
+            is_skill_invocation: None,
+            style: None,
+            extensions: Map::new(),
+        }
+    }
+}
+impl RichTextFile {
+    /// Starts a builder with the documented model defaults.
+    pub fn builder() -> RichTextFileBuilder {
+        RichTextFileBuilder::default()
+    }
+    /// Moves every field into an editable builder, preserving explicit omissions.
+    pub fn into_builder(self) -> RichTextFileBuilder {
+        RichTextFileBuilder {
+            file_id: Some(self.file_id),
+            text: self.text,
+            url: self.url,
+            is_skill_invocation: self.is_skill_invocation,
+            style: self.style,
+            extensions: self.extensions,
+        }
+    }
+    /// Borrows or copies `file_id`. Sets the nonempty Slack file identifier without changing its spelling.
+    pub fn file_id(&self) -> &str {
+        &self.file_id
+    }
+    /// Borrows or copies `text`. Sets optional nonempty display text.
+    pub fn text(&self) -> Option<&str> {
+        self.text.as_deref()
+    }
+    /// Borrows or copies `url`. Sets an optional nonempty file URL.
+    pub fn url(&self) -> Option<&str> {
+        self.url.as_deref()
+    }
+    /// Borrows or copies `is_skill_invocation`. Sets the optional skill invocation flag, preserving explicit false.
+    pub fn is_skill_invocation(&self) -> Option<bool> {
+        self.is_skill_invocation
+    }
+    /// Borrows or copies `style`. Sets inline styling. Explicit false is preserved; code is not supported by this element.
+    pub fn style(&self) -> Option<&RichTextStyle> {
+        self.style.as_ref()
+    }
+    /// Borrows checked, unmodeled JSON extension fields.
+    pub fn extensions(&self) -> &Map<String, Value> {
+        &self.extensions
+    }
+    fn serialize_value<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut map = serializer.serialize_map(None)?;
+        map.serialize_entry("type", "file")?;
+        map.serialize_entry("file_id", &self.file_id)?;
+        if let Some(value) = &self.text {
+            map.serialize_entry("text", value)?;
+        }
+        if let Some(value) = &self.url {
+            map.serialize_entry("url", value)?;
+        }
+        if let Some(value) = &self.is_skill_invocation {
+            map.serialize_entry("is_skill_invocation", value)?;
+        }
+        if let Some(value) = &self.style {
+            map.serialize_entry("style", value)?;
+        }
+        for (key, value) in &self.extensions {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl RichTextFileBuilder {
+    /// Sets the nonempty Slack file identifier without changing its spelling.
+    pub fn file_id(mut self, value: impl Into<String>) -> Self {
+        self.file_id = Some(value.into());
+        self
+    }
+    /// Sets optional nonempty display text.
+    pub fn text(mut self, value: impl Into<String>) -> Self {
+        self.text = Some(value.into());
+        self
+    }
+    /// Omits `text`, including any model default.
+    pub fn clear_text(mut self) -> Self {
+        self.text = None;
+        self
+    }
+    /// Sets an optional nonempty file URL.
+    pub fn url(mut self, value: impl Into<String>) -> Self {
+        self.url = Some(value.into());
+        self
+    }
+    /// Omits `url`, including any model default.
+    pub fn clear_url(mut self) -> Self {
+        self.url = None;
+        self
+    }
+    /// Sets the optional skill invocation flag, preserving explicit false.
+    pub fn is_skill_invocation(mut self, value: bool) -> Self {
+        self.is_skill_invocation = Some(value);
+        self
+    }
+    /// Omits `is_skill_invocation`, including any model default.
+    pub fn clear_is_skill_invocation(mut self) -> Self {
+        self.is_skill_invocation = None;
+        self
+    }
+    /// Sets inline styling. Explicit false is preserved; code is not supported by this element.
+    pub fn style(mut self, value: RichTextStyle) -> Self {
+        self.style = Some(value);
+        self
+    }
+    /// Omits `style`, including any model default.
+    pub fn clear_style(mut self) -> Self {
+        self.style = None;
+        self
+    }
+    /// Adds or replaces an unmodeled extension; reserved names fail at build time.
+    pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
+        self.extensions.insert(key.into(), value.into());
+        self
+    }
+    /// Validates all fields and their receiving context.
+    ///
+    /// # Errors
+    /// Returns a [`ValidationError`] for missing fields, invalid values, reserved
+    /// extension names, or unsupported field combinations and child contexts.
+    pub fn build(self) -> Result<RichTextFile, ValidationError> {
+        let file_id = wire::required(self.file_id, "RichTextFile.file_id")?;
+        let text = self.text;
+        let url = self.url;
+        let is_skill_invocation = self.is_skill_invocation;
+        let style = self.style;
+        wire::extensions(
+            &self.extensions,
+            &["file_id", "text", "url", "is_skill_invocation", "style"],
+            "RichTextFile",
+        )?;
+        let value = RichTextFile {
+            file_id,
+            text,
+            url,
+            is_skill_invocation,
+            style,
+            extensions: self.extensions,
+        };
+        {
+            let v = &value.file_id;
+            crate::rules::length(v.chars().count(), Some(1), None, "RichTextFile.file_id")?;
+        }
+        if let Some(v) = &value.text {
+            crate::rules::length(v.chars().count(), Some(1), None, "RichTextFile.text")?;
+        }
+        if let Some(v) = &value.url {
+            crate::rules::length(v.chars().count(), Some(1), None, "RichTextFile.url")?;
+        }
+        if let Some(v) = &value.style {
+            crate::rules::style(
+                v,
+                &[
+                    "bold",
+                    "italic",
+                    "strike",
+                    "highlight",
+                    "client_highlight",
+                    "underline",
+                    "unlink",
+                ],
+                "RichTextFile.style",
+            )?;
+        }
+        Ok(value)
+    }
+}
+impl Serialize for RichTextFile {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        self.serialize_value(s)
+    }
+}
+impl FromWire for RichTextFile {
+    fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {
+        let mut map = wire::object(value, "file", path)?;
+        let file_id = wire::field::<String>(&mut map, "file_id", path)?;
+        let text = wire::field::<String>(&mut map, "text", path)?;
+        let url = wire::field::<String>(&mut map, "url", path)?;
+        let is_skill_invocation = wire::field::<bool>(&mut map, "is_skill_invocation", path)?;
+        let style = wire::field::<RichTextStyle>(&mut map, "style", path)?;
+        RichTextFileBuilder {
+            file_id,
+            text,
+            url,
+            is_skill_invocation,
+            style,
+            extensions: map,
+        }
+        .build()
+        .map_err(|e| e.at(path))
+    }
+}
+impl TryFrom<Value> for RichTextFile {
+    type Error = ValidationError;
+    fn try_from(value: Value) -> Result<Self, ValidationError> {
+        Self::from_wire(value, "RichTextFile")
+    }
+}
+impl<'de> Deserialize<'de> for RichTextFile {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        Self::try_from(Value::deserialize(deserializer)?).map_err(serde::de::Error::custom)
+    }
+}
+
+/// A canvas message reference inside a rich-text section, quote or list item. The timestamp remains a string, preserving every fractional digit.
+///
+/// [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element).
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct RichTextCanvasMessageUnfurl {
+    root_message_ts: String,
+    root_message_channel: String,
+    style: Option<RichTextStyle>,
+    extensions: Map<String, Value>,
+}
+/// Consuming builder for [`RichTextCanvasMessageUnfurl`]. Validation runs in [`Self::build`].
+#[derive(Clone, Debug)]
+pub struct RichTextCanvasMessageUnfurlBuilder {
+    root_message_ts: Option<String>,
+    root_message_channel: Option<String>,
+    style: Option<RichTextStyle>,
+    extensions: Map<String, Value>,
+}
+impl Default for RichTextCanvasMessageUnfurlBuilder {
+    fn default() -> Self {
+        Self {
+            root_message_ts: None,
+            root_message_channel: None,
+            style: None,
+            extensions: Map::new(),
+        }
+    }
+}
+impl RichTextCanvasMessageUnfurl {
+    /// Starts a builder with the documented model defaults.
+    pub fn builder() -> RichTextCanvasMessageUnfurlBuilder {
+        RichTextCanvasMessageUnfurlBuilder::default()
+    }
+    /// Moves every field into an editable builder, preserving explicit omissions.
+    pub fn into_builder(self) -> RichTextCanvasMessageUnfurlBuilder {
+        RichTextCanvasMessageUnfurlBuilder {
+            root_message_ts: Some(self.root_message_ts),
+            root_message_channel: Some(self.root_message_channel),
+            style: self.style,
+            extensions: self.extensions,
+        }
+    }
+    /// Borrows or copies `root_message_ts`. Sets the nonempty root message timestamp verbatim as a string, never as a floating-point number.
+    pub fn root_message_ts(&self) -> &str {
+        &self.root_message_ts
+    }
+    /// Borrows or copies `root_message_channel`. Sets the nonempty root message channel identifier.
+    pub fn root_message_channel(&self) -> &str {
+        &self.root_message_channel
+    }
+    /// Borrows or copies `style`. Sets inline styling. Explicit false is preserved; code is not supported by this element.
+    pub fn style(&self) -> Option<&RichTextStyle> {
+        self.style.as_ref()
+    }
+    /// Borrows checked, unmodeled JSON extension fields.
+    pub fn extensions(&self) -> &Map<String, Value> {
+        &self.extensions
+    }
+    fn serialize_value<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut map = serializer.serialize_map(None)?;
+        map.serialize_entry("type", "canvas_message_unfurl")?;
+        map.serialize_entry("root_message_ts", &self.root_message_ts)?;
+        map.serialize_entry("root_message_channel", &self.root_message_channel)?;
+        if let Some(value) = &self.style {
+            map.serialize_entry("style", value)?;
+        }
+        for (key, value) in &self.extensions {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl RichTextCanvasMessageUnfurlBuilder {
+    /// Sets the nonempty root message timestamp verbatim as a string, never as a floating-point number.
+    pub fn root_message_ts(mut self, value: impl Into<String>) -> Self {
+        self.root_message_ts = Some(value.into());
+        self
+    }
+    /// Sets the nonempty root message channel identifier.
+    pub fn root_message_channel(mut self, value: impl Into<String>) -> Self {
+        self.root_message_channel = Some(value.into());
+        self
+    }
+    /// Sets inline styling. Explicit false is preserved; code is not supported by this element.
+    pub fn style(mut self, value: RichTextStyle) -> Self {
+        self.style = Some(value);
+        self
+    }
+    /// Omits `style`, including any model default.
+    pub fn clear_style(mut self) -> Self {
+        self.style = None;
+        self
+    }
+    /// Adds or replaces an unmodeled extension; reserved names fail at build time.
+    pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
+        self.extensions.insert(key.into(), value.into());
+        self
+    }
+    /// Validates all fields and their receiving context.
+    ///
+    /// # Errors
+    /// Returns a [`ValidationError`] for missing fields, invalid values, reserved
+    /// extension names, or unsupported field combinations and child contexts.
+    pub fn build(self) -> Result<RichTextCanvasMessageUnfurl, ValidationError> {
+        let root_message_ts = wire::required(
+            self.root_message_ts,
+            "RichTextCanvasMessageUnfurl.root_message_ts",
+        )?;
+        let root_message_channel = wire::required(
+            self.root_message_channel,
+            "RichTextCanvasMessageUnfurl.root_message_channel",
+        )?;
+        let style = self.style;
+        wire::extensions(
+            &self.extensions,
+            &["root_message_ts", "root_message_channel", "style"],
+            "RichTextCanvasMessageUnfurl",
+        )?;
+        let value = RichTextCanvasMessageUnfurl {
+            root_message_ts,
+            root_message_channel,
+            style,
+            extensions: self.extensions,
+        };
+        {
+            let v = &value.root_message_ts;
+            crate::rules::length(
+                v.chars().count(),
+                Some(1),
+                None,
+                "RichTextCanvasMessageUnfurl.root_message_ts",
+            )?;
+        }
+        {
+            let v = &value.root_message_channel;
+            crate::rules::length(
+                v.chars().count(),
+                Some(1),
+                None,
+                "RichTextCanvasMessageUnfurl.root_message_channel",
+            )?;
+        }
+        if let Some(v) = &value.style {
+            crate::rules::style(
+                v,
+                &[
+                    "bold",
+                    "italic",
+                    "strike",
+                    "highlight",
+                    "client_highlight",
+                    "underline",
+                    "unlink",
+                ],
+                "RichTextCanvasMessageUnfurl.style",
+            )?;
+        }
+        Ok(value)
+    }
+}
+impl Serialize for RichTextCanvasMessageUnfurl {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        self.serialize_value(s)
+    }
+}
+impl FromWire for RichTextCanvasMessageUnfurl {
+    fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {
+        let mut map = wire::object(value, "canvas_message_unfurl", path)?;
+        let root_message_ts = wire::field::<String>(&mut map, "root_message_ts", path)?;
+        let root_message_channel = wire::field::<String>(&mut map, "root_message_channel", path)?;
+        let style = wire::field::<RichTextStyle>(&mut map, "style", path)?;
+        RichTextCanvasMessageUnfurlBuilder {
+            root_message_ts,
+            root_message_channel,
+            style,
+            extensions: map,
+        }
+        .build()
+        .map_err(|e| e.at(path))
+    }
+}
+impl TryFrom<Value> for RichTextCanvasMessageUnfurl {
+    type Error = ValidationError;
+    fn try_from(value: Value) -> Result<Self, ValidationError> {
+        Self::from_wire(value, "RichTextCanvasMessageUnfurl")
+    }
+}
+impl<'de> Deserialize<'de> for RichTextCanvasMessageUnfurl {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         Self::try_from(Value::deserialize(deserializer)?).map_err(serde::de::Error::custom)
     }

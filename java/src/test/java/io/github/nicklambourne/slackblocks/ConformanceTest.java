@@ -29,6 +29,8 @@ final class ConformanceTest {
    */
   private static final List<Map.Entry<String, String>> UNTYPED_ROOTS =
       List.of(
+          Map.entry("rich_text/file_", "RichTextFile"),
+          Map.entry("blocks/file_", "FileBlock"),
           Map.entry("attachments/", "Attachment"),
           Map.entry("messages/message_response", "MessageResponse"),
           Map.entry("messages/webhook_message", "WebhookMessage"),

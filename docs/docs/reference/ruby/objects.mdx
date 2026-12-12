@@ -9,7 +9,7 @@ This page documents the Ruby API for composition objects. Values use keyword-onl
 
 import ReferenceIndex from '@site/src/components/ReferenceIndex';
 
-<ReferenceIndex entries={[{"name":"AreaChart","href":"#areachart"},{"name":"AxisConfig","href":"#axisconfig"},{"name":"BarChart","href":"#barchart"},{"name":"Chart","href":"#chart"},{"name":"ChartSegment","href":"#chartsegment"},{"name":"ColumnAlign","href":"#columnalign"},{"name":"ColumnSettings","href":"#columnsettings"},{"name":"Confirmation","href":"#confirmation"},{"name":"ConversationFilter","href":"#conversationfilter"},{"name":"DataPoint","href":"#datapoint"},{"name":"DataSeries","href":"#dataseries"},{"name":"DispatchActionConfiguration","href":"#dispatchactionconfiguration"},{"name":"FeedbackButton","href":"#feedbackbutton"},{"name":"InputParameter","href":"#inputparameter"},{"name":"LayoutItem","href":"#layoutitem"},{"name":"LayoutRow","href":"#layoutrow"},{"name":"LineChart","href":"#linechart"},{"name":"MarkdownText","href":"#markdowntext"},{"name":"Option","href":"#option"},{"name":"OptionGroup","href":"#optiongroup"},{"name":"PieChart","href":"#piechart"},{"name":"PlainText","href":"#plaintext"},{"name":"RawNumber","href":"#rawnumber"},{"name":"RawText","href":"#rawtext"},{"name":"RichTextBlockElement","href":"#richtextblockelement"},{"name":"RichTextChannel","href":"#richtextchannel"},{"name":"RichTextCodeBlock","href":"#richtextcodeblock"},{"name":"RichTextDate","href":"#richtextdate"},{"name":"RichTextEmoji","href":"#richtextemoji"},{"name":"RichTextLink","href":"#richtextlink"},{"name":"RichTextList","href":"#richtextlist"},{"name":"RichTextListStyle","href":"#richtextliststyle"},{"name":"RichTextQuote","href":"#richtextquote"},{"name":"RichTextSection","href":"#richtextsection"},{"name":"RichTextSectionElement","href":"#richtextsectionelement"},{"name":"RichTextStyle","href":"#richtextstyle"},{"name":"RichTextText","href":"#richtexttext"},{"name":"RichTextUser","href":"#richtextuser"},{"name":"RichTextUserGroup","href":"#richtextusergroup"},{"name":"SlackFile","href":"#slackfile"},{"name":"SlackIcon","href":"#slackicon"},{"name":"Text","href":"#text"},{"name":"Trigger","href":"#trigger"},{"name":"UrlSource","href":"#urlsource"},{"name":"Workflow","href":"#workflow"}]} />
+<ReferenceIndex entries={[{"name":"AreaChart","href":"#areachart"},{"name":"AxisConfig","href":"#axisconfig"},{"name":"BarChart","href":"#barchart"},{"name":"Chart","href":"#chart"},{"name":"ChartSegment","href":"#chartsegment"},{"name":"ColumnAlign","href":"#columnalign"},{"name":"ColumnSettings","href":"#columnsettings"},{"name":"Confirmation","href":"#confirmation"},{"name":"ConversationFilter","href":"#conversationfilter"},{"name":"DataPoint","href":"#datapoint"},{"name":"DataSeries","href":"#dataseries"},{"name":"DispatchActionConfiguration","href":"#dispatchactionconfiguration"},{"name":"FeedbackButton","href":"#feedbackbutton"},{"name":"InputParameter","href":"#inputparameter"},{"name":"LayoutItem","href":"#layoutitem"},{"name":"LayoutRow","href":"#layoutrow"},{"name":"LineChart","href":"#linechart"},{"name":"MarkdownText","href":"#markdowntext"},{"name":"Option","href":"#option"},{"name":"OptionGroup","href":"#optiongroup"},{"name":"PieChart","href":"#piechart"},{"name":"PlainText","href":"#plaintext"},{"name":"RawNumber","href":"#rawnumber"},{"name":"RawText","href":"#rawtext"},{"name":"RichTextBlockElement","href":"#richtextblockelement"},{"name":"RichTextCanvasMessageUnfurl","href":"#richtextcanvasmessageunfurl"},{"name":"RichTextChannel","href":"#richtextchannel"},{"name":"RichTextCodeBlock","href":"#richtextcodeblock"},{"name":"RichTextColor","href":"#richtextcolor"},{"name":"RichTextDate","href":"#richtextdate"},{"name":"RichTextEmoji","href":"#richtextemoji"},{"name":"RichTextFile","href":"#richtextfile"},{"name":"RichTextLink","href":"#richtextlink"},{"name":"RichTextList","href":"#richtextlist"},{"name":"RichTextListStyle","href":"#richtextliststyle"},{"name":"RichTextQuote","href":"#richtextquote"},{"name":"RichTextSection","href":"#richtextsection"},{"name":"RichTextSectionElement","href":"#richtextsectionelement"},{"name":"RichTextStyle","href":"#richtextstyle"},{"name":"RichTextText","href":"#richtexttext"},{"name":"RichTextUser","href":"#richtextuser"},{"name":"RichTextUserGroup","href":"#richtextusergroup"},{"name":"SlackFile","href":"#slackfile"},{"name":"SlackIcon","href":"#slackicon"},{"name":"Text","href":"#text"},{"name":"Trigger","href":"#trigger"},{"name":"UrlSource","href":"#urlsource"},{"name":"Workflow","href":"#workflow"}]} />
 
 ## AreaChart
 
@@ -2410,6 +2410,123 @@ def to_json: (?untyped options) -> String
 
 A top-level element of a rich text block: a section, list, preformatted block, or quote.
 
+## RichTextCanvasMessageUnfurl
+
+A canvas message reference inside a rich-text section, quote or list item. The timestamp remains a string, preserving every fractional digit.
+
+See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element).
+
+### .new
+
+Construct an immutable, validated value with keyword arguments. Required keywords: root_message_ts, root_message_channel.
+
+```ruby
+def self.new: (root_message_ts: String, root_message_channel: String, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextCanvasMessageUnfurl
+```
+
+| Parameter | Description |
+| --- | --- |
+| `root_message_ts` | Sets the nonempty root message timestamp verbatim as a string, never as a floating-point number. |
+| `root_message_channel` | Sets the nonempty root message channel identifier. |
+| `style` | Sets inline styling. Explicit false is preserved; code is not supported by this element. |
+| `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
+
+**Returns:** RichTextCanvasMessageUnfurl
+
+| Throws | When |
+| --- | --- |
+| [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
+
+**Related types:** [`RichTextCanvasMessageUnfurl`](/reference/ruby/objects#richtextcanvasmessageunfurl), [`RichTextStyle`](/reference/ruby/objects#richtextstyle)
+
+### .[]
+
+Keyword-only alias for .new.
+
+```ruby
+def self.[]: (root_message_ts: String, root_message_channel: String, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextCanvasMessageUnfurl
+```
+
+**Returns:** RichTextCanvasMessageUnfurl
+
+**Related types:** [`RichTextCanvasMessageUnfurl`](/reference/ruby/objects#richtextcanvasmessageunfurl), [`RichTextStyle`](/reference/ruby/objects#richtextstyle)
+
+### root_message_ts
+
+Sets the nonempty root message timestamp verbatim as a string, never as a floating-point number. Wire key: root_message_ts.
+
+```ruby
+def root_message_ts: () -> String
+```
+
+**Returns:** String
+
+### root_message_channel
+
+Sets the nonempty root message channel identifier. Wire key: root_message_channel.
+
+```ruby
+def root_message_channel: () -> String
+```
+
+**Returns:** String
+
+### style
+
+Sets inline styling. Explicit false is preserved; code is not supported by this element. Wire key: style.
+
+```ruby
+def style: () -> (RichTextStyle)?
+```
+
+**Returns:** (RichTextStyle)?
+
+**Related types:** [`RichTextStyle`](/reference/ruby/objects#richtextstyle)
+
+### additional_fields
+
+Return frozen extension fields with normalized string keys.
+
+```ruby
+def additional_fields: () -> Hash[String, untyped]
+```
+
+### with
+
+Return a newly validated value with changed keywords.
+
+```ruby
+def with: (**untyped changes) -> RichTextCanvasMessageUnfurl
+```
+
+**Returns:** RichTextCanvasMessageUnfurl
+
+**Related types:** [`RichTextCanvasMessageUnfurl`](/reference/ruby/objects#richtextcanvasmessageunfurl)
+
+### to_h
+
+Return structural Ruby members, including additional_fields. Nested members remain frozen.
+
+```ruby
+def to_h: () -> Hash[Symbol, untyped]
+```
+
+### as_json
+
+Return a fresh, detached Slack wire Hash.
+
+```ruby
+def as_json: (?untyped options) -> Hash[String, untyped]
+```
+
+### to_json
+
+Encode the Slack wire payload as JSON.
+
+```ruby
+def to_json: (?untyped options) -> String
+```
+
 ## RichTextChannel
 
 A channel mention inside rich text, optionally linking to a channel tab.
@@ -2608,6 +2725,112 @@ def with: (**untyped changes) -> RichTextCodeBlock
 **Returns:** RichTextCodeBlock
 
 **Related types:** [`RichTextCodeBlock`](/reference/ruby/objects#richtextcodeblock)
+
+### to_h
+
+Return structural Ruby members, including additional_fields. Nested members remain frozen.
+
+```ruby
+def to_h: () -> Hash[Symbol, untyped]
+```
+
+### as_json
+
+Return a fresh, detached Slack wire Hash.
+
+```ruby
+def as_json: (?untyped options) -> Hash[String, untyped]
+```
+
+### to_json
+
+Encode the Slack wire payload as JSON.
+
+```ruby
+def to_json: (?untyped options) -> String
+```
+
+## RichTextColor
+
+A color swatch inside a rich-text section, quote or list item. Supply a hexadecimal color string; the original spelling is preserved.
+
+See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/color-element).
+
+### .new
+
+Construct an immutable, validated value with keyword arguments. Required keywords: value.
+
+```ruby
+def self.new: (value: String, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextColor
+```
+
+| Parameter | Description |
+| --- | --- |
+| `value` | Sets the nonempty color value unchanged. Slack documents hexadecimal values without specifying a required length or prefix. |
+| `style` | Sets inline styling. Explicit false is preserved; code is not supported by this element. |
+| `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
+
+**Returns:** RichTextColor
+
+| Throws | When |
+| --- | --- |
+| [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
+
+**Related types:** [`RichTextColor`](/reference/ruby/objects#richtextcolor), [`RichTextStyle`](/reference/ruby/objects#richtextstyle)
+
+### .[]
+
+Keyword-only alias for .new.
+
+```ruby
+def self.[]: (value: String, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextColor
+```
+
+**Returns:** RichTextColor
+
+**Related types:** [`RichTextColor`](/reference/ruby/objects#richtextcolor), [`RichTextStyle`](/reference/ruby/objects#richtextstyle)
+
+### value
+
+Sets the nonempty color value unchanged. Slack documents hexadecimal values without specifying a required length or prefix. Wire key: value.
+
+```ruby
+def value: () -> String
+```
+
+**Returns:** String
+
+### style
+
+Sets inline styling. Explicit false is preserved; code is not supported by this element. Wire key: style.
+
+```ruby
+def style: () -> (RichTextStyle)?
+```
+
+**Returns:** (RichTextStyle)?
+
+**Related types:** [`RichTextStyle`](/reference/ruby/objects#richtextstyle)
+
+### additional_fields
+
+Return frozen extension fields with normalized string keys.
+
+```ruby
+def additional_fields: () -> Hash[String, untyped]
+```
+
+### with
+
+Return a newly validated value with changed keywords.
+
+```ruby
+def with: (**untyped changes) -> RichTextColor
+```
+
+**Returns:** RichTextColor
+
+**Related types:** [`RichTextColor`](/reference/ruby/objects#richtextcolor)
 
 ### to_h
 
@@ -2875,6 +3098,145 @@ def with: (**untyped changes) -> RichTextEmoji
 **Returns:** RichTextEmoji
 
 **Related types:** [`RichTextEmoji`](/reference/ruby/objects#richtextemoji)
+
+### to_h
+
+Return structural Ruby members, including additional_fields. Nested members remain frozen.
+
+```ruby
+def to_h: () -> Hash[Symbol, untyped]
+```
+
+### as_json
+
+Return a fresh, detached Slack wire Hash.
+
+```ruby
+def as_json: (?untyped options) -> Hash[String, untyped]
+```
+
+### to_json
+
+Encode the Slack wire payload as JSON.
+
+```ruby
+def to_json: (?untyped options) -> String
+```
+
+## RichTextFile
+
+An inline Slack file reference inside a rich-text section, quote or list item. This is distinct from the existing remote file block.
+
+See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/file-element).
+
+### .new
+
+Construct an immutable, validated value with keyword arguments. Required keywords: file_id.
+
+```ruby
+def self.new: (file_id: String, ?text: (String)?, ?url: (String)?, ?is_skill_invocation: (bool)?, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextFile
+```
+
+| Parameter | Description |
+| --- | --- |
+| `file_id` | Sets the nonempty Slack file identifier without changing its spelling. |
+| `text` | Sets optional nonempty display text. |
+| `url` | Sets an optional nonempty file URL. |
+| `is_skill_invocation` | Sets the optional skill invocation flag, preserving explicit false. |
+| `style` | Sets inline styling. Explicit false is preserved; code is not supported by this element. |
+| `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
+
+**Returns:** RichTextFile
+
+| Throws | When |
+| --- | --- |
+| [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
+
+**Related types:** [`RichTextFile`](/reference/ruby/objects#richtextfile), [`RichTextStyle`](/reference/ruby/objects#richtextstyle)
+
+### .[]
+
+Keyword-only alias for .new.
+
+```ruby
+def self.[]: (file_id: String, ?text: (String)?, ?url: (String)?, ?is_skill_invocation: (bool)?, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextFile
+```
+
+**Returns:** RichTextFile
+
+**Related types:** [`RichTextFile`](/reference/ruby/objects#richtextfile), [`RichTextStyle`](/reference/ruby/objects#richtextstyle)
+
+### file_id
+
+Sets the nonempty Slack file identifier without changing its spelling. Wire key: file_id.
+
+```ruby
+def file_id: () -> String
+```
+
+**Returns:** String
+
+### text
+
+Sets optional nonempty display text. Wire key: text.
+
+```ruby
+def text: () -> (String)?
+```
+
+**Returns:** (String)?
+
+### url
+
+Sets an optional nonempty file URL. Wire key: url.
+
+```ruby
+def url: () -> (String)?
+```
+
+**Returns:** (String)?
+
+### is_skill_invocation
+
+Sets the optional skill invocation flag, preserving explicit false. Wire key: is_skill_invocation.
+
+```ruby
+def is_skill_invocation: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### style
+
+Sets inline styling. Explicit false is preserved; code is not supported by this element. Wire key: style.
+
+```ruby
+def style: () -> (RichTextStyle)?
+```
+
+**Returns:** (RichTextStyle)?
+
+**Related types:** [`RichTextStyle`](/reference/ruby/objects#richtextstyle)
+
+### additional_fields
+
+Return frozen extension fields with normalized string keys.
+
+```ruby
+def additional_fields: () -> Hash[String, untyped]
+```
+
+### with
+
+Return a newly validated value with changed keywords.
+
+```ruby
+def with: (**untyped changes) -> RichTextFile
+```
+
+**Returns:** RichTextFile
+
+**Related types:** [`RichTextFile`](/reference/ruby/objects#richtextfile)
 
 ### to_h
 

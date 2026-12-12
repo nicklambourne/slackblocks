@@ -239,20 +239,24 @@ func (*RichTextSectionBuilder) slackblocksRichTextBlockElement()   {}
 
 // RichTextSectionElement is an inline element for a rich text section or quote. Preformatted
 // text accepts a narrower set.
-// Implemented by *RichTextBuilder, *RichTextChannelBuilder, *RichTextDateBuilder,
-// *RichTextEmojiBuilder, *RichTextLinkBuilder, *RichTextUserBuilder, and
+// Implemented by *RichTextBuilder, *RichTextCanvasMessageUnfurlBuilder,
+// *RichTextChannelBuilder, *RichTextColorBuilder, *RichTextDateBuilder, *RichTextEmojiBuilder,
+// *RichTextFileBuilder, *RichTextLinkBuilder, *RichTextUserBuilder, and
 // *RichTextUserGroupBuilder.
 type RichTextSectionElement interface {
 	slackblocksRichTextSectionElement()
 }
 
-func (*RichTextBuilder) slackblocksRichTextSectionElement()          {}
-func (*RichTextChannelBuilder) slackblocksRichTextSectionElement()   {}
-func (*RichTextDateBuilder) slackblocksRichTextSectionElement()      {}
-func (*RichTextEmojiBuilder) slackblocksRichTextSectionElement()     {}
-func (*RichTextLinkBuilder) slackblocksRichTextSectionElement()      {}
-func (*RichTextUserBuilder) slackblocksRichTextSectionElement()      {}
-func (*RichTextUserGroupBuilder) slackblocksRichTextSectionElement() {}
+func (*RichTextBuilder) slackblocksRichTextSectionElement()                    {}
+func (*RichTextCanvasMessageUnfurlBuilder) slackblocksRichTextSectionElement() {}
+func (*RichTextChannelBuilder) slackblocksRichTextSectionElement()             {}
+func (*RichTextColorBuilder) slackblocksRichTextSectionElement()               {}
+func (*RichTextDateBuilder) slackblocksRichTextSectionElement()                {}
+func (*RichTextEmojiBuilder) slackblocksRichTextSectionElement()               {}
+func (*RichTextFileBuilder) slackblocksRichTextSectionElement()                {}
+func (*RichTextLinkBuilder) slackblocksRichTextSectionElement()                {}
+func (*RichTextUserBuilder) slackblocksRichTextSectionElement()                {}
+func (*RichTextUserGroupBuilder) slackblocksRichTextSectionElement()           {}
 
 // TableCell is raw text or a rich text block that can appear as a table block cell.
 // Implemented by *RawNumberBuilder, *RawTextBuilder, and *RichTextBlockBuilder.
@@ -418,7 +422,8 @@ const (
 // RichTextStyle sets formatting flags on inline rich text, such as
 // RichTextStyle{"bold": true, "italic": false}. Text and links support bold, italic, strike,
 // and code; mentions support bold, italic, strike, highlight, client_highlight, and unlink.
-// Emoji support the mention flags plus underline. Dates also support code.
+// Emoji, color, inline file and canvas references support the mention flags plus
+// underline. Dates also support code.
 type RichTextStyle map[string]bool
 
 func (style RichTextStyle) object() Object {
@@ -3608,6 +3613,41 @@ func (b *RichTextBlockBuilder) BlockID(value string) *RichTextBlockBuilder {
 	return b
 }
 
+// RichTextCanvasMessageUnfurlBuilder is the concrete fluent builder returned by NewRichTextCanvasMessageUnfurl.
+//
+// A canvas message reference inside a rich-text section, quote or list item. The timestamp remains a string, preserving every fractional digit.
+//
+//   - Required: RootMessageTS and RootMessageChannel.
+//
+// See https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element for Slack's reference.
+type RichTextCanvasMessageUnfurlBuilder struct{ *concreteBuilder }
+
+func newRichTextCanvasMessageUnfurlBuilder(core *builder) *RichTextCanvasMessageUnfurlBuilder {
+	return &RichTextCanvasMessageUnfurlBuilder{concreteBuilder: newConcreteBuilder(core)}
+}
+
+// RootMessageTS sets the nonempty root message timestamp verbatim as a string, never as a
+// floating-point number. Required. Must not be empty.
+func (b *RichTextCanvasMessageUnfurlBuilder) RootMessageTS(value string) *RichTextCanvasMessageUnfurlBuilder {
+	b.core.RootMessageTS(value)
+	return b
+}
+
+// RootMessageChannel sets the nonempty root message channel identifier. Required. Must not be
+// empty.
+func (b *RichTextCanvasMessageUnfurlBuilder) RootMessageChannel(value string) *RichTextCanvasMessageUnfurlBuilder {
+	b.core.RootMessageChannel(value)
+	return b
+}
+
+// Style sets inline styling. Explicit false is preserved; code is not supported by this
+// element. Pass an Object of boolean flags, such as `Object{"bold": true}`. Supported flags:
+// "bold", "italic", "strike", "highlight", "client_highlight", "underline", and "unlink".
+func (b *RichTextCanvasMessageUnfurlBuilder) Style(value RichTextStyle) *RichTextCanvasMessageUnfurlBuilder {
+	b.core.Style(value.object())
+	return b
+}
+
 // RichTextChannelBuilder is the concrete fluent builder returned by NewRichTextChannel.
 //
 // A channel mention inside rich text, optionally linking to a channel tab.
@@ -3669,6 +3709,34 @@ func (b *RichTextCodeBlockBuilder) Elements(values ...RichTextSectionElement) *R
 // Border sets the width of the left border, in pixels. Must be between 0 and 1.
 func (b *RichTextCodeBlockBuilder) Border(value int) *RichTextCodeBlockBuilder {
 	b.core.Border(value)
+	return b
+}
+
+// RichTextColorBuilder is the concrete fluent builder returned by NewRichTextColor.
+//
+// A color swatch inside a rich-text section, quote or list item. Supply a hexadecimal color string; the original spelling is preserved.
+//
+//   - Required: Value.
+//
+// See https://docs.slack.dev/reference/block-kit/block-elements/color-element for Slack's reference.
+type RichTextColorBuilder struct{ *concreteBuilder }
+
+func newRichTextColorBuilder(core *builder) *RichTextColorBuilder {
+	return &RichTextColorBuilder{concreteBuilder: newConcreteBuilder(core)}
+}
+
+// Value sets the nonempty color value unchanged. Slack documents hexadecimal values without
+// specifying a required length or prefix. Required. Must not be empty.
+func (b *RichTextColorBuilder) Value(value string) *RichTextColorBuilder {
+	b.core.Value(value)
+	return b
+}
+
+// Style sets inline styling. Explicit false is preserved; code is not supported by this
+// element. Pass an Object of boolean flags, such as `Object{"bold": true}`. Supported flags:
+// "bold", "italic", "strike", "highlight", "client_highlight", "underline", and "unlink".
+func (b *RichTextColorBuilder) Style(value RichTextStyle) *RichTextColorBuilder {
+	b.core.Style(value.object())
 	return b
 }
 
@@ -3755,6 +3823,52 @@ func (b *RichTextEmojiBuilder) SkinTone(value int) *RichTextEmojiBuilder {
 // flags, such as `Object{"bold": true}`. Supported flags: "bold", "italic", "strike",
 // "highlight", "client_highlight", "underline", and "unlink".
 func (b *RichTextEmojiBuilder) Style(value RichTextStyle) *RichTextEmojiBuilder {
+	b.core.Style(value.object())
+	return b
+}
+
+// RichTextFileBuilder is the concrete fluent builder returned by NewRichTextFile.
+//
+// An inline Slack file reference inside a rich-text section, quote or list item. This is distinct from the existing remote file block.
+//
+//   - Required: FileID.
+//
+// See https://docs.slack.dev/reference/block-kit/block-elements/file-element for Slack's reference.
+type RichTextFileBuilder struct{ *concreteBuilder }
+
+func newRichTextFileBuilder(core *builder) *RichTextFileBuilder {
+	return &RichTextFileBuilder{concreteBuilder: newConcreteBuilder(core)}
+}
+
+// FileID sets the nonempty Slack file identifier without changing its spelling. Required. Must
+// not be empty.
+func (b *RichTextFileBuilder) FileID(value string) *RichTextFileBuilder {
+	b.core.FileID(value)
+	return b
+}
+
+// Text sets optional nonempty display text. Must not be empty.
+func (b *RichTextFileBuilder) Text(value string) *RichTextFileBuilder {
+	b.core.Text(value)
+	return b
+}
+
+// URL sets an optional nonempty file URL. Must not be empty.
+func (b *RichTextFileBuilder) URL(value string) *RichTextFileBuilder {
+	b.core.URL(value)
+	return b
+}
+
+// IsSkillInvocation sets the optional skill invocation flag, preserving explicit false.
+func (b *RichTextFileBuilder) IsSkillInvocation(value bool) *RichTextFileBuilder {
+	b.core.IsSkillInvocation(value)
+	return b
+}
+
+// Style sets inline styling. Explicit false is preserved; code is not supported by this
+// element. Pass an Object of boolean flags, such as `Object{"bold": true}`. Supported flags:
+// "bold", "italic", "strike", "highlight", "client_highlight", "underline", and "unlink".
+func (b *RichTextFileBuilder) Style(value RichTextStyle) *RichTextFileBuilder {
 	b.core.Style(value.object())
 	return b
 }

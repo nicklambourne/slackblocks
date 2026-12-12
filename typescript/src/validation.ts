@@ -111,7 +111,7 @@ function textCharacterCount(value: JsonValue): number {
   }
   if (value !== null && typeof value === "object") {
     switch (value.type) {
-      case "raw_text": case "raw_number": case "text": case "link":
+      case "raw_text": case "raw_number": case "text": case "link": case "file":
         return typeof value.text === "string" ? codePointLength(value.text) : 0;
       case "rich_text": case "rich_text_section": case "rich_text_list":
       case "rich_text_quote": case "rich_text_preformatted":
@@ -272,6 +272,9 @@ const REQUIRED_FIELDS: Record<string, readonly string[]> = {
   context_actions: ["elements"],
   data_table: ["rows", "caption"],
   data_visualization: ["title", "chart"],
+  color: ["value"],
+  rich_text_file: ["file_id"],
+  canvas_message_unfurl: ["root_message_ts", "root_message_channel"],
   date: ["timestamp", "format"],
   emoji: ["name"],
   feedback_buttons: ["positive_button", "negative_button"],
@@ -479,13 +482,14 @@ function validateKnownObject(
   object: JsonObject,
   path: string,
   key: string | undefined,
+  inline: boolean,
 ): void {
-  const type = object.type;
+  const type = inline && object.type === "file" ? "rich_text_file" : object.type;
   if ((type === "rich_text_preformatted" || type === "rich_text" || type === "rich_text_list") && Array.isArray(object.elements)) {
     object.elements.forEach((element, index) => {
       if (!element || typeof element !== "object" || Array.isArray(element)) return;
       const styledEmoji = element.type === "emoji" && element.style !== undefined;
-      if (element.type === "date" || styledEmoji) {
+      if (["date", "color", "file", "canvas_message_unfurl"].includes(element.type as string) || styledEmoji) {
         throw new TypeMismatchError(child(path, `elements[${index}]`), "inline elements require a rich text section or quote");
       }
     });
@@ -565,6 +569,27 @@ function validateKnownObject(
   }
 
   switch (type) {
+    case "color":
+    case "rich_text_file":
+    case "canvas_message_unfurl": {
+      const fields = limits.rich_text[type === "rich_text_file" ? "file" : type];
+      for (const [field, { min_length }] of Object.entries(fields)) {
+        const value = object[field];
+        if (value === undefined) continue;
+        if (typeof value !== "string") {
+          throw new TypeMismatchError(child(path, field), "expected a string");
+        }
+        length(value, child(path, field), min_length);
+      }
+      if (type === "rich_text_file" && object.is_skill_invocation !== undefined
+          && typeof object.is_skill_invocation !== "boolean") {
+        throw new TypeMismatchError(child(path, "is_skill_invocation"), "expected a boolean");
+      }
+      validateInlineStyle(object, path, [
+        "bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink",
+      ]);
+      break;
+    }
     case "date":
       if (typeof object.timestamp !== "number" || !Number.isSafeInteger(object.timestamp)) {
         throw new TypeMismatchError(child(path, "timestamp"), "expected safe integer Unix seconds");
@@ -1384,19 +1409,19 @@ function validateKnownObject(
 }
 
 // `key` is the field that holds a value; array items inherit their array's key.
-function visit(value: JsonValue, path: string, key?: string): void {
+function visit(value: JsonValue, path: string, key?: string, inline = false): void {
   if (typeof value === "number" && !Number.isFinite(value)) {
     throw new TypeMismatchError(path, "expected a finite number");
   }
   if (Array.isArray(value)) {
-    value.forEach((nested, index) => visit(nested, `${path}[${index}]`, key));
+    value.forEach((nested, index) => visit(nested, `${path}[${index}]`, key, inline));
     return;
   }
   if (value !== null && typeof value === "object") {
-    validateKnownObject(value, path, key);
+    validateKnownObject(value, path, key, inline);
     for (const [field, nested] of Object.entries(value)) {
       if (field === "event_payload") continue;
-      visit(nested, path ? `${path}.${field}` : field, field);
+      visit(nested, path ? `${path}.${field}` : field, field, field === "elements" && ["rich_text_section", "rich_text_quote", "rich_text_preformatted"].includes(value.type as string));
     }
   }
 }

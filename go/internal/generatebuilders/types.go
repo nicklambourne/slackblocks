@@ -188,7 +188,8 @@ func (t typing) markerDeclarations(shared model) string {
 	output.WriteString(`// RichTextStyle sets formatting flags on inline rich text, such as
 // RichTextStyle{"bold": true, "italic": false}. Text and links support bold, italic, strike,
 // and code; mentions support bold, italic, strike, highlight, client_highlight, and unlink.
-// Emoji support the mention flags plus underline. Dates also support code.
+// Emoji, color, inline file and canvas references support the mention flags plus
+// underline. Dates also support code.
 type RichTextStyle map[string]bool
 
 func (style RichTextStyle) object() Object {

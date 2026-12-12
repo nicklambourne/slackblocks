@@ -1,0 +1,14 @@
+{
+  "type": "canvas_message_unfurl",
+  "root_message_ts": "1797026400.123456",
+  "root_message_channel": "C12345678",
+  "style": {
+    "bold": false,
+    "italic": false,
+    "strike": false,
+    "highlight": false,
+    "client_highlight": false,
+    "underline": false,
+    "unlink": false
+  }
+}

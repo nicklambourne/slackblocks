@@ -14,7 +14,7 @@ defmodule Slackblocks.Internal.Rules do
 
   defp local("RichTextCodeBlock", w, p) do
     for {element, index} <- Enum.with_index(w["elements"]),
-        element["type"] == "date" or
+        element["type"] in ["date", "color", "file", "canvas_message_unfurl"] or
           (element["type"] == "emoji" and Map.has_key?(element, "style")) do
       fail(
         :type_mismatch,
@@ -386,7 +386,7 @@ defmodule Slackblocks.Internal.Rules do
       end)
 
   defp cell_characters(%{"type" => kind, "text" => text})
-       when kind in ["raw_text", "raw_number", "text", "link"],
+       when kind in ["raw_text", "raw_number", "text", "link", "file"],
        do: Codec.length_codepoints(text)
 
   defp cell_characters(%{"elements" => children}),

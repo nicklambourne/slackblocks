@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.9.0",
+  "spec_version": "1.10.0",
   "cases": [
     {
       "id": "text-empty",
@@ -1536,6 +1536,60 @@
       "category": "type-mismatch",
       "constraint": "rich_text_preformatted.element",
       "description": "Dates reject unsupported parents and empty display strings."
+    },
+    {
+      "id": "rich-text-color-value-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.color.value.min_length",
+      "description": "Inline references reject empty identity/display strings, unsupported styles and preformatted placement."
+    },
+    {
+      "id": "rich-text-color-preformatted",
+      "category": "type-mismatch",
+      "constraint": "rich_text.color.parent",
+      "description": "Inline references reject empty identity/display strings, unsupported styles and preformatted placement."
+    },
+    {
+      "id": "rich-text-file-file-id-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.file.file_id.min_length",
+      "description": "Inline references reject empty identity/display strings, unsupported styles and preformatted placement."
+    },
+    {
+      "id": "rich-text-file-preformatted",
+      "category": "type-mismatch",
+      "constraint": "rich_text.file.parent",
+      "description": "Inline references reject empty identity/display strings, unsupported styles and preformatted placement."
+    },
+    {
+      "id": "rich-text-canvas-message-unfurl-root-message-ts-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.canvas_message_unfurl.root_message_ts.min_length",
+      "description": "Inline references reject empty identity/display strings, unsupported styles and preformatted placement."
+    },
+    {
+      "id": "rich-text-canvas-message-unfurl-root-message-channel-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.canvas_message_unfurl.root_message_channel.min_length",
+      "description": "Inline references reject empty identity/display strings, unsupported styles and preformatted placement."
+    },
+    {
+      "id": "rich-text-canvas-message-unfurl-preformatted",
+      "category": "type-mismatch",
+      "constraint": "rich_text.canvas_message_unfurl.parent",
+      "description": "Inline references reject empty identity/display strings, unsupported styles and preformatted placement."
+    },
+    {
+      "id": "rich-text-file-text-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.file.text.min_length",
+      "description": "Inline references reject empty identity/display strings, unsupported styles and preformatted placement."
+    },
+    {
+      "id": "rich-text-file-url-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.file.url.min_length",
+      "description": "Inline references reject empty identity/display strings, unsupported styles and preformatted placement."
     }
   ]
 }
