@@ -125,10 +125,12 @@ pub(crate) fn validate(kind: &str, v: &Value, path: &str) -> Result<(), Validati
     match kind {
         "RichTextCodeBlock" => {
             for (index, element) in array(&v["elements"]).iter().enumerate() {
+                let styled_emoji = element["type"] == "emoji" && element.get("style").is_some();
                 if matches!(
                     element["type"].as_str(),
                     Some("date" | "color" | "file" | "canvas_message_unfurl")
-                ) {
+                ) || styled_emoji
+                {
                     return Err(fail(
                         C::TypeMismatch,
                         &format!("{path}.elements[{index}]"),
@@ -685,6 +687,7 @@ fn inline_characters(elements: &[RichTextSectionElement]) -> usize {
         .map(|element| match element {
             RichTextSectionElement::Text(v) => v.text().chars().count(),
             RichTextSectionElement::Link(v) => v.text().unwrap_or_default().chars().count(),
+            RichTextSectionElement::File(v) => v.text().unwrap_or_default().chars().count(),
             _ => 0,
         })
         .sum()

@@ -1,6 +1,15 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { RichTextSection, RichTextColor, RichTextFile, RichTextCanvasMessageUnfurl, RichTextDate, RichTextEmoji, richTextEmoji, richTextLink, assertValid, TypeMismatchError } from "../src/index.js";
+it("rejects styled emoji in preformatted text but preserves legacy unstyled values", () => {
+  const code = { type: "rich_text_preformatted", elements: [richTextEmoji("wave")] };
+  expect(() => assertValid(code)).not.toThrow();
+  const styled = RichTextEmoji().name("wave").style({ underline: false }).build();
+  for (const type of ["rich_text_preformatted", "rich_text", "rich_text_list"]) {
+    expect(() => assertValid({ type, style: "bullet", elements: [styled] })).toThrow(TypeMismatchError);
+  }
+});
+
 it("retains legacy arguments and carries styled emoji through both native APIs", () => {
   expect(richTextEmoji("wave", {}, 2)).toEqual({type:"emoji",name:"wave",skin_tone:2});
   const value=RichTextEmoji().name("wave").skinTone(2).style({underline:true,clientHighlight:false,unlink:false}).build();

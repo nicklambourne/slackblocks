@@ -52,10 +52,22 @@ try {
   const dateBlock = RichTextBlock().elements(RichTextSection().elements(date)).build();
   await client.chat.postMessage({channel:'C_TEST',text:'Date',blocks:[dateBlock]});
   assert.deepEqual(JSON.parse(received[6]?.get('blocks') ?? 'null'), [dateBlock]);
+  const file = RichTextFile().fileId('F12345678').isSkillInvocation(false).build();
+  const canvas = RichTextCanvasMessageUnfurl().rootMessageTs('1.12345678901234567890').rootMessageChannel('C12345678').build();
+  const fileId: string = file.file_id;
+  const invocation: boolean | undefined = file.is_skill_invocation;
+  const timestamp: string = canvas.root_message_ts;
+  const rootChannel: string = canvas.root_message_channel;
+  assert.equal(fileId, 'F12345678');
+  assert.equal(invocation, false);
+  assert.equal(timestamp, '1.12345678901234567890');
+  assert.equal(rootChannel, 'C12345678');
+  assert.ok(!('fileId' in file) && !('isSkillInvocation' in file));
+  assert.ok(!('rootMessageTs' in canvas) && !('rootMessageChannel' in canvas));
   const references = RichTextSection().elements([
     RichTextColor().value('#aBc').style({underline:false}).build(),
-    RichTextFile().fileId('F12345678').isSkillInvocation(false).build(),
-    RichTextCanvasMessageUnfurl().rootMessageTs('1.12345678901234567890').rootMessageChannel('C12345678').build(),
+    file,
+    canvas,
   ]).build();
   const referenceBlock = RichTextBlock().elements(references).build();
   await client.chat.postMessage({channel:'C_TEST',text:'References',blocks:[referenceBlock]});

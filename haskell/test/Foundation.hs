@@ -40,6 +40,9 @@ main = do
   let empty = buildPlainText (plainText "")
   assert "empty text rejected" $ either (all ((== LengthExceeded) . errorCategory)) (const False) empty
   boundary <- either (fail . show) pure $ buildPlainText (plainText (T.replicate 3000 "😀"))
+  let emojiCode extra = fromValue (object ["type" .= ("rich_text_preformatted" :: T.Text), "elements" .= [object (["type" .= ("emoji" :: T.Text), "name" .= ("wave" :: T.Text)] ++ extra)]]) :: Result RichTextCodeBlock
+  _ <- either (fail . show) pure (emojiCode [])
+  assert "reject styled emoji in preformatted text" $ either (all ((== TypeMismatch) . errorCategory)) (const False) (emojiCode ["style" .= object ["underline" .= False]])
   assert "Unicode counts code points" $ plainTextText (inspectPlainText boundary) == T.replicate 3000 "😀"
   assert "Unicode over-limit rejected" $ either (const True) (const False) $ buildPlainText (plainText (T.replicate 3001 "😀"))
   assert "checked editing" $ either (const True) (const False) $ buildPlainText ((inspectPlainText boundary) {plainTextText = ""})
@@ -62,6 +65,13 @@ main = do
   assert "layout false preserved" $ layoutBlockIsLabelVisible (inspectLayoutBlock changed) == Just False
   assert "layout typed width" $ layoutItemWidth (inspectLayoutItem item) == Just LayoutWidthWide
   assert "layout native decoding" $ (fromValue (toJSON changed) :: Result LayoutBlock) == Right changed
+  let fileTable n = do
+        file <- buildRichTextFile ((richTextFile "F12345678") {richTextFileText = Just (T.replicate n "😀"), richTextFileUrl = Just "https://example.com"})
+        section <- buildRichTextSection (richTextSection [richTextFileAsRichTextSectionElement file])
+        cell <- buildRichTextBlock (richTextBlock [richTextSectionAsRichTextBlockElement section])
+        buildTableBlock (tableBlock [[richTextBlockAsTableCell cell]])
+  _ <- either (fail . show) pure (fileTable 10000)
+  assert "count visible file label toward table limit" $ either (all ((== LengthExceeded) . errorCategory)) (const False) (fileTable 10001)
   let badStyle = richTextElementStyle {elementStyleCode = Just False}
   assert "color rejects unsupported code false" $ either (const True) (const False) $ buildRichTextColor ((richTextColor "#abc") {richTextColorStyle = Just badStyle})
   assert "file rejects unsupported code false" $ either (const True) (const False) $ buildRichTextFile ((richTextFile "F12345678") {richTextFileStyle = Just badStyle})

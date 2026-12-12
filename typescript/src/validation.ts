@@ -111,7 +111,7 @@ function textCharacterCount(value: JsonValue): number {
   }
   if (value !== null && typeof value === "object") {
     switch (value.type) {
-      case "raw_text": case "raw_number": case "text": case "link":
+      case "raw_text": case "raw_number": case "text": case "link": case "file":
         return typeof value.text === "string" ? codePointLength(value.text) : 0;
       case "rich_text": case "rich_text_section": case "rich_text_list":
       case "rich_text_quote": case "rich_text_preformatted":
@@ -485,8 +485,14 @@ function validateKnownObject(
   inline: boolean,
 ): void {
   const type = inline && object.type === "file" ? "rich_text_file" : object.type;
-  if (type === "rich_text_preformatted" && Array.isArray(object.elements)) {
-    object.elements.forEach((element, index) => { if (element && typeof element === "object" && !Array.isArray(element) && ["date", "color", "file", "canvas_message_unfurl"].includes(element.type as string)) throw new TypeMismatchError(child(path, `elements[${index}]`), "this inline element is not allowed in preformatted text"); });
+  if ((type === "rich_text_preformatted" || type === "rich_text" || type === "rich_text_list") && Array.isArray(object.elements)) {
+    object.elements.forEach((element, index) => {
+      if (!element || typeof element !== "object" || Array.isArray(element)) return;
+      const styledEmoji = element.type === "emoji" && element.style !== undefined;
+      if (["date", "color", "file", "canvas_message_unfurl"].includes(element.type as string) || styledEmoji) {
+        throw new TypeMismatchError(child(path, `elements[${index}]`), "inline elements require a rich text section or quote");
+      }
+    });
   }
   if (["text", "link", "channel", "user", "usergroup"].includes(type as string) && object.style && typeof object.style === "object" && !Array.isArray(object.style) && object.style.underline !== undefined) {
     throw new TypeMismatchError(child(path, "style.underline"), "underline is not supported by this element");
@@ -566,18 +572,28 @@ function validateKnownObject(
     case "color":
     case "rich_text_file":
     case "canvas_message_unfurl": {
-      const fields = type === "color" ? ["value"] : type === "rich_text_file" ? ["file_id", "text", "url"] : ["root_message_ts", "root_message_channel"];
-      for (const field of fields) {
-        if (object[field] === undefined) continue;
-        if (typeof object[field] !== "string") throw new TypeMismatchError(child(path,field), "expected a string");
-        length(object[field] as string, child(path,field), 1);
+      const fields = limits.rich_text[type === "rich_text_file" ? "file" : type];
+      for (const [field, { min_length }] of Object.entries(fields)) {
+        const value = object[field];
+        if (value === undefined) continue;
+        if (typeof value !== "string") {
+          throw new TypeMismatchError(child(path, field), "expected a string");
+        }
+        length(value, child(path, field), min_length);
       }
-      if (type === "rich_text_file" && object.is_skill_invocation !== undefined && typeof object.is_skill_invocation !== "boolean") throw new TypeMismatchError(child(path,"is_skill_invocation"), "expected a boolean");
-      validateInlineStyle(object,path,["bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"]);
+      if (type === "rich_text_file" && object.is_skill_invocation !== undefined
+          && typeof object.is_skill_invocation !== "boolean") {
+        throw new TypeMismatchError(child(path, "is_skill_invocation"), "expected a boolean");
+      }
+      validateInlineStyle(object, path, [
+        "bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink",
+      ]);
       break;
     }
     case "date":
-      if (typeof object.timestamp !== "number" || !Number.isInteger(object.timestamp)) throw new TypeMismatchError(child(path, "timestamp"), "expected whole Unix seconds");
+      if (typeof object.timestamp !== "number" || !Number.isSafeInteger(object.timestamp)) {
+        throw new TypeMismatchError(child(path, "timestamp"), "expected safe integer Unix seconds");
+      }
       for (const field of ["format", "timezone", "url", "fallback"] as const) {
         if (object[field] === undefined && field !== "format") continue;
         if (typeof object[field] !== "string") throw new TypeMismatchError(child(path, field), "expected a string");

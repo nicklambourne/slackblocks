@@ -100,7 +100,9 @@ validateFields owner value = do
 
 rules :: Text -> Value -> Result ()
 rules owner value = case owner of
-  "RichTextCodeBlock" -> mapM_ (\(i, element) -> check TypeMismatch [Field "elements", Index i] "rich_text_preformatted.element" (at "type" element `notElem` map String ["date", "color", "file", "canvas_message_unfurl"])) (zip [0 ..] (array (get "elements")))
+  "RichTextCodeBlock" -> do
+    let allowed element = at "type" element `notElem` map String ["date", "color", "file", "canvas_message_unfurl"] && (at "type" element /= String "emoji" || at "style" element == Null)
+    mapM_ (\(i, element) -> check TypeMismatch [Field "elements", Index i] "rich_text_preformatted.element" (allowed element)) (zip [0 ..] (array (get "elements")))
   "AuthProviderBlock" -> do
     mapM_ (\key -> when (present key) $ check InvalidUsage [Field key] "auth_provider.url.scheme" (authProviderURL (key /= "icon_url") (text (get key)))) ["icon_url", "auth_url", "disconnect_url"]
     check InvalidUsage [Field "accessory", Field "action_id"] "auth_provider.accessory.action_id" (text (at "action_id" (get "accessory")) `notElem` ["auth_provider_connect", "auth_provider_disconnect"])
@@ -263,7 +265,7 @@ tableCharacters value = sum (map cellCharacters (concatMap array (array (at "row
       | otherwise = 0
     richCharacters element
       | at "type" element == String "rich_text_list" = sum (map richCharacters (array (at "elements" element)))
-      | otherwise = sum [count (at "text" item) | item <- array (at "elements" element), at "type" item `elem` [String "text", String "link"]]
+      | otherwise = sum [count (at "text" item) | item <- array (at "elements" element), at "type" item `elem` [String "text", String "link", String "file"]]
 
 dataTable :: Value -> Result ()
 dataTable value = do

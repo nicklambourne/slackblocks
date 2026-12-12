@@ -311,9 +311,13 @@ export interface RichTextFileInput {
   style?: RichTextElementStyle;
 }
 /** Wire payload for file, including snake_case keys. */
-export type RichTextFileWire = SlackWire<Omit<RichTextFileInput, "style"> & {
+export type RichTextFileWire = SlackWire<Pick<RichTextFileInput, "text" | "url"> & {
   /** Slack wire discriminator. */
   type: "file";
+  /** Slack file identifier. */
+  file_id: string;
+  /** Whether this file reference invokes a skill. */
+  is_skill_invocation?: boolean;
   /** Wire-format inline styling. */
   style?: Omit<RichTextElementStyle, "clientHighlight"> & {client_highlight?: boolean};
 }>;
@@ -337,9 +341,13 @@ export interface RichTextCanvasMessageUnfurlInput {
   style?: RichTextElementStyle;
 }
 /** Wire payload for canvas_message_unfurl, including snake_case keys. */
-export type RichTextCanvasMessageUnfurlWire = SlackWire<Omit<RichTextCanvasMessageUnfurlInput, "style"> & {
+export type RichTextCanvasMessageUnfurlWire = SlackWire<{
   /** Slack wire discriminator. */
   type: "canvas_message_unfurl";
+  /** Unmodified root message timestamp, including fractional digits. */
+  root_message_ts: string;
+  /** Channel containing the root message. */
+  root_message_channel: string;
   /** Wire-format inline styling. */
   style?: Omit<RichTextElementStyle, "clientHighlight"> & {client_highlight?: boolean};
 }>;

@@ -4981,7 +4981,7 @@
     {
       "package": "object",
       "name": "RichTextSectionElement",
-      "description": "An inline rich text element: text, a link, an emoji, or a channel, user, or user group mention."
+      "description": "An inline element for a rich text section or quote. Preformatted text accepts a narrower set."
     },
     {
       "package": "block",

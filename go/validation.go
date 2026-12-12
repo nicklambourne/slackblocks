@@ -345,6 +345,23 @@ func validateObjectContext(object Object, path string, inline bool) error {
 			return validationError(MissingRequired, path, "expected %s", field)
 		}
 	}
+	if typeName == "rich_text_preformatted" || typeName == "rich_text" || typeName == "rich_text_list" {
+		elements, err := sliceAt(object["elements"], child(path, "elements"))
+		if err != nil {
+			return err
+		}
+		for index, raw := range elements {
+			location := fmt.Sprintf("%s[%d]", child(path, "elements"), index)
+			element, err := objectAt(raw, location)
+			if err != nil {
+				return err
+			}
+			kind := objectType(element)
+			if kind == "date" || kind == "color" || kind == "file" || kind == "canvas_message_unfurl" || (kind == "emoji" && element["style"] != nil) {
+				return validationError(TypeMismatch, location, "inline elements require a rich text section or quote")
+			}
+		}
+	}
 	switch typeName {
 	case "color", "rich_text_file", "canvas_message_unfurl":
 		fields := []string{"value"}
@@ -395,20 +412,6 @@ func validateObjectContext(object Object, path string, inline bool) error {
 		}
 		if err := validateInlineStyle(object, path, "bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", "unlink"); err != nil {
 			return err
-		}
-	case "rich_text_preformatted":
-		elements, err := sliceAt(object["elements"], child(path, "elements"))
-		if err != nil {
-			return err
-		}
-		for index, raw := range elements {
-			element, err := objectAt(raw, fmt.Sprintf("%s[%d]", child(path, "elements"), index))
-			if err != nil {
-				return err
-			}
-			if kind := objectType(element); kind == "date" || kind == "color" || kind == "file" || kind == "canvas_message_unfurl" {
-				return validationError(TypeMismatch, fmt.Sprintf("%s[%d]", child(path, "elements"), index), "this inline element is not allowed in preformatted text")
-			}
 		}
 	case "emoji":
 		if err := validateInlineStyle(object, path, "bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"); err != nil {
@@ -1601,7 +1604,7 @@ func textCharacterCount(value any) int {
 	switch typed := value.(type) {
 	case Object:
 		switch objectType(typed) {
-		case "raw_text", "raw_number", "text", "link":
+		case "raw_text", "raw_number", "text", "link", "file":
 			text, _ := typed["text"].(string)
 			return utf8.RuneCountInString(text)
 		case "rich_text", "rich_text_section", "rich_text_list", "rich_text_quote", "rich_text_preformatted":

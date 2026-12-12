@@ -284,16 +284,19 @@ public final class Validator {
           child(path, "style.underline"),
           "underline is not supported by this element");
     }
-    if (type.equals("rich_text_preformatted")) {
+    if (Set.of("rich_text", "rich_text_list", "rich_text_preformatted").contains(type)) {
       List<?> elements = listAt(value.get("elements"), child(path, "elements"));
-      for (int i = 0; i < elements.size(); i++)
+      for (int i = 0; i < elements.size(); i++) {
         if (elements.get(i) instanceof Map<?, ?> element
-            && Set.of("date", "color", "file", "canvas_message_unfurl")
-                .contains(element.get("type")))
+            && element.get("type") instanceof String kind
+            && (Set.of("date", "color", "file", "canvas_message_unfurl").contains(kind)
+                || (kind.equals("emoji") && element.containsKey("style")))) {
           fail(
               ErrorCategory.TYPE_MISMATCH,
               child(path, "elements[" + i + "]"),
-              "this inline element is not allowed in preformatted text");
+              "inline elements require a rich text section or quote");
+        }
+      }
     }
     switch (type) {
       case "color", "rich_text_file", "canvas_message_unfurl" -> {
@@ -336,7 +339,9 @@ public final class Validator {
         Object timestamp = value.get("timestamp");
         if (!(timestamp instanceof Number number)
             || !Double.isFinite(number.doubleValue())
-            || Math.rint(number.doubleValue()) != number.doubleValue())
+            || Math.rint(number.doubleValue()) != number.doubleValue()
+            || (number instanceof java.math.BigDecimal decimal
+                && decimal.stripTrailingZeros().scale() > 0))
           fail(
               ErrorCategory.TYPE_MISMATCH, child(path, "timestamp"), "expected whole Unix seconds");
         for (String field : List.of("format", "timezone", "url", "fallback")) {
@@ -1458,7 +1463,7 @@ public final class Validator {
     if (value instanceof Map<?, ?>) {
       Map<String, Object> object = objectAt(value, "");
       return switch (objectType(object)) {
-        case "raw_text", "raw_number", "text", "link" ->
+        case "raw_text", "raw_number", "text", "link", "file" ->
             object.get("text") instanceof String text ? text.codePointCount(0, text.length()) : 0;
         case "rich_text",
             "rich_text_section",

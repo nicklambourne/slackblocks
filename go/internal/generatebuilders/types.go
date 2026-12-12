@@ -30,7 +30,7 @@ var markers = map[string]marker{
 	"DataTableCell":          {name: "DataTableCell", method: "slackblocksDataTableCell", description: "DataTableCell is raw text, a raw number, or a rich text block that can appear as a data table cell."},
 	"Chart":                  {name: "Chart", method: "slackblocksChart", description: "Chart is a pie, bar, area, or line chart that a data visualization block can display."},
 	"RichTextBlockElement":   {name: "RichTextBlockElement", method: "slackblocksRichTextBlockElement", description: "RichTextBlockElement is a section, list, preformatted block, or quote inside a rich text block."},
-	"RichTextSectionElement": {name: "RichTextSectionElement", method: "slackblocksRichTextSectionElement", description: "RichTextSectionElement is inline rich text: text, a link, an emoji, or a channel, user, or user group mention."},
+	"RichTextSectionElement": {name: "RichTextSectionElement", method: "slackblocksRichTextSectionElement", description: "RichTextSectionElement is an inline element for a rich text section or quote. Preformatted text accepts a narrower set."},
 	"Text":                   {name: "TextObject", method: "slackblocksTextObject", description: "TextObject is a plain_text or mrkdwn text composition object."},
 }
 
@@ -188,6 +188,8 @@ func (t typing) markerDeclarations(shared model) string {
 	output.WriteString(`// RichTextStyle sets formatting flags on inline rich text, such as
 // RichTextStyle{"bold": true, "italic": false}. Text and links support bold, italic, strike,
 // and code; mentions support bold, italic, strike, highlight, client_highlight, and unlink.
+// Emoji, color, inline file and canvas references support the mention flags plus
+// underline. Dates also support code.
 type RichTextStyle map[string]bool
 
 func (style RichTextStyle) object() Object {

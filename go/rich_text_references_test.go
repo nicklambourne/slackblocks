@@ -4,8 +4,24 @@ import (
 	"encoding/json"
 	slackblocks "github.com/nicklambourne/slackblocks/go/v4"
 	slack "github.com/slack-go/slack"
+	"strings"
 	"testing"
 )
+
+func TestInlineFileTableBudget(t *testing.T) {
+	table := func(count int) error {
+		file := slackblocks.NewRichTextFile().FileID("F12345678").Text(strings.Repeat("😀", count)).URL("https://example.com")
+		cell := slackblocks.NewRichTextBlock().Elements(slackblocks.NewRichTextSection().Elements(file))
+		_, err := slackblocks.NewTableBlock().Rows([]slackblocks.TableCell{cell}).Build()
+		return err
+	}
+	if err := table(10000); err != nil {
+		t.Fatal(err)
+	}
+	if err := table(10001); err == nil {
+		t.Fatal("file label exceeded table budget")
+	}
+}
 
 func TestReferenceFileContextAndSDK(t *testing.T) {
 	file := slackblocks.NewRichTextFile().FileID("F12345678").IsSkillInvocation(false)

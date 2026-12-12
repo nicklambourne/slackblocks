@@ -100,7 +100,9 @@ the complete prompt remains expandable. See [official-source evidence](evidence/
 Emoji accepts optional boolean bold, italic, strike, highlight, client_highlight,
 underline and unlink flags. Explicit false is retained; unsupported flags and
 non-booleans are rejected. Existing link code styling remains supported, including
-false. Native public constructors and runtime floors remain compatible.
+false. Reject styled emoji in preformatted text, including all-false styles.
+Keep the existing local behavior for unstyled emoji for compatibility.
+Native public constructors and runtime floors remain compatible.
 See `evidence/rich-text-styles-20261212.json` for official references and schema probes.
 
 
@@ -111,4 +113,4 @@ See `evidence/rich-text-styles-20261212.json` for official references and schema
 
 ### Rich-text references (1.10.0)
 
-`RichTextColor`, `RichTextFile` and `RichTextCanvasMessageUnfurl` are section elements also allowed in quotes and list sections. All strings are nonempty; canvas timestamps remain strings without precision loss. Each accepts the seven emoji style flags, excluding `code`. The inline `file` and existing `FileBlock` wire discriminator are resolved by native type or receiving role, never by field presence. Color spelling is preserved without imposing an undocumented format restriction. See `evidence/rich-text-references-20261212.json` and the executable reference guide.
+`RichTextColor`, `RichTextFile` and `RichTextCanvasMessageUnfurl` are section elements also allowed in quotes and list sections. Count file display text toward table and data table content limits, excluding file identifiers and URLs. All strings are nonempty; canvas timestamps remain strings without precision loss. Each accepts the seven emoji style flags, excluding `code`. The inline `file` and existing `FileBlock` wire discriminator are resolved by native type or receiving role, never by field presence. Color spelling is preserved without imposing an undocumented format restriction. See `evidence/rich-text-references-20261212.json` and the executable reference guide.

@@ -9,6 +9,18 @@ use Slackblocks as S;
 
 final class RichTextReferencesTest extends TestCase
 {
+    public function testTableCountsDisplayedFileTextOnly(): void
+    {
+        $table = static function (int $count): S\TableBlock {
+            $file = new S\RichTextFile('F12345678', text: str_repeat('😀', $count), url: 'https://example.com');
+            $cell = new S\RichTextBlock([new S\RichTextSection([$file])]);
+            return new S\TableBlock([[$cell]]);
+        };
+        $table(10000);
+        $this->expectException(S\ValidationError::class);
+        $table(10001);
+    }
+
     public function testFileContextAndStyles(): void
     {
         self::assertSame('legacy', (new S\FileBlock('legacy'))->externalId);

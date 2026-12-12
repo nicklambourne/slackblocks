@@ -42,7 +42,10 @@ module Slackblocks
       case klass.name.split("::").last
       when "RichTextCodeBlock"
         wire.fetch("elements").each_with_index do |element, index|
-          fail!("type-mismatch", "#{path}.elements[#{index}]", "this inline element is not allowed in preformatted text") if %w[date color file canvas_message_unfurl].include?(element["type"])
+          styled_emoji = element["type"] == "emoji" && element.key?("style")
+          if %w[date color file canvas_message_unfurl].include?(element["type"]) || styled_emoji
+            fail!("type-mismatch", "#{path}.elements[#{index}]", "this inline element is not allowed in preformatted text")
+          end
         end
       when "AuthProviderBlock"
         %w[icon_url auth_url disconnect_url].each do |key|
@@ -306,7 +309,7 @@ module Slackblocks
         node.sum { |child| characters(child) }
       when Hash
         case node["type"]
-        when "raw_text", "raw_number", "text", "link"
+        when "raw_text", "raw_number", "text", "link", "file"
           text = node["text"]
           text.is_a?(String) ? text.length : 0
         when "rich_text", "rich_text_section", "rich_text_list", "rich_text_quote", "rich_text_preformatted"

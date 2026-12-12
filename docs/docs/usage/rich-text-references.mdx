@@ -20,6 +20,11 @@ validator accepts other nonempty strings. Slackblocks therefore checks the
 string type and nonemptiness without promising that every accepted string will
 render as a color. The attachment `Color` helper retains its existing rules.
 
+A file's optional `text` label counts toward table and data table text limits.
+File IDs, URLs and canvas timestamps do not. In TypeScript, use camelCase input
+fields and read the built payload using `file_id`, `is_skill_invocation`,
+`root_message_ts` and `root_message_channel`.
+
 Canvas timestamps are strings, unlike the integer seconds used by `RichTextDate`.
 Do not convert them to a floating-point number: that can lose fractional digits.
 Neither file IDs nor canvas references grant access to their targets. Slack

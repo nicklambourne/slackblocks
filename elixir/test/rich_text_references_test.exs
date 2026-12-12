@@ -1,7 +1,25 @@
 defmodule Slackblocks.RichTextReferencesTest do
   use ExUnit.Case, async: true
   alias Slackblocks.Blocks.File, as: FileBlock
+  alias Slackblocks.Blocks.{RichText, Table}
   alias Slackblocks.RichText.{CanvasMessageUnfurl, Color, File, Section, Style}
+
+  test "tables count the displayed file text only" do
+    table = fn count ->
+      file =
+        File.new!(
+          file_id: "F12345678",
+          text: String.duplicate("😀", count),
+          url: "https://example.com"
+        )
+
+      cell = RichText.new!(elements: [Section.new!(elements: [file])])
+      Table.new(rows: [[cell]])
+    end
+
+    assert {:ok, _} = table.(10_000)
+    assert {:error, _} = table.(10_001)
+  end
 
   test "file roles and unsupported false style flags" do
     assert FileBlock.new!(external_id: "legacy").external_id == "legacy"

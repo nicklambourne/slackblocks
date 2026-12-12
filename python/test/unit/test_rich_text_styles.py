@@ -2,8 +2,22 @@ import json
 
 import pytest
 
-from slackblocks import RichTextEmoji, RichTextLink
+from slackblocks import RichTextCodeBlock, RichTextEmoji, RichTextLink
 from slackblocks.errors import TypeMismatchError
+
+
+def test_preformatted_rejects_styled_emoji_even_after_mutation():
+    emoji = RichTextEmoji("wave")
+    block = RichTextCodeBlock(emoji)
+    assert json.loads(str(block))["elements"] == [{"type": "emoji", "name": "wave"}]
+    emoji.underline = False
+    with pytest.raises(TypeMismatchError):
+        RichTextCodeBlock(emoji)
+    with pytest.raises(TypeMismatchError):
+        str(block)
+    emoji.underline = "false"  # type: ignore[assignment]
+    with pytest.raises(TypeMismatchError):
+        str(emoji)
 
 
 def test_emoji_styles_preserve_old_positions_and_explicit_false():

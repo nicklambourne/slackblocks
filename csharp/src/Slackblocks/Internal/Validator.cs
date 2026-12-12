@@ -306,9 +306,17 @@ internal static partial class Validator
 
         if (type is "text" or "link" or "channel" or "user" or "usergroup" && value["style"] is JsonObject inlineStyle && inlineStyle.ContainsKey("underline"))
             Fail(ErrorCategory.TypeMismatch, Child(path, "style.underline"), "underline is not supported by this element");
-        if (type == "rich_text_preformatted" && value["elements"] is JsonArray inlineElements)
+        if (type is "rich_text_preformatted" or "rich_text" or "rich_text_list" && value["elements"] is JsonArray inlineElements)
+        {
             for (var i = 0; i < inlineElements.Count; i++)
-                if (inlineElements[i] is JsonObject element && element["type"]?.GetValue<string>() is "date" or "color" or "file" or "canvas_message_unfurl") Fail(ErrorCategory.TypeMismatch, Child(path, $"elements[{i}]"), "this inline element is not allowed in preformatted text");
+            {
+                if (inlineElements[i] is JsonObject element && JsonValues.IsString(element["type"], out var kind)
+                    && (kind is "date" or "color" or "file" or "canvas_message_unfurl" || (kind == "emoji" && element.ContainsKey("style"))))
+                {
+                    Fail(ErrorCategory.TypeMismatch, Child(path, $"elements[{i}]"), "inline elements require a rich text section or quote");
+                }
+            }
+        }
         switch (type)
         {
             case "color":
@@ -1414,7 +1422,7 @@ internal static partial class Validator
         {
             return ObjectType(obj) switch
             {
-                "raw_text" or "raw_number" or "text" or "link" => JsonValues.IsString(obj["text"], out var text) ? JsonValues.CodePoints(text) : 0,
+                "raw_text" or "raw_number" or "text" or "link" or "file" => JsonValues.IsString(obj["text"], out var text) ? JsonValues.CodePoints(text) : 0,
                 "rich_text" or "rich_text_section" or "rich_text_list" or "rich_text_quote" or "rich_text_preformatted" => TextCharacterCount(obj["elements"]),
                 _ => 0,
             };

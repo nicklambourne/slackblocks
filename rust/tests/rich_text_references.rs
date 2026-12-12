@@ -4,6 +4,18 @@ use slackblocks::{
     RichTextStyle,
 };
 #[test]
+fn tables_count_displayed_file_text_only() {
+    let table = |count| {
+        let file = json!({"type":"file","file_id":"F12345678","text":"😀".repeat(count),"url":"https://example.com"});
+        let cell =
+            json!({"type":"rich_text","elements":[{"type":"rich_text_section","elements":[file]}]});
+        serde_json::from_value::<slackblocks::TableBlock>(json!({"type":"table","rows":[[cell]]}))
+    };
+    assert!(table(10_000).is_ok());
+    assert!(table(10_001).is_err());
+}
+
+#[test]
 fn file_roles_and_unsupported_styles() {
     assert_eq!(
         serde_json::to_value(FileBlock::builder().external_id("legacy").build().unwrap()).unwrap()

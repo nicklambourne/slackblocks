@@ -9,6 +9,20 @@ namespace Slackblocks.Tests;
 public sealed class RichTextReferencesTests
 {
     [Fact]
+    public void CountsDisplayedFileTextOnly()
+    {
+        static TableBlock FileTable(int count)
+        {
+            var label = string.Concat(System.Linq.Enumerable.Repeat("😀", count));
+            var file = new RichTextFile("F12345678", text: label, url: "https://example.com");
+            return new TableBlock([[new RichTextBlock([new RichTextSection([file])])]]);
+        }
+
+        _ = FileTable(10_000);
+        Assert.Throws<ValidationException>(() => FileTable(10_001));
+    }
+
+    [Fact]
     public void FileContextAndUnsupportedStyles()
     {
         Assert.Equal("legacy", new FileBlock("legacy").ExternalId);

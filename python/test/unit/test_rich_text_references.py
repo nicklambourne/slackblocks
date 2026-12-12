@@ -3,13 +3,31 @@ import json
 import pytest
 
 from slackblocks import (
+    DataTableBlock,
     FileBlock,
+    LengthError,
+    RawText,
+    RichTextBlock,
     RichTextCanvasMessageUnfurl,
     RichTextColor,
     RichTextFile,
     RichTextSection,
+    TableBlock,
 )
 from slackblocks.errors import TypeMismatchError
+
+
+def test_file_labels_count_toward_table_limits_but_file_metadata_does_not():
+    def cell(count):
+        file = RichTextFile("F12345678", text="😀" * count, url="https://example.com")
+        return RichTextSection(file)
+
+    TableBlock(rows=[[cell(10_000)]])
+    with pytest.raises(LengthError):
+        TableBlock(rows=[[cell(10_001)]])
+    DataTableBlock(rows=[[RawText("H")], [RichTextBlock(cell(19_999))]], caption="Files")
+    with pytest.raises(LengthError):
+        DataTableBlock(rows=[[RawText("H")], [RichTextBlock(cell(20_000))]], caption="Files")
 
 
 @pytest.mark.parametrize(
