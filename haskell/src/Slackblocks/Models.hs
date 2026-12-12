@@ -4981,9 +4981,9 @@ data RichTextEmoji = CheckedRichTextEmoji RichTextEmojiFields (Maybe RichTextEle
 
 -- | Existing editable construction input. Use 'withRichTextEmojiStyle' for typed styling.
 data RichTextEmojiFields = RichTextEmojiFields
-  { -- | Emoji shortcode, without colons.
+  { -- | Required. Emoji shortcode, without colons.
     richTextEmojiName :: Text,
-    -- | Optional skin tone, retained for existing callers.
+    -- | Optional; Nothing omits the field. Factory default: Nothing. Skin tone from 1 to 6.
     richTextEmojiSkinTone :: Maybe Integer,
     -- | Extensions. The legacy inspection projection carries style here so edit/rebuild preserves it.
     richTextEmojiExtensions :: Map Text Value
@@ -5000,7 +5000,7 @@ inspectRichTextEmoji :: RichTextEmoji -> RichTextEmojiFields
 inspectRichTextEmoji (CheckedRichTextEmoji fields style) =
   fields {richTextEmojiExtensions = maybe (richTextEmojiExtensions fields) (\value -> Map.insert "style" (toJSON value) (richTextEmojiExtensions fields)) style}
 
--- | Get the native style, or Nothing if absent.
+-- | Optional; Nothing omits the field. Factory default: Nothing. Get the native checked emoji style.
 richTextEmojiStyle :: RichTextEmoji -> Maybe RichTextElementStyle
 richTextEmojiStyle (CheckedRichTextEmoji _ style) = style
 
