@@ -4,6 +4,46 @@ defmodule Slackblocks.Test.ValidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"rich_text/rich_text_emoji_styled",
+       fn ->
+         Slackblocks.RichText.Emoji.new!(
+           name: "wave",
+           skin_tone: 2,
+           style:
+             Slackblocks.RichText.Style.new!(
+               bold: true,
+               italic: false,
+               strike: true,
+               highlight: false,
+               client_highlight: true,
+               underline: true,
+               unlink: false
+             )
+         )
+       end},
+      {"rich_text/rich_text_emoji_style_false",
+       fn ->
+         Slackblocks.RichText.Emoji.new!(
+           name: "wave",
+           style:
+             Slackblocks.RichText.Style.new!(
+               bold: false,
+               italic: false,
+               strike: false,
+               highlight: false,
+               client_highlight: false,
+               underline: false,
+               unlink: false
+             )
+         )
+       end},
+      {"rich_text/rich_text_link_code_false",
+       fn ->
+         Slackblocks.RichText.Link.new!(
+           url: "https://example.com",
+           style: Slackblocks.RichText.Style.new!(code: false)
+         )
+       end},
       {"blocks/auth_provider_all_fallbacks",
        fn ->
          Blocks.AuthProvider.new!(

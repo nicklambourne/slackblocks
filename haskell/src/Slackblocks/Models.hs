@@ -370,6 +370,8 @@ module Slackblocks.Models
     richTextEmoji,
     buildRichTextEmoji,
     inspectRichTextEmoji,
+    withRichTextEmojiStyle,
+    richTextEmojiStyle,
     RichTextLink,
     RichTextLinkFields (..),
     richTextLink,
@@ -779,7 +781,7 @@ specVersion :: Text
 
 packageVersion = "4.0.0"
 
-specVersion = "1.7.0"
+specVersion = "1.8.0"
 
 -- | Severity levels supported by alert blocks.
 data AlertLevel
@@ -4974,52 +4976,70 @@ instance FromSlackJSON RichTextCodeBlock where
 
 instance FromJSON RichTextCodeBlock where parseJSON = checkedParser
 
--- | An emoji inside rich text.
---
--- <https://docs.slack.dev/reference/block-kit/blocks/rich-text-block>
-newtype RichTextEmoji = CheckedRichTextEmoji RichTextEmojiFields deriving (Eq, Show)
+-- | An emoji inside rich text. Supports an optional checked inline style.
+data RichTextEmoji = CheckedRichTextEmoji RichTextEmojiFields (Maybe RichTextElementStyle) deriving (Eq, Show)
 
--- | Editable construction input. Call 'buildRichTextEmoji' before encoding.
+-- | Existing editable construction input. Use 'withRichTextEmojiStyle' for typed styling.
 data RichTextEmojiFields = RichTextEmojiFields
-  { -- | Sets the emoji shortcode name, without colons. Required.
+  { -- | Required. Emoji shortcode, without colons.
     richTextEmojiName :: Text,
-    -- | Sets the emoji skin tone, from 1 to 6. Optional; Nothing omits the field. Factory default: @Nothing@.
-    richTextEmojiSkinTone :: Maybe (Integer),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Optional; Nothing omits the field. Factory default: Nothing. Skin tone from 1 to 6.
+    richTextEmojiSkinTone :: Maybe Integer,
+    -- | Extensions. The legacy inspection projection carries style here so edit/rebuild preserves it.
     richTextEmojiExtensions :: Map Text Value
   }
   deriving (Eq, Show)
 
--- | Start editable fields for RichTextEmoji; required arguments follow the signature.
--- Optional fields start absent except the explicit shared defaults; no block ID is invented.
--- Finish with 'buildRichTextEmoji' to validate before JSON encoding.
+-- | Start an emoji with no skin tone, extensions or style.
 richTextEmoji :: Text -> RichTextEmojiFields
-richTextEmoji arg0 = RichTextEmojiFields (arg0) (Nothing) (Map.empty)
+richTextEmoji name = RichTextEmojiFields name Nothing Map.empty
 
--- | Inspect immutable construction fields. Rebuild edits with 'buildRichTextEmoji' to revalidate.
+-- | Inspect legacy construction fields. Style is preserved in extensions for a lossless rebuild.
+-- New code reads and edits style with 'richTextEmojiStyle' and 'withRichTextEmojiStyle'.
 inspectRichTextEmoji :: RichTextEmoji -> RichTextEmojiFields
-inspectRichTextEmoji (CheckedRichTextEmoji fields) = fields
+inspectRichTextEmoji (CheckedRichTextEmoji fields style) =
+  fields {richTextEmojiExtensions = maybe (richTextEmojiExtensions fields) (\value -> Map.insert "style" (toJSON value) (richTextEmojiExtensions fields)) style}
 
--- | Validate fields, extensions and receiving context. Return structured errors or a checked RichTextEmoji.
+-- | Optional; Nothing omits the field. Factory default: Nothing. Get the native checked emoji style.
+richTextEmojiStyle :: RichTextEmoji -> Maybe RichTextElementStyle
+richTextEmojiStyle (CheckedRichTextEmoji _ style) = style
+
+-- | Replace or remove the style; unsupported flags, including explicit False, fail validation.
+withRichTextEmojiStyle :: Maybe RichTextElementStyle -> RichTextEmoji -> Result RichTextEmoji
+withRichTextEmojiStyle style (CheckedRichTextEmoji fields _) = checkedRichTextEmoji fields style
+
+-- | Validate legacy fields and recover any style retained by 'inspectRichTextEmoji'.
 buildRichTextEmoji :: RichTextEmojiFields -> Result RichTextEmoji
 buildRichTextEmoji fields = do
-  checkExtensions ["name", "skin_tone"] (richTextEmojiExtensions fields)
-  validateFields "RichTextEmoji" (wireRichTextEmoji fields)
-  pure (CheckedRichTextEmoji fields)
+  style <- case Map.lookup "style" (richTextEmojiExtensions fields) of
+    Nothing -> pure Nothing
+    Just Null -> pure Nothing
+    Just value -> Just <$> atField "style" (fromSlackJSON value)
+  let clean = fields {richTextEmojiExtensions = Map.delete "style" (richTextEmojiExtensions fields)}
+  checkedRichTextEmoji clean style
 
-wireRichTextEmoji :: RichTextEmojiFields -> Value
-wireRichTextEmoji fields =
-  object $
-    ["type" .= ("emoji" :: Text)] <> ["name" .= (richTextEmojiName fields)] <> optional "skin_tone" (richTextEmojiSkinTone fields) <> extensionPairs (richTextEmojiExtensions fields)
+checkedRichTextEmoji :: RichTextEmojiFields -> Maybe RichTextElementStyle -> Result RichTextEmoji
+checkedRichTextEmoji fields style = do
+  checkExtensions ["name", "skin_tone", "style"] (richTextEmojiExtensions fields)
+  let value = CheckedRichTextEmoji fields style
+  validateFields "RichTextEmoji" (toJSON value)
+  pure value
 
-instance ToJSON RichTextEmoji where toJSON (CheckedRichTextEmoji fields) = wireRichTextEmoji fields
+instance ToJSON RichTextEmoji where
+  toJSON (CheckedRichTextEmoji fields style) =
+    object $
+      ["type" .= ("emoji" :: Text), "name" .= richTextEmojiName fields]
+        <> optional "skin_tone" (richTextEmojiSkinTone fields)
+        <> optional "style" style
+        <> extensionPairs (richTextEmojiExtensions fields)
 
 instance FromSlackJSON RichTextEmoji where
   fromSlackJSON value = do
     fields <- wireObject "emoji" value
     parsedName <- required "name" fields
     parsedSkinTone <- optionalField "skin_tone" fields
-    buildRichTextEmoji (RichTextEmojiFields parsedName parsedSkinTone (remaining ["name", "skin_tone"] fields))
+    parsedStyle <- optionalField "style" fields
+    checkedRichTextEmoji (RichTextEmojiFields parsedName parsedSkinTone (remaining ["name", "skin_tone", "style"] fields)) parsedStyle
 
 instance FromJSON RichTextEmoji where parseJSON = checkedParser
 

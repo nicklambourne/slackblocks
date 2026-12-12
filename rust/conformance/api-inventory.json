@@ -2205,6 +2205,7 @@
     "fn into_builder (self) -> RichTextEmojiBuilder",
     "fn name (& self) -> & str",
     "fn skin_tone (& self) -> Option < i64 >",
+    "fn style (& self) -> Option < & RichTextStyle >",
     "impl Deserialize < 'de >",
     "impl FromWire",
     "impl Serialize",
@@ -2213,9 +2214,11 @@
   "RichTextEmojiBuilder": [
     "fn build (self) -> Result < RichTextEmoji , ValidationError >",
     "fn clear_skin_tone (mut self) -> Self",
+    "fn clear_style (mut self) -> Self",
     "fn extension (mut self , key : impl Into < String > , value : impl Into < Value >) -> Self",
     "fn name (mut self , value : impl Into < String >) -> Self",
     "fn skin_tone (mut self , value : i64) -> Self",
+    "fn style (mut self , value : RichTextStyle) -> Self",
     "impl Default"
   ],
   "RichTextInputElement": [
@@ -2382,10 +2385,12 @@
     "fn is_highlight (& self) -> Option < bool >",
     "fn is_italic (& self) -> Option < bool >",
     "fn is_strike (& self) -> Option < bool >",
+    "fn is_underline (& self) -> Option < bool >",
     "fn is_unlink (& self) -> Option < bool >",
     "fn italic (mut self , value : bool) -> Self",
     "fn new () -> Self",
     "fn strike (mut self , value : bool) -> Self",
+    "fn underline (mut self , value : bool) -> Self",
     "fn unlink (mut self , value : bool) -> Self",
     "impl Deserialize < 'de >",
     "impl FromWire",

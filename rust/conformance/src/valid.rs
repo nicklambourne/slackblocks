@@ -10,6 +10,64 @@ pub struct ValidCase {
 
 pub const VALID: &[ValidCase] = &[
     ValidCase {
+        id: "rich_text/rich_text_emoji_styled",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextEmoji::builder()
+                    .name("wave")
+                    .skin_tone(2)
+                    .style(
+                        RichTextStyle::new()
+                            .bold(true)
+                            .italic(false)
+                            .strike(true)
+                            .highlight(false)
+                            .client_highlight(true)
+                            .underline(true)
+                            .unlink(false),
+                    )
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextEmoji::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/rich_text_emoji_style_false",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextEmoji::builder()
+                    .name("wave")
+                    .style(
+                        RichTextStyle::new()
+                            .bold(false)
+                            .italic(false)
+                            .strike(false)
+                            .highlight(false)
+                            .client_highlight(false)
+                            .underline(false)
+                            .unlink(false),
+                    )
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextEmoji::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/rich_text_link_code_false",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextLink::builder()
+                    .url("https://example.com")
+                    .style(RichTextStyle::new().code(false))
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextLink::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
         id: "blocks/auth_provider_all_fallbacks",
         build: || {
             Ok(serde_json::to_value(

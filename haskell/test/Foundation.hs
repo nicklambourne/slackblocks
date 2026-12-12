@@ -40,6 +40,9 @@ main = do
   let empty = buildPlainText (plainText "")
   assert "empty text rejected" $ either (all ((== LengthExceeded) . errorCategory)) (const False) empty
   boundary <- either (fail . show) pure $ buildPlainText (plainText (T.replicate 3000 "😀"))
+  let emojiCode extra = fromValue (object ["type" .= ("rich_text_preformatted" :: T.Text), "elements" .= [object (["type" .= ("emoji" :: T.Text), "name" .= ("wave" :: T.Text)] ++ extra)]]) :: Result RichTextCodeBlock
+  _ <- either (fail . show) pure (emojiCode [])
+  assert "reject styled emoji in preformatted text" $ either (all ((== TypeMismatch) . errorCategory)) (const False) (emojiCode ["style" .= object ["underline" .= False]])
   assert "Unicode counts code points" $ plainTextText (inspectPlainText boundary) == T.replicate 3000 "😀"
   assert "Unicode over-limit rejected" $ either (const True) (const False) $ buildPlainText (plainText (T.replicate 3001 "😀"))
   assert "checked editing" $ either (const True) (const False) $ buildPlainText ((inspectPlainText boundary) {plainTextText = ""})
@@ -62,5 +65,5 @@ main = do
   assert "layout false preserved" $ layoutBlockIsLabelVisible (inspectLayoutBlock changed) == Just False
   assert "layout typed width" $ layoutItemWidth (inspectLayoutItem item) == Just LayoutWidthWide
   assert "layout native decoding" $ (fromValue (toJSON changed) :: Result LayoutBlock) == Right changed
-  assert "spec identity" $ specVersion == "1.7.0"
+  assert "spec identity" $ specVersion == "1.8.0"
   putStrLn "Foundation construction, wire, Unicode, editing and prompt controls passed."

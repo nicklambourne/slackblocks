@@ -860,10 +860,10 @@ module Slackblocks
   class RichTextEmoji
     include Value
     include RichTextSectionElement
-    attr_reader :name, :skin_tone, :additional_fields
+    attr_reader :name, :skin_tone, :style, :additional_fields
   end
   RichTextEmoji.const_set(:WIRE_TYPE, "emoji")
-  RichTextEmoji.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "name", "wire" => "name", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => true}, {"name" => "skin_tone", "wire" => "skin_tone", "kind" => "int", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => false}]))
+  RichTextEmoji.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "name", "wire" => "name", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => true}, {"name" => "skin_tone", "wire" => "skin_tone", "kind" => "int", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => false}, {"name" => "style", "wire" => "style", "kind" => "style", "target" => nil, "coerce" => nil, "flags" => ["bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"], "limits" => nil, "required" => false}]))
   RichTextEmoji.const_set(:DEFAULTS, Value.deep_freeze({}))
   RichTextEmoji.singleton_class.prepend(KeywordOnly)
 

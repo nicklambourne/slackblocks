@@ -323,12 +323,41 @@ func validateBuilder(name string, object Object) error {
 
 func validateObject(object Object, path string) error {
 	typeName, _ := object["type"].(string)
+	switch typeName {
+	case "text", "link", "channel", "user", "usergroup":
+		if style, ok := object["style"].(Object); ok {
+			if _, present := style["underline"]; present {
+				return validationError(TypeMismatch, child(path, "style.underline"), "underline is not supported by this element")
+			}
+		}
+	}
 	for _, field := range requiredFields[typeName] {
 		if _, ok := object[field]; !ok {
 			return validationError(MissingRequired, path, "expected %s", field)
 		}
 	}
+	if typeName == "rich_text_preformatted" || typeName == "rich_text" || typeName == "rich_text_list" {
+		elements, err := sliceAt(object["elements"], child(path, "elements"))
+		if err != nil {
+			return err
+		}
+		for index, raw := range elements {
+			location := fmt.Sprintf("%s[%d]", child(path, "elements"), index)
+			element, err := objectAt(raw, location)
+			if err != nil {
+				return err
+			}
+			kind := objectType(element)
+			if kind == "emoji" && element["style"] != nil {
+				return validationError(TypeMismatch, location, "inline elements require a rich text section or quote")
+			}
+		}
+	}
 	switch typeName {
+	case "emoji":
+		if err := validateInlineStyle(object, path, "bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"); err != nil {
+			return err
+		}
 	case "channel":
 		if raw, present := object["tab_id"]; present {
 			value, ok := raw.(string)
@@ -1616,3 +1645,28 @@ func validateAuthProvider(object Object, path string) error {
 
 var authProviderURL = regexp.MustCompile(`^(https://[^/?#@\x00-\x20\x7f]+|http://(?:localhost|127\.0\.0\.1)(?::[0-9]+)?)(?:[/?#][^\x00-\x20\x7f]*)?$`)
 var authProviderIconURL = regexp.MustCompile(`^https://[^/?#@\x00-\x20\x7f]+(?:[/?#][^\x00-\x20\x7f]*)?$`)
+
+// validateInlineStyle checks the receiving element's complete flag set, including false.
+func validateInlineStyle(value Object, path string, allowed ...string) error {
+	raw, present := value["style"]
+	if !present {
+		return nil
+	}
+	style, err := objectAt(raw, child(path, "style"))
+	if err != nil {
+		return err
+	}
+	for flag, enabled := range style {
+		valid := false
+		for _, candidate := range allowed {
+			if flag == candidate {
+				valid = true
+				break
+			}
+		}
+		if _, ok := enabled.(bool); !valid || !ok {
+			return validationError(TypeMismatch, child(child(path, "style"), flag), "unsupported or non-boolean style flag")
+		}
+	}
+	return nil
+}

@@ -75,7 +75,7 @@ internal sealed class FixtureDriver
         // Legacy CLR overloads coexist with the complete native field API.
         var constructor = type == typeof(Slackblocks.Elements.ButtonElement)
             ? type.GetConstructors().Single(item => item.GetParameters().Length == 10)
-            : type == typeof(Slackblocks.Objects.RichTextChannel)
+            : (type == typeof(Slackblocks.Objects.RichTextChannel) || type == typeof(Slackblocks.Objects.RichTextEmoji))
                 ? type.GetConstructors().Single(item => item.GetParameters().Length == 4)
                 : type.GetConstructors().Single();
         var fieldsByParameter = spec["fields"]!.AsArray()
@@ -370,7 +370,7 @@ internal sealed class FixtureDriver
         }
 
         var allowed = field["flags"]!.AsArray().Select(flag => flag!.GetValue<string>()).ToHashSet(StringComparer.Ordinal);
-        var constructor = typeof(RichTextStyle).GetConstructors().Single();
+        var constructor = typeof(RichTextStyle).GetConstructors().Single(item => item.GetParameters().Length == 8);
         var parameters = constructor.GetParameters();
         var arguments = parameters.Select(parameter => (object?)null).ToArray();
         foreach (var (flag, setting) in flags)

@@ -14,6 +14,15 @@ import {
 import { validateSurfaceBlocks } from "./surfaces.js";
 import type { BlockKitPayload, JsonObject, JsonValue } from "./types.js";
 
+function validateInlineStyle(value: JsonObject, path: string, allowed: string[]): void {
+  if (value.style === undefined) return;
+  const stylePath = child(path, "style");
+  for (const [flag, enabled] of Object.entries(objectAt(value.style, stylePath))) {
+    if (!allowed.includes(flag) || typeof enabled !== "boolean")
+      throw new TypeMismatchError(child(stylePath, flag), "unsupported or non-boolean style flag");
+  }
+}
+
 function textValue(value: unknown): string | undefined {
   if (typeof value === "string") return value;
   if (
@@ -471,6 +480,18 @@ function validateKnownObject(
   key: string | undefined,
 ): void {
   const type = object.type;
+  if ((type === "rich_text_preformatted" || type === "rich_text" || type === "rich_text_list") && Array.isArray(object.elements)) {
+    object.elements.forEach((element, index) => {
+      if (!element || typeof element !== "object" || Array.isArray(element)) return;
+      const styledEmoji = element.type === "emoji" && element.style !== undefined;
+      if (styledEmoji) {
+        throw new TypeMismatchError(child(path, `elements[${index}]`), "inline elements require a rich text section or quote");
+      }
+    });
+  }
+  if (["text", "link", "channel", "user", "usergroup"].includes(type as string) && object.style && typeof object.style === "object" && !Array.isArray(object.style) && object.style.underline !== undefined) {
+    throw new TypeMismatchError(child(path, "style.underline"), "underline is not supported by this element");
+  }
   if (type === "multi_external_select" && object.focus_on_load !== undefined) {
     throw new InvalidUsageError(child(path, "focus_on_load"), "unsupported for external multi-select menus; omit this field");
   }
@@ -543,6 +564,9 @@ function validateKnownObject(
   }
 
   switch (type) {
+    case "emoji":
+      validateInlineStyle(object, path, ["bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"]);
+      break;
     case "channel":
       if (object.tab_id !== undefined) {
         if (typeof object.tab_id !== "string") throw new TypeMismatchError(child(path, "tab_id"), "expected a string");

@@ -1,0 +1,130 @@
+{
+  "checked_date": "2026-12-12",
+  "sources": [
+    "https://docs.slack.dev/reference/block-kit/block-elements/emoji-element.md",
+    "https://docs.slack.dev/reference/block-kit/block-elements/link-element.md"
+  ],
+  "scope": "Schema validation only; no live messages, view publication or visual verification.",
+  "contract": {
+    "style_flags": [
+      "bold",
+      "italic",
+      "strike",
+      "highlight",
+      "client_highlight",
+      "underline",
+      "unlink"
+    ],
+    "explicit_false": "preserved",
+    "unsupported_flags": "rejected even when false"
+  },
+  "probes": [
+    {
+      "at": "2026-12-12T03:42:13.656012+00:00",
+      "id": "emoji-message",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"emoji\", \"name\": \"wave\", \"style\": {\"bold\": false, \"italic\": false, \"strike\": false, \"highlight\": false, \"client_highlight\": false, \"underline\": false, \"unlink\": false}}]}]}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-12T03:42:16.006093+00:00",
+      "id": "emoji-modal",
+      "request": {
+        "view": "{\"type\": \"modal\", \"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"emoji\", \"name\": \"wave\", \"style\": {\"bold\": false, \"italic\": false, \"strike\": false, \"highlight\": false, \"client_highlight\": false, \"underline\": false, \"unlink\": false}}]}]}], \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-12T03:42:18.350436+00:00",
+      "id": "emoji-home",
+      "request": {
+        "view": "{\"type\": \"home\", \"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"emoji\", \"name\": \"wave\", \"style\": {\"bold\": false, \"italic\": false, \"strike\": false, \"highlight\": false, \"client_highlight\": false, \"underline\": false, \"unlink\": false}}]}]}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-12T03:42:20.693486+00:00",
+      "id": "emoji-rich_text_quote",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_quote\", \"elements\": [{\"type\": \"emoji\", \"name\": \"wave\", \"style\": {\"bold\": false, \"italic\": false, \"strike\": false, \"highlight\": false, \"client_highlight\": false, \"underline\": false, \"unlink\": false}}]}]}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-12T03:42:23.043452+00:00",
+      "id": "emoji-rich_text_list",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_list\", \"style\": \"bullet\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"emoji\", \"name\": \"wave\", \"style\": {\"bold\": false, \"italic\": false, \"strike\": false, \"highlight\": false, \"client_highlight\": false, \"underline\": false, \"unlink\": false}}]}]}]}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-12T03:42:25.390015+00:00",
+      "id": "emoji-rich_text_preformatted",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_preformatted\", \"elements\": [{\"type\": \"emoji\", \"name\": \"wave\", \"style\": {\"bold\": false, \"italic\": false, \"strike\": false, \"highlight\": false, \"client_highlight\": false, \"underline\": false, \"unlink\": false}}]}]}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_message",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "enum",
+              "expected": [
+                "text"
+              ],
+              "got": "emoji"
+            },
+            "message": "unsupported type: emoji",
+            "pointer": "/blocks/0/elements/0/elements/0/type"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-12T03:43:50.346100+00:00",
+      "id": "emoji-code-false",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"emoji\", \"name\": \"wave\", \"style\": {\"code\": false}}]}]}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_message",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "message": "invalid additional property: code",
+            "constraint": {
+              "type": "additional_properties",
+              "got": "code"
+            },
+            "pointer": "/blocks/0/elements/0/elements/0/style"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-12T03:43:55.036834+00:00",
+      "id": "emoji-table",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"table\", \"rows\": [[{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"emoji\", \"name\": \"wave\", \"style\": {\"bold\": false, \"italic\": false, \"strike\": false, \"highlight\": false, \"client_highlight\": false, \"underline\": false, \"unlink\": false}}]}]}]]}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    }
+  ]
+}

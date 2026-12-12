@@ -618,6 +618,7 @@ def emit_model(t, registry):
         "BarChart",
         "AreaChart",
         "PlanBlock",
+        "RichTextCodeBlock",
     }:
         s.append(
             f'let wire = serde_json::to_value(&value).map_err(|e| ValidationError::new(ErrorCategory::TypeMismatch,"{n}",e.to_string()))?;'

@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.7.0",
+  "spec_version": "1.8.0",
   "capabilities": {
     "blocks.actions": [
       "blocks/actions_block_checkboxes"
@@ -269,10 +269,13 @@
       "rich_text/rich_text_code_block_basic"
     ],
     "rich_text.emoji": [
-      "rich_text/rich_text_emoji_basic"
+      "rich_text/rich_text_emoji_basic",
+      "rich_text/rich_text_emoji_styled",
+      "rich_text/rich_text_emoji_style_false"
     ],
     "rich_text.link": [
-      "rich_text/rich_text_link_basic"
+      "rich_text/rich_text_link_basic",
+      "rich_text/rich_text_link_code_false"
     ],
     "rich_text.list": [
       "rich_text/rich_text_list_basic"

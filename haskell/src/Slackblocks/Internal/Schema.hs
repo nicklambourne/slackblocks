@@ -75,7 +75,7 @@ fieldConstraints owner = case owner of
   "RawText" -> []
   "RichTextChannel" -> [("style", "style", "", [], ["bold", "italic", "strike", "highlight", "client_highlight", "unlink"]), ("tab_id", "string", "rich_text.channel.tab_id", [("min_length", 1)], [])]
   "RichTextCodeBlock" -> [("border", "int", "rich_text_preformatted.border", [("min", 0), ("max", 1)], [])]
-  "RichTextEmoji" -> []
+  "RichTextEmoji" -> [("style", "style", "", [], ["bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"])]
   "RichTextLink" -> [("style", "style", "", [], ["bold", "italic", "strike", "code"])]
   "RichTextList" -> [("indent", "int", "rich_text_list.indent", [("min", 0), ("max", 8)], []), ("offset", "int", "rich_text_list.offset", [("min", 0)], []), ("border", "int", "rich_text_list.border", [("min", 0), ("max", 1)], [])]
   "RichTextQuote" -> [("border", "int", "rich_text_quote.border", [("min", 0), ("max", 1)], [])]

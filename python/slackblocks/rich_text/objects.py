@@ -33,7 +33,7 @@ from slackblocks.rich_text.elements import (
     RichTextUser,
     RichTextUserGroup,
 )
-from slackblocks.utils import coerce_to_list, validate_int
+from slackblocks.utils import coerce_to_list, coerce_to_list_nonnull, validate_int
 
 
 class RichTextObjectType(Enum):
@@ -203,7 +203,19 @@ class RichTextCodeBlock(RichTextObject):
         border: int | None = None,
     ) -> None:
         super().__init__(type_=RichTextObjectType.PREFORMATTED)
-        self.elements = coerce_to_list(
+        self.elements = self._checked_elements(elements)
+        self.border = validate_int(
+            border,
+            min_value=RICH_TEXT_PREFORMATTED_BORDER_MIN,
+            max_value=RICH_TEXT_PREFORMATTED_BORDER_MAX,
+            allow_none=True,
+        )
+
+    @staticmethod
+    def _checked_elements(
+        elements: RichTextElement | list[RichTextElement],
+    ) -> list[RichTextElement]:
+        items = coerce_to_list_nonnull(
             elements,
             (
                 RichText,
@@ -214,20 +226,16 @@ class RichTextCodeBlock(RichTextObject):
                 RichTextUserGroup,
             ),
         )
-        self.border = validate_int(
-            border,
-            min_value=RICH_TEXT_PREFORMATTED_BORDER_MIN,
-            max_value=RICH_TEXT_PREFORMATTED_BORDER_MAX,
-            allow_none=True,
-        )
+        for element in items:
+            if isinstance(element, RichTextEmoji) and "style" in element._resolve():
+                raise TypeMismatchError("Styled emoji are not allowed in preformatted text")
+        return items
 
     def _resolve(self) -> dict[str, Any]:
         return resolve(
             {
                 **super()._resolve(),
-                "elements": [element for element in self.elements if element is not None]
-                if self.elements is not None
-                else None,
+                "elements": self._checked_elements(self.elements),
                 "border": self.border,
             }
         )

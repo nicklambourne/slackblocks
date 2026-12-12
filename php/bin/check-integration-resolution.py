@@ -38,7 +38,7 @@ with tempfile.TemporaryDirectory(dir=SCRATCH, prefix="slackblocks-php-integratio
     for package in packages:
         if package["name"] in [
             "illuminate/notifications",
-            "jolicode/slack-php-api",
+            "symfony/slack-notifier",
             "laravel/slack-notification-channel",
             "symfony/http-client",
         ]:

@@ -183,18 +183,65 @@ class RichTextEmoji(RichTextElement):
     Args:
         name: the unique name of the emoji to represent e.g. "wave".
         skin_tone: optional Slack skin-tone index (1-6), omitted by default.
+        bold: optional bold styling.
+        italic: optional italic styling.
+        strike: optional strikethrough.
+        highlight: optional highlight.
+        client_highlight: optional client highlight hint.
+        underline: optional underline.
+        unlink: optional suppression of linking. Explicit False flags are preserved.
 
     Throws:
         InvalidUsageError: if the emoji `name` provided is empty.
     """
 
-    def __init__(self, name: str, skin_tone: int | None = None) -> None:
+    def __init__(
+        self,
+        name: str,
+        skin_tone: int | None = None,
+        *,
+        bold: bool | None = None,
+        italic: bool | None = None,
+        strike: bool | None = None,
+        highlight: bool | None = None,
+        client_highlight: bool | None = None,
+        underline: bool | None = None,
+        unlink: bool | None = None,
+    ) -> None:
         super().__init__(RichTextElementType.EMOJI)
         self.name = validate_string(name, field_name="name", min_length=1)
         self.skin_tone = skin_tone
+        self.bold = bold
+        self.italic = italic
+        self.strike = strike
+        self.highlight = highlight
+        self.client_highlight = client_highlight
+        self.underline = underline
+        self.unlink = unlink
+        self._style()
+
+    def _style(self) -> dict[str, bool] | None:
+        return _style_dict(
+            bold=validate_type(self.bold, bool, "bold", allow_none=True),
+            italic=validate_type(self.italic, bool, "italic", allow_none=True),
+            strike=validate_type(self.strike, bool, "strike", allow_none=True),
+            highlight=validate_type(self.highlight, bool, "highlight", allow_none=True),
+            client_highlight=validate_type(
+                self.client_highlight, bool, "client_highlight", allow_none=True
+            ),
+            underline=validate_type(self.underline, bool, "underline", allow_none=True),
+            unlink=validate_type(self.unlink, bool, "unlink", allow_none=True),
+        )
 
     def _resolve(self) -> dict[str, Any]:
-        return omit_none({**super()._resolve(), "name": self.name, "skin_tone": self.skin_tone})
+        return omit_none(
+            {
+                **super()._resolve(),
+                "name": self.name,
+                "skin_tone": self.skin_tone,
+                "style": self._style(),
+            }
+        )
 
 
 class RichTextLink(RichTextElement):
