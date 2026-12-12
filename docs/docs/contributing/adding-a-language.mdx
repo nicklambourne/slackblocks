@@ -629,9 +629,9 @@ Copy this completion record into the final PR or implementation plan:
 ## Lessons verified while adding PHP
 
 - Audit competing libraries and their real transport behavior before picking an
-  integration. JoliCode accepts nested Block Kit JSON as form strings; Laravel's
-  template boundary is blocks-only and converts empty objects to arrays. Test
-  the boundary and reject lossy conversions rather than claiming full payload parity.
+  integration. Symfony's Slack bridge can filter empty top-level values. Laravel's
+  template accepts only blocks and converts empty objects to arrays. Test
+  the boundary and reject any lossy conversion before sending.
 - Treat named parameter spelling as public API. Use reflection to discover classes,
   properties, enums, signatures and defaults independently of generated metadata.
   Collection PHPDoc and positive/negative static consumers complement native types.

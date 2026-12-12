@@ -23,7 +23,7 @@ final class LaravelTemplate
         $actual = json_encode($message->toArray()['blocks'] ?? [], JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
         $expected = json_encode($payload->toArray()['blocks'], JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
         if ($actual !== $expected) {
-            throw new \LogicException('Laravel template decoding changes this JSON shape; send the complete payload with JoliCode or cURL');
+            throw new \LogicException('Laravel template decoding changes this JSON shape; send the complete payload with Symfony or cURL');
         }
         return $message;
     }
