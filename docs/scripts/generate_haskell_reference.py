@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "haskell/bin"))
 from local_library import package_flags  # noqa: E402
+
 PACKAGE = ROOT / "haskell"
 DOMAINS = {
     "blocks": "Blocks",

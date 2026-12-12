@@ -83,8 +83,8 @@ from slackblocks.errors import InvalidUsageError
 from slackblocks.rich_text import (
     RichText,
     RichTextChannel,
-    RichTextDate,
     RichTextCodeBlock,
+    RichTextDate,
     RichTextList,
     RichTextQuote,
     RichTextSection,

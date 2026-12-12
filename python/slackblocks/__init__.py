@@ -114,9 +114,9 @@ from .objects import (
 from .rich_text.elements import (
     RichText,
     RichTextChannel,
+    RichTextDate,
     RichTextElement,
     RichTextEmoji,
-    RichTextDate,
     RichTextLink,
     RichTextUser,
     RichTextUserGroup,

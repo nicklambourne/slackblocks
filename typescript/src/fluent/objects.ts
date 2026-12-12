@@ -547,7 +547,7 @@ export function RichTextQuote(): FluentBuilder<RichTextLayoutBuilderInput, JsonO
   );
 }
 
-/** Creates a date for rich-text sections, quotes and list items, rendered by Slack. */
+/** Creates a date for rich-text sections, quotes and list items. Slack renders its integer timestamp using the supplied token template and optional timezone. */
 export function RichTextDate(): FluentBuilder<FirstInput<typeof createRichTextDate>, ReturnType<typeof createRichTextDate>> {
   return createFluentBuilder(createRichTextDate, {fields: ["timestamp", "format", "timezone", "url", "fallback", "style"]});
 }

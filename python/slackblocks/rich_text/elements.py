@@ -13,7 +13,7 @@ from typing import Any
 from slackblocks._core import RenderableMixin, omit_none
 from slackblocks._limits import RICH_TEXT_CHANNEL_TAB_ID_MIN_LENGTH
 from slackblocks.errors import TypeMismatchError
-from slackblocks.utils import validate_int, validate_string, validate_type
+from slackblocks.utils import validate_string, validate_type
 
 
 class RichTextElementType(Enum):

@@ -27,9 +27,9 @@ from slackblocks.errors import TypeMismatchError
 from slackblocks.rich_text.elements import (
     RichText,
     RichTextChannel,
+    RichTextDate,
     RichTextElement,
     RichTextEmoji,
-    RichTextDate,
     RichTextLink,
     RichTextUser,
     RichTextUserGroup,

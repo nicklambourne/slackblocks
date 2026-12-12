@@ -1,5 +1,7 @@
 import json
+
 import pytest
+
 from slackblocks import RichTextDate
 from slackblocks.errors import TypeMismatchError
 

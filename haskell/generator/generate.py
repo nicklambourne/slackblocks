@@ -90,12 +90,12 @@ def emoji_source():
     # Preserve the public three-field construction record. The checked value
     # stores style natively; its legacy projection retains style for edit/rebuild.
     return r'''
--- | An emoji inside rich text, with an optional checked inline style.
+-- | An emoji inside rich text. Supports an optional checked inline style.
 data RichTextEmoji = CheckedRichTextEmoji RichTextEmojiFields (Maybe RichTextElementStyle) deriving (Eq, Show)
 -- | Existing editable construction input. Use 'withRichTextEmojiStyle' for typed styling.
 data RichTextEmojiFields = RichTextEmojiFields
-  { richTextEmojiName :: Text -- ^ Emoji shortcode, without colons.
-  , richTextEmojiSkinTone :: Maybe Integer -- ^ Optional skin tone, retained for existing callers.
+  { richTextEmojiName :: Text -- ^ Required. Emoji shortcode, without colons.
+  , richTextEmojiSkinTone :: Maybe Integer -- ^ Optional; Nothing omits the field. Factory default: Nothing. Skin tone from 1 to 6.
   , richTextEmojiExtensions :: Map Text Value -- ^ Extensions. The legacy inspection projection carries style here so edit/rebuild preserves it.
   } deriving (Eq, Show)
 -- | Start an emoji with no skin tone, extensions or style.
@@ -106,7 +106,7 @@ richTextEmoji name = RichTextEmojiFields name Nothing Map.empty
 inspectRichTextEmoji :: RichTextEmoji -> RichTextEmojiFields
 inspectRichTextEmoji (CheckedRichTextEmoji fields style) =
   fields { richTextEmojiExtensions = maybe (richTextEmojiExtensions fields) (\value -> Map.insert "style" (toJSON value) (richTextEmojiExtensions fields)) style }
--- | Get the native style, or Nothing if absent.
+-- | Optional; Nothing omits the field. Factory default: Nothing. Get the native checked emoji style.
 richTextEmojiStyle :: RichTextEmoji -> Maybe RichTextElementStyle
 richTextEmojiStyle (CheckedRichTextEmoji _ style) = style
 -- | Replace or remove the style; unsupported flags, including explicit False, fail validation.

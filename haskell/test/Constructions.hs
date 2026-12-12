@@ -3285,48 +3285,48 @@ validRichTextStyle2 = do
 
 validRichTextDate0 :: Result Value
 validRichTextDate0 = do
-  v0 <- buildRichTextDate (richTextDate (0) ("{date_short}"))
+  v0 <- buildRichTextDate (richTextDate 0 "{date_short}")
   pure (toJSON v0)
 
 validRichTextDate1 :: Result Value
 validRichTextDate1 = do
-  v0 <- buildRichTextDate ((richTextDate (-1) ("At {date_long_pretty} • {time_secs}")) {richTextDateTimezone = Just ("Australia/Sydney"), richTextDateUrl = Just ("https://example.com/event"), richTextDateFallback = Just ("Before the epoch"), richTextDateStyle = Just (richTextElementStyle {elementStyleBold = Just False, elementStyleItalic = Just False, elementStyleStrike = Just False, elementStyleCode = Just False, elementStyleHighlight = Just False, elementStyleClientHighlight = Just False, elementStyleUnderline = Just False, elementStyleUnlink = Just False})})
+  v0 <- buildRichTextDate ((richTextDate (-1) "At {date_long_pretty} • {time_secs}") {richTextDateTimezone = Just "Australia/Sydney", richTextDateUrl = Just "https://example.com/event", richTextDateFallback = Just "Before the epoch", richTextDateStyle = Just (richTextElementStyle {elementStyleBold = Just False, elementStyleItalic = Just False, elementStyleStrike = Just False, elementStyleCode = Just False, elementStyleHighlight = Just False, elementStyleClientHighlight = Just False, elementStyleUnderline = Just False, elementStyleUnlink = Just False})})
   pure (toJSON v0)
 
 validRichTextDate2 :: Result Value
 validRichTextDate2 = do
-  v0 <- buildRichTextDate (richTextDate (0) ("{date_short}"))
-  v1 <- buildRichTextSection (richTextSection ([richTextDateAsRichTextSectionElement v0]))
-  v2 <- buildRichTextDate (richTextDate (0) ("{date_short}"))
-  v3 <- buildRichTextQuote (richTextQuote ([richTextDateAsRichTextSectionElement v2]))
-  v4 <- buildRichTextDate (richTextDate (0) ("{date_short}"))
-  v5 <- buildRichTextSection (richTextSection ([richTextDateAsRichTextSectionElement v4]))
-  v6 <- buildRichTextList (richTextList (RichTextListStyleBullet) ([v5]))
-  v7 <- buildRichTextBlock ((richTextBlock ([richTextSectionAsRichTextBlockElement v1, richTextQuoteAsRichTextBlockElement v3, richTextListAsRichTextBlockElement v6])) {richTextBlockBlockId = Just ("dates")})
+  v0 <- buildRichTextDate (richTextDate 0 "{date_short}")
+  v1 <- buildRichTextSection (richTextSection [richTextDateAsRichTextSectionElement v0])
+  v2 <- buildRichTextDate (richTextDate 0 "{date_short}")
+  v3 <- buildRichTextQuote (richTextQuote [richTextDateAsRichTextSectionElement v2])
+  v4 <- buildRichTextDate (richTextDate 0 "{date_short}")
+  v5 <- buildRichTextSection (richTextSection [richTextDateAsRichTextSectionElement v4])
+  v6 <- buildRichTextList (richTextList RichTextListStyleBullet [v5])
+  v7 <- buildRichTextBlock ((richTextBlock [richTextSectionAsRichTextBlockElement v1, richTextQuoteAsRichTextBlockElement v3, richTextListAsRichTextBlockElement v6]) {richTextBlockBlockId = Just "dates"})
   pure (toJSON v7)
 
 invalidRichTextDate0 :: Result ()
 invalidRichTextDate0 = do
-  v0 <- buildRichTextDate (richTextDate (0) (""))
+  v0 <- buildRichTextDate (richTextDate 0 "")
   v0 `seq` pure ()
 
 invalidRichTextDate1 :: Result ()
 invalidRichTextDate1 = do
-  v0 <- buildRichTextDate ((richTextDate (0) ("{date_short}")) {richTextDateTimezone = Just ("")})
+  v0 <- buildRichTextDate ((richTextDate 0 "{date_short}") {richTextDateTimezone = Just ""})
   v0 `seq` pure ()
 
 invalidRichTextDate2 :: Result ()
 invalidRichTextDate2 = do
-  v0 <- buildRichTextDate ((richTextDate (0) ("{date_short}")) {richTextDateUrl = Just ("")})
+  v0 <- buildRichTextDate ((richTextDate 0 "{date_short}") {richTextDateUrl = Just ""})
   v0 `seq` pure ()
 
 invalidRichTextDate3 :: Result ()
 invalidRichTextDate3 = do
-  v0 <- buildRichTextDate ((richTextDate (0) ("{date_short}")) {richTextDateFallback = Just ("")})
+  v0 <- buildRichTextDate ((richTextDate 0 "{date_short}") {richTextDateFallback = Just ""})
   v0 `seq` pure ()
 
 invalidRichTextDate4 :: Result ()
 invalidRichTextDate4 = do
-  v0 <- buildRichTextDate (richTextDate (0) ("{date_short}"))
-  v1 <- buildRichTextCodeBlock (richTextCodeBlock ([richTextDateAsRichTextSectionElement v0]))
+  v0 <- buildRichTextDate (richTextDate 0 "{date_short}")
+  v1 <- buildRichTextCodeBlock (richTextCodeBlock [richTextDateAsRichTextSectionElement v0])
   v1 `seq` pure ()

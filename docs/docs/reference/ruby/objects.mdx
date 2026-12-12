@@ -9,7 +9,7 @@ This page documents the Ruby API for composition objects. Values use keyword-onl
 
 import ReferenceIndex from '@site/src/components/ReferenceIndex';
 
-<ReferenceIndex entries={[{"name":"AreaChart","href":"#areachart"},{"name":"AxisConfig","href":"#axisconfig"},{"name":"BarChart","href":"#barchart"},{"name":"Chart","href":"#chart"},{"name":"ChartSegment","href":"#chartsegment"},{"name":"ColumnAlign","href":"#columnalign"},{"name":"ColumnSettings","href":"#columnsettings"},{"name":"Confirmation","href":"#confirmation"},{"name":"ConversationFilter","href":"#conversationfilter"},{"name":"DataPoint","href":"#datapoint"},{"name":"DataSeries","href":"#dataseries"},{"name":"DispatchActionConfiguration","href":"#dispatchactionconfiguration"},{"name":"FeedbackButton","href":"#feedbackbutton"},{"name":"InputParameter","href":"#inputparameter"},{"name":"LayoutItem","href":"#layoutitem"},{"name":"LayoutRow","href":"#layoutrow"},{"name":"LineChart","href":"#linechart"},{"name":"MarkdownText","href":"#markdowntext"},{"name":"Option","href":"#option"},{"name":"OptionGroup","href":"#optiongroup"},{"name":"PieChart","href":"#piechart"},{"name":"PlainText","href":"#plaintext"},{"name":"RawNumber","href":"#rawnumber"},{"name":"RawText","href":"#rawtext"},{"name":"RichTextBlockElement","href":"#richtextblockelement"},{"name":"RichTextChannel","href":"#richtextchannel"},{"name":"RichTextCodeBlock","href":"#richtextcodeblock"},{"name":"RichTextEmoji","href":"#richtextemoji"},{"name":"RichTextLink","href":"#richtextlink"},{"name":"RichTextList","href":"#richtextlist"},{"name":"RichTextListStyle","href":"#richtextliststyle"},{"name":"RichTextQuote","href":"#richtextquote"},{"name":"RichTextSection","href":"#richtextsection"},{"name":"RichTextSectionElement","href":"#richtextsectionelement"},{"name":"RichTextStyle","href":"#richtextstyle"},{"name":"RichTextText","href":"#richtexttext"},{"name":"RichTextUser","href":"#richtextuser"},{"name":"RichTextUserGroup","href":"#richtextusergroup"},{"name":"SlackFile","href":"#slackfile"},{"name":"SlackIcon","href":"#slackicon"},{"name":"Text","href":"#text"},{"name":"Trigger","href":"#trigger"},{"name":"UrlSource","href":"#urlsource"},{"name":"Workflow","href":"#workflow"}]} />
+<ReferenceIndex entries={[{"name":"AreaChart","href":"#areachart"},{"name":"AxisConfig","href":"#axisconfig"},{"name":"BarChart","href":"#barchart"},{"name":"Chart","href":"#chart"},{"name":"ChartSegment","href":"#chartsegment"},{"name":"ColumnAlign","href":"#columnalign"},{"name":"ColumnSettings","href":"#columnsettings"},{"name":"Confirmation","href":"#confirmation"},{"name":"ConversationFilter","href":"#conversationfilter"},{"name":"DataPoint","href":"#datapoint"},{"name":"DataSeries","href":"#dataseries"},{"name":"DispatchActionConfiguration","href":"#dispatchactionconfiguration"},{"name":"FeedbackButton","href":"#feedbackbutton"},{"name":"InputParameter","href":"#inputparameter"},{"name":"LayoutItem","href":"#layoutitem"},{"name":"LayoutRow","href":"#layoutrow"},{"name":"LineChart","href":"#linechart"},{"name":"MarkdownText","href":"#markdowntext"},{"name":"Option","href":"#option"},{"name":"OptionGroup","href":"#optiongroup"},{"name":"PieChart","href":"#piechart"},{"name":"PlainText","href":"#plaintext"},{"name":"RawNumber","href":"#rawnumber"},{"name":"RawText","href":"#rawtext"},{"name":"RichTextBlockElement","href":"#richtextblockelement"},{"name":"RichTextChannel","href":"#richtextchannel"},{"name":"RichTextCodeBlock","href":"#richtextcodeblock"},{"name":"RichTextDate","href":"#richtextdate"},{"name":"RichTextEmoji","href":"#richtextemoji"},{"name":"RichTextLink","href":"#richtextlink"},{"name":"RichTextList","href":"#richtextlist"},{"name":"RichTextListStyle","href":"#richtextliststyle"},{"name":"RichTextQuote","href":"#richtextquote"},{"name":"RichTextSection","href":"#richtextsection"},{"name":"RichTextSectionElement","href":"#richtextsectionelement"},{"name":"RichTextStyle","href":"#richtextstyle"},{"name":"RichTextText","href":"#richtexttext"},{"name":"RichTextUser","href":"#richtextuser"},{"name":"RichTextUserGroup","href":"#richtextusergroup"},{"name":"SlackFile","href":"#slackfile"},{"name":"SlackIcon","href":"#slackicon"},{"name":"Text","href":"#text"},{"name":"Trigger","href":"#trigger"},{"name":"UrlSource","href":"#urlsource"},{"name":"Workflow","href":"#workflow"}]} />
 
 ## AreaChart
 
@@ -2608,6 +2608,156 @@ def with: (**untyped changes) -> RichTextCodeBlock
 **Returns:** RichTextCodeBlock
 
 **Related types:** [`RichTextCodeBlock`](/reference/ruby/objects#richtextcodeblock)
+
+### to_h
+
+Return structural Ruby members, including additional_fields. Nested members remain frozen.
+
+```ruby
+def to_h: () -> Hash[Symbol, untyped]
+```
+
+### as_json
+
+Return a fresh, detached Slack wire Hash.
+
+```ruby
+def as_json: (?untyped options) -> Hash[String, untyped]
+```
+
+### to_json
+
+Encode the Slack wire payload as JSON.
+
+```ruby
+def to_json: (?untyped options) -> String
+```
+
+## RichTextDate
+
+A date rendered by Slack from a Unix timestamp and token template inside a rich-text section, quote or list item.
+
+See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/date-element).
+
+### .new
+
+Construct an immutable, validated value with keyword arguments. Required keywords: timestamp, format.
+
+```ruby
+def self.new: (timestamp: Integer, format: String, ?timezone: (String)?, ?url: (String)?, ?fallback: (String)?, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextDate
+```
+
+| Parameter | Description |
+| --- | --- |
+| `timestamp` | Sets the Unix timestamp in whole seconds, including zero or negative values. Slack renders the date; this library does not reformat it. |
+| `format` | Sets the nonempty Slack token template, preserved verbatim. |
+| `timezone` | Sets the nonempty timezone supplied to Slack; omitted by default. |
+| `url` | Sets a nonempty URL to link the rendered date. |
+| `fallback` | Sets nonempty fallback text for clients that cannot render the date. |
+| `style` | Sets date styling, including code and underline. Explicit false is preserved. |
+| `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
+
+**Returns:** RichTextDate
+
+| Throws | When |
+| --- | --- |
+| [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
+
+**Related types:** [`RichTextDate`](/reference/ruby/objects#richtextdate), [`RichTextStyle`](/reference/ruby/objects#richtextstyle)
+
+### .[]
+
+Keyword-only alias for .new.
+
+```ruby
+def self.[]: (timestamp: Integer, format: String, ?timezone: (String)?, ?url: (String)?, ?fallback: (String)?, ?style: (RichTextStyle)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextDate
+```
+
+**Returns:** RichTextDate
+
+**Related types:** [`RichTextDate`](/reference/ruby/objects#richtextdate), [`RichTextStyle`](/reference/ruby/objects#richtextstyle)
+
+### timestamp
+
+Sets the Unix timestamp in whole seconds, including zero or negative values. Slack renders the date; this library does not reformat it. Wire key: timestamp.
+
+```ruby
+def timestamp: () -> Integer
+```
+
+**Returns:** Integer
+
+### format
+
+Sets the nonempty Slack token template, preserved verbatim. Wire key: format.
+
+```ruby
+def format: () -> String
+```
+
+**Returns:** String
+
+### timezone
+
+Sets the nonempty timezone supplied to Slack; omitted by default. Wire key: timezone.
+
+```ruby
+def timezone: () -> (String)?
+```
+
+**Returns:** (String)?
+
+### url
+
+Sets a nonempty URL to link the rendered date. Wire key: url.
+
+```ruby
+def url: () -> (String)?
+```
+
+**Returns:** (String)?
+
+### fallback
+
+Sets nonempty fallback text for clients that cannot render the date. Wire key: fallback.
+
+```ruby
+def fallback: () -> (String)?
+```
+
+**Returns:** (String)?
+
+### style
+
+Sets date styling, including code and underline. Explicit false is preserved. Wire key: style.
+
+```ruby
+def style: () -> (RichTextStyle)?
+```
+
+**Returns:** (RichTextStyle)?
+
+**Related types:** [`RichTextStyle`](/reference/ruby/objects#richtextstyle)
+
+### additional_fields
+
+Return frozen extension fields with normalized string keys.
+
+```ruby
+def additional_fields: () -> Hash[String, untyped]
+```
+
+### with
+
+Return a newly validated value with changed keywords.
+
+```ruby
+def with: (**untyped changes) -> RichTextDate
+```
+
+**Returns:** RichTextDate
+
+**Related types:** [`RichTextDate`](/reference/ruby/objects#richtextdate)
 
 ### to_h
 

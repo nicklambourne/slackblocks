@@ -47,9 +47,10 @@ assert seen_integrations == integration_examples, "Missing tested sending exampl
 assert cases and any(expected is not None for _, _, _, expected in cases)
 # Every concrete block guide must have an executable Rust/JSON pair.
 blocks = (ROOT / "docs/docs/usage/using_blocks.mdx").read_text()
-assert sum(expected is not None and not label.endswith(("rich-text-styles.mdx", "rich-text-dates.mdx")) for _, label, _, expected in cases) == len(
-    re.findall(r"^## .+ Block$", blocks, re.M)
-)
+assert sum(
+    expected is not None and not label.endswith(("rich-text-styles.mdx", "rich-text-dates.mdx"))
+    for _, label, _, expected in cases
+) == len(re.findall(r"^## .+ Block$", blocks, re.M))
 example = ROOT / "docs/examples/rust/section_hello.rs"
 cases.append(
     (
