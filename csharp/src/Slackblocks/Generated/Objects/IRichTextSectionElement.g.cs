@@ -6,7 +6,7 @@
 
 namespace Slackblocks.Objects;
 
-/// <summary>An inline rich text element: text, a link, an emoji, or a channel, user, or user group mention.</summary>
+/// <summary>An inline element for a rich text section or quote. Preformatted text accepts a narrower set.</summary>
 /// <remarks>
 /// Implemented by <see cref="global::Slackblocks.Objects.RichTextChannel"/>, <see cref="global::Slackblocks.Objects.RichTextDate"/>, <see cref="global::Slackblocks.Objects.RichTextEmoji"/>, <see cref="global::Slackblocks.Objects.RichTextLink"/>, <see cref="global::Slackblocks.Objects.RichTextText"/>, <see cref="global::Slackblocks.Objects.RichTextUser"/>, <see cref="global::Slackblocks.Objects.RichTextUserGroup"/>.
 /// </remarks>

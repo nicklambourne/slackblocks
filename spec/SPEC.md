@@ -100,7 +100,9 @@ the complete prompt remains expandable. See [official-source evidence](evidence/
 Emoji accepts optional boolean bold, italic, strike, highlight, client_highlight,
 underline and unlink flags. Explicit false is retained; unsupported flags and
 non-booleans are rejected. Existing link code styling remains supported, including
-false. Native public constructors and runtime floors remain compatible.
+false. Reject styled emoji in preformatted text, including all-false styles.
+Keep the existing local behavior for unstyled emoji for compatibility.
+Native public constructors and runtime floors remain compatible.
 See `evidence/rich-text-styles-20261212.json` for official references and schema probes.
 
 

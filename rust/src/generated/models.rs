@@ -1878,7 +1878,7 @@ impl From<RichTextSection> for RichTextBlockElement {
         Self::Section(value)
     }
 }
-/// An inline rich text element: text, a link, an emoji, or a channel, user, or user group mention.
+/// An inline element for a rich text section or quote. Preformatted text accepts a narrower set.
 #[derive(Clone, Debug, PartialEq)]
 #[non_exhaustive]
 pub enum RichTextSectionElement {

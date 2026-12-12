@@ -237,8 +237,8 @@ func (*RichTextListBuilder) slackblocksRichTextBlockElement()      {}
 func (*RichTextQuoteBuilder) slackblocksRichTextBlockElement()     {}
 func (*RichTextSectionBuilder) slackblocksRichTextBlockElement()   {}
 
-// RichTextSectionElement is inline rich text: text, a link, an emoji, or a channel, user, or
-// user group mention.
+// RichTextSectionElement is an inline element for a rich text section or quote. Preformatted
+// text accepts a narrower set.
 // Implemented by *RichTextBuilder, *RichTextChannelBuilder, *RichTextDateBuilder,
 // *RichTextEmojiBuilder, *RichTextLinkBuilder, *RichTextUserBuilder, and
 // *RichTextUserGroupBuilder.
@@ -418,6 +418,7 @@ const (
 // RichTextStyle sets formatting flags on inline rich text, such as
 // RichTextStyle{"bold": true, "italic": false}. Text and links support bold, italic, strike,
 // and code; mentions support bold, italic, strike, highlight, client_highlight, and unlink.
+// Emoji support the mention flags plus underline. Dates also support code.
 type RichTextStyle map[string]bool
 
 func (style RichTextStyle) object() Object {

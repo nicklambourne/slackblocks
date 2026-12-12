@@ -13,9 +13,10 @@ unsupported flags, including `code: false`. Links already support `code`;
 their existing API and wire output remain unchanged.
 
 Put emoji inside a rich-text section or quote, or inside sections within a
-rich-text list, then place that container inside a rich-text block. The new style
-does not make emoji valid as a top-level block, section accessory or preformatted
-text. Messages, modals and Home tabs accept the rich-text block. Client rendering
+rich-text list, then place that container inside a rich-text block. Slack rejects emoji
+in preformatted text. Slackblocks rejects styled emoji there, even when every
+flag is false. For compatibility it still accepts legacy unstyled emoji there
+locally. Use a section or quote for messages, modals and Home tabs. Client rendering
 and access-sensitive behavior are controlled by Slack.
 
 Each native example below emits the same styled emoji:

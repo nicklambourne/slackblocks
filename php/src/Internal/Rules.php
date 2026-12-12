@@ -51,8 +51,9 @@ final class Rules
         $path = Codec::name($value);
         if ($value instanceof S\RichTextCodeBlock) {
             foreach ($wire->elements as $index => $element) {
-                if ($element->type === 'date') {
-                    Validator::fail(C::TypeMismatch, $path . '.elements[' . $index . ']', 'dates are not allowed in preformatted text');
+                $styledEmoji = $element->type === 'emoji' && isset($element->style);
+                if ($element->type === 'date' || $styledEmoji) {
+                    Validator::fail(C::TypeMismatch, $path . '.elements[' . $index . ']', 'this inline element is not allowed in preformatted text');
                 }
             }
         }

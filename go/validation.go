@@ -337,6 +337,23 @@ func validateObject(object Object, path string) error {
 			return validationError(MissingRequired, path, "expected %s", field)
 		}
 	}
+	if typeName == "rich_text_preformatted" || typeName == "rich_text" || typeName == "rich_text_list" {
+		elements, err := sliceAt(object["elements"], child(path, "elements"))
+		if err != nil {
+			return err
+		}
+		for index, raw := range elements {
+			location := fmt.Sprintf("%s[%d]", child(path, "elements"), index)
+			element, err := objectAt(raw, location)
+			if err != nil {
+				return err
+			}
+			kind := objectType(element)
+			if kind == "date" || (kind == "emoji" && element["style"] != nil) {
+				return validationError(TypeMismatch, location, "inline elements require a rich text section or quote")
+			}
+		}
+	}
 	switch typeName {
 	case "date":
 		timestamp, ok := number(object["timestamp"])
@@ -358,20 +375,6 @@ func validateObject(object Object, path string) error {
 		}
 		if err := validateInlineStyle(object, path, "bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", "unlink"); err != nil {
 			return err
-		}
-	case "rich_text_preformatted":
-		elements, err := sliceAt(object["elements"], child(path, "elements"))
-		if err != nil {
-			return err
-		}
-		for index, raw := range elements {
-			element, err := objectAt(raw, fmt.Sprintf("%s[%d]", child(path, "elements"), index))
-			if err != nil {
-				return err
-			}
-			if objectType(element) == "date" {
-				return validationError(TypeMismatch, fmt.Sprintf("%s[%d]", child(path, "elements"), index), "dates are not allowed in preformatted text")
-			}
 		}
 	case "emoji":
 		if err := validateInlineStyle(object, path, "bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"); err != nil {

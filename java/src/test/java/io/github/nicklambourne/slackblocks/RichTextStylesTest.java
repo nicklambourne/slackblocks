@@ -8,6 +8,19 @@ import org.junit.jupiter.api.Test;
 
 class RichTextStylesTest {
   @Test
+  void preformattedRejectsStyledEmojiOnly() {
+    var plain = RichTextEmoji.builder().name("wave").build();
+    assertDoesNotThrow(() -> RichTextCodeBlock.builder().elements(plain).build());
+    var styled =
+        RichTextEmoji.builder()
+            .name("wave")
+            .style(RichTextStyle.builder().underline(false).build())
+            .build();
+    assertThrows(
+        ValidationException.class, () -> RichTextCodeBlock.builder().elements(styled).build());
+  }
+
+  @Test
   void typedStyleAndIndividualSettersPreserveFalse() {
     RichTextStyle style = RichTextStyle.builder().underline(true).unlink(false).build();
     RichTextEmoji value = RichTextEmoji.builder().name("wave").skinTone(2).style(style).build();

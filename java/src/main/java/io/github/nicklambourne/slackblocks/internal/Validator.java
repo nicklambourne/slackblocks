@@ -280,21 +280,27 @@ public final class Validator {
           child(path, "style.underline"),
           "underline is not supported by this element");
     }
-    if (type.equals("rich_text_preformatted")) {
+    if (Set.of("rich_text", "rich_text_list", "rich_text_preformatted").contains(type)) {
       List<?> elements = listAt(value.get("elements"), child(path, "elements"));
-      for (int i = 0; i < elements.size(); i++)
-        if (elements.get(i) instanceof Map<?, ?> element && "date".equals(element.get("type")))
+      for (int i = 0; i < elements.size(); i++) {
+        if (elements.get(i) instanceof Map<?, ?> element
+            && element.get("type") instanceof String kind
+            && (kind.equals("date") || (kind.equals("emoji") && element.containsKey("style")))) {
           fail(
               ErrorCategory.TYPE_MISMATCH,
               child(path, "elements[" + i + "]"),
-              "dates are not allowed in preformatted text");
+              "inline elements require a rich text section or quote");
+        }
+      }
     }
     switch (type) {
       case "date" -> {
         Object timestamp = value.get("timestamp");
         if (!(timestamp instanceof Number number)
             || !Double.isFinite(number.doubleValue())
-            || Math.rint(number.doubleValue()) != number.doubleValue())
+            || Math.rint(number.doubleValue()) != number.doubleValue()
+            || (number instanceof java.math.BigDecimal decimal
+                && decimal.stripTrailingZeros().scale() > 0))
           fail(
               ErrorCategory.TYPE_MISMATCH, child(path, "timestamp"), "expected whole Unix seconds");
         for (String field : List.of("format", "timezone", "url", "fallback")) {
