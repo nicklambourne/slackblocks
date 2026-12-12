@@ -5,6 +5,8 @@ same version number as the Python, TypeScript, and Java packages.
 
 ## [Unreleased]
 
+- Add native rich-text dates with whole-second timestamps, Slack token templates, timezone/URL/fallback fields and eight style flags. Preserve existing APIs and runtime floors (spec 1.9.0).
+
 - Add native emoji styling with underline and explicit-false preservation. Existing constructors, positional arguments and runtime floors remain unchanged. Shared contract 1.8.0.
 
 - Add native auth-provider blocks for modals and App Home, including explicit connection state, plain-text fields, overflow interactions and stable fallback blocks.

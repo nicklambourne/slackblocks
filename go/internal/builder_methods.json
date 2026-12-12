@@ -418,6 +418,14 @@
 		"Elements",
 		"Border"
 	],
+	"NewRichTextDate": [
+		"Timestamp",
+		"Format",
+		"Timezone",
+		"URL",
+		"Fallback",
+		"Style"
+	],
 	"NewRichTextEmoji": [
 		"Name",
 		"SkinTone",

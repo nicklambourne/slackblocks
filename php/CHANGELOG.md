@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add native rich-text dates with whole-second timestamps, Slack token templates, timezone/URL/fallback fields and eight style flags. Preserve existing APIs and runtime floors (spec 1.9.0).
+
 - Add native emoji styling with underline and explicit-false preservation. Existing constructors, positional arguments and runtime floors remain unchanged. Shared contract 1.8.0.
 
 - Replace the optional JoliCode sending example with Symfony Slack Notifier 7.4 for PHP 8.2+. Use `Sending::symfony` with a Symfony HTTP client and read the returned `SlackSentMessage` receipt. Core dependencies and public APIs are unchanged.

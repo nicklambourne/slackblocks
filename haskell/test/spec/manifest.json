@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.8.0",
+  "spec_version": "1.9.0",
   "fixtures": [
     {
       "id": "attachments/attachment_multi_block",
@@ -720,6 +720,24 @@
       "description": "Channel tab link: channel_view_tab",
       "slack_docs": "https://docs.slack.dev/reference/methods/agents.conversations.setView/#linking",
       "since": "1.7.0"
+    },
+    {
+      "id": "rich_text/date_full",
+      "description": "Date native fields preserve integer seconds, templates and optional flags.",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/date-element",
+      "since": "1.9.0"
+    },
+    {
+      "id": "rich_text/date_minimal",
+      "description": "Date native fields preserve integer seconds, templates and optional flags.",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/date-element",
+      "since": "1.9.0"
+    },
+    {
+      "id": "rich_text/date_parents",
+      "description": "Date native fields preserve integer seconds, templates and optional flags.",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/date-element",
+      "since": "1.9.0"
     },
     {
       "id": "rich_text/rich_text_basic",

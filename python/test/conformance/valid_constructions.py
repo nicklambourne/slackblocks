@@ -108,6 +108,7 @@ from slackblocks.rich_text import (
     RichText,
     RichTextChannel,
     RichTextCodeBlock,
+    RichTextDate,
     RichTextEmoji,
     RichTextLink,
     RichTextList,
@@ -1298,6 +1299,42 @@ CONSTRUCTIONS.update(
         ),
         "rich_text/rich_text_link_code_false": lambda: RichTextLink(
             "https://example.com", code=False
+        ),
+    }
+)
+
+CONSTRUCTIONS.update(
+    {
+        "rich_text/date_minimal": lambda: RichTextDate(timestamp=0, format="{date_short}"),
+        "rich_text/date_full": lambda: RichTextDate(
+            timestamp=-1,
+            format="At {date_long_pretty} • {time_secs}",
+            timezone="Australia/Sydney",
+            url="https://example.com/event",
+            fallback="Before the epoch",
+            bold=False,
+            italic=False,
+            strike=False,
+            code=False,
+            highlight=False,
+            client_highlight=False,
+            underline=False,
+            unlink=False,
+        ),
+        "rich_text/date_parents": lambda: RichTextBlock(
+            elements=[
+                RichTextSection(elements=[RichTextDate(timestamp=0, format="{date_short}")]),
+                RichTextQuote(elements=[RichTextDate(timestamp=0, format="{date_short}")]),
+                RichTextList(
+                    style="bullet",
+                    offset=None,
+                    border=None,
+                    elements=[
+                        RichTextSection(elements=[RichTextDate(timestamp=0, format="{date_short}")])
+                    ],
+                ),
+            ],
+            block_id="dates",
         ),
     }
 )

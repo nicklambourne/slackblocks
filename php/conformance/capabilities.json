@@ -3,6 +3,7 @@
   "AlertBlock": "blocks.alert",
   "AreaChart": "blocks.data_visualization",
   "Attachment": "messages.attachment",
+  "AuthProviderBlock": "blocks.auth_provider",
   "AxisConfig": "objects.axis_config",
   "BarChart": "blocks.data_visualization",
   "ButtonElement": "elements.button",
@@ -65,6 +66,7 @@
   "RichTextBlock": "blocks.rich_text",
   "RichTextChannel": "rich_text.channel",
   "RichTextCodeBlock": "rich_text.code_block",
+  "RichTextDate": "rich_text.date",
   "RichTextEmoji": "rich_text.emoji",
   "RichTextInputElement": "elements.rich_text_input",
   "RichTextLink": "rich_text.link",
@@ -90,6 +92,5 @@
   "VideoBlock": "blocks.video",
   "WebhookMessage": "messages.webhook_message",
   "Workflow": "objects.workflow",
-  "WorkflowButtonElement": "elements.workflow_button",
-  "AuthProviderBlock": "blocks.auth_provider"
+  "WorkflowButtonElement": "elements.workflow_button"
 }

@@ -126,7 +126,7 @@ pub(crate) fn validate(kind: &str, v: &Value, path: &str) -> Result<(), Validati
         "RichTextCodeBlock" => {
             for (index, element) in array(&v["elements"]).iter().enumerate() {
                 let styled_emoji = element["type"] == "emoji" && element.get("style").is_some();
-                if styled_emoji {
+                if element["type"] == "date" || styled_emoji {
                     return Err(fail(
                         C::TypeMismatch,
                         &format!("{path}.elements[{index}]"),

@@ -2199,6 +2199,36 @@
     "fn extension (mut self , key : impl Into < String > , value : impl Into < Value >) -> Self",
     "impl Default"
   ],
+  "RichTextDate": [
+    "fn builder () -> RichTextDateBuilder",
+    "fn extensions (& self) -> & Map < String , Value >",
+    "fn fallback (& self) -> Option < & str >",
+    "fn format (& self) -> & str",
+    "fn into_builder (self) -> RichTextDateBuilder",
+    "fn style (& self) -> Option < & RichTextStyle >",
+    "fn timestamp (& self) -> i64",
+    "fn timezone (& self) -> Option < & str >",
+    "fn url (& self) -> Option < & str >",
+    "impl Deserialize < 'de >",
+    "impl FromWire",
+    "impl Serialize",
+    "impl TryFrom < Value >"
+  ],
+  "RichTextDateBuilder": [
+    "fn build (self) -> Result < RichTextDate , ValidationError >",
+    "fn clear_fallback (mut self) -> Self",
+    "fn clear_style (mut self) -> Self",
+    "fn clear_timezone (mut self) -> Self",
+    "fn clear_url (mut self) -> Self",
+    "fn extension (mut self , key : impl Into < String > , value : impl Into < Value >) -> Self",
+    "fn fallback (mut self , value : impl Into < String >) -> Self",
+    "fn format (mut self , value : impl Into < String >) -> Self",
+    "fn style (mut self , value : RichTextStyle) -> Self",
+    "fn timestamp (mut self , value : i64) -> Self",
+    "fn timezone (mut self , value : impl Into < String >) -> Self",
+    "fn url (mut self , value : impl Into < String >) -> Self",
+    "impl Default"
+  ],
   "RichTextEmoji": [
     "fn builder () -> RichTextEmojiBuilder",
     "fn extensions (& self) -> & Map < String , Value >",
@@ -2359,6 +2389,7 @@
   "RichTextSectionElement": [
     "impl Deserialize < 'de >",
     "impl From < RichTextChannel >",
+    "impl From < RichTextDate >",
     "impl From < RichTextEmoji >",
     "impl From < RichTextLink >",
     "impl From < RichTextText >",
@@ -2368,6 +2399,7 @@
     "impl Serialize",
     "impl TryFrom < Value >",
     "variant Channel (RichTextChannel)",
+    "variant Date (RichTextDate)",
     "variant Emoji (RichTextEmoji)",
     "variant Link (RichTextLink)",
     "variant Text (RichTextText)",

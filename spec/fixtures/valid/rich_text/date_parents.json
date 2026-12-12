@@ -1,0 +1,42 @@
+{
+  "type": "rich_text",
+  "elements": [
+    {
+      "type": "rich_text_section",
+      "elements": [
+        {
+          "type": "date",
+          "timestamp": 0,
+          "format": "{date_short}"
+        }
+      ]
+    },
+    {
+      "type": "rich_text_quote",
+      "elements": [
+        {
+          "type": "date",
+          "timestamp": 0,
+          "format": "{date_short}"
+        }
+      ]
+    },
+    {
+      "type": "rich_text_list",
+      "style": "bullet",
+      "elements": [
+        {
+          "type": "rich_text_section",
+          "elements": [
+            {
+              "type": "date",
+              "timestamp": 0,
+              "format": "{date_short}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "block_id": "dates"
+}

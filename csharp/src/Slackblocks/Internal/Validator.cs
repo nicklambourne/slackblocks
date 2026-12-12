@@ -41,6 +41,7 @@ internal static partial class Validator
         ["context_actions"] = ["elements"],
         ["data_table"] = ["rows", "caption"],
         ["data_visualization"] = ["title", "chart"],
+        ["date"] = ["timestamp", "format"],
         ["emoji"] = ["name"],
         ["feedback_buttons"] = ["positive_button", "negative_button"],
         ["file"] = ["external_id", "source"],
@@ -306,7 +307,7 @@ internal static partial class Validator
             for (var i = 0; i < inlineElements.Count; i++)
             {
                 if (inlineElements[i] is JsonObject element && JsonValues.IsString(element["type"], out var kind)
-                    && kind == "emoji" && element.ContainsKey("style"))
+                    && (kind == "date" || (kind == "emoji" && element.ContainsKey("style"))))
                 {
                     Fail(ErrorCategory.TypeMismatch, Child(path, $"elements[{i}]"), "inline elements require a rich text section or quote");
                 }
@@ -314,6 +315,16 @@ internal static partial class Validator
         }
         switch (type)
         {
+            case "date":
+                if (value["timestamp"] is not JsonValue stamp || !stamp.TryGetValue<long>(out _)) Fail(ErrorCategory.TypeMismatch, Child(path, "timestamp"), "expected whole Unix seconds");
+                foreach (var field in new[] { "format", "timezone", "url", "fallback" })
+                {
+                    if (!value.ContainsKey(field) && field != "format") continue;
+                    if (value[field] is not JsonValue text || !text.TryGetValue<string>(out _)) Fail(ErrorCategory.TypeMismatch, Child(path, field), "expected a string");
+                    StringLength(value[field]!.GetValue<string>(), Child(path, field), 1, int.MaxValue);
+                }
+                ValidateInlineStyle(value, path, Set("bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", "unlink"));
+                break;
             case "emoji":
                 ValidateInlineStyle(value, path, Set("bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"));
                 break;

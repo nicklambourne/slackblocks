@@ -10,6 +10,7 @@ import (
 )
 
 var requiredFields = map[string][]string{
+	"date":                   {"timestamp", "format"},
 	"actions":                {"elements"},
 	"alert":                  {"text"},
 	"auth_provider":          {"value", "name", "is_connected"},
@@ -348,12 +349,33 @@ func validateObject(object Object, path string) error {
 				return err
 			}
 			kind := objectType(element)
-			if kind == "emoji" && element["style"] != nil {
+			if kind == "date" || (kind == "emoji" && element["style"] != nil) {
 				return validationError(TypeMismatch, location, "inline elements require a rich text section or quote")
 			}
 		}
 	}
 	switch typeName {
+	case "date":
+		timestamp, ok := number(object["timestamp"])
+		if !ok || math.IsNaN(timestamp) || math.IsInf(timestamp, 0) || math.Trunc(timestamp) != timestamp {
+			return validationError(TypeMismatch, child(path, "timestamp"), "expected whole Unix seconds")
+		}
+		for _, field := range []string{"format", "timezone", "url", "fallback"} {
+			raw, present := object[field]
+			if !present && field != "format" {
+				continue
+			}
+			text, ok := raw.(string)
+			if !ok {
+				return validationError(TypeMismatch, child(path, field), "expected a string")
+			}
+			if err := stringLength(text, child(path, field), 1, 0); err != nil {
+				return err
+			}
+		}
+		if err := validateInlineStyle(object, path, "bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", "unlink"); err != nil {
+			return err
+		}
 	case "emoji":
 		if err := validateInlineStyle(object, path, "bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"); err != nil {
 			return err

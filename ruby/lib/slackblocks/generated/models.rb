@@ -857,6 +857,16 @@ module Slackblocks
   RichTextCodeBlock.const_set(:DEFAULTS, Value.deep_freeze({}))
   RichTextCodeBlock.singleton_class.prepend(KeywordOnly)
 
+  class RichTextDate
+    include Value
+    include RichTextSectionElement
+    attr_reader :timestamp, :format, :timezone, :url, :fallback, :style, :additional_fields
+  end
+  RichTextDate.const_set(:WIRE_TYPE, "date")
+  RichTextDate.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "timestamp", "wire" => "timestamp", "kind" => "long", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => true}, {"name" => "format", "wire" => "format", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.date.format", "required" => true}, {"name" => "timezone", "wire" => "timezone", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.date.timezone", "required" => false}, {"name" => "url", "wire" => "url", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.date.url", "required" => false}, {"name" => "fallback", "wire" => "fallback", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.date.fallback", "required" => false}, {"name" => "style", "wire" => "style", "kind" => "style", "target" => nil, "coerce" => nil, "flags" => ["bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", "unlink"], "limits" => nil, "required" => false}]))
+  RichTextDate.const_set(:DEFAULTS, Value.deep_freeze({}))
+  RichTextDate.singleton_class.prepend(KeywordOnly)
+
   class RichTextEmoji
     include Value
     include RichTextSectionElement

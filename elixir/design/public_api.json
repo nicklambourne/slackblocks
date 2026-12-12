@@ -2145,6 +2145,27 @@
       ],
       "reason": "Jason dispatch delegates to checked output; direct protocol tests and native consumers cover it.",
       "kind": "protocol"
+    },
+    "Slackblocks.RichText.Date": {
+      "functions": [
+        "__struct__/0",
+        "__struct__/1",
+        "change!/2",
+        "change/2",
+        "new!/1",
+        "new/1"
+      ],
+      "reason": "Shared model; constructors and immutable edits checked by native conformance and API contract tests.",
+      "kind": "model",
+      "capability": "rich_text.date"
+    },
+    "Jason.Encoder.Slackblocks.RichText.Date": {
+      "functions": [
+        "__impl__/1",
+        "encode/2"
+      ],
+      "reason": "Jason dispatch delegates to checked output; direct protocol tests and native consumers cover it.",
+      "kind": "protocol"
     }
   },
   "schema_version": 1

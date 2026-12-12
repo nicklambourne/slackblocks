@@ -43,7 +43,7 @@ module Slackblocks
       when "RichTextCodeBlock"
         wire.fetch("elements").each_with_index do |element, index|
           styled_emoji = element["type"] == "emoji" && element.key?("style")
-          if styled_emoji
+          if element["type"] == "date" || styled_emoji
             fail!("type-mismatch", "#{path}.elements[#{index}]", "this inline element is not allowed in preformatted text")
           end
         end

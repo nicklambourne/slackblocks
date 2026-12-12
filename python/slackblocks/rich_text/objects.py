@@ -27,6 +27,7 @@ from slackblocks.errors import TypeMismatchError
 from slackblocks.rich_text.elements import (
     RichText,
     RichTextChannel,
+    RichTextDate,
     RichTextElement,
     RichTextEmoji,
     RichTextLink,
@@ -101,6 +102,7 @@ class RichTextSection(RichTextObject):
             class_=(
                 RichTextChannel,
                 RichTextEmoji,
+                RichTextDate,
                 RichTextLink,
                 RichText,
                 RichTextUser,
@@ -268,6 +270,7 @@ class RichTextQuote(RichTextObject):
                 RichText,
                 RichTextChannel,
                 RichTextEmoji,
+                RichTextDate,
                 RichTextLink,
                 RichTextUser,
                 RichTextUserGroup,

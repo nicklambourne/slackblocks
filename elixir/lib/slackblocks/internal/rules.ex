@@ -14,7 +14,8 @@ defmodule Slackblocks.Internal.Rules do
 
   defp local("RichTextCodeBlock", w, p) do
     for {element, index} <- Enum.with_index(w["elements"]),
-        element["type"] == "emoji" and Map.has_key?(element, "style") do
+        element["type"] == "date" or
+          (element["type"] == "emoji" and Map.has_key?(element, "style")) do
       fail(
         :type_mismatch,
         p ++ ["elements", index],

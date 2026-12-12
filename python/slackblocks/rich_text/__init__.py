@@ -14,6 +14,7 @@ from __future__ import annotations
 from .elements import (
     RichText,
     RichTextChannel,
+    RichTextDate,
     RichTextElement,
     RichTextEmoji,
     RichTextLink,

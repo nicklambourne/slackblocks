@@ -12,6 +12,7 @@ from typing import Any
 
 from slackblocks._core import RenderableMixin, omit_none
 from slackblocks._limits import RICH_TEXT_CHANNEL_TAB_ID_MIN_LENGTH
+from slackblocks.errors import TypeMismatchError
 from slackblocks.utils import validate_string, validate_type
 
 
@@ -22,6 +23,7 @@ class RichTextElementType(Enum):
 
     CHANNEL = "channel"
     EMOJI = "emoji"
+    DATE = "date"
     LINK = "link"
     TEXT = "text"
     USER = "user"
@@ -407,4 +409,87 @@ class RichTextUserGroup(RichTextElement):
                     unlink=self.unlink,
                 ),
             }
+        )
+
+
+class RichTextDate(RichTextElement):
+    """A Slack-rendered date with an unchanged token template.
+
+    Args:
+        timestamp: Unix timestamp in whole seconds. Zero and negative values are valid.
+        format: Nonempty Slack date-token template, preserved verbatim.
+        timezone: Optional nonempty timezone, passed to Slack without local conversion.
+        url: Optional nonempty link for the rendered date.
+        fallback: Optional nonempty fallback text.
+        bold: Optional bold styling.
+        italic: Optional italic styling.
+        strike: Optional strikethrough.
+        code: Optional inline code styling.
+        highlight: Optional highlight.
+        client_highlight: Optional Slack client highlight hint.
+        underline: Optional underline.
+        unlink: Optional suppression of linking. False flags remain present.
+    """
+
+    def __init__(
+        self,
+        timestamp: int,
+        format: str,
+        *,
+        timezone: str | None = None,
+        url: str | None = None,
+        fallback: str | None = None,
+        bold: bool | None = None,
+        italic: bool | None = None,
+        strike: bool | None = None,
+        code: bool | None = None,
+        highlight: bool | None = None,
+        client_highlight: bool | None = None,
+        underline: bool | None = None,
+        unlink: bool | None = None,
+    ) -> None:
+        super().__init__(RichTextElementType.DATE)
+        self.timestamp = timestamp
+        self.format = format
+        self.timezone = timezone
+        self.url = url
+        self.fallback = fallback
+        self.bold = bold
+        self.italic = italic
+        self.strike = strike
+        self.code = code
+        self.highlight = highlight
+        self.client_highlight = client_highlight
+        self.underline = underline
+        self.unlink = unlink
+        self._resolve()
+
+    def _resolve(self) -> dict[str, Any]:
+        timestamp = validate_type(self.timestamp, int, "timestamp")
+        if isinstance(timestamp, bool):
+            raise TypeMismatchError("timestamp must be whole Unix seconds, not a boolean")
+        values = {
+            name: validate_string(
+                validate_type(getattr(self, name), str, name, allow_none=name != "format"),
+                field_name=name,
+                min_length=1,
+                allow_none=name != "format",
+            )
+            for name in ("format", "timezone", "url", "fallback")
+        }
+        flags = {
+            name: validate_type(getattr(self, name), bool, name, allow_none=True)
+            for name in (
+                "bold",
+                "italic",
+                "strike",
+                "code",
+                "highlight",
+                "client_highlight",
+                "underline",
+                "unlink",
+            )
+        }
+        return omit_none(
+            {**super()._resolve(), "timestamp": timestamp, **values, "style": _style_dict(**flags)}
         )

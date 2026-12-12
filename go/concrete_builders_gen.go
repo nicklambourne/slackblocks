@@ -237,16 +237,18 @@ func (*RichTextListBuilder) slackblocksRichTextBlockElement()      {}
 func (*RichTextQuoteBuilder) slackblocksRichTextBlockElement()     {}
 func (*RichTextSectionBuilder) slackblocksRichTextBlockElement()   {}
 
-// RichTextSectionElement is inline rich text: text, a link, an emoji, or a channel, user, or
-// user group mention.
-// Implemented by *RichTextBuilder, *RichTextChannelBuilder, *RichTextEmojiBuilder,
-// *RichTextLinkBuilder, *RichTextUserBuilder, and *RichTextUserGroupBuilder.
+// RichTextSectionElement is an inline element for a rich text section or quote. Preformatted
+// text accepts a narrower set.
+// Implemented by *RichTextBuilder, *RichTextChannelBuilder, *RichTextDateBuilder,
+// *RichTextEmojiBuilder, *RichTextLinkBuilder, *RichTextUserBuilder, and
+// *RichTextUserGroupBuilder.
 type RichTextSectionElement interface {
 	slackblocksRichTextSectionElement()
 }
 
 func (*RichTextBuilder) slackblocksRichTextSectionElement()          {}
 func (*RichTextChannelBuilder) slackblocksRichTextSectionElement()   {}
+func (*RichTextDateBuilder) slackblocksRichTextSectionElement()      {}
 func (*RichTextEmojiBuilder) slackblocksRichTextSectionElement()     {}
 func (*RichTextLinkBuilder) slackblocksRichTextSectionElement()      {}
 func (*RichTextUserBuilder) slackblocksRichTextSectionElement()      {}
@@ -416,6 +418,7 @@ const (
 // RichTextStyle sets formatting flags on inline rich text, such as
 // RichTextStyle{"bold": true, "italic": false}. Text and links support bold, italic, strike,
 // and code; mentions support bold, italic, strike, highlight, client_highlight, and unlink.
+// Emoji support the mention flags plus underline. Dates also support code.
 type RichTextStyle map[string]bool
 
 func (style RichTextStyle) object() Object {
@@ -3666,6 +3669,60 @@ func (b *RichTextCodeBlockBuilder) Elements(values ...RichTextSectionElement) *R
 // Border sets the width of the left border, in pixels. Must be between 0 and 1.
 func (b *RichTextCodeBlockBuilder) Border(value int) *RichTextCodeBlockBuilder {
 	b.core.Border(value)
+	return b
+}
+
+// RichTextDateBuilder is the concrete fluent builder returned by NewRichTextDate.
+//
+// A date rendered by Slack from a Unix timestamp and token template inside a rich-text section, quote or list item.
+//
+//   - Required: Timestamp and Format.
+//
+// See https://docs.slack.dev/reference/block-kit/block-elements/date-element for Slack's reference.
+type RichTextDateBuilder struct{ *concreteBuilder }
+
+func newRichTextDateBuilder(core *builder) *RichTextDateBuilder {
+	return &RichTextDateBuilder{concreteBuilder: newConcreteBuilder(core)}
+}
+
+// Timestamp sets the Unix timestamp in whole seconds, including zero or negative values. Slack
+// renders the date; this library does not reformat it. Required.
+func (b *RichTextDateBuilder) Timestamp(value int64) *RichTextDateBuilder {
+	b.core.Timestamp(value)
+	return b
+}
+
+// Format sets the nonempty Slack token template, preserved verbatim. Required. Must not be
+// empty.
+func (b *RichTextDateBuilder) Format(value string) *RichTextDateBuilder {
+	b.core.Format(value)
+	return b
+}
+
+// Timezone sets the nonempty timezone supplied to Slack; omitted by default. Must not be empty.
+func (b *RichTextDateBuilder) Timezone(value string) *RichTextDateBuilder {
+	b.core.Timezone(value)
+	return b
+}
+
+// URL sets a nonempty URL to link the rendered date. Must not be empty.
+func (b *RichTextDateBuilder) URL(value string) *RichTextDateBuilder {
+	b.core.URL(value)
+	return b
+}
+
+// Fallback sets nonempty fallback text for clients that cannot render the date. Must not be
+// empty.
+func (b *RichTextDateBuilder) Fallback(value string) *RichTextDateBuilder {
+	b.core.Fallback(value)
+	return b
+}
+
+// Style sets date styling, including code and underline. Explicit false is preserved. Pass an
+// Object of boolean flags, such as `Object{"bold": true}`. Supported flags: "bold", "italic",
+// "strike", "code", "highlight", "client_highlight", "underline", and "unlink".
+func (b *RichTextDateBuilder) Style(value RichTextStyle) *RichTextDateBuilder {
+	b.core.Style(value.object())
 	return b
 }
 

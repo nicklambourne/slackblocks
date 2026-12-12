@@ -272,6 +272,7 @@ const REQUIRED_FIELDS: Record<string, readonly string[]> = {
   context_actions: ["elements"],
   data_table: ["rows", "caption"],
   data_visualization: ["title", "chart"],
+  date: ["timestamp", "format"],
   emoji: ["name"],
   feedback_buttons: ["positive_button", "negative_button"],
   file: ["external_id", "source"],
@@ -484,7 +485,7 @@ function validateKnownObject(
     object.elements.forEach((element, index) => {
       if (!element || typeof element !== "object" || Array.isArray(element)) return;
       const styledEmoji = element.type === "emoji" && element.style !== undefined;
-      if (styledEmoji) {
+      if (element.type === "date" || styledEmoji) {
         throw new TypeMismatchError(child(path, `elements[${index}]`), "inline elements require a rich text section or quote");
       }
     });
@@ -564,6 +565,17 @@ function validateKnownObject(
   }
 
   switch (type) {
+    case "date":
+      if (typeof object.timestamp !== "number" || !Number.isSafeInteger(object.timestamp)) {
+        throw new TypeMismatchError(child(path, "timestamp"), "expected safe integer Unix seconds");
+      }
+      for (const field of ["format", "timezone", "url", "fallback"] as const) {
+        if (object[field] === undefined && field !== "format") continue;
+        if (typeof object[field] !== "string") throw new TypeMismatchError(child(path, field), "expected a string");
+        length(object[field] as string, child(path, field), limits.rich_text.date[field].min_length);
+      }
+      validateInlineStyle(object, path, ["bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", "unlink"]);
+      break;
     case "emoji":
       validateInlineStyle(object, path, ["bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"]);
       break;

@@ -98,6 +98,17 @@ func copies[T any](count int, factory func(int) T) []T {
 
 func invalidConstruction(id string) error {
 	switch id {
+	case "rich-text-date-format-empty":
+		return buildError(slackblocks.NewRichTextDate().Timestamp(0).Format(""))
+	case "rich-text-date-timezone-empty":
+		return buildError(slackblocks.NewRichTextDate().Timestamp(0).Format("{date_short}").Timezone(""))
+	case "rich-text-date-url-empty":
+		return buildError(slackblocks.NewRichTextDate().Timestamp(0).Format("{date_short}").URL(""))
+	case "rich-text-date-fallback-empty":
+		return buildError(slackblocks.NewRichTextDate().Timestamp(0).Format("{date_short}").Fallback(""))
+	case "rich-text-date-preformatted":
+		return buildError(slackblocks.NewRichTextCodeBlock().Elements([]slackblocks.RichTextSectionElement{slackblocks.NewRichTextDate().Timestamp(0).Format("{date_short}")}...))
+
 	case "auth-provider-value-empty":
 		return buildError(slackblocks.NewAuthProviderBlock().Value("").NameObject(slackblocks.NewPlainText().Text("GitHub")).IsConnected(false))
 	case "auth-provider-value-too-long":

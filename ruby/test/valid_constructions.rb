@@ -2,6 +2,10 @@
 # Keep one entry for every ID in spec/manifest.json.
 module ValidConstructions
   CONSTRUCTIONS = {
+    "rich_text/date_minimal" => -> { Slackblocks::RichTextDate.new(timestamp: 0, format: "{date_short}") },
+    "rich_text/date_full" => -> { Slackblocks::RichTextDate.new(timestamp: -1, format: "At {date_long_pretty} • {time_secs}", timezone: "Australia/Sydney", url: "https://example.com/event", fallback: "Before the epoch", style: Slackblocks::RichTextStyle.new(bold: false, italic: false, strike: false, code: false, highlight: false, client_highlight: false, underline: false, unlink: false)) },
+    "rich_text/date_parents" => -> { Slackblocks::RichTextBlock.new(elements: [Slackblocks::RichTextSection.new(elements: [Slackblocks::RichTextDate.new(timestamp: 0, format: "{date_short}")]), Slackblocks::RichTextQuote.new(elements: [Slackblocks::RichTextDate.new(timestamp: 0, format: "{date_short}")]), Slackblocks::RichTextList.new(style: :bullet, elements: [Slackblocks::RichTextSection.new(elements: [Slackblocks::RichTextDate.new(timestamp: 0, format: "{date_short}")])])], block_id: "dates") },
+
     "rich_text/rich_text_emoji_styled" => -> { Slackblocks::RichTextEmoji.new(name: "wave", skin_tone: 2, style: Slackblocks::RichTextStyle.new(bold: true, italic: false, strike: true, highlight: false, client_highlight: true, underline: true, unlink: false)) },
     "rich_text/rich_text_emoji_style_false" => -> { Slackblocks::RichTextEmoji.new(name: "wave", style: Slackblocks::RichTextStyle.new(bold: false, italic: false, strike: false, highlight: false, client_highlight: false, underline: false, unlink: false)) },
     "rich_text/rich_text_link_code_false" => -> { Slackblocks::RichTextLink.new(url: "https://example.com", style: Slackblocks::RichTextStyle.new(code: false)) },

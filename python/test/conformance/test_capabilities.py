@@ -150,6 +150,7 @@ CAPABILITY_BY_SYMBOL = {
     "RichTextChannel": "rich_text.channel",
     "RichTextCodeBlock": "rich_text.code_block",
     "RichTextEmoji": "rich_text.emoji",
+    "RichTextDate": "rich_text.date",
     "RichTextLink": "rich_text.link",
     "RichTextList": "rich_text.list",
     "RichTextQuote": "rich_text.quote",

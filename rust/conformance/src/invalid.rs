@@ -9,6 +9,78 @@ pub struct InvalidCase {
 }
 pub const INVALID: &[InvalidCase] = &[
     InvalidCase {
+        id: "rich-text-date-format-empty",
+        build: || {
+            RichTextDate::builder().timestamp(0).format("").build()?;
+            Ok(())
+        },
+        parse: || {
+            RichTextDate::try_from(
+                serde_json::json!({"type": "date", "timestamp": 0, "format": ""}),
+            )
+            .map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "rich-text-date-timezone-empty",
+        build: || {
+            RichTextDate::builder()
+                .timestamp(0)
+                .format("{date_short}")
+                .timezone("")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            RichTextDate::try_from(serde_json::json!({"type": "date", "timestamp": 0, "format": "{date_short}", "timezone": ""})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "rich-text-date-url-empty",
+        build: || {
+            RichTextDate::builder()
+                .timestamp(0)
+                .format("{date_short}")
+                .url("")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            RichTextDate::try_from(serde_json::json!({"type": "date", "timestamp": 0, "format": "{date_short}", "url": ""})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "rich-text-date-fallback-empty",
+        build: || {
+            RichTextDate::builder()
+                .timestamp(0)
+                .format("{date_short}")
+                .fallback("")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            RichTextDate::try_from(serde_json::json!({"type": "date", "timestamp": 0, "format": "{date_short}", "fallback": ""})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "rich-text-date-preformatted",
+        build: || {
+            RichTextCodeBlock::builder()
+                .elements(vec![RichTextSectionElement::from(
+                    RichTextDate::builder()
+                        .timestamp(0)
+                        .format("{date_short}")
+                        .build()?,
+                )])
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            RichTextCodeBlock::try_from(serde_json::json!({"type": "rich_text_preformatted", "elements": [{"type": "date", "timestamp": 0, "format": "{date_short}"}]})).map(|_| ())
+        },
+    },
+    InvalidCase {
         id: "auth-provider-value-empty",
         build: || {
             AuthProviderBlock::builder()
