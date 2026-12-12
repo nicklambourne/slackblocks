@@ -30,5 +30,10 @@
   "limits": [
     "These observations cover API responses in one workspace. They do not establish visual rendering or access to a file or canvas.",
     "Schema validation does not guarantee a successful write."
-  ]
+  ],
+  "modal": {
+    "opened": true,
+    "updates": 9,
+    "observed": "One live modal accepted the dates, styles, references, parents, active flags, individual flags, table, combined and revised guide cases, then a completion view. All supplied block fields survived each response. The probes omitted unlink and used six fractional digits for canvas message timestamps."
+  }
 }
