@@ -37,9 +37,10 @@ for file in files:
         cases.append((str(file.relative_to(ROOT)), code, expected))
 assert seen == sending, "All sending examples must be present and syntax checked"
 blocks = (ROOT / "docs/docs/usage/using_blocks.mdx").read_text()
-assert sum(expected is not None and not label.endswith("rich-text-styles.mdx") for label, _, expected in cases) == len(
-    re.findall(r"^## .+ Block$", blocks, re.M)
-)
+assert sum(
+    expected is not None and not label.endswith("rich-text-styles.mdx")
+    for label, _, expected in cases
+) == len(re.findall(r"^## .+ Block$", blocks, re.M))
 cases.append(
     (
         "section_hello.php",

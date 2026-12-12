@@ -1273,8 +1273,31 @@ CONSTRUCTIONS.update(
     }
 )
 
-CONSTRUCTIONS.update({
-    "rich_text/rich_text_emoji_styled": lambda: RichTextEmoji("wave", skin_tone=2, bold=True, italic=False, strike=True, highlight=False, client_highlight=True, underline=True, unlink=False),
-    "rich_text/rich_text_emoji_style_false": lambda: RichTextEmoji("wave", bold=False, italic=False, strike=False, highlight=False, client_highlight=False, underline=False, unlink=False),
-    "rich_text/rich_text_link_code_false": lambda: RichTextLink("https://example.com", code=False),
-})
+CONSTRUCTIONS.update(
+    {
+        "rich_text/rich_text_emoji_styled": lambda: RichTextEmoji(
+            "wave",
+            skin_tone=2,
+            bold=True,
+            italic=False,
+            strike=True,
+            highlight=False,
+            client_highlight=True,
+            underline=True,
+            unlink=False,
+        ),
+        "rich_text/rich_text_emoji_style_false": lambda: RichTextEmoji(
+            "wave",
+            bold=False,
+            italic=False,
+            strike=False,
+            highlight=False,
+            client_highlight=False,
+            underline=False,
+            unlink=False,
+        ),
+        "rich_text/rich_text_link_code_false": lambda: RichTextLink(
+            "https://example.com", code=False
+        ),
+    }
+)
