@@ -8,6 +8,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "haskell/bin"))
+from local_library import package_flags  # noqa: E402
+
 EXAMPLES = ROOT / "docs/examples/multiselect-compat"
 
 
@@ -161,8 +164,7 @@ with tempfile.TemporaryDirectory(prefix="slackblocks-multiselect-", dir=scratch)
             "--",
             "ghc",
             "-O0",
-            "-package",
-            "slackblocks",
+            *package_flags(ROOT / "haskell", haskell_build),
             "-outputdir",
             directory,
             EXAMPLES / "haskell.hs",
