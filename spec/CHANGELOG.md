@@ -2,7 +2,7 @@
 
 ## 1.10.0 — unreleased
 
-- Add color, inline file and canvas message unfurl elements to all ten implementations. Keep file blocks distinct by native role, preserve timestamp strings and false flags, and reject empty supplied strings and preformatted placement.
+- Add color, inline file and canvas message unfurl elements to all ten implementations. Keep file blocks distinct by native role, preserve timestamp strings and false flags, and reject empty supplied strings and preformatted placement. Count inline file display text toward plain and data table limits, excluding IDs and URLs.
 
 
 ## 1.9.0 — unreleased
