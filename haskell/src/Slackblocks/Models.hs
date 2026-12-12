@@ -4976,7 +4976,7 @@ instance FromSlackJSON RichTextCodeBlock where
 
 instance FromJSON RichTextCodeBlock where parseJSON = checkedParser
 
--- | An emoji inside rich text, with an optional checked inline style.
+-- | An emoji inside rich text. Supports an optional checked inline style.
 data RichTextEmoji = CheckedRichTextEmoji RichTextEmojiFields (Maybe RichTextElementStyle) deriving (Eq, Show)
 
 -- | Existing editable construction input. Use 'withRichTextEmojiStyle' for typed styling.

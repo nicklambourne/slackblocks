@@ -90,7 +90,7 @@ def emoji_source():
     # Preserve the public three-field construction record. The checked value
     # stores style natively; its legacy projection retains style for edit/rebuild.
     return r'''
--- | An emoji inside rich text, with an optional checked inline style.
+-- | An emoji inside rich text. Supports an optional checked inline style.
 data RichTextEmoji = CheckedRichTextEmoji RichTextEmojiFields (Maybe RichTextElementStyle) deriving (Eq, Show)
 -- | Existing editable construction input. Use 'withRichTextEmojiStyle' for typed styling.
 data RichTextEmojiFields = RichTextEmojiFields
