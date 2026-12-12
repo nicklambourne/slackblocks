@@ -1370,10 +1370,10 @@ CONSTRUCTIONS.update(
             is_skill_invocation=False,
         ),
         "rich_text/canvas_message_unfurl_minimal": lambda: RichTextCanvasMessageUnfurl(
-            root_message_ts="1797026400.12345678901234567890", root_message_channel="C12345678"
+            root_message_ts="1797026400.123456", root_message_channel="C12345678"
         ),
         "rich_text/canvas_message_unfurl_full": lambda: RichTextCanvasMessageUnfurl(
-            root_message_ts="1797026400.12345678901234567890",
+            root_message_ts="1797026400.123456",
             root_message_channel="C12345678",
             bold=False,
             italic=False,
@@ -1391,7 +1391,7 @@ CONSTRUCTIONS.update(
                         RichTextColor(value="#aBc"),
                         RichTextFile(file_id="F12345678"),
                         RichTextCanvasMessageUnfurl(
-                            root_message_ts="1797026400.12345678901234567890",
+                            root_message_ts="1797026400.123456",
                             root_message_channel="C12345678",
                         ),
                     ]
@@ -1401,7 +1401,7 @@ CONSTRUCTIONS.update(
                         RichTextColor(value="#aBc"),
                         RichTextFile(file_id="F12345678"),
                         RichTextCanvasMessageUnfurl(
-                            root_message_ts="1797026400.12345678901234567890",
+                            root_message_ts="1797026400.123456",
                             root_message_channel="C12345678",
                         ),
                     ]
@@ -1414,7 +1414,7 @@ CONSTRUCTIONS.update(
                                 RichTextColor(value="#aBc"),
                                 RichTextFile(file_id="F12345678"),
                                 RichTextCanvasMessageUnfurl(
-                                    root_message_ts="1797026400.12345678901234567890",
+                                    root_message_ts="1797026400.123456",
                                     root_message_channel="C12345678",
                                 ),
                             ]

@@ -2218,8 +2218,8 @@ invalidCases =
     ("rich-text-file-file-id-empty", Just invalidRichTextReferences3, void (fromValue (object ["type" .= String "file", "file_id" .= String ""]) :: Result RichTextFile)),
     ("rich-text-file-preformatted", Just invalidRichTextReferences4, void (fromValue (object ["type" .= String "rich_text_preformatted", "elements" .= toJSON ([object ["type" .= String "file", "file_id" .= String "F12345678"]] :: [Value])]) :: Result RichTextCodeBlock)),
     ("rich-text-canvas-message-unfurl-root-message-ts-empty", Just invalidRichTextReferences6, void (fromValue (object ["type" .= String "canvas_message_unfurl", "root_message_ts" .= String "", "root_message_channel" .= String "C12345678"]) :: Result RichTextCanvasMessageUnfurl)),
-    ("rich-text-canvas-message-unfurl-root-message-channel-empty", Just invalidRichTextReferences7, void (fromValue (object ["type" .= String "canvas_message_unfurl", "root_message_ts" .= String "1797026400.12345678901234567890", "root_message_channel" .= String ""]) :: Result RichTextCanvasMessageUnfurl)),
-    ("rich-text-canvas-message-unfurl-preformatted", Just invalidRichTextReferences8, void (fromValue (object ["type" .= String "rich_text_preformatted", "elements" .= toJSON ([object ["type" .= String "canvas_message_unfurl", "root_message_ts" .= String "1797026400.12345678901234567890", "root_message_channel" .= String "C12345678"]] :: [Value])]) :: Result RichTextCodeBlock)),
+    ("rich-text-canvas-message-unfurl-root-message-channel-empty", Just invalidRichTextReferences7, void (fromValue (object ["type" .= String "canvas_message_unfurl", "root_message_ts" .= String "1797026400.123456", "root_message_channel" .= String ""]) :: Result RichTextCanvasMessageUnfurl)),
+    ("rich-text-canvas-message-unfurl-preformatted", Just invalidRichTextReferences8, void (fromValue (object ["type" .= String "rich_text_preformatted", "elements" .= toJSON ([object ["type" .= String "canvas_message_unfurl", "root_message_ts" .= String "1797026400.123456", "root_message_channel" .= String "C12345678"]] :: [Value])]) :: Result RichTextCodeBlock)),
     ("rich-text-file-text-empty", Just invalidRichTextReferences10, void (fromValue (object ["type" .= String "file", "file_id" .= String "F12345678", "text" .= String ""]) :: Result RichTextFile)),
     ("rich-text-file-url-empty", Just invalidRichTextReferences11, void (fromValue (object ["type" .= String "file", "file_id" .= String "F12345678", "url" .= String ""]) :: Result RichTextFile)),
     ("rich-text-date-format-empty", Just invalidRichTextDate0, void (fromValue (object ["type" .= String "date", "timestamp" .= Number 0, "format" .= String ""]) :: Result RichTextDate)),
@@ -3369,27 +3369,27 @@ validRichTextReferences3 = do
 
 validRichTextReferences4 :: Result Value
 validRichTextReferences4 = do
-  v0 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.12345678901234567890" "C12345678")
+  v0 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.123456" "C12345678")
   pure (toJSON v0)
 
 validRichTextReferences5 :: Result Value
 validRichTextReferences5 = do
-  v0 <- buildRichTextCanvasMessageUnfurl ((richTextCanvasMessageUnfurl "1797026400.12345678901234567890" "C12345678") {richTextCanvasMessageUnfurlStyle = Just (richTextElementStyle {elementStyleBold = Just False, elementStyleItalic = Just False, elementStyleStrike = Just False, elementStyleHighlight = Just False, elementStyleClientHighlight = Just False, elementStyleUnderline = Just False, elementStyleUnlink = Just False})})
+  v0 <- buildRichTextCanvasMessageUnfurl ((richTextCanvasMessageUnfurl "1797026400.123456" "C12345678") {richTextCanvasMessageUnfurlStyle = Just (richTextElementStyle {elementStyleBold = Just False, elementStyleItalic = Just False, elementStyleStrike = Just False, elementStyleHighlight = Just False, elementStyleClientHighlight = Just False, elementStyleUnderline = Just False, elementStyleUnlink = Just False})})
   pure (toJSON v0)
 
 validRichTextReferences6 :: Result Value
 validRichTextReferences6 = do
   v0 <- buildRichTextColor (richTextColor "#aBc")
   v1 <- buildRichTextFile (richTextFile "F12345678")
-  v2 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.12345678901234567890" "C12345678")
+  v2 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.123456" "C12345678")
   v3 <- buildRichTextSection (richTextSection [richTextColorAsRichTextSectionElement v0, richTextFileAsRichTextSectionElement v1, richTextCanvasMessageUnfurlAsRichTextSectionElement v2])
   v4 <- buildRichTextColor (richTextColor "#aBc")
   v5 <- buildRichTextFile (richTextFile "F12345678")
-  v6 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.12345678901234567890" "C12345678")
+  v6 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.123456" "C12345678")
   v7 <- buildRichTextQuote (richTextQuote [richTextColorAsRichTextSectionElement v4, richTextFileAsRichTextSectionElement v5, richTextCanvasMessageUnfurlAsRichTextSectionElement v6])
   v8 <- buildRichTextColor (richTextColor "#aBc")
   v9 <- buildRichTextFile (richTextFile "F12345678")
-  v10 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.12345678901234567890" "C12345678")
+  v10 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.123456" "C12345678")
   v11 <- buildRichTextSection (richTextSection [richTextColorAsRichTextSectionElement v8, richTextFileAsRichTextSectionElement v9, richTextCanvasMessageUnfurlAsRichTextSectionElement v10])
   v12 <- buildRichTextList (richTextList RichTextListStyleBullet [v11])
   v13 <- buildRichTextBlock ((richTextBlock [richTextSectionAsRichTextBlockElement v3, richTextQuoteAsRichTextBlockElement v7, richTextListAsRichTextBlockElement v12]) {richTextBlockBlockId = Just "references"})
@@ -3424,12 +3424,12 @@ invalidRichTextReferences6 = do
 
 invalidRichTextReferences7 :: Result ()
 invalidRichTextReferences7 = do
-  v0 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.12345678901234567890" "")
+  v0 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.123456" "")
   v0 `seq` pure ()
 
 invalidRichTextReferences8 :: Result ()
 invalidRichTextReferences8 = do
-  v0 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.12345678901234567890" "C12345678")
+  v0 <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.123456" "C12345678")
   v1 <- buildRichTextCodeBlock (richTextCodeBlock [richTextCanvasMessageUnfurlAsRichTextSectionElement v0])
   v1 `seq` pure ()
 

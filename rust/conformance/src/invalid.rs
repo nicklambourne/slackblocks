@@ -73,13 +73,13 @@ pub const INVALID: &[InvalidCase] = &[
         id: "rich-text-canvas-message-unfurl-root-message-channel-empty",
         build: || {
             RichTextCanvasMessageUnfurl::builder()
-                .root_message_ts("1797026400.12345678901234567890")
+                .root_message_ts("1797026400.123456")
                 .root_message_channel("")
                 .build()?;
             Ok(())
         },
         parse: || {
-            RichTextCanvasMessageUnfurl::try_from(serde_json::json!({"type": "canvas_message_unfurl", "root_message_ts": "1797026400.12345678901234567890", "root_message_channel": ""})).map(|_| ())
+            RichTextCanvasMessageUnfurl::try_from(serde_json::json!({"type": "canvas_message_unfurl", "root_message_ts": "1797026400.123456", "root_message_channel": ""})).map(|_| ())
         },
     },
     InvalidCase {
@@ -88,7 +88,7 @@ pub const INVALID: &[InvalidCase] = &[
             RichTextCodeBlock::builder()
                 .elements(vec![RichTextSectionElement::from(
                     RichTextCanvasMessageUnfurl::builder()
-                        .root_message_ts("1797026400.12345678901234567890")
+                        .root_message_ts("1797026400.123456")
                         .root_message_channel("C12345678")
                         .build()?,
                 )])
@@ -96,7 +96,7 @@ pub const INVALID: &[InvalidCase] = &[
             Ok(())
         },
         parse: || {
-            RichTextCodeBlock::try_from(serde_json::json!({"type": "rich_text_preformatted", "elements": [{"type": "canvas_message_unfurl", "root_message_ts": "1797026400.12345678901234567890", "root_message_channel": "C12345678"}]})).map(|_| ())
+            RichTextCodeBlock::try_from(serde_json::json!({"type": "rich_text_preformatted", "elements": [{"type": "canvas_message_unfurl", "root_message_ts": "1797026400.123456", "root_message_channel": "C12345678"}]})).map(|_| ())
         },
     },
     InvalidCase {

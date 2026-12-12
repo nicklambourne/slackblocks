@@ -110,7 +110,7 @@ final class InvalidConformanceTest {
                   "type",
                   "canvas_message_unfurl",
                   "root_message_ts",
-                  "1797026400.12345678901234567890",
+                  "1797026400.123456",
                   "root_message_channel",
                   ""));
       case "rich-text-canvas-message-unfurl-preformatted" ->
@@ -125,7 +125,7 @@ final class InvalidConformanceTest {
                           "type",
                           "canvas_message_unfurl",
                           "root_message_ts",
-                          "1797026400.12345678901234567890",
+                          "1797026400.123456",
                           "root_message_channel",
                           "C12345678"))));
       case "rich-text-file-text-empty" ->

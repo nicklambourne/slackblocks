@@ -166,5 +166,6 @@ The [official date reference](https://docs.slack.dev/reference/block-kit/block-e
 was checked on 12 December 2026. Slack's schema validator accepted date elements
 in messages, modals, Home tabs, quotes, lists and rich-text table cells. It rejected
 fractional or boolean timestamps, empty format/optional strings and preformatted
-placement. These checks do not prove client rendering, timezone fallback or live
-message delivery. Use `fallback` when a useful plain-text representation is needed.
+placement. Live messages and App Home preserved timestamps of `0` and `-1`,
+timezones, fallback text and explicit false flags. The Slack client controls
+display and timezone fallback.

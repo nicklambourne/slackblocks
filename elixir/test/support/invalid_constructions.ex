@@ -24,7 +24,7 @@ defmodule Slackblocks.Test.InvalidConstructions do
       {"rich-text-canvas-message-unfurl-root-message-channel-empty",
        fn ->
          RichText.CanvasMessageUnfurl.new!(
-           root_message_ts: "1797026400.12345678901234567890",
+           root_message_ts: "1797026400.123456",
            root_message_channel: ""
          )
        end},
@@ -33,7 +33,7 @@ defmodule Slackblocks.Test.InvalidConstructions do
          RichText.CodeBlock.new!(
            elements: [
              RichText.CanvasMessageUnfurl.new!(
-               root_message_ts: "1797026400.12345678901234567890",
+               root_message_ts: "1797026400.123456",
                root_message_channel: "C12345678"
              )
            ]

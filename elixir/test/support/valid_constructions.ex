@@ -44,14 +44,14 @@ defmodule Slackblocks.Test.ValidConstructions do
       {"rich_text/canvas_message_unfurl_minimal",
        fn ->
          RichText.CanvasMessageUnfurl.new!(
-           root_message_ts: "1797026400.12345678901234567890",
+           root_message_ts: "1797026400.123456",
            root_message_channel: "C12345678"
          )
        end},
       {"rich_text/canvas_message_unfurl_full",
        fn ->
          RichText.CanvasMessageUnfurl.new!(
-           root_message_ts: "1797026400.12345678901234567890",
+           root_message_ts: "1797026400.123456",
            root_message_channel: "C12345678",
            style:
              RichText.Style.new!(
@@ -75,7 +75,7 @@ defmodule Slackblocks.Test.ValidConstructions do
                  RichText.Color.new!(value: "#aBc"),
                  RichText.File.new!(file_id: "F12345678"),
                  RichText.CanvasMessageUnfurl.new!(
-                   root_message_ts: "1797026400.12345678901234567890",
+                   root_message_ts: "1797026400.123456",
                    root_message_channel: "C12345678"
                  )
                ]
@@ -85,7 +85,7 @@ defmodule Slackblocks.Test.ValidConstructions do
                  RichText.Color.new!(value: "#aBc"),
                  RichText.File.new!(file_id: "F12345678"),
                  RichText.CanvasMessageUnfurl.new!(
-                   root_message_ts: "1797026400.12345678901234567890",
+                   root_message_ts: "1797026400.123456",
                    root_message_channel: "C12345678"
                  )
                ]
@@ -98,7 +98,7 @@ defmodule Slackblocks.Test.ValidConstructions do
                      RichText.Color.new!(value: "#aBc"),
                      RichText.File.new!(file_id: "F12345678"),
                      RichText.CanvasMessageUnfurl.new!(
-                       root_message_ts: "1797026400.12345678901234567890",
+                       root_message_ts: "1797026400.123456",
                        root_message_channel: "C12345678"
                      )
                    ]

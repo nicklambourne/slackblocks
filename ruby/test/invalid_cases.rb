@@ -286,8 +286,8 @@ module InvalidCases
     when "rich-text-file-file-id-empty" then invalid_case("RichTextFile", {"type" => "file", "file_id" => ""})
     when "rich-text-file-preformatted" then invalid_case("RichTextCodeBlock", {"type" => "rich_text_preformatted", "elements" => [{"type" => "file", "file_id" => "F12345678"}]})
     when "rich-text-canvas-message-unfurl-root-message-ts-empty" then invalid_case("RichTextCanvasMessageUnfurl", {"type" => "canvas_message_unfurl", "root_message_ts" => "", "root_message_channel" => "C12345678"})
-    when "rich-text-canvas-message-unfurl-root-message-channel-empty" then invalid_case("RichTextCanvasMessageUnfurl", {"type" => "canvas_message_unfurl", "root_message_ts" => "1797026400.12345678901234567890", "root_message_channel" => ""})
-    when "rich-text-canvas-message-unfurl-preformatted" then invalid_case("RichTextCodeBlock", {"type" => "rich_text_preformatted", "elements" => [{"type" => "canvas_message_unfurl", "root_message_ts" => "1797026400.12345678901234567890", "root_message_channel" => "C12345678"}]})
+    when "rich-text-canvas-message-unfurl-root-message-channel-empty" then invalid_case("RichTextCanvasMessageUnfurl", {"type" => "canvas_message_unfurl", "root_message_ts" => "1797026400.123456", "root_message_channel" => ""})
+    when "rich-text-canvas-message-unfurl-preformatted" then invalid_case("RichTextCodeBlock", {"type" => "rich_text_preformatted", "elements" => [{"type" => "canvas_message_unfurl", "root_message_ts" => "1797026400.123456", "root_message_channel" => "C12345678"}]})
     when "rich-text-file-text-empty" then invalid_case("RichTextFile", {"type" => "file", "file_id" => "F12345678", "text" => ""})
     when "rich-text-file-url-empty" then invalid_case("RichTextFile", {"type" => "file", "file_id" => "F12345678", "url" => ""})
 

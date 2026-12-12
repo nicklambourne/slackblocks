@@ -223,14 +223,12 @@ INVALID_CASES: dict[str, Callable[[], object]] = {
         root_message_ts="", root_message_channel="C12345678"
     ),
     "rich-text-canvas-message-unfurl-root-message-channel-empty": lambda: (
-        RichTextCanvasMessageUnfurl(
-            root_message_ts="1797026400.12345678901234567890", root_message_channel=""
-        )
+        RichTextCanvasMessageUnfurl(root_message_ts="1797026400.123456", root_message_channel="")
     ),
     "rich-text-canvas-message-unfurl-preformatted": lambda: RichTextCodeBlock(
         elements=[
             RichTextCanvasMessageUnfurl(
-                root_message_ts="1797026400.12345678901234567890", root_message_channel="C12345678"
+                root_message_ts="1797026400.123456", root_message_channel="C12345678"
             )
         ]
     ),

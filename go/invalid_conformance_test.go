@@ -109,9 +109,9 @@ func invalidConstruction(id string) error {
 	case "rich-text-canvas-message-unfurl-root-message-ts-empty":
 		return buildError(slackblocks.NewRichTextCanvasMessageUnfurl().RootMessageTS("").RootMessageChannel("C12345678"))
 	case "rich-text-canvas-message-unfurl-root-message-channel-empty":
-		return buildError(slackblocks.NewRichTextCanvasMessageUnfurl().RootMessageTS("1797026400.12345678901234567890").RootMessageChannel(""))
+		return buildError(slackblocks.NewRichTextCanvasMessageUnfurl().RootMessageTS("1797026400.123456").RootMessageChannel(""))
 	case "rich-text-canvas-message-unfurl-preformatted":
-		return buildError(slackblocks.NewRichTextCodeBlock().Elements([]slackblocks.RichTextSectionElement{slackblocks.NewRichTextCanvasMessageUnfurl().RootMessageTS("1797026400.12345678901234567890").RootMessageChannel("C12345678")}...))
+		return buildError(slackblocks.NewRichTextCodeBlock().Elements([]slackblocks.RichTextSectionElement{slackblocks.NewRichTextCanvasMessageUnfurl().RootMessageTS("1797026400.123456").RootMessageChannel("C12345678")}...))
 	case "rich-text-file-text-empty":
 		return buildError(slackblocks.NewRichTextFile().FileID("F12345678").Text(""))
 	case "rich-text-file-url-empty":

@@ -180,7 +180,7 @@ func TestRichTextStylesDocumentation(t *testing.T) {
 	if err := json.Unmarshal(output, &wire); err != nil {
 		t.Fatal(err)
 	}
-	if !reflect.DeepEqual(wire, map[string]any{"type": "emoji", "name": "wave", "style": map[string]any{"underline": true, "unlink": false}}) {
+	if !reflect.DeepEqual(wire, map[string]any{"type": "emoji", "name": "wave", "style": map[string]any{"underline": true, "bold": false}}) {
 		t.Fatalf("channel tab example differs: %s", output)
 	}
 }
@@ -241,7 +241,7 @@ func TestRichTextReferencesDocumentation(t *testing.T) {
 		t.Fatal(err)
 	}
 	var expected map[string]any
-	if err := json.Unmarshal([]byte(`{"type": "rich_text_section", "elements": [{"type": "color", "value": "#aBc", "style": {"underline": false}}, {"type": "file", "file_id": "F12345678", "text": "Quarterly notes", "is_skill_invocation": false}, {"type": "canvas_message_unfurl", "root_message_ts": "1797026400.12345678901234567890", "root_message_channel": "C12345678"}]}`), &expected); err != nil {
+	if err := json.Unmarshal([]byte(`{"type": "rich_text_section", "elements": [{"type": "color", "value": "#aBc", "style": {"underline": false}}, {"type": "file", "file_id": "F12345678", "text": "Quarterly notes", "is_skill_invocation": false}, {"type": "canvas_message_unfurl", "root_message_ts": "1797026400.123456", "root_message_channel": "C12345678"}]}`), &expected); err != nil {
 		t.Fatal(err)
 	}
 	if !reflect.DeepEqual(wire, expected) {

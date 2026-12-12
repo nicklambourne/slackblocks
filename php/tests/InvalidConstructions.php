@@ -18,8 +18,8 @@ final class InvalidConstructions
             "rich-text-file-file-id-empty" => static fn(): S\Value => new S\RichTextFile(fileId: ""),
             "rich-text-file-preformatted" => static fn(): S\Value => new S\RichTextCodeBlock(elements: [new S\RichTextFile(fileId: "F12345678")]),
             "rich-text-canvas-message-unfurl-root-message-ts-empty" => static fn(): S\Value => new S\RichTextCanvasMessageUnfurl(rootMessageTs: "", rootMessageChannel: "C12345678"),
-            "rich-text-canvas-message-unfurl-root-message-channel-empty" => static fn(): S\Value => new S\RichTextCanvasMessageUnfurl(rootMessageTs: "1797026400.12345678901234567890", rootMessageChannel: ""),
-            "rich-text-canvas-message-unfurl-preformatted" => static fn(): S\Value => new S\RichTextCodeBlock(elements: [new S\RichTextCanvasMessageUnfurl(rootMessageTs: "1797026400.12345678901234567890", rootMessageChannel: "C12345678")]),
+            "rich-text-canvas-message-unfurl-root-message-channel-empty" => static fn(): S\Value => new S\RichTextCanvasMessageUnfurl(rootMessageTs: "1797026400.123456", rootMessageChannel: ""),
+            "rich-text-canvas-message-unfurl-preformatted" => static fn(): S\Value => new S\RichTextCodeBlock(elements: [new S\RichTextCanvasMessageUnfurl(rootMessageTs: "1797026400.123456", rootMessageChannel: "C12345678")]),
             "rich-text-file-text-empty" => static fn(): S\Value => new S\RichTextFile(fileId: "F12345678", text: ""),
             "rich-text-file-url-empty" => static fn(): S\Value => new S\RichTextFile(fileId: "F12345678", url: ""),
 

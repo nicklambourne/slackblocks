@@ -78,7 +78,7 @@ pub const VALID: &[ValidCase] = &[
         build: || {
             Ok(serde_json::to_value(
                 RichTextCanvasMessageUnfurl::builder()
-                    .root_message_ts("1797026400.12345678901234567890")
+                    .root_message_ts("1797026400.123456")
                     .root_message_channel("C12345678")
                     .build()?,
             )
@@ -93,7 +93,7 @@ pub const VALID: &[ValidCase] = &[
         build: || {
             Ok(serde_json::to_value(
                 RichTextCanvasMessageUnfurl::builder()
-                    .root_message_ts("1797026400.12345678901234567890")
+                    .root_message_ts("1797026400.123456")
                     .root_message_channel("C12345678")
                     .style(
                         RichTextStyle::new()
@@ -131,7 +131,7 @@ pub const VALID: &[ValidCase] = &[
                                     ),
                                     RichTextSectionElement::from(
                                         RichTextCanvasMessageUnfurl::builder()
-                                            .root_message_ts("1797026400.12345678901234567890")
+                                            .root_message_ts("1797026400.123456")
                                             .root_message_channel("C12345678")
                                             .build()?,
                                     ),
@@ -149,7 +149,7 @@ pub const VALID: &[ValidCase] = &[
                                     ),
                                     RichTextSectionElement::from(
                                         RichTextCanvasMessageUnfurl::builder()
-                                            .root_message_ts("1797026400.12345678901234567890")
+                                            .root_message_ts("1797026400.123456")
                                             .root_message_channel("C12345678")
                                             .build()?,
                                     ),
@@ -172,9 +172,7 @@ pub const VALID: &[ValidCase] = &[
                                             ),
                                             RichTextSectionElement::from(
                                                 RichTextCanvasMessageUnfurl::builder()
-                                                    .root_message_ts(
-                                                        "1797026400.12345678901234567890",
-                                                    )
+                                                    .root_message_ts("1797026400.123456")
                                                     .root_message_channel("C12345678")
                                                     .build()?,
                                             ),
