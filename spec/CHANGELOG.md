@@ -1,33 +1,33 @@
 # Spec changelog
 
-## 1.10.0 — unreleased
+## 1.10.0 — Slackblocks 4.0.2 (2026-12-13)
 
 - Add color, inline file and canvas message unfurl elements to all ten implementations. Keep file blocks distinct by native role, preserve timestamp strings and false flags, and reject empty supplied strings and preformatted placement. Count inline file display text toward plain and data table limits, excluding IDs and URLs.
 
 
-## 1.9.0 — unreleased
+## 1.9.0 — Slackblocks 4.0.2 (2026-12-13)
 
 - Add native rich-text dates in all ten implementations; preserve integer seconds, optional fields and false flags, reject empty supplied strings and preformatted placement. See `evidence/rich-text-date-20261212.json`.
 
 
-## 1.8.0 — unreleased
+## 1.8.0 — Slackblocks 4.0.2 (2026-12-13)
 
 - Add optional native emoji styling and underline support in shared style helpers across all ten languages. Preserve old constructors, positional arguments and Haskell field records; retain explicit false and reject unsupported emoji flags. Existing link code support is unchanged. See `evidence/rich-text-styles-20261212.json`.
 
 
-## 1.7.0 — unreleased
+## 1.7.0 — Slackblocks 4.0.2 (2026-12-13)
 
 - Add `auth_provider` blocks and a distinct stable fallback role, with documented field bounds and URL/interaction rules.
 
 - Add optional nonempty `RichTextChannel.tab_id`, with no undocumented maximum length. Slack checks tab availability and access.
 
-- Serialize native null slots in table `column_settings` as empty default-setting objects (`{}`), preserving column positions, nullable native readers and explicit wrapping/alignment values. Slack rejects literal null slots during message delivery. Supported checked parsers accept legacy nulls and emit canonical objects; native equality may differ after decoding, while wire round trips remain stable. Runtime floors and package versions are unchanged.
+- Serialize native null slots in table `column_settings` as empty default-setting objects (`{}`), preserving column positions, nullable native readers and explicit wrapping/alignment values. Slack rejects literal null slots during message delivery. Supported checked parsers accept legacy nulls and emit canonical objects; native equality may differ after decoding, while wire round trips remain stable. Runtime floors remain unchanged.
   This supersedes the historical 1.6.0 literal-null exception below; see `evidence/table-sparse-defaults-20261204.json`.
 
 - Extend MarkdownBlock to modal/Home surfaces and TableBlock to modals; live schema checks and current official surface metadata agree. Add AlertBlock to Home after actual `views.publish` acceptance for direct and nested layout alerts in the isolated test app. Slack's modal-only alert prose conflicts with its Home metadata and receiving endpoint. Keep the confirmed/documented 200-character bound.
 - Apply Markdown's documented cumulative 12,000 Unicode-code-point limit to views. The Home receiving endpoint currently accepts 12,002 characters; retain the stricter documented payload rule, separately from message-only table/chart totals. Do not infer rendering, old-client behavior, or modal publication from schema success. See `evidence/view-surfaces-20261203.json`.
 
-## Unreleased
+## Earlier changes through 1.6.0
 
 - Preserve sparse `column_settings` null placeholders in all ten native APIs and checked parsers. Nulls count toward the 20-entry maximum. This explicitly requested documented wire support is an exception to the stricter-validator policy: Slack’s reference permits null, but the 2026-11-14 structural validator rejects it. Record the discrepancy and default-object fallback in the guide and evidence. Require non-empty numeric display labels, as confirmed by an isolated accepted/rejected control pair.
 

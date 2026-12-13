@@ -15,14 +15,14 @@ Maven:
 <dependency>
   <groupId>io.github.nicklambourne</groupId>
   <artifactId>slackblocks</artifactId>
-  <version>4.0.0</version>
+  <version>4.0.2</version>
 </dependency>
 ```
 
 Gradle:
 
 ```kotlin
-implementation("io.github.nicklambourne:slackblocks:4.0.0")
+implementation("io.github.nicklambourne:slackblocks:4.0.2")
 ```
 
 ## Build a block

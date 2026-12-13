@@ -4,7 +4,7 @@ Native immutable values for constructing validated Slack Block Kit payloads.
 The library builds messages; your application chooses the HTTP client that sends them.
 
 Available from version **2.8.0** on [Hex](https://hex.pm/packages/slackblocks),
-with all 89 shared models and the complete conformance corpus. See the
+with all shared models and the complete conformance corpus. See the
 [API reference](https://nicklambourne.github.io/slackblocks/reference/elixir) and
 [HexDocs](https://hexdocs.pm/slackblocks).
 

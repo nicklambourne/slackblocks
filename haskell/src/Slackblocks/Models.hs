@@ -807,7 +807,7 @@ packageVersion :: Text
 -- | Shared Block Kit contract version implemented by this package.
 specVersion :: Text
 
-packageVersion = "4.0.0"
+packageVersion = "4.0.2"
 
 specVersion = "1.10.0"
 
