@@ -279,7 +279,7 @@ def execute(language, cases, temp):
         return {name: run(["node", temp / f"{name}.mjs"]) for name in cases}
     if language == "Go":
         (temp / "go.mod").write_text(
-            f"module recipes\n\ngo 1.22\n\nrequire github.com/nicklambourne/slackblocks/go/v4 v4.0.0\nreplace github.com/nicklambourne/slackblocks/go/v4 => {ROOT / 'go'}\n"
+            f"module recipes\n\ngo 1.22\n\nrequire github.com/nicklambourne/slackblocks/go/v4 v4.0.2\nreplace github.com/nicklambourne/slackblocks/go/v4 => {ROOT / 'go'}\n"
         )
         for name, code in cases.items():
             (temp / name).mkdir()
@@ -295,7 +295,7 @@ def execute(language, cases, temp):
                 "-ntp",
                 "-q",
                 "compile",
-                "dependency:build-classpath",
+                "org.apache.maven.plugins:maven-dependency-plugin:3.11.0:build-classpath",
                 f"-Dmdep.outputFile={cp}",
                 "-Dmdep.includeScope=compile",
             ],

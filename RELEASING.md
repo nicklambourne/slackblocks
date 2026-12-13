@@ -7,6 +7,16 @@ The Python (`slackblocks` on PyPI), TypeScript
 packages are released together and always carry the same version
 number.
 
+**Release 4.0.2 preparation.** This candidate combines all changes since
+4.0.0 under shared contract 1.10.0. The 4.0.1 draft was never published.
+See the [migration guide](docs/docs/usage/migration.mdx#upgrading-to-402)
+for rich-text additions, expanded surfaces and sparse table serialization.
+The frozen 4.0.0 docs come from release commit
+`6f6c3dda1d6e1686b9066785a3481362ad00cc17`. The snapshot manifest records
+the source and file hashes. Keep the public verification baseline at 4.0.0
+until all ten publishers and public consumer checks succeed. Publication
+requires a separate authorized coordinator dispatch.
+
 **Release 4.0.0 is authorized for publication.** The maintainer approved preparation and coordinated publication on 14 November 2026. It ships numeric plain-table cells, sparse column settings and table text validation in all ten languages under spec 1.6.0. Rust getter and Haskell field types change, and Go moves to `/v4`; see the 4.0.0 migration guide. The outgoing 3.2.0 docs are frozen from release commit `bf9eac6f89bf60f70893f8664c520a20e160d1aa`, with provenance and file hashes in `docs/release-snapshots/3.2.0.json`. Runtime floors and registry prerequisites remain unchanged. Publication is complete only after all ten publishers and public registry checks succeed.
 
 **Release 3.2.0 is authorized for publication.** It adds

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f09026232bb7a70ce893532f0358459a",
+    "content-hash": "20a648fd159fd6a5cf18aa17ee1adfc6",
     "packages": [
         {
             "name": "brick/math",
@@ -2752,11 +2752,11 @@
         },
         {
             "name": "nicklambourne/slackblocks",
-            "version": "4.0.0",
+            "version": "4.0.2",
             "dist": {
                 "type": "path",
                 "url": "..",
-                "reference": "803c9a409e6f5f0679ee7b8d7b1e310d0ee4c9a2"
+                "reference": "b0a964e25355c8c4ca85efffbc8d515e47368d80"
             },
             "require": {
                 "ext-json": "*",

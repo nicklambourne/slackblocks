@@ -5,7 +5,37 @@ import LanguageContent, { Haskell, Elixir, CSharp, Go, Java, Python, Ruby, Rust,
 
 # Migration
 
-## Unreleased: sparse table delivery compatibility
+## Upgrading to 4.0.2
+
+Upgrade your package from [4.0.0](/4.0.0/usage/installation) to
+[4.0.2](installation) and refresh your lockfile. All ten implementations
+use shared contract 1.10.0. The [runtime minimums](compatibility) and Go
+`/v4` import path stay the same.
+
+### Rich text
+
+- Use [emoji styles](rich-text-styles), [dates](rich-text-dates) and
+  [colors, files and canvas references](rich-text-references) in rich-text
+  sections or quotes. A list can contain those sections. Keep the new
+  elements and styled emoji out of preformatted text.
+- Supply dates as whole Unix seconds. For a canvas reference, copy the
+  exact `ts` string and channel ID from Slack. Converting `ts` to a number
+  can lose digits and prevent delivery.
+- Only the display text of an inline file contributes to table text limits.
+  Existing remote file blocks keep their separate API.
+- In App Home, omit `style.unlink` on emoji, colors, files and canvas
+  references. Slack returned `internal_error` even for `false` in live
+  tests and still stored the view. Check the current view before retrying.
+
+### Other Block Kit updates
+
+Use [authentication provider blocks](auth-provider) in modals and App Home,
+or target [channel tabs](channel-tabs) from rich-text mentions. The
+[surface guide](using_blocks#choosing-a-receiving-surface) covers Markdown
+in modals and App Home, tables in modals and alerts in App Home. Check
+the combined Markdown length against the 12,000-character limit per view.
+
+### Sparse table delivery compatibility
 
 Native nullable column settings remain supported across all ten languages. Their
 serialized form changes from `[null, {"align":"right"}]` to
@@ -19,7 +49,7 @@ The 4.0.0 release does not contain this fix. On 4.0.0, use native default
 `ColumnSettings` objects for skipped positions in eight languages. Java and C#
 4.0.0 reject empty settings too: supply explicit settings such as left alignment
 for those columns until upgrading. See [Table Block](using_blocks#table-block)
-for the current development examples and the live evidence limitations.
+for the 4.0.2 examples and the live evidence limitations.
 
 ## Upgrading to 4.0.0
 
@@ -73,7 +103,7 @@ flattening the list, which would change column positions.
 
 Slack's reference permits null entries, but the stress workspace rejected them
 in message/modal validation and actual message delivery on 4 December 2026.
-Default objects such as `[{}, {"align": "right"}]` were accepted. The unreleased
+Default objects such as `[{}, {"align": "right"}]` were accepted. The 4.0.2
 fix above applies that normalization automatically; 4.0.0 callers must supply
 native setting objects themselves (explicit settings in Java and C#). These probes do not establish visual
 rendering or actual modal publication.

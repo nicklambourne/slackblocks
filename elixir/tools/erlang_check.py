@@ -54,8 +54,8 @@ def main():
             '{slackblocks, {hex, slackblocks, "' + version + '"}}',
         )
         text = text.replace(
-            '{decimal, "3.2.0"}',
-            '{decimal, "' + env.get("SLACKBLOCKS_ERLANG_DECIMAL", "3.2.0") + '"}',
+            '{decimal, "3.2.1"}',
+            '{decimal, "' + env.get("SLACKBLOCKS_ERLANG_DECIMAL", "3.2.1") + '"}',
         )
         text += f'\n{{elixir_opts, [{{cdn, "http://127.0.0.1:{server.server_port}"}}]}}.\n'
         config.write_text(text)
