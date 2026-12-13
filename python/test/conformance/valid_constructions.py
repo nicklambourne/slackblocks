@@ -106,10 +106,13 @@ from slackblocks.elements import ButtonStyle
 from slackblocks.rich_text import (
     ListType,
     RichText,
+    RichTextCanvasMessageUnfurl,
     RichTextChannel,
     RichTextCodeBlock,
+    RichTextColor,
     RichTextDate,
     RichTextEmoji,
+    RichTextFile,
     RichTextLink,
     RichTextList,
     RichTextQuote,
@@ -1335,6 +1338,92 @@ CONSTRUCTIONS.update(
                 ),
             ],
             block_id="dates",
+        ),
+    }
+)
+
+CONSTRUCTIONS.update(
+    {
+        "rich_text/color_minimal": lambda: RichTextColor(value="#aBc"),
+        "rich_text/color_full": lambda: RichTextColor(
+            value="#aBc",
+            bold=False,
+            italic=False,
+            strike=False,
+            highlight=False,
+            client_highlight=False,
+            underline=False,
+            unlink=False,
+        ),
+        "rich_text/file_minimal": lambda: RichTextFile(file_id="F12345678"),
+        "rich_text/file_full": lambda: RichTextFile(
+            file_id="F12345678",
+            bold=False,
+            italic=False,
+            strike=False,
+            highlight=False,
+            client_highlight=False,
+            underline=False,
+            unlink=False,
+            text="Quarterly notes",
+            url="https://example.com/file",
+            is_skill_invocation=False,
+        ),
+        "rich_text/canvas_message_unfurl_minimal": lambda: RichTextCanvasMessageUnfurl(
+            root_message_ts="1797026400.123456", root_message_channel="C12345678"
+        ),
+        "rich_text/canvas_message_unfurl_full": lambda: RichTextCanvasMessageUnfurl(
+            root_message_ts="1797026400.123456",
+            root_message_channel="C12345678",
+            bold=False,
+            italic=False,
+            strike=False,
+            highlight=False,
+            client_highlight=False,
+            underline=False,
+            unlink=False,
+        ),
+        "rich_text/references_parents": lambda: RichTextBlock(
+            block_id="references",
+            elements=[
+                RichTextSection(
+                    elements=[
+                        RichTextColor(value="#aBc"),
+                        RichTextFile(file_id="F12345678"),
+                        RichTextCanvasMessageUnfurl(
+                            root_message_ts="1797026400.123456",
+                            root_message_channel="C12345678",
+                        ),
+                    ]
+                ),
+                RichTextQuote(
+                    elements=[
+                        RichTextColor(value="#aBc"),
+                        RichTextFile(file_id="F12345678"),
+                        RichTextCanvasMessageUnfurl(
+                            root_message_ts="1797026400.123456",
+                            root_message_channel="C12345678",
+                        ),
+                    ]
+                ),
+                RichTextList(
+                    style="bullet",
+                    elements=[
+                        RichTextSection(
+                            elements=[
+                                RichTextColor(value="#aBc"),
+                                RichTextFile(file_id="F12345678"),
+                                RichTextCanvasMessageUnfurl(
+                                    root_message_ts="1797026400.123456",
+                                    root_message_channel="C12345678",
+                                ),
+                            ]
+                        )
+                    ],
+                    offset=None,
+                    border=None,
+                ),
+            ],
         ),
     }
 )

@@ -32,13 +32,16 @@ for file in files:
             payload = re.search(r"```json\n([\s\S]*?)\n```", section)
             assert payload, f"{heading}: missing documented JSON"
             expected = json.loads(payload[1])
-        if file.name in {"rich-text-styles.mdx", "rich-text-dates.mdx"}:
+        if file.name in {"rich-text-styles.mdx", "rich-text-dates.mdx", "rich-text-references.mdx"}:
             expected = json.loads(re.search(r"```json\n([\s\S]*?)\n```", source)[1])
         cases.append((str(file.relative_to(ROOT)), code, expected))
 assert seen == sending, "All sending examples must be present and syntax checked"
 blocks = (ROOT / "docs/docs/usage/using_blocks.mdx").read_text()
 assert sum(
-    expected is not None and not label.endswith(("rich-text-styles.mdx", "rich-text-dates.mdx"))
+    expected is not None
+    and not label.endswith(
+        ("rich-text-styles.mdx", "rich-text-dates.mdx", "rich-text-references.mdx")
+    )
     for label, _, expected in cases
 ) == len(re.findall(r"^## .+ Block$", blocks, re.M))
 cases.append(

@@ -3048,6 +3048,113 @@
       ]
     },
     {
+      "name": "RichTextColor",
+      "package": "object",
+      "description": "A color swatch inside a rich-text section, quote or list item. Supply a hexadecimal color string; the original spelling is preserved.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/color-element",
+      "wireType": "color",
+      "fields": [
+        {
+          "name": "value",
+          "wire": "value",
+          "type": "String",
+          "readerType": "String",
+          "required": true,
+          "description": "Sets the nonempty color value unchanged. Slack documents hexadecimal values without specifying a required length or prefix."
+        },
+        {
+          "name": "style",
+          "wire": "style",
+          "type": "RichTextStyle",
+          "readerType": "RichTextStyle",
+          "required": false,
+          "description": "Sets inline styling. Explicit false is preserved; code is not supported by this element."
+        }
+      ]
+    },
+    {
+      "name": "RichTextFile",
+      "package": "object",
+      "description": "An inline Slack file reference inside a rich-text section, quote or list item. This is distinct from the existing remote file block.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/file-element",
+      "wireType": "file",
+      "fields": [
+        {
+          "name": "file_id",
+          "wire": "file_id",
+          "type": "String",
+          "readerType": "String",
+          "required": true,
+          "description": "Sets the nonempty Slack file identifier without changing its spelling."
+        },
+        {
+          "name": "text",
+          "wire": "text",
+          "type": "String",
+          "readerType": "String",
+          "required": false,
+          "description": "Sets optional nonempty display text."
+        },
+        {
+          "name": "url",
+          "wire": "url",
+          "type": "String",
+          "readerType": "String",
+          "required": false,
+          "description": "Sets an optional nonempty file URL."
+        },
+        {
+          "name": "is_skill_invocation",
+          "wire": "is_skill_invocation",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets the optional skill invocation flag, preserving explicit false."
+        },
+        {
+          "name": "style",
+          "wire": "style",
+          "type": "RichTextStyle",
+          "readerType": "RichTextStyle",
+          "required": false,
+          "description": "Sets inline styling. Explicit false is preserved; code is not supported by this element."
+        }
+      ]
+    },
+    {
+      "name": "RichTextCanvasMessageUnfurl",
+      "package": "object",
+      "description": "A canvas message reference inside a rich-text section, quote or list item. The timestamp remains a string, preserving every fractional digit.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element",
+      "wireType": "canvas_message_unfurl",
+      "fields": [
+        {
+          "name": "root_message_ts",
+          "wire": "root_message_ts",
+          "type": "String",
+          "readerType": "String",
+          "required": true,
+          "description": "Sets the nonempty root message timestamp verbatim as a string, never as a floating-point number."
+        },
+        {
+          "name": "root_message_channel",
+          "wire": "root_message_channel",
+          "type": "String",
+          "readerType": "String",
+          "required": true,
+          "description": "Sets the nonempty root message channel identifier."
+        },
+        {
+          "name": "style",
+          "wire": "style",
+          "type": "RichTextStyle",
+          "readerType": "RichTextStyle",
+          "required": false,
+          "description": "Sets inline styling. Explicit false is preserved; code is not supported by this element."
+        }
+      ]
+    },
+    {
       "name": "RichTextEmoji",
       "package": "object",
       "description": "An emoji inside rich text.",

@@ -80,6 +80,10 @@ public sealed class CapabilityTests
         ["RichTextCodeBlock"] = "rich_text.code_block",
         ["RichTextEmoji"] = "rich_text.emoji",
         ["RichTextDate"] = "rich_text.date",
+        ["RichTextColor"] = "rich_text.color",
+        ["RichTextFile"] = "rich_text.file",
+        ["RichTextCanvasMessageUnfurl"] = "rich_text.canvas_message_unfurl",
+
         ["RichTextInputElement"] = "elements.rich_text_input",
         ["RichTextLink"] = "rich_text.link",
         ["RichTextList"] = "rich_text.list",

@@ -180,7 +180,7 @@ func TestRichTextStylesDocumentation(t *testing.T) {
 	if err := json.Unmarshal(output, &wire); err != nil {
 		t.Fatal(err)
 	}
-	if !reflect.DeepEqual(wire, map[string]any{"type": "emoji", "name": "wave", "style": map[string]any{"underline": true, "unlink": false}}) {
+	if !reflect.DeepEqual(wire, map[string]any{"type": "emoji", "name": "wave", "style": map[string]any{"underline": true, "bold": false}}) {
 		t.Fatalf("channel tab example differs: %s", output)
 	}
 }
@@ -211,6 +211,40 @@ func TestRichTextDatesDocumentation(t *testing.T) {
 		t.Fatal(err)
 	}
 	if !reflect.DeepEqual(wire, map[string]any{"type": "date", "timestamp": float64(0), "format": "{date_short}", "timezone": "Australia/Sydney", "style": map[string]any{"code": false}}) {
+		t.Fatalf("channel tab example differs: %s", output)
+	}
+}
+
+func TestRichTextReferencesDocumentation(t *testing.T) {
+	source, err := os.ReadFile(filepath.Join("..", "docs", "docs", "usage", "rich-text-references.mdx"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	snippet := goFencePattern.FindSubmatch(source)
+	if len(snippet) != 2 {
+		t.Fatal("missing Go prompt recipe")
+	}
+	directory, err := os.MkdirTemp("internal", "referencedocs-")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { os.RemoveAll(directory) })
+	if err := os.WriteFile(filepath.Join(directory, "main.go"), snippet[1], 0o644); err != nil {
+		t.Fatal(err)
+	}
+	output, err := exec.Command("go", "run", "./"+directory).CombinedOutput()
+	if err != nil {
+		t.Fatalf("channel tab example failed: %v %s", err, output)
+	}
+	var wire map[string]any
+	if err := json.Unmarshal(output, &wire); err != nil {
+		t.Fatal(err)
+	}
+	var expected map[string]any
+	if err := json.Unmarshal([]byte(`{"type": "rich_text_section", "elements": [{"type": "color", "value": "#aBc", "style": {"underline": false}}, {"type": "file", "file_id": "F12345678", "text": "Quarterly notes", "is_skill_invocation": false}, {"type": "canvas_message_unfurl", "root_message_ts": "1797026400.123456", "root_message_channel": "C12345678"}]}`), &expected); err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(wire, expected) {
 		t.Fatalf("channel tab example differs: %s", output)
 	}
 }

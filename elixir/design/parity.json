@@ -2,7 +2,7 @@
   "schema_version": 1,
   "status": "complete implementation prepared for review; merge, account setup, publication and monitoring activation await approval",
   "baseline_commit": "70ffab589935d98d8fe63bb532d65d3e2b5d48a1",
-  "spec_version": "1.9.0",
+  "spec_version": "1.10.0",
   "proposed_package_version": "2.8.0",
   "models": {
     "ActionsBlock": "Slackblocks.Blocks.Actions",
@@ -98,7 +98,10 @@
     "LayoutRow": "Slackblocks.Objects.LayoutRow",
     "LayoutItem": "Slackblocks.Objects.LayoutItem",
     "AuthProviderBlock": "Slackblocks.Blocks.AuthProvider",
-    "RichTextDate": "Slackblocks.RichText.Date"
+    "RichTextDate": "Slackblocks.RichText.Date",
+    "RichTextColor": "Slackblocks.RichText.Color",
+    "RichTextFile": "Slackblocks.RichText.File",
+    "RichTextCanvasMessageUnfurl": "Slackblocks.RichText.CanvasMessageUnfurl"
   },
   "sources": [
     "spec/model.json",

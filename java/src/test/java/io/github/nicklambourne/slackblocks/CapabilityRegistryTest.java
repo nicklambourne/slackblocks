@@ -201,6 +201,13 @@ final class CapabilityRegistryTest {
           Map.entry(RichTextEmoji.class, "rich_text.emoji"),
           Map.entry(
               io.github.nicklambourne.slackblocks.object.RichTextDate.class, "rich_text.date"),
+          Map.entry(
+              io.github.nicklambourne.slackblocks.object.RichTextColor.class, "rich_text.color"),
+          Map.entry(
+              io.github.nicklambourne.slackblocks.object.RichTextFile.class, "rich_text.file"),
+          Map.entry(
+              io.github.nicklambourne.slackblocks.object.RichTextCanvasMessageUnfurl.class,
+              "rich_text.canvas_message_unfurl"),
           Map.entry(RichTextInputElement.class, "elements.rich_text_input"),
           Map.entry(RichTextLink.class, "rich_text.link"),
           Map.entry(RichTextList.class, "rich_text.list"),

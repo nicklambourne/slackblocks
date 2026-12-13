@@ -259,6 +259,10 @@ func fixtureBuilder(object map[string]any, fixtureID string) fixtureBuilderValue
 		return slackblocks.NewDividerBlock()
 	case "email_text_input":
 		return slackblocks.NewEmailInput()
+	case "color":
+		return slackblocks.NewRichTextColor()
+	case "canvas_message_unfurl":
+		return slackblocks.NewRichTextCanvasMessageUnfurl()
 	case "date":
 		return slackblocks.NewRichTextDate()
 	case "emoji":
@@ -268,6 +272,9 @@ func fixtureBuilder(object map[string]any, fixtureID string) fixtureBuilderValue
 	case "feedback_buttons":
 		return slackblocks.NewFeedbackButtons()
 	case "file":
+		if filepath.Dir(fixtureID) == "rich_text" {
+			return slackblocks.NewRichTextFile()
+		}
 		return slackblocks.NewFileBlock()
 	case "file_input":
 		return slackblocks.NewFileInput()

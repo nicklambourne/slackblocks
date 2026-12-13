@@ -110,3 +110,10 @@ export function requireArray(value: unknown, path: string): asserts value is rea
   if (value === undefined) throw new MissingRequiredError(path, "required field is missing");
   if (!Array.isArray(value)) throw new TypeMismatchError(path, "expected an array");
 }
+
+/** Validate an inline element in its receiving role, preserving duplicate wire discriminators. */
+export function createInline<Type extends string>(type: Type, input: Record<string, unknown>, settings: FactorySettings = {}): SlackObject<Type> {
+  const output = toWire({...input, type}) as SlackObject<Type>;
+  if (settings.validate !== false) assertValid({type: "rich_text_section", elements: [output]});
+  return output;
+}

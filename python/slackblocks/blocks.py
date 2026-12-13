@@ -1470,7 +1470,7 @@ class DataTableBlock(Block):
 
 def _text_character_count(value: Any) -> int:
     if isinstance(value, dict):
-        if value.get("type") in {"raw_text", "raw_number", "text", "link"}:
+        if value.get("type") in {"raw_text", "raw_number", "text", "link", "file"}:
             text = value.get("text")
             return len(text) if isinstance(text, str) else 0
         if value.get("type") in {

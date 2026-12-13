@@ -21,6 +21,7 @@ const guides = [
   "usage/channel-tabs.mdx",
   "usage/rich-text-styles.mdx",
   "usage/rich-text-dates.mdx",
+  "usage/rich-text-references.mdx",
   "usage/auth-provider.mdx",
   "usage/troubleshooting.mdx",
 ];
@@ -70,7 +71,7 @@ for (const guide of guides) {
     }
     const nextSection = source.indexOf("\n## ", headings.at(-1).index + 3);
     if (nextSection >= 0) checked += runOtherSnippets(source.slice(nextSection));
-  } else if (["usage/rich-text-styles.mdx", "usage/rich-text-dates.mdx"].includes(guide)) {
+  } else if (["usage/rich-text-styles.mdx", "usage/rich-text-dates.mdx", "usage/rich-text-references.mdx"].includes(guide)) {
     const code = source.match(/<Ruby>[\s\S]*?```ruby\n([\s\S]*?)\n```/)[1];
     const expected = JSON.parse(source.match(/```json\n([\s\S]*?)\n```/)[1]);
     assert.deepEqual(runSnippet(code), expected);
@@ -79,5 +80,5 @@ for (const guide of guides) {
     checked += runOtherSnippets(source);
   }
 }
-assert.equal(checked, 48, `only ${checked} Ruby guide snippets were exercised`);
+assert.equal(checked, 49, `only ${checked} Ruby guide snippets were exercised`);
 console.log(`Executed ${checked} Ruby guide snippets; block payloads match the documented JSON.`);

@@ -1,0 +1,16 @@
+{
+  "type": "file",
+  "file_id": "F12345678",
+  "style": {
+    "bold": false,
+    "italic": false,
+    "strike": false,
+    "highlight": false,
+    "client_highlight": false,
+    "underline": false,
+    "unlink": false
+  },
+  "text": "Quarterly notes",
+  "url": "https://example.com/file",
+  "is_skill_invocation": false
+}

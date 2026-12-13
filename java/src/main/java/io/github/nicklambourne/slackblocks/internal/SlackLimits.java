@@ -357,8 +357,17 @@ public final class SlackLimits {
   /** {@code radio_buttons.options.min_items} */
   public static final int RADIO_BUTTONS_OPTIONS_MIN_ITEMS = 1;
 
+  /** {@code rich_text.canvas_message_unfurl.root_message_channel.min_length} */
+  public static final int RICH_TEXT_CANVAS_MESSAGE_UNFURL_ROOT_MESSAGE_CHANNEL_MIN_LENGTH = 1;
+
+  /** {@code rich_text.canvas_message_unfurl.root_message_ts.min_length} */
+  public static final int RICH_TEXT_CANVAS_MESSAGE_UNFURL_ROOT_MESSAGE_TS_MIN_LENGTH = 1;
+
   /** {@code rich_text.channel.tab_id.min_length} */
   public static final int RICH_TEXT_CHANNEL_TAB_ID_MIN_LENGTH = 1;
+
+  /** {@code rich_text.color.value.min_length} */
+  public static final int RICH_TEXT_COLOR_VALUE_MIN_LENGTH = 1;
 
   /** {@code rich_text.date.fallback.min_length} */
   public static final int RICH_TEXT_DATE_FALLBACK_MIN_LENGTH = 1;
@@ -371,6 +380,15 @@ public final class SlackLimits {
 
   /** {@code rich_text.date.url.min_length} */
   public static final int RICH_TEXT_DATE_URL_MIN_LENGTH = 1;
+
+  /** {@code rich_text.file.file_id.min_length} */
+  public static final int RICH_TEXT_FILE_FILE_ID_MIN_LENGTH = 1;
+
+  /** {@code rich_text.file.text.min_length} */
+  public static final int RICH_TEXT_FILE_TEXT_MIN_LENGTH = 1;
+
+  /** {@code rich_text.file.url.min_length} */
+  public static final int RICH_TEXT_FILE_URL_MIN_LENGTH = 1;
 
   /** {@code rich_text_input.max_lines.max} */
   public static final int RICH_TEXT_INPUT_MAX_LINES_MAX = 100;

@@ -45,14 +45,14 @@ for (const file of ["README.md", "elixir/README.md", ...await guides("docs/docs"
         expected = JSON.parse(json[1]);
       }
     }
-    if (/rich-text-(styles|dates)\.mdx$/.test(file)) expected = JSON.parse(source.match(/\x60\x60\x60json\n([\s\S]*?)\n\x60\x60\x60/)[1]);
+    if (/rich-text-(styles|dates|references)\.mdx$/.test(file)) expected = JSON.parse(source.match(/\x60\x60\x60json\n([\s\S]*?)\n\x60\x60\x60/)[1]);
     cases.push({ label: `${file}:${index + 1}`, code, expected });
   }
   if (packageCodes.length) cases.push({ label: file, code: packageCodes.join("\n\n"), expected: null });
 }
 assert.deepEqual(counts, manifest, "Review the explicit snippet inventory when adding/removing examples");
 assert.equal(sent.length, 2);
-assert.equal(cases.filter(item => item.expected !== null && !/rich-text-(styles|dates)\.mdx/.test(item.label)).length, 21, "Every block must match its documented JSON");
+assert.equal(cases.filter(item => item.expected !== null && !/rich-text-(styles|dates|references)\.mdx/.test(item.label)).length, 21, "Every block must match its documented JSON");
 cases.push({ label: "section_hello.exs", code: await read("docs/examples/elixir/section_hello.exs"), expected: JSON.parse(await read("docs/examples/section_hello.json")) });
 const erlang = await read("docs/docs/usage/erlang.mdx");
 for (const file of ["elixir/erlang/src/slackblocks_erlang.erl", "elixir/erlang/rebar.config"]) {

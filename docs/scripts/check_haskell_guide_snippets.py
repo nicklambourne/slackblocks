@@ -54,7 +54,11 @@ def main():
                         "Block examples must use native construction"
                     )
                     expected = json.loads(wire[1], parse_float=decimal.Decimal)
-            if path.name in {"rich-text-styles.mdx", "rich-text-dates.mdx"}:
+            if path.name in {
+                "rich-text-styles.mdx",
+                "rich-text-dates.mdx",
+                "rich-text-references.mdx",
+            }:
                 expected = json.loads(re.search(r"```json\n([\s\S]*?)\n```", source)[1])
             cases.append((label, code, expected))
     inventory = json.loads((ROOT / "docs/examples/haskell/coverage.json").read_text())
@@ -62,7 +66,14 @@ def main():
     assert (
         sum(
             expected is not None
-            and not any(name in label for name in ("rich-text-styles.mdx", "rich-text-dates.mdx"))
+            and not any(
+                name in label
+                for name in (
+                    "rich-text-styles.mdx",
+                    "rich-text-dates.mdx",
+                    "rich-text-references.mdx",
+                )
+            )
             for label, _, expected in cases
         )
         == 21

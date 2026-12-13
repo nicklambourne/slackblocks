@@ -1,0 +1,243 @@
+import LanguageContent, { Python, TypeScript, Go, Java, CSharp, Ruby, Rust, PHP, Elixir, Haskell } from '@site/src/components/LanguageContent';
+
+# Rich-text color, file and canvas references
+
+This support is unreleased. Use `RichTextColor`, `RichTextFile` and
+`RichTextCanvasMessageUnfurl` as native inline elements in rich-text sections or
+quotes, including sections inside lists and rich-text table cells. They are not
+top-level blocks, accessories or preformatted-text children.
+
+| Element | Required fields | Optional fields |
+| --- | --- | --- |
+| Color | `value`: nonempty string | `style` |
+| File | `file_id`: nonempty string | Nonempty `text`, nonempty `url`, boolean `is_skill_invocation`, `style` |
+| Canvas message unfurl | `root_message_ts` and `root_message_channel`: nonempty strings | `style` |
+
+Slack documents color values as hexadecimal strings. Supply a real hexadecimal
+color such as `#aBc` or `#aabbcc`; Slackblocks preserves its spelling. Slack's
+reference does not specify an exact length or required prefix, and its schema
+validator accepts other nonempty strings. Slackblocks therefore checks the
+string type and nonemptiness without promising that every accepted string will
+render as a color. The attachment `Color` helper retains its existing rules.
+
+A file's optional `text` label counts toward table and data table text limits.
+File IDs, URLs and canvas timestamps do not. In TypeScript, use camelCase input
+fields and read the built payload using `file_id`, `is_skill_invocation`,
+`root_message_ts` and `root_message_channel`.
+
+Copy the root message's `ts` string and channel ID from Slack. Use your own
+values in place of the examples. Converting `ts` to a number can lose digits.
+Unlike `RichTextDate`, a canvas reference needs a message identifier. In live
+message tests, `1797026400.123456` worked. Whole seconds and a timestamp with
+20 fractional digits passed schema validation but failed delivery. Slackblocks
+preserves the supplied string. File IDs and canvas references do not grant
+access to the underlying resources.
+
+All three elements accept `bold`, `italic`, `strike`, `highlight`,
+`client_highlight`, `underline` and `unlink`. Omitted flags remain absent; explicit
+false remains present. `code` is not supported, even when false.
+
+For App Home, omit `style.unlink` on these three elements. In live tests,
+[`views.publish`](https://docs.slack.dev/reference/methods/views.publish/)
+returned `internal_error` even for `unlink: false`. Slack had stored the view,
+so check its current state before retrying. Omitting the flag worked.
+
+`RichTextFile` is separate from `FileBlock`. Both serialize with `type: "file"`,
+but the former uses `file_id` within a rich-text section and the latter retains
+its `external_id` and `source` block contract. Use the native constructor or a
+checked decoder with the intended receiving type. Generic wire validation needs
+the surrounding rich-text section to distinguish an inline file from a block;
+it does not guess from which fields happen to be present.
+
+These ten examples build the same section and preserve its timestamp exactly:
+
+<LanguageContent>
+
+<Python>
+
+```python
+from slackblocks import RichTextSection, RichTextColor, RichTextFile, RichTextCanvasMessageUnfurl
+
+section = RichTextSection([
+    RichTextColor("#aBc", underline=False),
+    RichTextFile("F12345678", text="Quarterly notes", is_skill_invocation=False),
+    RichTextCanvasMessageUnfurl("1797026400.123456", "C12345678"),
+])
+print(section)
+```
+
+</Python>
+
+<TypeScript>
+
+```typescript
+import { RichTextSection, RichTextColor, RichTextFile, RichTextCanvasMessageUnfurl } from "@nicklambourne/slackblocks";
+
+const section = RichTextSection().elements([
+  RichTextColor().value("#aBc").style({underline: false}).build(),
+  RichTextFile().fileId("F12345678").text("Quarterly notes").isSkillInvocation(false).build(),
+  RichTextCanvasMessageUnfurl().rootMessageTs("1797026400.123456").rootMessageChannel("C12345678").build(),
+]).build();
+console.log(JSON.stringify(section));
+```
+
+</TypeScript>
+
+<Go>
+
+```go
+package main
+
+import (
+ "encoding/json"
+ "fmt"
+ slackblocks "github.com/nicklambourne/slackblocks/go/v4"
+)
+
+func main() {
+ section := slackblocks.NewRichTextSection().Elements(
+  slackblocks.NewRichTextColor().Value("#aBc").Style(slackblocks.RichTextStyle{"underline": false}),
+  slackblocks.NewRichTextFile().FileID("F12345678").Text("Quarterly notes").IsSkillInvocation(false),
+  slackblocks.NewRichTextCanvasMessageUnfurl().RootMessageTS("1797026400.123456").RootMessageChannel("C12345678"),
+ )
+ payload, err := json.Marshal(section)
+ if err != nil { panic(err) }
+ fmt.Println(string(payload))
+}
+```
+
+</Go>
+
+<Java>
+
+```java
+import io.github.nicklambourne.slackblocks.object.RichTextSection;
+import io.github.nicklambourne.slackblocks.object.RichTextColor;
+import io.github.nicklambourne.slackblocks.object.RichTextFile;
+import io.github.nicklambourne.slackblocks.object.RichTextCanvasMessageUnfurl;
+
+public final class Example {
+ public static void main(String[] args) {
+  System.out.println(RichTextSection.builder().elements(
+   RichTextColor.builder().value("#aBc").underline(false).build(),
+   RichTextFile.builder().fileId("F12345678").text("Quarterly notes").isSkillInvocation(false).build(),
+   RichTextCanvasMessageUnfurl.builder().rootMessageTs("1797026400.123456").rootMessageChannel("C12345678").build()
+  ).build().toJson());
+ }
+}
+```
+
+</Java>
+
+<CSharp>
+
+```csharp
+using Slackblocks.Objects;
+
+var section = new RichTextSection([
+ new RichTextColor("#aBc", style: new RichTextStyle(underline: false)),
+ new RichTextFile("F12345678", text: "Quarterly notes", isSkillInvocation: false),
+ new RichTextCanvasMessageUnfurl("1797026400.123456", "C12345678"),
+]);
+System.Console.WriteLine(section.ToJson());
+```
+
+</CSharp>
+
+<Ruby>
+
+```ruby
+require "slackblocks"
+
+section = Slackblocks::RichTextSection.new(elements: [
+ Slackblocks::RichTextColor.new(value: "#aBc", style: Slackblocks::RichTextStyle.new(underline: false)),
+ Slackblocks::RichTextFile.new(file_id: "F12345678", text: "Quarterly notes", is_skill_invocation: false),
+ Slackblocks::RichTextCanvasMessageUnfurl.new(root_message_ts: "1797026400.123456", root_message_channel: "C12345678"),
+])
+puts section.to_json
+```
+
+</Ruby>
+
+<Rust>
+
+```rust
+use slackblocks::{RichTextSection, RichTextSectionElement, RichTextColor, RichTextFile, RichTextCanvasMessageUnfurl, RichTextStyle};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+ let section = RichTextSection::builder().elements::<Vec<RichTextSectionElement>, RichTextSectionElement>(vec![
+  RichTextColor::builder().value("#aBc").style(RichTextStyle::new().underline(false)).build()?.into(),
+  RichTextFile::builder().file_id("F12345678").text("Quarterly notes").is_skill_invocation(false).build()?.into(),
+  RichTextCanvasMessageUnfurl::builder().root_message_ts("1797026400.123456").root_message_channel("C12345678").build()?.into(),
+ ]).build()?;
+ println!("{}", serde_json::to_string(&section)?);
+ Ok(())
+}
+```
+
+</Rust>
+
+<PHP>
+
+```php
+<?php
+require "vendor/autoload.php";
+
+$section = new Slackblocks\RichTextSection([
+ new Slackblocks\RichTextColor("#aBc", style: new Slackblocks\RichTextStyle(underline: false)),
+ new Slackblocks\RichTextFile("F12345678", text: "Quarterly notes", isSkillInvocation: false),
+ new Slackblocks\RichTextCanvasMessageUnfurl("1797026400.123456", "C12345678"),
+]);
+echo $section->toJson(), "\n";
+```
+
+</PHP>
+
+<Elixir>
+
+```elixir
+section = Slackblocks.RichText.Section.new!(elements: [
+ Slackblocks.RichText.Color.new!(value: "#aBc", style: Slackblocks.RichText.Style.new!(underline: false)),
+ Slackblocks.RichText.File.new!(file_id: "F12345678", text: "Quarterly notes", is_skill_invocation: false),
+ Slackblocks.RichText.CanvasMessageUnfurl.new!(root_message_ts: "1797026400.123456", root_message_channel: "C12345678")
+])
+Slackblocks.to_map!(section)
+```
+
+</Elixir>
+
+<Haskell>
+
+```haskell
+{-# LANGUAGE OverloadedStrings #-}
+import Slackblocks
+import Data.Aeson (encode)
+import qualified Data.ByteString.Lazy.Char8 as BL
+
+main :: IO ()
+main = case value of
+ Left err -> fail (show err)
+ Right section -> BL.putStrLn (encode section)
+ where
+  value = do
+   color <- buildRichTextColor ((richTextColor "#aBc") {richTextColorStyle = Just (richTextElementStyle {elementStyleUnderline = Just False})})
+   file <- buildRichTextFile ((richTextFile "F12345678") {richTextFileText = Just "Quarterly notes", richTextFileIsSkillInvocation = Just False})
+   canvas <- buildRichTextCanvasMessageUnfurl (richTextCanvasMessageUnfurl "1797026400.123456" "C12345678")
+   buildRichTextSection (richTextSection [richTextColorAsRichTextSectionElement color, richTextFileAsRichTextSectionElement file, richTextCanvasMessageUnfurlAsRichTextSectionElement canvas])
+```
+
+</Haskell>
+</LanguageContent>
+
+```json
+{"type": "rich_text_section", "elements": [{"type": "color", "value": "#aBc", "style": {"underline": false}}, {"type": "file", "file_id": "F12345678", "text": "Quarterly notes", "is_skill_invocation": false}, {"type": "canvas_message_unfurl", "root_message_ts": "1797026400.123456", "root_message_channel": "C12345678"}]}
+```
+
+The official [color](https://docs.slack.dev/reference/block-kit/block-elements/color-element),
+[file](https://docs.slack.dev/reference/block-kit/block-elements/file-element) and
+[canvas message unfurl](https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element)
+references were checked on 12 December 2026. Read-only Slack schema probes accepted
+these elements in messages, Home tabs and modals, and in rich-text table cells.
+They rejected empty required strings and preformatted placement. Separate
+message and App Home tests checked API responses and returned payloads.
+They did not verify client rendering or access to a real file or canvas.

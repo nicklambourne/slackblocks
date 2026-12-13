@@ -1,6 +1,6 @@
 # slackblocks conformance specification
 
-Version 1.9.0 defines the language-neutral contract for slackblocks implementations.
+Version 1.10.0 defines the language-neutral contract for slackblocks implementations.
 
 For the end-to-end maintenance workflow, follow
 [Adding New Block Kit Features](../docs/docs/contributing/maintaining-block-kit.mdx),
@@ -109,3 +109,8 @@ See `evidence/rich-text-styles-20261212.json` for official references and schema
 ### Rich-text dates (1.9.0)
 
 `RichTextDate` has required integer-second `timestamp` and nonempty `format`, optional nonempty `timezone`, `url` and `fallback`, and eight boolean style flags including `code` and `underline`. Templates and timezone strings are passed to Slack unchanged. Zero and negative timestamps are valid. Dates belong in sections, quotes or list sections, not preformatted text. See `evidence/rich-text-date-20261212.json`.
+
+
+### Rich-text references (1.10.0)
+
+`RichTextColor`, `RichTextFile` and `RichTextCanvasMessageUnfurl` are section elements also allowed in quotes and list sections. Count file display text toward table and data table content limits, excluding file identifiers and URLs. All strings are nonempty; canvas timestamps remain strings without precision loss. Each accepts the seven emoji style flags, excluding `code`. The inline `file` and existing `FileBlock` wire discriminator are resolved by native type or receiving role, never by field presence. Color spelling is preserved without imposing an undocumented format restriction. See `evidence/rich-text-references-20261212.json` and the executable reference guide. For message timestamp and App Home delivery constraints, see `evidence/rich-text-live-20261212.json`.

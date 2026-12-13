@@ -6,7 +6,8 @@ import io.github.nicklambourne.slackblocks.SlackObject;
 /**
  * An inline element for a rich text section or quote. Preformatted text accepts a narrower set.
  *
- * <p>Implemented by {@link RichTextChannel}, {@link RichTextDate}, {@link RichTextEmoji}, {@link
+ * <p>Implemented by {@link RichTextCanvasMessageUnfurl}, {@link RichTextChannel}, {@link
+ * RichTextColor}, {@link RichTextDate}, {@link RichTextEmoji}, {@link RichTextFile}, {@link
  * RichTextLink}, {@link RichTextText}, {@link RichTextUser}, {@link RichTextUserGroup}.
  */
 public interface RichTextSectionElement extends SlackObject {}

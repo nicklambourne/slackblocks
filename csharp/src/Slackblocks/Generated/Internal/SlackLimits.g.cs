@@ -362,8 +362,17 @@ internal static class SlackLimits
     /// <summary><c>radio_buttons.options.min_items</c></summary>
     public const int RadioButtonsOptionsMinItems = 1;
 
+    /// <summary><c>rich_text.canvas_message_unfurl.root_message_channel.min_length</c></summary>
+    public const int RichTextCanvasMessageUnfurlRootMessageChannelMinLength = 1;
+
+    /// <summary><c>rich_text.canvas_message_unfurl.root_message_ts.min_length</c></summary>
+    public const int RichTextCanvasMessageUnfurlRootMessageTsMinLength = 1;
+
     /// <summary><c>rich_text.channel.tab_id.min_length</c></summary>
     public const int RichTextChannelTabIdMinLength = 1;
+
+    /// <summary><c>rich_text.color.value.min_length</c></summary>
+    public const int RichTextColorValueMinLength = 1;
 
     /// <summary><c>rich_text.date.fallback.min_length</c></summary>
     public const int RichTextDateFallbackMinLength = 1;
@@ -376,6 +385,15 @@ internal static class SlackLimits
 
     /// <summary><c>rich_text.date.url.min_length</c></summary>
     public const int RichTextDateUrlMinLength = 1;
+
+    /// <summary><c>rich_text.file.file_id.min_length</c></summary>
+    public const int RichTextFileFileIdMinLength = 1;
+
+    /// <summary><c>rich_text.file.text.min_length</c></summary>
+    public const int RichTextFileTextMinLength = 1;
+
+    /// <summary><c>rich_text.file.url.min_length</c></summary>
+    public const int RichTextFileUrlMinLength = 1;
 
     /// <summary><c>rich_text_input.max_lines.max</c></summary>
     public const int RichTextInputMaxLinesMax = 100;

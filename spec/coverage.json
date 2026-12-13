@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.9.0",
+  "spec_version": "1.10.0",
   "capabilities": {
     "blocks.actions": [
       "blocks/actions_block_checkboxes"
@@ -338,6 +338,21 @@
       "rich_text/date_minimal",
       "rich_text/date_full",
       "rich_text/date_parents"
+    ],
+    "rich_text.color": [
+      "rich_text/color_minimal",
+      "rich_text/color_full",
+      "rich_text/references_parents"
+    ],
+    "rich_text.file": [
+      "rich_text/file_minimal",
+      "rich_text/file_full",
+      "rich_text/references_parents"
+    ],
+    "rich_text.canvas_message_unfurl": [
+      "rich_text/canvas_message_unfurl_minimal",
+      "rich_text/canvas_message_unfurl_full",
+      "rich_text/references_parents"
     ]
   }
 }

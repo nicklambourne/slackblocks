@@ -143,3 +143,13 @@ def test_rich_text_date_example(capsys) -> None:
     expected = re.search(r"```json\n([\s\S]*?)\n```", source)
     assert expected is not None
     assert json.loads(capsys.readouterr().out) == json.loads(expected.group(1))
+
+
+def test_rich_text_references_example(capsys) -> None:
+    source = (REPO_ROOT / "docs/docs/usage/rich-text-references.mdx").read_text(encoding="utf-8")
+    code = PYTHON_FENCE.search(source)
+    assert code is not None
+    exec(compile(code.group(1), "<rich-text-style-docs>", "exec"), {})
+    expected = re.search(r"```json\n([\s\S]*?)\n```", source)
+    assert expected is not None
+    assert json.loads(capsys.readouterr().out) == json.loads(expected.group(1))

@@ -637,3 +637,17 @@ func (b *builder) Timestamp(value int64) *builder { return b.set("timestamp", va
 
 // Format sets a Slack date token template without evaluating it.
 func (b *builder) Format(value string) *builder { return b.set("format", value) }
+
+// RootMessageTS sets the inline reference root_message_ts field without normalization.
+func (b *builder) RootMessageTS(value string) *builder { return b.set("root_message_ts", value) }
+
+// RootMessageChannel sets the inline reference root_message_channel field without normalization.
+func (b *builder) RootMessageChannel(value string) *builder {
+	return b.set("root_message_channel", value)
+}
+
+// IsSkillInvocation sets the inline reference is_skill_invocation field without normalization.
+func (b *builder) IsSkillInvocation(value bool) *builder { return b.set("is_skill_invocation", value) }
+
+// FileID sets the inline Slack file identifier.
+func (b *builder) FileID(value string) *builder { return b.set("file_id", value) }

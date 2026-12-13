@@ -104,6 +104,9 @@ defmodule Slackblocks.Types do
   @type rich_text_section_element ::
           Slackblocks.RichText.Channel.t()
           | Slackblocks.RichText.Date.t()
+          | Slackblocks.RichText.Color.t()
+          | Slackblocks.RichText.File.t()
+          | Slackblocks.RichText.CanvasMessageUnfurl.t()
           | Slackblocks.RichText.Emoji.t()
           | Slackblocks.RichText.Link.t()
           | Slackblocks.RichText.Text.t()

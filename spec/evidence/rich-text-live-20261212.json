@@ -1,0 +1,39 @@
+{
+  "reviewed_date": "2026-12-12",
+  "sources": [
+    "https://docs.slack.dev/reference/block-kit/block-elements/canvas-message-unfurl-element/",
+    "https://docs.slack.dev/reference/block-kit/block-elements/emoji-element/",
+    "https://docs.slack.dev/reference/methods/views.publish/"
+  ],
+  "scope": "Isolated test workspace. The examples in the three rich-text guides were combined and accepted by chat.postMessage, chat.update and views.publish. All supplied example fields survived readback.",
+  "canvas_message_unfurl": {
+    "accepted_message_ts": [
+      "1797026400.1",
+      "1797026400.12345",
+      "1797026400.123456",
+      "1797026400.000001"
+    ],
+    "rejected_message_ts": [
+      "1797026400",
+      "1797026400.1234567",
+      "1797026400.123456789",
+      "1797026400.12345678901234567890"
+    ],
+    "observation": "blocks.validate accepted whole seconds and the 20-digit fraction. Message delivery rejected both. The timestamp from an actual test message worked.",
+    "decision": "Use the exact Slack ts string. Use a six-digit fraction in examples and fixtures. Keep native string serialization lossless."
+  },
+  "app_home": {
+    "partial_write": "Emoji with unlink true or false and color, file or canvas references with unlink false returned internal_error. Readback with the previous hash confirmed the requested blocks were already stored.",
+    "controls": "Emoji bold, italic, strike, highlight, client_highlight and underline worked individually. Omitting unlink from the combined message payload allowed Home publication. Date with all eight flags false worked.",
+    "decision": "Omit unlink in cross-surface examples. Keep explicit flags in the API since messages accept them. Reconcile Home state before retrying an error."
+  },
+  "limits": [
+    "These observations cover API responses in one workspace. They do not establish visual rendering or access to a file or canvas.",
+    "Schema validation does not guarantee a successful write."
+  ],
+  "modal": {
+    "opened": true,
+    "updates": 9,
+    "observed": "One live modal accepted the dates, styles, references, parents, active flags, individual flags, table, combined and revised guide cases, then a completion view. All supplied block fields survived each response. The probes omitted unlink and used six fractional digits for canvas message timestamps."
+  }
+}
