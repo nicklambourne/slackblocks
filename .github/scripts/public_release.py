@@ -313,7 +313,7 @@ def consume(root, language, version, source, folder, wait_seconds=900):
                     "settings.xml",
                     "-f",
                     "pom.xml",
-                    "dependency:build-classpath",
+                    "org.apache.maven.plugins:maven-dependency-plugin:3.11.0:build-classpath",
                     "-Dmdep.outputFile=classpath.txt",
                 ]
             )

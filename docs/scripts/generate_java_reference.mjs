@@ -47,7 +47,7 @@ async function javadocJson() {
   await mkdir(workDirectory, { recursive: true });
   const classpathFile = path.join(workDirectory, "classpath.txt");
   run(path.join(javaRoot, process.platform === "win32" ? "mvnw.cmd" : "mvnw"), [
-    "-B", "-ntp", "-q", "dependency:build-classpath",
+    "-B", "-ntp", "-q", "org.apache.maven.plugins:maven-dependency-plugin:3.11.0:build-classpath",
     `-Dmdep.outputFile=${classpathFile}`, "-Dmdep.includeScope=compile",
   ], { cwd: javaRoot });
   const classpath = (await readFile(classpathFile, "utf8")).trim();

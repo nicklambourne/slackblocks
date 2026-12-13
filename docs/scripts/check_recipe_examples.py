@@ -295,7 +295,7 @@ def execute(language, cases, temp):
                 "-ntp",
                 "-q",
                 "compile",
-                "dependency:build-classpath",
+                "org.apache.maven.plugins:maven-dependency-plugin:3.11.0:build-classpath",
                 f"-Dmdep.outputFile={cp}",
                 "-Dmdep.includeScope=compile",
             ],
