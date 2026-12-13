@@ -3675,7 +3675,7 @@ func (b *RichTextCodeBlockBuilder) Border(value int) *RichTextCodeBlockBuilder {
 //
 //   - Required: Name.
 //
-// See https://docs.slack.dev/reference/block-kit/blocks/rich-text-block for Slack's reference.
+// See https://docs.slack.dev/reference/block-kit/block-elements/emoji-element for Slack's reference.
 type RichTextEmojiBuilder struct{ *concreteBuilder }
 
 func newRichTextEmojiBuilder(core *builder) *RichTextEmojiBuilder {
@@ -3691,6 +3691,14 @@ func (b *RichTextEmojiBuilder) Name(value string) *RichTextEmojiBuilder {
 // SkinTone sets the emoji skin tone, from 1 to 6.
 func (b *RichTextEmojiBuilder) SkinTone(value int) *RichTextEmojiBuilder {
 	b.core.SkinTone(value)
+	return b
+}
+
+// Style sets the emoji style. Explicit false flags are preserved. Pass an Object of boolean
+// flags, such as `Object{"bold": true}`. Supported flags: "bold", "italic", "strike",
+// "highlight", "client_highlight", "underline", and "unlink".
+func (b *RichTextEmojiBuilder) Style(value RichTextStyle) *RichTextEmojiBuilder {
+	b.core.Style(value.object())
 	return b
 }
 

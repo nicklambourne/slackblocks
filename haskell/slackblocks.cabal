@@ -16,7 +16,7 @@ extra-doc-files: README.md CHANGELOG.md integrations/README.md
 data-files: test/spec/**/*.json
 extra-source-files: generator/*.py bin/check bin/sync-spec bin/api-audit bin/quality
                     conformance/skiplist.txt conformance/public-api.json
-                    bin/package-check bin/http-check bin/dependency-check
+                    bin/package-check bin/http-check bin/dependency-check bin/local_library.py bin/test_local_library.py
                     dependencies/*.json consumer/Main.hs
                     integrations/transport.cabal integrations/src/*.hs
 

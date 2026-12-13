@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add native emoji styling with underline and explicit-false preservation. Existing constructors, positional arguments and runtime floors remain unchanged. Shared contract 1.8.0.
+
 - Add native auth-provider blocks for modals and App Home, including explicit connection state, plain-text fields, overflow interactions and stable fallback blocks.
 
 - Add optional rich-text channel tab links through native APIs. Existing channel mentions and positional arguments remain compatible.

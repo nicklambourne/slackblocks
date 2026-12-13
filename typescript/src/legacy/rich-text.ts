@@ -6,7 +6,7 @@
  *
  * @module rich-text
  */
-import type { RichTextChannelMention } from "@slack/types";
+import type { RichTextChannelMention, RichTextEmoji as SlackRichTextEmoji } from "@slack/types";
 import { create } from "../internal.js";
 import type { FactorySettings, JsonObject, SlackWire } from "../types.js";
 
@@ -74,20 +74,33 @@ export function richTextChannel(
   return create("channel", { channelId, style, tabId }, settings) as RichTextChannelWire;
 }
 
+/** Formatting accepted by emoji, colors, files and canvas-message unfurls. */
+export interface RichTextElementStyle extends RichTextChannelStyle {
+  /** Underline the inline content. */
+  underline?: boolean;
+}
+
+/** Emoji wire payload including Slack's newly documented styling. */
+export type RichTextEmojiWire = SlackWire<Omit<SlackRichTextEmoji, "style"> & {
+  style?: Omit<RichTextElementStyle, "clientHighlight"> & { client_highlight?: boolean };
+}>;
+
 /**
  * Creates a rich-text emoji.
  *
  * @param name - Emoji name without surrounding colons.
  * @param settings - Per-call validation settings.
  * @param skinTone - Optional Slack skin-tone index (1-6).
+ * @param style - Optional emoji formatting; explicit false is preserved.
  * @returns A validated Slack rich-text `emoji` element.
  */
 export function richTextEmoji(
   name: string,
   settings: FactorySettings = {},
   skinTone?: number,
-) {
-  return create("emoji", { name, skinTone }, settings);
+  style?: RichTextElementStyle,
+): RichTextEmojiWire {
+  return create("emoji", { name, skinTone, style }, settings) as RichTextEmojiWire;
 }
 
 /**

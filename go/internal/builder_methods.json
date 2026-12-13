@@ -420,7 +420,8 @@
 	],
 	"NewRichTextEmoji": [
 		"Name",
-		"SkinTone"
+		"SkinTone",
+		"Style"
 	],
 	"NewRichTextInput": [
 		"ActionID",

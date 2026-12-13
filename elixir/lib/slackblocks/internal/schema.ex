@@ -4060,6 +4060,26 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => nil,
           :limits => nil,
           :flags => []
+        },
+        %{
+          :key => :style,
+          :wire => "style",
+          :kind => :style,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => [
+            "bold",
+            "italic",
+            "strike",
+            "highlight",
+            "client_highlight",
+            "underline",
+            "unlink"
+          ]
         }
       ],
       :roles => ["RichTextSectionElement"]

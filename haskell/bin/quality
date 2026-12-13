@@ -58,6 +58,7 @@ def main():
         if module not in GENERATED:
             handwritten.append(str(source))
     run("hlint", *handwritten)
+    run(sys.executable, "bin/test_local_library.py")
     run(sys.executable, "bin/api-audit")
     build = Path(os.environ.get("SLACKBLOCKS_HASKELL_COVERAGE", "dist-coverage")).resolve()
     for tix in build.rglob("*.tix"):

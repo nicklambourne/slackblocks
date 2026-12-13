@@ -19,6 +19,7 @@ const guides = [
   "usage/cookbook.mdx",
   "usage/agent-prompts.mdx",
   "usage/channel-tabs.mdx",
+  "usage/rich-text-styles.mdx",
   "usage/auth-provider.mdx",
   "usage/troubleshooting.mdx",
 ];
@@ -68,9 +69,14 @@ for (const guide of guides) {
     }
     const nextSection = source.indexOf("\n## ", headings.at(-1).index + 3);
     if (nextSection >= 0) checked += runOtherSnippets(source.slice(nextSection));
+  } else if (guide === "usage/rich-text-styles.mdx") {
+    const code = source.match(/<Ruby>[\s\S]*?```ruby\n([\s\S]*?)\n```/)[1];
+    const expected = JSON.parse(source.match(/```json\n([\s\S]*?)\n```/)[1]);
+    assert.deepEqual(runSnippet(code), expected);
+    checked++;
   } else {
     checked += runOtherSnippets(source);
   }
 }
-assert.equal(checked, 46, `only ${checked} Ruby guide snippets were exercised`);
+assert.equal(checked, 47, `only ${checked} Ruby guide snippets were exercised`);
 console.log(`Executed ${checked} Ruby guide snippets; block payloads match the documented JSON.`);

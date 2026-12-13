@@ -123,3 +123,13 @@ def test_auth_provider_example(capsys) -> None:
     assert wire["type"] == "auth_provider"
     assert wire["is_connected"] is False
     assert wire["name"] == {"type": "plain_text", "text": "GitHub"}
+
+
+def test_rich_text_style_example(capsys) -> None:
+    source = (REPO_ROOT / "docs/docs/usage/rich-text-styles.mdx").read_text(encoding="utf-8")
+    code = PYTHON_FENCE.search(source)
+    assert code is not None
+    exec(compile(code.group(1), "<rich-text-style-docs>", "exec"), {})
+    expected = re.search(r"```json\n([\s\S]*?)\n```", source)
+    assert expected is not None
+    assert json.loads(capsys.readouterr().out) == json.loads(expected.group(1))

@@ -9,6 +9,7 @@ import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
+import java.util.Optional;
 import java.util.OptionalInt;
 
 /**
@@ -21,7 +22,7 @@ import java.util.OptionalInt;
  *   <li>Required: {@code name}.
  * </ul>
  *
- * @see <a href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack
+ * @see <a href="https://docs.slack.dev/reference/block-kit/block-elements/emoji-element">Slack
  *     reference</a>
  */
 @JsonAdapter(SlackObjectJsonAdapter.class)
@@ -65,6 +66,17 @@ public final class RichTextEmoji implements RichTextSectionElement {
    */
   public OptionalInt getSkinTone() {
     return TypedFields.optionalInt(fields, "RichTextEmoji", "skin_tone");
+  }
+
+  /**
+   * Returns the emoji style. Explicit false flags are preserved.
+   *
+   * @return the value, or an empty optional when it was not set
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
+   */
+  public Optional<RichTextStyle> getStyle() {
+    return TypedFields.optionalStyle(fields, "RichTextEmoji", "style");
   }
 
   @Override
@@ -119,6 +131,96 @@ public final class RichTextEmoji implements RichTextSectionElement {
      */
     public Builder skinTone(int value) {
       state.set("skin_tone", value);
+      return this;
+    }
+
+    /**
+     * Sets the emoji style. Explicit false flags are preserved.
+     *
+     * <p>Replaces any style flags already set.
+     *
+     * @param value the complete text style
+     * @return this builder
+     */
+    public Builder style(RichTextStyle value) {
+      state.set("style", value);
+      return this;
+    }
+
+    /**
+     * Sets whether the {@code bold} style is applied.
+     *
+     * @param value whether to apply the style
+     * @return this builder
+     */
+    public Builder bold(boolean value) {
+      state.merge("style", "bold", value);
+      return this;
+    }
+
+    /**
+     * Sets whether the {@code italic} style is applied.
+     *
+     * @param value whether to apply the style
+     * @return this builder
+     */
+    public Builder italic(boolean value) {
+      state.merge("style", "italic", value);
+      return this;
+    }
+
+    /**
+     * Sets whether the {@code strike} style is applied.
+     *
+     * @param value whether to apply the style
+     * @return this builder
+     */
+    public Builder strike(boolean value) {
+      state.merge("style", "strike", value);
+      return this;
+    }
+
+    /**
+     * Sets whether the {@code highlight} style is applied.
+     *
+     * @param value whether to apply the style
+     * @return this builder
+     */
+    public Builder highlight(boolean value) {
+      state.merge("style", "highlight", value);
+      return this;
+    }
+
+    /**
+     * Sets whether the {@code client_highlight} style is applied.
+     *
+     * @param value whether to apply the style
+     * @return this builder
+     */
+    public Builder clientHighlight(boolean value) {
+      state.merge("style", "client_highlight", value);
+      return this;
+    }
+
+    /**
+     * Sets whether the {@code underline} style is applied.
+     *
+     * @param value whether to apply the style
+     * @return this builder
+     */
+    public Builder underline(boolean value) {
+      state.merge("style", "underline", value);
+      return this;
+    }
+
+    /**
+     * Sets whether the {@code unlink} style is applied.
+     *
+     * @param value whether to apply the style
+     * @return this builder
+     */
+    public Builder unlink(boolean value) {
+      state.merge("style", "unlink", value);
       return this;
     }
 

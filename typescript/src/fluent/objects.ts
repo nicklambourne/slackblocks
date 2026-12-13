@@ -52,6 +52,7 @@ import {
   richTextUserGroup as createRichTextUserGroup,
   type RichTextStyle,
   type RichTextChannelStyle,
+  type RichTextElementStyle,
 } from "../legacy/rich-text.js";
 import type { FactorySettings, JsonObject, SlackObject } from "../types.js";
 import { createFluentBuilder, type FluentBuilder } from "./core.js";
@@ -431,10 +432,12 @@ export function RichTextEmoji(): FluentBuilder<{
   name: string;
   /** Optional Slack skin-tone index (1-6). */
   skinTone?: number;
-}, JsonObject> {
+  /** Optional emoji formatting. */
+  style?: RichTextElementStyle;
+}, ReturnType<typeof createRichTextEmoji>> {
   return createFluentBuilder(
-    ({ name, skinTone }, settings) => createRichTextEmoji(name, settings, skinTone),
-    { fields: ["name", "skinTone"] },
+    ({ name, skinTone, style }, settings) => createRichTextEmoji(name, settings, skinTone, style),
+    { fields: ["name", "skinTone", "style"] },
   );
 }
 

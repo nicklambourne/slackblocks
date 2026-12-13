@@ -14,6 +14,17 @@ namespace Slackblocks.Internal;
 /// </summary>
 internal static partial class Validator
 {
+    private static void ValidateInlineStyle(JsonObject value, string path, FrozenSet<string> allowed)
+    {
+        if (!value.ContainsKey("style")) return;
+        var stylePath = Child(path, "style");
+        foreach (var flag in ObjectAt(value["style"], stylePath))
+        {
+            if (!allowed.Contains(flag.Key) || flag.Value is not JsonValue scalar || !scalar.TryGetValue<bool>(out _))
+                Fail(ErrorCategory.TypeMismatch, Child(stylePath, flag.Key), "unsupported or non-boolean style flag");
+        }
+    }
+
     private static readonly FrozenDictionary<string, string[]> RequiredFields = new Dictionary<string, string[]>
     {
         ["actions"] = ["elements"],
@@ -288,8 +299,24 @@ internal static partial class Validator
             ValidateConversationFilter(ObjectAt(value["filter"], Child(path, "filter")), Child(path, "filter"));
         }
 
+        if (type is "text" or "link" or "channel" or "user" or "usergroup" && value["style"] is JsonObject inlineStyle && inlineStyle.ContainsKey("underline"))
+            Fail(ErrorCategory.TypeMismatch, Child(path, "style.underline"), "underline is not supported by this element");
+        if (type is "rich_text_preformatted" or "rich_text" or "rich_text_list" && value["elements"] is JsonArray inlineElements)
+        {
+            for (var i = 0; i < inlineElements.Count; i++)
+            {
+                if (inlineElements[i] is JsonObject element && JsonValues.IsString(element["type"], out var kind)
+                    && kind == "emoji" && element.ContainsKey("style"))
+                {
+                    Fail(ErrorCategory.TypeMismatch, Child(path, $"elements[{i}]"), "inline elements require a rich text section or quote");
+                }
+            }
+        }
         switch (type)
         {
+            case "emoji":
+                ValidateInlineStyle(value, path, Set("bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"));
+                break;
             case "channel":
                 if (value.ContainsKey("tab_id"))
                     StringLength(StringAt(value["tab_id"], Child(path, "tab_id")), Child(path, "tab_id"), SlackLimits.RichTextChannelTabIdMinLength, 0);

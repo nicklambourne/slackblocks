@@ -25,6 +25,28 @@ reject label category path value = case value of
 
 main :: IO ()
 main = do
+  let legacyStyle = RichTextStyle (Just False) Nothing Nothing Nothing Nothing Nothing Nothing
+      legacyFields = RichTextEmojiFields "wave" (Just 2) Map.empty
+      RichTextStyle b _ _ _ _ _ _ = legacyStyle
+      RichTextEmojiFields n _ _ = legacyFields
+  assert "legacy positional constructors and patterns" (b == Just False && n == "wave")
+  baseEmoji <- accept (buildRichTextEmoji legacyFields)
+  let inlineStyle = (fromRichTextStyle legacyStyle) {elementStyleUnderline = Just True, elementStyleUnlink = Just False}
+  styledEmoji <- accept (withRichTextEmojiStyle (Just inlineStyle) baseEmoji)
+  assert "typed emoji getter" (richTextEmojiStyle styledEmoji == Just inlineStyle)
+  parsedEmoji <- accept (fromValue (toJSON styledEmoji) :: Result RichTextEmoji)
+  assert "styled emoji roundtrip" (parsedEmoji == styledEmoji)
+  rebuiltEmoji <- accept (buildRichTextEmoji ((inspectRichTextEmoji styledEmoji) {richTextEmojiSkinTone = Just 3}))
+  assert "legacy record updates retain style" (richTextEmojiStyle rebuiltEmoji == Just inlineStyle)
+  unstyledEmoji <- accept (withRichTextEmojiStyle Nothing styledEmoji)
+  assert "style removal" (unstyledEmoji == baseEmoji)
+  reject "emoji rejects explicit false code" TypeMismatch [Field "style", Field "code"] $
+    withRichTextEmojiStyle (Just (richTextElementStyle {elementStyleCode = Just False})) baseEmoji
+  reject
+    "inline style rejects unknown flags"
+    TypeMismatch
+    [Field "unknown"]
+    (fromValue (object ["unknown" .= False]) :: Result RichTextElementStyle)
   cell <- accept (buildRawText (rawText "A"))
   right <- accept (buildColumnSettings (columnSettings {columnSettingsAlign = Just ColumnAlignRight, columnSettingsIsWrapped = Just False}))
   defaults <- accept (buildColumnSettings columnSettings)

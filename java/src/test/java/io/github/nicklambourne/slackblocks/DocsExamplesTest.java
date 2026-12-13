@@ -140,6 +140,18 @@ final class DocsExamplesTest {
   }
 
   @Test
+  void richTextStyleGuideMatchesItsJson() throws Exception {
+    Path document = Path.of("docs", "docs", "usage", "rich-text-styles.mdx");
+    String source = Files.readString(REPOSITORY.resolve(document));
+    Matcher json = Pattern.compile("```json\\n([\\s\\S]*?)\\n```").matcher(source);
+    assertTrue(json.find());
+    String output = runMain(loader.loadClass(className(document, 1)));
+    assertEquals(
+        FluentDriver.canonical(JsonParser.parseString(json.group(1))),
+        FluentDriver.canonical(JsonParser.parseString(output)));
+  }
+
+  @Test
   void everyDocumentationSnippetCompiles() {
     assertTrue(SNIPPETS.size() >= 30, "expected the Java guides and READMEs to contain snippets");
   }
@@ -221,7 +233,8 @@ final class DocsExamplesTest {
     }
     String code = String.join("\n", body);
     if (code.contains(" class ")) {
-      return imports(imports) + code.replaceFirst("public final class \\w+", "final class " + name);
+      return imports(imports)
+          + code.replaceFirst("public final class \\w+", "public final class " + name);
     }
     if (Pattern.compile("^static ", Pattern.MULTILINE).matcher(code).find()) {
       return imports(imports) + "final class " + name + " {\n" + CONTEXT + code + "\n}\n";

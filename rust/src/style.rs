@@ -21,6 +21,8 @@ pub struct RichTextStyle {
     strike: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     unlink: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    underline: Option<bool>,
 }
 impl RichTextStyle {
     /// Starts an empty style, with every flag omitted.
@@ -81,6 +83,15 @@ impl RichTextStyle {
     pub fn is_strike(&self) -> Option<bool> {
         self.strike
     }
+    /// Sets the `underline` flag, retaining explicit false.
+    pub fn underline(mut self, value: bool) -> Self {
+        self.underline = Some(value);
+        self
+    }
+    /// Returns the supplied `underline` flag.
+    pub fn is_underline(&self) -> Option<bool> {
+        self.underline
+    }
     /// Sets the `unlink` flag, retaining explicit false.
     pub fn unlink(mut self, value: bool) -> Self {
         self.unlink = Some(value);
@@ -102,6 +113,7 @@ impl FromWire for RichTextStyle {
             italic: wire::field(&mut map, "italic", path)?,
             strike: wire::field(&mut map, "strike", path)?,
             unlink: wire::field(&mut map, "unlink", path)?,
+            underline: wire::field(&mut map, "underline", path)?,
         };
         if let Some(key) = map.keys().next() {
             return Err(wire::mismatch(

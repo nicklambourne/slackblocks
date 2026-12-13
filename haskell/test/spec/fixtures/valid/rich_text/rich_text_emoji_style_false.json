@@ -1,0 +1,13 @@
+{
+  "type": "emoji",
+  "name": "wave",
+  "style": {
+    "bold": false,
+    "italic": false,
+    "strike": false,
+    "highlight": false,
+    "client_highlight": false,
+    "underline": false,
+    "unlink": false
+  }
+}

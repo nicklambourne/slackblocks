@@ -44,7 +44,7 @@ def native(field):
     if kind == "rows": return "[[" + name(field["type"]) + "]]"
     if kind == "stringList": return "[Text]"
     if kind == "map": return "Map Text Value"
-    if kind == "style": return "RichTextStyle"
+    if kind == "style": return "RichTextElementStyle" if "underline" in field.get("flags", []) else "RichTextStyle"
     raise ValueError(f"Unknown field kind {kind}")
 
 
@@ -86,6 +86,64 @@ def resolve(model):
     return {r: ts for r, ts in roles.items() if ts}
 
 
+def emoji_source():
+    # Preserve the public three-field construction record. The checked value
+    # stores style natively; its legacy projection retains style for edit/rebuild.
+    return r'''
+-- | An emoji inside rich text. Supports an optional checked inline style.
+data RichTextEmoji = CheckedRichTextEmoji RichTextEmojiFields (Maybe RichTextElementStyle) deriving (Eq, Show)
+-- | Existing editable construction input. Use 'withRichTextEmojiStyle' for typed styling.
+data RichTextEmojiFields = RichTextEmojiFields
+  { richTextEmojiName :: Text -- ^ Required. Emoji shortcode, without colons.
+  , richTextEmojiSkinTone :: Maybe Integer -- ^ Optional; Nothing omits the field. Factory default: Nothing. Skin tone from 1 to 6.
+  , richTextEmojiExtensions :: Map Text Value -- ^ Extensions. The legacy inspection projection carries style here so edit/rebuild preserves it.
+  } deriving (Eq, Show)
+-- | Start an emoji with no skin tone, extensions or style.
+richTextEmoji :: Text -> RichTextEmojiFields
+richTextEmoji name = RichTextEmojiFields name Nothing Map.empty
+-- | Inspect legacy construction fields. Style is preserved in extensions for a lossless rebuild.
+-- New code reads and edits style with 'richTextEmojiStyle' and 'withRichTextEmojiStyle'.
+inspectRichTextEmoji :: RichTextEmoji -> RichTextEmojiFields
+inspectRichTextEmoji (CheckedRichTextEmoji fields style) =
+  fields { richTextEmojiExtensions = maybe (richTextEmojiExtensions fields) (\value -> Map.insert "style" (toJSON value) (richTextEmojiExtensions fields)) style }
+-- | Optional; Nothing omits the field. Factory default: Nothing. Get the native checked emoji style.
+richTextEmojiStyle :: RichTextEmoji -> Maybe RichTextElementStyle
+richTextEmojiStyle (CheckedRichTextEmoji _ style) = style
+-- | Replace or remove the style; unsupported flags, including explicit False, fail validation.
+withRichTextEmojiStyle :: Maybe RichTextElementStyle -> RichTextEmoji -> Result RichTextEmoji
+withRichTextEmojiStyle style (CheckedRichTextEmoji fields _) = checkedRichTextEmoji fields style
+-- | Validate legacy fields and recover any style retained by 'inspectRichTextEmoji'.
+buildRichTextEmoji :: RichTextEmojiFields -> Result RichTextEmoji
+buildRichTextEmoji fields = do
+  style <- case Map.lookup "style" (richTextEmojiExtensions fields) of
+    Nothing -> pure Nothing
+    Just Null -> pure Nothing
+    Just value -> Just <$> atField "style" (fromSlackJSON value)
+  let clean = fields {richTextEmojiExtensions = Map.delete "style" (richTextEmojiExtensions fields)}
+  checkedRichTextEmoji clean style
+checkedRichTextEmoji :: RichTextEmojiFields -> Maybe RichTextElementStyle -> Result RichTextEmoji
+checkedRichTextEmoji fields style = do
+  checkExtensions ["name", "skin_tone", "style"] (richTextEmojiExtensions fields)
+  let value = CheckedRichTextEmoji fields style
+  validateFields "RichTextEmoji" (toJSON value)
+  pure value
+instance ToJSON RichTextEmoji where
+  toJSON (CheckedRichTextEmoji fields style) = object $
+    ["type" .= ("emoji" :: Text), "name" .= richTextEmojiName fields]
+    <> optional "skin_tone" (richTextEmojiSkinTone fields)
+    <> optional "style" style
+    <> extensionPairs (richTextEmojiExtensions fields)
+instance FromSlackJSON RichTextEmoji where
+  fromSlackJSON value = do
+    fields <- wireObject "emoji" value
+    parsedName <- required "name" fields
+    parsedSkinTone <- optionalField "skin_tone" fields
+    parsedStyle <- optionalField "style" fields
+    checkedRichTextEmoji (RichTextEmojiFields parsedName parsedSkinTone (remaining ["name", "skin_tone", "style"] fields)) parsedStyle
+instance FromJSON RichTextEmoji where parseJSON = checkedParser
+'''
+
+
 def generate(model):
     roles = resolve(model)
     exports = ['packageVersion', 'specVersion']
@@ -101,6 +159,10 @@ def generate(model):
         lines += [f'    String {string(w)} -> Right {c}' for c, w in cs]
         lines += ['    _ -> failure TypeMismatch [] "enum" "unknown enumeration value"', f'instance FromJSON {n} where parseJSON = checkedParser', '']
     for t in model['types']:
+        if t['name'] == 'RichTextEmoji':
+            exports += ['RichTextEmoji', 'RichTextEmojiFields(..)', 'richTextEmoji', 'buildRichTextEmoji', 'inspectRichTextEmoji', 'withRichTextEmojiStyle', 'richTextEmojiStyle']
+            lines += emoji_source().splitlines()
+            continue
         n = name(t['name']); factory = lower(n); fs = t['fields']; required = [f for f in fs if f.get('required')]
         exports += [n, n+'Fields(..)', factory, 'build'+n, 'inspect'+n]
         lines += ['-- | ' + t['description'], '--', '-- <' + t['docUrl'] + '>']

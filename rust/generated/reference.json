@@ -3644,7 +3644,7 @@
       "goConstructor": "NewRichTextEmoji",
       "wireType": "emoji",
       "description": "An emoji inside rich text.",
-      "docUrl": "https://docs.slack.dev/reference/block-kit/blocks/rich-text-block",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/emoji-element",
       "implements": [
         "RichTextSectionElement"
       ],
@@ -3664,6 +3664,22 @@
           "wire": "skin_tone",
           "kind": "int",
           "description": "Sets the emoji skin tone, from 1 to 6."
+        },
+        {
+          "method": "style",
+          "goMethod": "Style",
+          "wire": "style",
+          "kind": "style",
+          "flags": [
+            "bold",
+            "italic",
+            "strike",
+            "highlight",
+            "client_highlight",
+            "underline",
+            "unlink"
+          ],
+          "description": "Sets the emoji style. Explicit false flags are preserved."
         }
       ],
       "rules": [],

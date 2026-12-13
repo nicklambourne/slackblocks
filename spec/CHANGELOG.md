@@ -1,5 +1,10 @@
 # Spec changelog
 
+## 1.8.0 — unreleased
+
+- Add optional native emoji styling and underline support in shared style helpers across all ten languages. Preserve old constructors, positional arguments and Haskell field records; retain explicit false and reject unsupported emoji flags. Existing link code support is unchanged. See `evidence/rich-text-styles-20261212.json`.
+
+
 ## 1.7.0 — unreleased
 
 - Add `auth_provider` blocks and a distinct stable fallback role, with documented field bounds and URL/interaction rules.

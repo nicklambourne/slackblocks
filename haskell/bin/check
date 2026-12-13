@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run the package checks, including public compilation boundaries."""
 import argparse
+from local_library import package_flags
 import os
 from pathlib import Path
 import subprocess
@@ -63,7 +64,7 @@ def main():
         ]:
             path = Path(tmp, name + ".hs")
             path.write_text(source)
-            result = subprocess.run([*cabal, "exec", "--", "ghc", "-fno-code", "-package", "slackblocks", str(path)], cwd=ROOT, text=True, capture_output=True)
+            result = subprocess.run([*cabal, "exec", "--", "ghc", "-fno-code", *package_flags(ROOT, build), str(path)], cwd=ROOT, text=True, capture_output=True)
             if expected is None:
                 if result.returncode:
                     raise SystemExit(result.stdout + result.stderr)

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Audit the compiled public API against a separately reviewed inventory."""
 import argparse
+from local_library import package_flags
 import json
 import os
 from pathlib import Path
@@ -23,7 +24,7 @@ def exposed_modules():
 def browse(modules, extra_file=None):
     commands = ':module Prelude\n' + ''.join(f'putStrLn "AUDIT_MODULE:{module}"\n:browse! {module}\n' for module in modules) + ':quit\n'
     build = os.environ.get('SLACKBLOCKS_HASKELL_BUILD', 'dist-newstyle')
-    command = ['cabal', f'--builddir={build}', 'exec', '--', 'ghci', '-ignore-dot-ghci', '-v0', '-package', 'slackblocks']
+    command = ['cabal', f'--builddir={build}', 'exec', '--', 'ghci', '-ignore-dot-ghci', '-v0', *package_flags(ROOT, build)]
     if extra_file:
         command.append(str(extra_file))
     result = subprocess.run(command, input=commands, cwd=ROOT, text=True, capture_output=True, check=True)

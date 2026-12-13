@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "dotnet_sdk": "8.0.425",
+  "haskell_ghc": "9.6.7",
+  "checks": [
+    "old compiled C# binary against final library without recompilation",
+    "old C# source recompiled against final library",
+    "legacy Haskell constructors/patterns/record edits compile and serialize identically",
+    "native typed styles, false flags, Haskell edit roundtrip and unsupported flag rejection"
+  ],
+  "receipts": {
+    "final-legacy-old.log": "1329c107a89109099203f09ca3e0789525d48e8560a64431396402ba5e63a7b7",
+    "final-legacy-binary.log": "1329c107a89109099203f09ca3e0789525d48e8560a64431396402ba5e63a7b7",
+    "final-legacy-source.log": "1329c107a89109099203f09ca3e0789525d48e8560a64431396402ba5e63a7b7",
+    "legacy-haskell-before.txt": "96288a50c24046fbcfe1b80cbd1b2b34fee597a8eae3d57c3a145ac22b33854b",
+    "legacy-haskell-after.log": "96288a50c24046fbcfe1b80cbd1b2b34fee597a8eae3d57c3a145ac22b33854b",
+    "styled-haskell.log": "667fd1069ad3a1b7c6096bf9e3aa556a0bcd8824faac5715b624d3be56345093",
+    "styled-dotnet-fixed.log": "56bf509a7f1e6d69f2a7a20672dc7e03fb44eed65719bb5afa5cc57d03fa3802"
+  }
+}

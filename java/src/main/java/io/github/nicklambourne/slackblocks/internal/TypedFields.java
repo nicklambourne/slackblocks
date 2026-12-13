@@ -174,6 +174,7 @@ public final class TypedFields {
         case "highlight" -> style.highlight(enabled);
         case "client_highlight" -> style.clientHighlight(enabled);
         case "unlink" -> style.unlink(enabled);
+        case "underline" -> style.underline(enabled);
         default -> throw incompatible(owner, field, "unknown style flag " + flag.getKey());
       }
     }

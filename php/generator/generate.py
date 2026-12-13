@@ -168,6 +168,7 @@ def generate(model, limits, vocab, spec_version):
             if (name, f["wire"]) in {
                 ("ButtonElement", "agent_prompt"),
                 ("RichTextChannel", "tab_id"),
+                ("RichTextEmoji", "style"),
             }:
                 lines.append("        ?JsonObject $extensions = null,")
             default = ""
@@ -189,7 +190,7 @@ def generate(model, limits, vocab, spec_version):
             elif not f.get("required"):
                 default = " = null"
             lines.append(f"        {signature(f, True)} ${f['method']}{default},")
-        if name not in {"ButtonElement", "RichTextChannel"}:
+        if name not in {"ButtonElement", "RichTextChannel", "RichTextEmoji"}:
             lines.append("        ?JsonObject $extensions = null,")
         lines.append("    ) {")
         for f in fields:

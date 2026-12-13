@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.7.0",
+  "spec_version": "1.8.0",
   "fixtures": [
     {
       "id": "attachments/attachment_multi_block",
@@ -746,10 +746,28 @@
       "since": "1.0.0"
     },
     {
+      "id": "rich_text/rich_text_emoji_style_false",
+      "description": "Native inline style flags preserve explicit false without changing omitted defaults.",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/emoji-element",
+      "since": "1.8.0"
+    },
+    {
+      "id": "rich_text/rich_text_emoji_styled",
+      "description": "Native inline style flags preserve explicit false without changing omitted defaults.",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/emoji-element",
+      "since": "1.8.0"
+    },
+    {
       "id": "rich_text/rich_text_link_basic",
       "description": "Rich Text Link Basic",
       "slack_docs": "https://docs.slack.dev/reference/block-kit/blocks/rich-text-block/",
       "since": "1.0.0"
+    },
+    {
+      "id": "rich_text/rich_text_link_code_false",
+      "description": "Native inline style flags preserve explicit false without changing omitted defaults.",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/link-element",
+      "since": "1.8.0"
     },
     {
       "id": "rich_text/rich_text_list_basic",

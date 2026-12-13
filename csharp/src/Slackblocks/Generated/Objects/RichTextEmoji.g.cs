@@ -11,25 +11,37 @@ namespace Slackblocks.Objects;
 /// <list type="bullet">
 /// <item><description>Required: <c>name</c>.</description></item>
 /// </list>
-/// <para>See the <see href="https://docs.slack.dev/reference/block-kit/blocks/rich-text-block">Slack reference</see>.</para>
+/// <para>See the <see href="https://docs.slack.dev/reference/block-kit/block-elements/emoji-element">Slack reference</see>.</para>
 /// </remarks>
 [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Slackblocks.Internal.SlackObjectJsonConverterFactory))]
 public sealed partial class RichTextEmoji : global::Slackblocks.SlackObject, global::Slackblocks.Objects.IRichTextSectionElement
 {
+    /// <summary>Preserves the original emoji constructor for compiled consumers.</summary>
+    /// <param name="name">The emoji shortcode name, without colons. Required.</param>
+    /// <param name="skinTone">The emoji skin tone, from 1 to 6.</param>
+    /// <param name="additionalFields">Slack fields that have no named parameter yet, such as a field Slack introduced after this release. Values must be strings, numbers, booleans, lists, dictionaries, JSON nodes, or slackblocks values, and are validated with the rest of the object. Typed properties do not reflect them, and a field cannot be set both here and through its named parameter.</param>
+    public RichTextEmoji(string name, int? skinTone, global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields)
+        : this(name, skinTone, additionalFields, null)
+    {
+    }
+
     /// <summary>Creates and validates a <see cref="RichTextEmoji"/>.</summary>
     /// <param name="name">The emoji shortcode name, without colons. Required.</param>
     /// <param name="skinTone">The emoji skin tone, from 1 to 6.</param>
+    /// <param name="style">The emoji style. Explicit false flags are preserved. Supported flags: <c>bold</c>, <c>italic</c>, <c>strike</c>, <c>highlight</c>, <c>client_highlight</c>, <c>underline</c>, <c>unlink</c>.</param>
     /// <param name="additionalFields">Slack fields that have no named parameter yet, such as a field Slack introduced after this release. Values must be strings, numbers, booleans, lists, dictionaries, JSON nodes, or slackblocks values, and are validated with the rest of the object. Typed properties do not reflect them, and a field cannot be set both here and through its named parameter.</param>
     /// <exception cref="global::Slackblocks.ValidationException">The value breaks a Block Kit rule, such as a missing required field or an exceeded length limit.</exception>
     /// <exception cref="global::System.ArgumentException">A collection contains <see langword="null"/>, or an additional field cannot be written as JSON or repeats a named parameter.</exception>
     public RichTextEmoji(
         string name,
         int? skinTone = null,
-        global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields = null)
+        global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields = null,
+        global::Slackblocks.Objects.RichTextStyle? style = null)
     {
         var wire = new global::Slackblocks.Internal.WireBuilder("RichTextEmoji", "emoji");
         Name = wire.String("name", name)!;
         SkinTone = wire.Int("skin_tone", skinTone);
+        Style = wire.Object("style", style);
         Initialize(wire.Build(additionalFields));
     }
 
@@ -39,4 +51,8 @@ public sealed partial class RichTextEmoji : global::Slackblocks.SlackObject, glo
     /// <summary>Gets the emoji skin tone, from 1 to 6.</summary>
     /// <value>The value, or <see langword="null"/> when it was not set.</value>
     public int? SkinTone { get; }
+
+    /// <summary>Gets the emoji style. Explicit false flags are preserved.</summary>
+    /// <value>The value, or <see langword="null"/> when it was not set.</value>
+    public global::Slackblocks.Objects.RichTextStyle? Style { get; }
 }

@@ -72,6 +72,17 @@ public final class RichTextStyle implements SlackObject {
     private Builder() {}
 
     /**
+     * Sets whether supported inline content is underlined.
+     *
+     * @param value whether to underline
+     * @return this builder
+     */
+    public Builder underline(boolean value) {
+      values.put("underline", value);
+      return this;
+    }
+
+    /**
      * Sets whether text is bold.
      *
      * @param value whether to apply the style

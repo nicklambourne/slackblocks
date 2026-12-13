@@ -874,7 +874,10 @@ valid112 = do
 
 validCases :: [(String, Result Value, Value -> Result Value)]
 validCases =
-  [ ("blocks/auth_provider_all_fallbacks", validAuthProviderAllFallbacks, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
+  [ ("rich_text/rich_text_emoji_styled", validRichTextStyle0, \value -> toJSON <$> (fromValue value :: Result RichTextEmoji)),
+    ("rich_text/rich_text_emoji_style_false", validRichTextStyle1, \value -> toJSON <$> (fromValue value :: Result RichTextEmoji)),
+    ("rich_text/rich_text_link_code_false", validRichTextStyle2, \value -> toJSON <$> (fromValue value :: Result RichTextLink)),
+    ("blocks/auth_provider_all_fallbacks", validAuthProviderAllFallbacks, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
     ("blocks/auth_provider_disconnected", validAuthProvider0, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
     ("blocks/auth_provider_connected", validAuthProvider1, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
     ("blocks/auth_provider_localhost", validAuthProvider2, \value -> toJSON <$> (fromValue value :: Result AuthProviderBlock)),
@@ -3254,3 +3257,20 @@ validAuthProviderAllFallbacks = do
   video <- buildVideoBlock ((videoBlock "Connection guide" "https://example.com/thumb.png" title "https://example.com/guide") {videoBlockBlockId = Just "video"})
   provider <- buildAuthProviderBlock ((authProviderBlock "github" name False) {authProviderBlockFallback = Just [contextBlockAsAuthProviderFallback context, dividerBlockAsAuthProviderFallback divider, headerBlockAsAuthProviderFallback header, imageBlockAsAuthProviderFallback image, sectionBlockAsAuthProviderFallback section, tableBlockAsAuthProviderFallback table, videoBlockAsAuthProviderFallback video], authProviderBlockBlockId = Just "provider"})
   pure (toJSON provider)
+
+validRichTextStyle0 :: Result Value
+validRichTextStyle0 = do
+  base <- buildRichTextEmoji ((richTextEmoji "wave") {richTextEmojiSkinTone = Just 2})
+  value <- withRichTextEmojiStyle (Just (richTextElementStyle {elementStyleBold = Just True, elementStyleItalic = Just False, elementStyleStrike = Just True, elementStyleHighlight = Just False, elementStyleClientHighlight = Just True, elementStyleUnderline = Just True, elementStyleUnlink = Just False})) base
+  pure (toJSON value)
+
+validRichTextStyle1 :: Result Value
+validRichTextStyle1 = do
+  base <- buildRichTextEmoji (richTextEmoji "wave")
+  value <- withRichTextEmojiStyle (Just (richTextElementStyle {elementStyleBold = Just False, elementStyleItalic = Just False, elementStyleStrike = Just False, elementStyleHighlight = Just False, elementStyleClientHighlight = Just False, elementStyleUnderline = Just False, elementStyleUnlink = Just False})) base
+  pure (toJSON value)
+
+validRichTextStyle2 :: Result Value
+validRichTextStyle2 = do
+  value <- buildRichTextLink ((richTextLink "https://example.com") {richTextLinkStyle = Just (richTextStyle {styleCode = Just False})})
+  pure (toJSON value)

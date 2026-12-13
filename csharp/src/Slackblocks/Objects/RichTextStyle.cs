@@ -13,6 +13,12 @@ namespace Slackblocks.Objects;
 [JsonConverter(typeof(SlackObjectJsonConverterFactory))]
 public sealed class RichTextStyle : SlackObject
 {
+    /// <summary>Preserves the original style constructor for compiled consumers.</summary>
+    public RichTextStyle(bool? bold, bool? italic, bool? strike, bool? code, bool? highlight, bool? clientHighlight, bool? unlink)
+        : this(bold, italic, strike, code, highlight, clientHighlight, unlink, null)
+    {
+    }
+
     /// <summary>Creates a style with the given flags.</summary>
     /// <param name="bold">Whether the text is bold.</param>
     /// <param name="italic">Whether the text is italic.</param>
@@ -20,7 +26,8 @@ public sealed class RichTextStyle : SlackObject
     /// <param name="code">Whether the text is shown as inline code.</param>
     /// <param name="highlight">Whether a mention is highlighted.</param>
     /// <param name="clientHighlight">Whether a mention is highlighted for the viewing user.</param>
-    /// <param name="unlink">Whether a mention is shown without a link.</param>
+    /// <param name="unlink">Whether the element is shown without a link.</param>
+    /// <param name="underline">Whether the element is underlined, where supported.</param>
     public RichTextStyle(
         bool? bold = null,
         bool? italic = null,
@@ -28,7 +35,8 @@ public sealed class RichTextStyle : SlackObject
         bool? code = null,
         bool? highlight = null,
         bool? clientHighlight = null,
-        bool? unlink = null)
+        bool? unlink = null,
+        bool? underline = null)
     {
         var wire = new JsonObject();
         Add(wire, "bold", Bold = bold);
@@ -38,6 +46,7 @@ public sealed class RichTextStyle : SlackObject
         Add(wire, "highlight", Highlight = highlight);
         Add(wire, "client_highlight", ClientHighlight = clientHighlight);
         Add(wire, "unlink", Unlink = unlink);
+        Add(wire, "underline", Underline = underline);
         Initialize(wire);
     }
 
@@ -61,6 +70,9 @@ public sealed class RichTextStyle : SlackObject
 
     /// <summary>Gets whether a mention is shown without a link, or <see langword="null"/> when not set.</summary>
     public bool? Unlink { get; }
+
+    /// <summary>Gets whether the element is underlined, or <see langword="null"/> when not set.</summary>
+    public bool? Underline { get; }
 
     private static void Add(JsonObject wire, string flag, bool? value)
     {

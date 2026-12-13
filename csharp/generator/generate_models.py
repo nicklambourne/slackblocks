@@ -381,7 +381,7 @@ def class_source(model, names: Names, spec: dict) -> str:
         "an additional field cannot be written as JSON or repeats a named parameter.</exception>",
     ]
     # Keep ButtonElement's existing positional additionalFields argument before new prompt fields.
-    signature.insert({"ButtonElement": 7, "RichTextChannel": 2}.get(name, len(signature)),
+    signature.insert({"ButtonElement": 7, "RichTextChannel": 2, "RichTextEmoji": 2}.get(name, len(signature)),
                      "global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields = null")
     if name == "ButtonElement":
         # Keep the original CLR signature for already-compiled consumers. Defaults
@@ -399,6 +399,11 @@ def class_source(model, names: Names, spec: dict) -> str:
         lines += [line for line in constructor_doc if '<param ' in line and 'name="tabId"' not in line]
         lines += [f"    public {simple}(string channelId, global::Slackblocks.Objects.RichTextStyle? style, global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields)",
                   "        : this(channelId, style, additionalFields, null)", "    {", "    }", ""]
+    if name == "RichTextEmoji":
+        lines.append('    /// <summary>Preserves the original emoji constructor for compiled consumers.</summary>')
+        lines += [line for line in constructor_doc if '<param ' in line and 'name="style"' not in line]
+        lines += [f"    public {simple}(string name, int? skinTone, global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields)",
+                  "        : this(name, skinTone, additionalFields, null)", "    {", "    }", ""]
     lines += constructor_doc
     lines.append(f"    public {simple}(")
     lines += [f"        {item}," for item in signature[:-1]]

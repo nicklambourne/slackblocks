@@ -40,6 +40,13 @@ module Slackblocks
 
     def self.special(klass, wire, path)
       case klass.name.split("::").last
+      when "RichTextCodeBlock"
+        wire.fetch("elements").each_with_index do |element, index|
+          styled_emoji = element["type"] == "emoji" && element.key?("style")
+          if styled_emoji
+            fail!("type-mismatch", "#{path}.elements[#{index}]", "this inline element is not allowed in preformatted text")
+          end
+        end
       when "AuthProviderBlock"
         %w[icon_url auth_url disconnect_url].each do |key|
           next unless wire.key?(key)
