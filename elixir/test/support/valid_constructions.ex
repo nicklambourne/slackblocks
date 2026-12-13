@@ -4,6 +4,53 @@ defmodule Slackblocks.Test.ValidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"rich_text/date_minimal",
+       fn -> Slackblocks.RichText.Date.new!(timestamp: 0, format: "{date_short}") end},
+      {"rich_text/date_full",
+       fn ->
+         Slackblocks.RichText.Date.new!(
+           timestamp: -1,
+           format: "At {date_long_pretty} • {time_secs}",
+           timezone: "Australia/Sydney",
+           url: "https://example.com/event",
+           fallback: "Before the epoch",
+           style:
+             Slackblocks.RichText.Style.new!(
+               bold: false,
+               italic: false,
+               strike: false,
+               code: false,
+               highlight: false,
+               client_highlight: false,
+               underline: false,
+               unlink: false
+             )
+         )
+       end},
+      {"rich_text/date_parents",
+       fn ->
+         Slackblocks.Blocks.RichText.new!(
+           block_id: "dates",
+           elements: [
+             Slackblocks.RichText.Section.new!(
+               elements: [Slackblocks.RichText.Date.new!(timestamp: 0, format: "{date_short}")]
+             ),
+             Slackblocks.RichText.Quote.new!(
+               elements: [Slackblocks.RichText.Date.new!(timestamp: 0, format: "{date_short}")]
+             ),
+             Slackblocks.RichText.List.new!(
+               style: :bullet,
+               elements: [
+                 Slackblocks.RichText.Section.new!(
+                   elements: [
+                     Slackblocks.RichText.Date.new!(timestamp: 0, format: "{date_short}")
+                   ]
+                 )
+               ]
+             )
+           ]
+         )
+       end},
       {"rich_text/rich_text_emoji_styled",
        fn ->
          Slackblocks.RichText.Emoji.new!(

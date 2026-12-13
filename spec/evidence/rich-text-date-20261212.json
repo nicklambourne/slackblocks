@@ -1,0 +1,244 @@
+{
+  "checked_date": "2026-12-12",
+  "sources": [
+    "https://docs.slack.dev/reference/block-kit/block-elements/date-element.md"
+  ],
+  "scope": "Schema validation only; no delivery or rendering claims.",
+  "probes": [
+    {
+      "at": "2026-12-12T03:42:27.735375+00:00",
+      "id": "date-message",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"date\", \"timestamp\": 1797026400, \"format\": \"{date_short_pretty} {time}\", \"style\": {\"bold\": false, \"italic\": false, \"strike\": false, \"highlight\": false, \"client_highlight\": false, \"underline\": false, \"unlink\": false, \"code\": false}}]}]}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-12T03:42:30.097445+00:00",
+      "id": "date-modal",
+      "request": {
+        "view": "{\"type\": \"modal\", \"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"date\", \"timestamp\": 1797026400, \"format\": \"{date_short_pretty} {time}\", \"style\": {\"bold\": false, \"italic\": false, \"strike\": false, \"highlight\": false, \"client_highlight\": false, \"underline\": false, \"unlink\": false, \"code\": false}}]}]}], \"title\": {\"type\": \"plain_text\", \"text\": \"Contract probe\"}}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-12T03:42:32.442996+00:00",
+      "id": "date-home",
+      "request": {
+        "view": "{\"type\": \"home\", \"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"date\", \"timestamp\": 1797026400, \"format\": \"{date_short_pretty} {time}\", \"style\": {\"bold\": false, \"italic\": false, \"strike\": false, \"highlight\": false, \"client_highlight\": false, \"underline\": false, \"unlink\": false, \"code\": false}}]}]}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-12T03:42:34.791209+00:00",
+      "id": "date-rich_text_quote",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_quote\", \"elements\": [{\"type\": \"date\", \"timestamp\": 1797026400, \"format\": \"{date_short_pretty} {time}\", \"style\": {\"bold\": false, \"italic\": false, \"strike\": false, \"highlight\": false, \"client_highlight\": false, \"underline\": false, \"unlink\": false, \"code\": false}}]}]}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-12T03:42:37.131936+00:00",
+      "id": "date-rich_text_list",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_list\", \"style\": \"bullet\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"date\", \"timestamp\": 1797026400, \"format\": \"{date_short_pretty} {time}\", \"style\": {\"bold\": false, \"italic\": false, \"strike\": false, \"highlight\": false, \"client_highlight\": false, \"underline\": false, \"unlink\": false, \"code\": false}}]}]}]}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-12T03:42:39.486734+00:00",
+      "id": "date-rich_text_preformatted",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_preformatted\", \"elements\": [{\"type\": \"date\", \"timestamp\": 1797026400, \"format\": \"{date_short_pretty} {time}\", \"style\": {\"bold\": false, \"italic\": false, \"strike\": false, \"highlight\": false, \"client_highlight\": false, \"underline\": false, \"unlink\": false, \"code\": false}}]}]}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_message",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "enum",
+              "expected": [
+                "text"
+              ],
+              "got": "date"
+            },
+            "message": "unsupported type: date",
+            "pointer": "/blocks/0/elements/0/elements/0/type"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-12T03:43:52.691693+00:00",
+      "id": "date-unknown-style",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"date\", \"timestamp\": 1797026400, \"format\": \"{date_short_pretty} {time}\", \"style\": {\"unknown\": false}}]}]}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_message",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "message": "invalid additional property: unknown",
+            "constraint": {
+              "type": "additional_properties",
+              "got": "unknown"
+            },
+            "pointer": "/blocks/0/elements/0/elements/0/style"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-12T03:43:57.382108+00:00",
+      "id": "date-table",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"table\", \"rows\": [[{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"date\", \"timestamp\": 1797026400, \"format\": \"{date_short_pretty} {time}\", \"style\": {\"bold\": false, \"italic\": false, \"strike\": false, \"highlight\": false, \"client_highlight\": false, \"underline\": false, \"unlink\": false, \"code\": false}}]}]}]]}]}"
+      },
+      "result": {
+        "ok": true
+      }
+    },
+    {
+      "at": "2026-12-12T04:09:34.883326+00:00",
+      "id": "date-format-",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"date\", \"timestamp\": 0, \"format\": \"\"}]}]}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_message",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "min_length",
+              "expected": 1,
+              "got": 0
+            },
+            "message": "must be more than 0 characters",
+            "pointer": "/blocks/0/elements/0/elements/0/format"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-12T04:09:37.235442+00:00",
+      "id": "date-timestamp-True",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"date\", \"timestamp\": true, \"format\": \"{date_short}\"}]}]}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_message",
+        "errors": [
+          {
+            "code": "invalid_type",
+            "message": "must provide an integer",
+            "pointer": "/blocks/0/elements/0/elements/0/timestamp"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-12T04:09:39.620534+00:00",
+      "id": "date-timestamp-0",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"date\", \"timestamp\": \"0\", \"format\": \"{date_short}\"}]}]}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_message",
+        "errors": [
+          {
+            "code": "invalid_type",
+            "message": "must provide an integer",
+            "pointer": "/blocks/0/elements/0/elements/0/timestamp"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-12T04:09:41.963690+00:00",
+      "id": "date-timezone-",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"date\", \"timestamp\": 0, \"format\": \"{date_short}\", \"timezone\": \"\"}]}]}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_message",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "min_length",
+              "expected": 1,
+              "got": 0
+            },
+            "message": "must be more than 0 characters",
+            "pointer": "/blocks/0/elements/0/elements/0/timezone"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-12T04:09:44.314084+00:00",
+      "id": "date-url-",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"date\", \"timestamp\": 0, \"format\": \"{date_short}\", \"url\": \"\"}]}]}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_message",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "min_length",
+              "expected": 1,
+              "got": 0
+            },
+            "message": "must be more than 0 characters",
+            "pointer": "/blocks/0/elements/0/elements/0/url"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-12T04:09:46.781073+00:00",
+      "id": "date-fallback-",
+      "request": {
+        "message": "{\"blocks\": [{\"type\": \"rich_text\", \"elements\": [{\"type\": \"rich_text_section\", \"elements\": [{\"type\": \"date\", \"timestamp\": 0, \"format\": \"{date_short}\", \"fallback\": \"\"}]}]}]}"
+      },
+      "result": {
+        "ok": false,
+        "error": "invalid_message",
+        "errors": [
+          {
+            "code": "failed_constraint",
+            "constraint": {
+              "type": "min_length",
+              "expected": 1,
+              "got": 0
+            },
+            "message": "must be more than 0 characters",
+            "pointer": "/blocks/0/elements/0/elements/0/fallback"
+          }
+        ]
+      }
+    }
+  ]
+}

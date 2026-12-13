@@ -52,7 +52,7 @@ final class Rules
         if ($value instanceof S\RichTextCodeBlock) {
             foreach ($wire->elements as $index => $element) {
                 $styledEmoji = $element->type === 'emoji' && isset($element->style);
-                if ($styledEmoji) {
+                if ($element->type === 'date' || $styledEmoji) {
                     Validator::fail(C::TypeMismatch, $path . '.elements[' . $index . ']', 'this inline element is not allowed in preformatted text');
                 }
             }

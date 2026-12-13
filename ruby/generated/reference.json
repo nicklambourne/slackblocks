@@ -2991,6 +2991,63 @@
       ]
     },
     {
+      "name": "RichTextDate",
+      "package": "object",
+      "description": "A date rendered by Slack from a Unix timestamp and token template inside a rich-text section, quote or list item.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/date-element",
+      "wireType": "date",
+      "fields": [
+        {
+          "name": "timestamp",
+          "wire": "timestamp",
+          "type": "Integer",
+          "readerType": "Integer",
+          "required": true,
+          "description": "Sets the Unix timestamp in whole seconds, including zero or negative values. Slack renders the date; this library does not reformat it."
+        },
+        {
+          "name": "format",
+          "wire": "format",
+          "type": "String",
+          "readerType": "String",
+          "required": true,
+          "description": "Sets the nonempty Slack token template, preserved verbatim."
+        },
+        {
+          "name": "timezone",
+          "wire": "timezone",
+          "type": "String",
+          "readerType": "String",
+          "required": false,
+          "description": "Sets the nonempty timezone supplied to Slack; omitted by default."
+        },
+        {
+          "name": "url",
+          "wire": "url",
+          "type": "String",
+          "readerType": "String",
+          "required": false,
+          "description": "Sets a nonempty URL to link the rendered date."
+        },
+        {
+          "name": "fallback",
+          "wire": "fallback",
+          "type": "String",
+          "readerType": "String",
+          "required": false,
+          "description": "Sets nonempty fallback text for clients that cannot render the date."
+        },
+        {
+          "name": "style",
+          "wire": "style",
+          "type": "RichTextStyle",
+          "readerType": "RichTextStyle",
+          "required": false,
+          "description": "Sets date styling, including code and underline. Explicit false is preserved."
+        }
+      ]
+    },
+    {
       "name": "RichTextEmoji",
       "package": "object",
       "description": "An emoji inside rich text.",

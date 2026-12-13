@@ -4,6 +4,24 @@ defmodule Slackblocks.Test.InvalidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"rich-text-date-format-empty",
+       fn -> Slackblocks.RichText.Date.new!(timestamp: 0, format: "") end},
+      {"rich-text-date-timezone-empty",
+       fn ->
+         Slackblocks.RichText.Date.new!(timestamp: 0, format: "{date_short}", timezone: "")
+       end},
+      {"rich-text-date-url-empty",
+       fn -> Slackblocks.RichText.Date.new!(timestamp: 0, format: "{date_short}", url: "") end},
+      {"rich-text-date-fallback-empty",
+       fn ->
+         Slackblocks.RichText.Date.new!(timestamp: 0, format: "{date_short}", fallback: "")
+       end},
+      {"rich-text-date-preformatted",
+       fn ->
+         Slackblocks.RichText.CodeBlock.new!(
+           elements: [Slackblocks.RichText.Date.new!(timestamp: 0, format: "{date_short}")]
+         )
+       end},
       {"auth-provider-value-empty",
        fn ->
          Blocks.AuthProvider.new!(

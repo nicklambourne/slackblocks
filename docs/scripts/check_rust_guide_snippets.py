@@ -40,7 +40,7 @@ for file in files:
             payload = re.search(r"```json\n([\s\S]*?)\n```", section)
             assert payload, f"{heading[1]}: missing independently documented JSON"
             expected = json.loads(payload[1])
-        if file.name == "rich-text-styles.mdx":
+        if file.name in {"rich-text-styles.mdx", "rich-text-dates.mdx"}:
             expected = json.loads(re.search(r"```json\n([\s\S]*?)\n```", source)[1])
         cases.append((f"snippet_{len(cases)}", str(file.relative_to(ROOT)), code, expected))
 assert seen_integrations == integration_examples, "Missing tested sending examples"
@@ -48,7 +48,7 @@ assert cases and any(expected is not None for _, _, _, expected in cases)
 # Every concrete block guide must have an executable Rust/JSON pair.
 blocks = (ROOT / "docs/docs/usage/using_blocks.mdx").read_text()
 assert sum(
-    expected is not None and not label.endswith("rich-text-styles.mdx")
+    expected is not None and not label.endswith(("rich-text-styles.mdx", "rich-text-dates.mdx"))
     for _, label, _, expected in cases
 ) == len(re.findall(r"^## .+ Block$", blocks, re.M))
 example = ROOT / "docs/examples/rust/section_hello.rs"

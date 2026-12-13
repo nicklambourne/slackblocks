@@ -2,6 +2,12 @@
 # Each case is constructed through the public Ruby API by FixtureDriver.
 module InvalidCases
   IDS = %w[
+    rich-text-date-format-empty
+    rich-text-date-timezone-empty
+    rich-text-date-url-empty
+    rich-text-date-fallback-empty
+    rich-text-date-preformatted
+
     auth-provider-value-empty
     auth-provider-value-too-long
     auth-provider-name-empty
@@ -265,6 +271,12 @@ module InvalidCases
 
   def for(id)
     case id
+    when "rich-text-date-format-empty" then invalid_case("RichTextDate", {"type" => "date", "timestamp" => 0, "format" => ""})
+    when "rich-text-date-timezone-empty" then invalid_case("RichTextDate", {"type" => "date", "timestamp" => 0, "format" => "{date_short}", "timezone" => ""})
+    when "rich-text-date-url-empty" then invalid_case("RichTextDate", {"type" => "date", "timestamp" => 0, "format" => "{date_short}", "url" => ""})
+    when "rich-text-date-fallback-empty" then invalid_case("RichTextDate", {"type" => "date", "timestamp" => 0, "format" => "{date_short}", "fallback" => ""})
+    when "rich-text-date-preformatted" then invalid_case("RichTextCodeBlock", {"type" => "rich_text_preformatted", "elements" => [{"type" => "date", "timestamp" => 0, "format" => "{date_short}"}]})
+
     when "auth-provider-value-empty" then invalid_case("AuthProviderBlock", map("type", "auth_provider", "value", "", "name", map("type", "plain_text", "text", "GitHub"), "is_connected", false))
     when "auth-provider-value-too-long" then invalid_case("AuthProviderBlock", map("type", "auth_provider", "value", "😀" * 151, "name", map("type", "plain_text", "text", "GitHub"), "is_connected", false))
     when "auth-provider-name-empty" then invalid_case("AuthProviderBlock", map("type", "auth_provider", "value", "github", "name", map("type", "plain_text", "text", ""), "is_connected", false))

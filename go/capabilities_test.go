@@ -14,6 +14,7 @@ import (
 )
 
 var capabilityByConstructor = map[string]string{
+	"NewRichTextDate": "rich_text.date",
 	"NewActionsBlock": "blocks.actions", "NewAlertBlock": "blocks.alert",
 	"NewAuthProviderBlock": "blocks.auth_provider", "NewAreaChart": "blocks.data_visualization",
 	"NewAttachment": "messages.attachment", "NewAxisConfig": "objects.axis_config", "NewBarChart": "blocks.data_visualization",

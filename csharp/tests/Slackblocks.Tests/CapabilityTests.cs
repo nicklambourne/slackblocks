@@ -79,6 +79,7 @@ public sealed class CapabilityTests
         ["RichTextChannel"] = "rich_text.channel",
         ["RichTextCodeBlock"] = "rich_text.code_block",
         ["RichTextEmoji"] = "rich_text.emoji",
+        ["RichTextDate"] = "rich_text.date",
         ["RichTextInputElement"] = "elements.rich_text_input",
         ["RichTextLink"] = "rich_text.link",
         ["RichTextList"] = "rich_text.list",

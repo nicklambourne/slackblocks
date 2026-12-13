@@ -152,6 +152,18 @@ final class DocsExamplesTest {
   }
 
   @Test
+  void richTextDateGuideMatchesItsJson() throws Exception {
+    Path document = Path.of("docs", "docs", "usage", "rich-text-dates.mdx");
+    String source = Files.readString(REPOSITORY.resolve(document));
+    Matcher json = Pattern.compile("```json\\n([\\s\\S]*?)\\n```").matcher(source);
+    assertTrue(json.find());
+    String output = runMain(loader.loadClass(className(document, 1)));
+    assertEquals(
+        FluentDriver.canonical(JsonParser.parseString(json.group(1))),
+        FluentDriver.canonical(JsonParser.parseString(output)));
+  }
+
+  @Test
   void everyDocumentationSnippetCompiles() {
     assertTrue(SNIPPETS.size() >= 30, "expected the Java guides and READMEs to contain snippets");
   }

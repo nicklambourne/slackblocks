@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { WebClient } from '@slack/web-api';
-import { Message, SectionBlock, message, Confirmation, RichTextEmoji, Button, LayoutBlock, LayoutRow, LayoutItem, AlertBlock, RichTextChannel, AuthProviderBlock } from '@nicklambourne/slackblocks';
+import { Message, SectionBlock, message, Confirmation, RichTextEmoji, Button, LayoutBlock, LayoutRow, LayoutItem, AlertBlock, RichTextChannel, AuthProviderBlock, RichTextDate, RichTextSection, RichTextBlock } from '@nicklambourne/slackblocks';
 
 const payload = Message().channel('C_TEST').text('SDK fallback').blocks(SectionBlock().text('SDK body').accessory(Button().text('Ask').agentPrompt('Ask Slackbot').agentPromptDisplay('Summary'))).build();
 assert.equal(Confirmation().title('Confirm').text('Proceed?').confirm('Yes').deny('No').style('danger').build().style, 'danger');
@@ -48,7 +48,11 @@ try {
   assert.equal(connected, false);
   await client.views.publish({ user_id: 'U_TEST', view: { type: 'home', blocks: [provider] } });
   assert.deepEqual(JSON.parse(received[5]?.get('view') ?? 'null'), { type: 'home', blocks: [provider] });
-  assert.equal(received.length, 6);
+  const date = RichTextDate().timestamp(0).format('{date_long} at {time}').timezone('Australia/Sydney').fallback('Epoch').url('https://example.com/event').style({code:false,underline:false}).build();
+  const dateBlock = RichTextBlock().elements(RichTextSection().elements(date)).build();
+  await client.chat.postMessage({channel:'C_TEST',text:'Date',blocks:[dateBlock]});
+  assert.deepEqual(JSON.parse(received[6]?.get('blocks') ?? 'null'), [dateBlock]);
+  assert.equal(received.length, 7);
   assert.deepEqual(JSON.parse(received[2]?.get('blocks') ?? 'null'), [layout]);
   const blocks = JSON.parse(received[0]?.get('blocks') ?? 'null');
   assert.equal(blocks[0].accessory.agent_prompt, 'Ask Slackbot');
@@ -56,7 +60,7 @@ try {
   assert.equal(received[0]?.get('channel'), 'C_TEST');
   assert.equal(received[0]?.get('text'), 'SDK fallback');
   assert.deepEqual(JSON.parse(received[0]?.get('blocks') ?? 'null'), payload.blocks);
-  console.log('Installed package: strict SDK types and six loopback HTTP requests passed');
+  console.log('Installed package: strict SDK types and seven loopback HTTP requests passed');
 } finally {
   server.close();
   await once(server, 'close');

@@ -1,6 +1,6 @@
 // Generated from the shared limits, vocabulary and manifest.
 /// Shared specification implemented by this crate.
-pub(crate) const SPEC_VERSION: &str = "1.8.0";
+pub(crate) const SPEC_VERSION: &str = "1.9.0";
 pub(crate) const LIMITS: &[(&str, i64)] = &[
     ("action_id.max_length", 255),
     ("actions.elements.max_items", 25),
@@ -127,6 +127,10 @@ pub(crate) const LIMITS: &[(&str, i64)] = &[
     ("radio_buttons.options.max_items", 10),
     ("radio_buttons.options.min_items", 1),
     ("rich_text.channel.tab_id.min_length", 1),
+    ("rich_text.date.fallback.min_length", 1),
+    ("rich_text.date.format.min_length", 1),
+    ("rich_text.date.timezone.min_length", 1),
+    ("rich_text.date.url.min_length", 1),
     ("rich_text_input.max_lines.max", 100),
     ("rich_text_input.max_lines.min", 1),
     ("rich_text_input.min_lines.max", 100),

@@ -61,4 +61,32 @@ final class SlackSdkInteropTest {
             + "\"action_id\":\"open\"}}",
         SDK.toJson(section));
   }
+
+  @Test
+  void richTextDatesSurviveOfficialSdkSerialization() {
+    var date =
+        io.github.nicklambourne.slackblocks.object.RichTextDate.builder()
+            .timestamp(0)
+            .format("{date_long}")
+            .timezone("Australia/Sydney")
+            .code(false)
+            .underline(false)
+            .build();
+    LayoutBlock block =
+        io.github.nicklambourne.slackblocks.block.RichTextBlock.builder()
+            .elements(
+                io.github.nicklambourne.slackblocks.object.RichTextSection.builder()
+                    .elements(date)
+                    .build())
+            .build();
+    var wire =
+        com.google.gson.JsonParser.parseString(SDK.toJson(block))
+            .getAsJsonObject()
+            .getAsJsonArray("elements")
+            .get(0)
+            .getAsJsonObject()
+            .getAsJsonArray("elements")
+            .get(0);
+    assertEquals(com.google.gson.JsonParser.parseString(date.toJson()), wire);
+  }
 }

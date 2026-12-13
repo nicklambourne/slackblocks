@@ -74,6 +74,7 @@ import {
   richTextChannel,
   richTextCodeBlock,
   richTextEmoji,
+  richTextDate,
   richTextInput,
   richTextLink,
   richTextList,
@@ -335,6 +336,8 @@ function constructRichText(input: FixtureInput): unknown {
   switch (input.type) {
     case "channel": return richTextChannel(value.channelId, value.style, {}, value.tabId);
     case "emoji": return richTextEmoji(value.name, {}, value.skinTone, value.style);
+    case "date": return richTextDate(value);
+    case "rich_text": return richTextBlock(value);
     case "link": return richTextLink(value);
     case "rich_text_list": return richTextList(value);
     case "rich_text_preformatted": return richTextCodeBlock(value.elements, { border: value.border });
@@ -520,6 +523,11 @@ const invalidCases: Record<string, () => unknown> = {
   "auth-provider-reserved-connect": () => authProviderBlock({value: "github", name: plainText("GitHub"), isConnected: false, accessory: overflow({actionId: "auth_provider_connect", options: [option({text: plainText("Account"), value: "account"}), option({text: plainText("Settings"), value: "settings"})]})}),
   "auth-provider-reserved-disconnect": () => authProviderBlock({value: "github", name: plainText("GitHub"), isConnected: false, accessory: overflow({actionId: "auth_provider_disconnect", options: [option({text: plainText("Account"), value: "account"}), option({text: plainText("Settings"), value: "settings"})]})}),
   "auth-provider-message-surface": () => message({channel: "C123", blocks: [authProviderBlock({value: "github", name: plainText("GitHub"), isConnected: false})]}),
+  "rich-text-date-format-empty": () => richTextDate({timestamp: 0, format: ""}),
+  "rich-text-date-timezone-empty": () => richTextDate({timestamp: 0, format: "{date_short}", timezone: ""}),
+  "rich-text-date-url-empty": () => richTextDate({timestamp: 0, format: "{date_short}", url: ""}),
+  "rich-text-date-fallback-empty": () => richTextDate({timestamp: 0, format: "{date_short}", fallback: ""}),
+  "rich-text-date-preformatted": () => richTextCodeBlock([richTextDate({timestamp: 0, format: "{date_short}"})]),
   "text-empty": () => plainText(""),
   "text-too-long": () => plainText("x".repeat(3001)),
   "button-agent-prompt-too-long": () => api.Button().text("A").agentPrompt("😀".repeat(4001)).build(),
@@ -1327,6 +1335,7 @@ const CAPABILITY_BY_FACTORY: Record<string, string> = {
   richTextChannel: "rich_text.channel",
   richTextCodeBlock: "rich_text.code_block",
   richTextEmoji: "rich_text.emoji",
+  richTextDate: "rich_text.date",
   richTextLink: "rich_text.link",
   richTextList: "rich_text.list",
   richTextQuote: "rich_text.quote",

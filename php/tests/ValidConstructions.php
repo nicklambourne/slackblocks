@@ -13,6 +13,10 @@ final class ValidConstructions
     public static function all(): array
     {
         return [
+            "rich_text/date_minimal" => static fn(): S\Value => new S\RichTextDate(timestamp: 0, format: "{date_short}"),
+            "rich_text/date_full" => static fn(): S\Value => new S\RichTextDate(timestamp: -1, format: "At {date_long_pretty} • {time_secs}", timezone: "Australia/Sydney", url: "https://example.com/event", fallback: "Before the epoch", style: new S\RichTextStyle(bold: false, italic: false, strike: false, code: false, highlight: false, clientHighlight: false, underline: false, unlink: false)),
+            "rich_text/date_parents" => static fn(): S\Value => new S\RichTextBlock(elements: [new S\RichTextSection(elements: [new S\RichTextDate(timestamp: 0, format: "{date_short}")]), new S\RichTextQuote(elements: [new S\RichTextDate(timestamp: 0, format: "{date_short}")]), new S\RichTextList(style: S\RichTextListStyle::Bullet, elements: [new S\RichTextSection(elements: [new S\RichTextDate(timestamp: 0, format: "{date_short}")])])], blockId: "dates"),
+
             "rich_text/rich_text_emoji_styled" => static fn(): S\Value => new S\RichTextEmoji(name: "wave", skinTone: 2, style: new S\RichTextStyle(bold: true, italic: false, strike: true, highlight: false, clientHighlight: true, underline: true, unlink: false)),
             "rich_text/rich_text_emoji_style_false" => static fn(): S\Value => new S\RichTextEmoji(name: "wave", style: new S\RichTextStyle(bold: false, italic: false, strike: false, highlight: false, clientHighlight: false, underline: false, unlink: false)),
             "rich_text/rich_text_link_code_false" => static fn(): S\Value => new S\RichTextLink(url: "https://example.com", style: new S\RichTextStyle(code: false)),

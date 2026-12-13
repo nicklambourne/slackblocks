@@ -12,6 +12,9 @@
   "Attachment": "Shared capability messages.attachment: independent native constructors and checked ingress",
   "AttachmentBuilder": "Consuming construction/editing API for Attachment; shared contract and native editing tests",
   "AttachmentColor": "Handwritten helper: helper and property tests, archive consumer, native examples and compile-time role gates",
+  "AuthProviderBlock": "Auth provider contract: explicit native construction, checked JSON ingress, Unicode bounds, required boolean, receiving surface and URL/overflow/fallback constraints; SDK and docs consumers.",
+  "AuthProviderBlockBuilder": "Auth provider contract: explicit native construction, checked JSON ingress, Unicode bounds, required boolean, receiving surface and URL/overflow/fallback constraints; SDK and docs consumers.",
+  "AuthProviderFallback": "Auth provider contract: explicit native construction, checked JSON ingress, Unicode bounds, required boolean, receiving surface and URL/overflow/fallback constraints; SDK and docs consumers.",
   "AxisConfig": "Shared capability objects.axis_config: independent native constructors and checked ingress",
   "AxisConfigBuilder": "Consuming construction/editing API for AxisConfig; shared contract and native editing tests",
   "BarChart": "Shared capability blocks.data_visualization: independent native constructors and checked ingress",
@@ -156,6 +159,8 @@
   "RichTextChannelBuilder": "Consuming construction/editing API for RichTextChannel; shared contract and native editing tests",
   "RichTextCodeBlock": "Shared capability rich_text.code_block: independent native constructors and checked ingress",
   "RichTextCodeBlockBuilder": "Consuming construction/editing API for RichTextCodeBlock; shared contract and native editing tests",
+  "RichTextDate": "Shared capability rich_text.date: independent native constructors and checked ingress",
+  "RichTextDateBuilder": "Consuming construction/editing API for RichTextDate; shared contract and native editing tests",
   "RichTextEmoji": "Shared capability rich_text.emoji: independent native constructors and checked ingress",
   "RichTextEmojiBuilder": "Consuming construction/editing API for RichTextEmoji; shared contract and native editing tests",
   "RichTextInputElement": "Shared capability elements.rich_text_input: independent native constructors and checked ingress",
@@ -222,8 +227,5 @@
   "WorkflowBuilder": "Consuming construction/editing API for Workflow; shared contract and native editing tests",
   "WorkflowButtonElement": "Shared capability elements.workflow_button: independent native constructors and checked ingress",
   "WorkflowButtonElementBuilder": "Consuming construction/editing API for WorkflowButtonElement; shared contract and native editing tests",
-  "block_kit_builder_url": "Handwritten helper: helper and property tests, archive consumer, native examples and compile-time role gates",
-  "AuthProviderBlock": "Auth provider contract: explicit native construction, checked JSON ingress, Unicode bounds, required boolean, receiving surface and URL/overflow/fallback constraints; SDK and docs consumers.",
-  "AuthProviderBlockBuilder": "Auth provider contract: explicit native construction, checked JSON ingress, Unicode bounds, required boolean, receiving surface and URL/overflow/fallback constraints; SDK and docs consumers.",
-  "AuthProviderFallback": "Auth provider contract: explicit native construction, checked JSON ingress, Unicode bounds, required boolean, receiving surface and URL/overflow/fallback constraints; SDK and docs consumers."
+  "block_kit_builder_url": "Handwritten helper: helper and property tests, archive consumer, native examples and compile-time role gates"
 }

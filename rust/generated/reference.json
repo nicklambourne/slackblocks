@@ -3639,6 +3639,80 @@
       "rustName": "RichTextCodeBlock"
     },
     {
+      "name": "RichTextDate",
+      "package": "object",
+      "goConstructor": "NewRichTextDate",
+      "wireType": "date",
+      "description": "A date rendered by Slack from a Unix timestamp and token template inside a rich-text section, quote or list item.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/date-element",
+      "implements": [
+        "RichTextSectionElement"
+      ],
+      "defaults": {},
+      "fields": [
+        {
+          "method": "timestamp",
+          "goMethod": "Timestamp",
+          "wire": "timestamp",
+          "kind": "long",
+          "required": true,
+          "description": "Sets the Unix timestamp in whole seconds, including zero or negative values. Slack renders the date; this library does not reformat it."
+        },
+        {
+          "method": "format",
+          "goMethod": "Format",
+          "wire": "format",
+          "kind": "string",
+          "required": true,
+          "limits": "rich_text.date.format",
+          "description": "Sets the nonempty Slack token template, preserved verbatim."
+        },
+        {
+          "method": "timezone",
+          "goMethod": "Timezone",
+          "wire": "timezone",
+          "kind": "string",
+          "limits": "rich_text.date.timezone",
+          "description": "Sets the nonempty timezone supplied to Slack; omitted by default."
+        },
+        {
+          "method": "url",
+          "goMethod": "URL",
+          "wire": "url",
+          "kind": "string",
+          "limits": "rich_text.date.url",
+          "description": "Sets a nonempty URL to link the rendered date."
+        },
+        {
+          "method": "fallback",
+          "goMethod": "Fallback",
+          "wire": "fallback",
+          "kind": "string",
+          "limits": "rich_text.date.fallback",
+          "description": "Sets nonempty fallback text for clients that cannot render the date."
+        },
+        {
+          "method": "style",
+          "goMethod": "Style",
+          "wire": "style",
+          "kind": "style",
+          "flags": [
+            "bold",
+            "italic",
+            "strike",
+            "code",
+            "highlight",
+            "client_highlight",
+            "underline",
+            "unlink"
+          ],
+          "description": "Sets date styling, including code and underline. Explicit false is preserved."
+        }
+      ],
+      "rules": [],
+      "rustName": "RichTextDate"
+    },
+    {
       "name": "RichTextEmoji",
       "package": "object",
       "goConstructor": "NewRichTextEmoji",
@@ -4910,6 +4984,7 @@
     ],
     "RichTextSectionElement": [
       "RichTextChannel",
+      "RichTextDate",
       "RichTextEmoji",
       "RichTextLink",
       "RichTextText",
@@ -5121,6 +5196,8 @@
     "RichTextChannelBuilder",
     "RichTextCodeBlock",
     "RichTextCodeBlockBuilder",
+    "RichTextDate",
+    "RichTextDateBuilder",
     "RichTextEmoji",
     "RichTextEmojiBuilder",
     "RichTextLink",

@@ -73,6 +73,29 @@ final class InvalidConformanceTest {
 
   private static InvalidValue invalidValue(String id) {
     return switch (id) {
+      case "rich-text-date-format-empty" ->
+          invalid("RichTextDate", map("type", "date", "timestamp", 0, "format", ""));
+      case "rich-text-date-timezone-empty" ->
+          invalid(
+              "RichTextDate",
+              map("type", "date", "timestamp", 0, "format", "{date_short}", "timezone", ""));
+      case "rich-text-date-url-empty" ->
+          invalid(
+              "RichTextDate",
+              map("type", "date", "timestamp", 0, "format", "{date_short}", "url", ""));
+      case "rich-text-date-fallback-empty" ->
+          invalid(
+              "RichTextDate",
+              map("type", "date", "timestamp", 0, "format", "{date_short}", "fallback", ""));
+      case "rich-text-date-preformatted" ->
+          invalid(
+              "RichTextCodeBlock",
+              map(
+                  "type",
+                  "rich_text_preformatted",
+                  "elements",
+                  List.of(map("type", "date", "timestamp", 0, "format", "{date_short}"))));
+
       case "auth-provider-value-empty" ->
           invalid(
               "AuthProviderBlock",

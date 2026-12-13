@@ -114,6 +114,7 @@ from .objects import (
 from .rich_text.elements import (
     RichText,
     RichTextChannel,
+    RichTextDate,
     RichTextElement,
     RichTextEmoji,
     RichTextLink,
@@ -133,7 +134,7 @@ name = "slackblocks"
 
 # The version of the shared conformance spec (spec/SPEC.md) this
 # implementation conforms to.
-SPEC_VERSION: str = "1.8.0"
+SPEC_VERSION: str = "1.9.0"
 
 # Literal exports are visible to strict external type checkers.
 __all__ = [
@@ -228,6 +229,7 @@ __all__ = [
     "RichTextCodeBlock",
     "RichTextElement",
     "RichTextEmoji",
+    "RichTextDate",
     "RichTextInput",
     "RichTextLink",
     "RichTextList",

@@ -1,0 +1,18 @@
+{
+  "type": "date",
+  "timestamp": -1,
+  "format": "At {date_long_pretty} • {time_secs}",
+  "timezone": "Australia/Sydney",
+  "url": "https://example.com/event",
+  "fallback": "Before the epoch",
+  "style": {
+    "bold": false,
+    "italic": false,
+    "strike": false,
+    "code": false,
+    "highlight": false,
+    "client_highlight": false,
+    "underline": false,
+    "unlink": false
+  }
+}

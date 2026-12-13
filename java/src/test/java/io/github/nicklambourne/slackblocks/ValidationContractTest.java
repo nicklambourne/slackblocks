@@ -11,6 +11,7 @@ import io.github.nicklambourne.slackblocks.block.VideoBlock;
 import io.github.nicklambourne.slackblocks.element.ImageElement;
 import io.github.nicklambourne.slackblocks.element.PlainTextInputElement;
 import io.github.nicklambourne.slackblocks.internal.SlackLimits;
+import io.github.nicklambourne.slackblocks.internal.Validator;
 import io.github.nicklambourne.slackblocks.object.Option;
 import io.github.nicklambourne.slackblocks.object.RawText;
 import io.github.nicklambourne.slackblocks.object.SlackFile;
@@ -21,6 +22,29 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 final class ValidationContractTest {
+  @Test
+  void dateValidationDoesNotRoundFractionalSecondsOrAllowMisplacedDates() {
+    var fractional = new java.math.BigDecimal("1.000000000000000001");
+    assertThrows(
+        ValidationException.class,
+        () ->
+            Validator.validate(
+                "RichTextDate",
+                Map.of("type", "date", "timestamp", fractional, "format", "{date_long}")));
+    var date = Map.of("type", "date", "timestamp", 0, "format", "{date_long}");
+    assertThrows(
+        ValidationException.class,
+        () ->
+            Validator.validate(
+                "RichTextBlock", Map.of("type", "rich_text", "elements", List.of(date))));
+    assertThrows(
+        ValidationException.class,
+        () ->
+            Validator.validate(
+                "RichTextList",
+                Map.of("type", "rich_text_list", "style", "bullet", "elements", List.of(date))));
+  }
+
   @Test
   void tableBudgetsIgnoreOpaqueCellExtensions() {
     var hidden = Map.of("text", "x".repeat(10001));

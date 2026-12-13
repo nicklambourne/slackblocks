@@ -10,6 +10,95 @@ pub struct ValidCase {
 
 pub const VALID: &[ValidCase] = &[
     ValidCase {
+        id: "rich_text/date_minimal",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextDate::builder()
+                    .timestamp(0)
+                    .format("{date_short}")
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextDate::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/date_full",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextDate::builder()
+                    .timestamp(-1)
+                    .format("At {date_long_pretty} • {time_secs}")
+                    .timezone("Australia/Sydney")
+                    .url("https://example.com/event")
+                    .fallback("Before the epoch")
+                    .style(
+                        RichTextStyle::new()
+                            .bold(false)
+                            .italic(false)
+                            .strike(false)
+                            .code(false)
+                            .highlight(false)
+                            .client_highlight(false)
+                            .underline(false)
+                            .unlink(false),
+                    )
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextDate::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/date_parents",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextBlock::builder()
+                    .block_id("dates")
+                    .elements(vec![
+                        RichTextBlockElement::from(
+                            RichTextSection::builder()
+                                .elements(vec![RichTextSectionElement::from(
+                                    RichTextDate::builder()
+                                        .timestamp(0)
+                                        .format("{date_short}")
+                                        .build()?,
+                                )])
+                                .build()?,
+                        ),
+                        RichTextBlockElement::from(
+                            RichTextQuote::builder()
+                                .elements(vec![RichTextSectionElement::from(
+                                    RichTextDate::builder()
+                                        .timestamp(0)
+                                        .format("{date_short}")
+                                        .build()?,
+                                )])
+                                .build()?,
+                        ),
+                        RichTextBlockElement::from(
+                            RichTextList::builder()
+                                .style(RichTextListStyle::Bullet)
+                                .elements(vec![
+                                    RichTextSection::builder()
+                                        .elements(vec![RichTextSectionElement::from(
+                                            RichTextDate::builder()
+                                                .timestamp(0)
+                                                .format("{date_short}")
+                                                .build()?,
+                                        )])
+                                        .build()?,
+                                ])
+                                .build()?,
+                        ),
+                    ])
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextBlock::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
         id: "rich_text/rich_text_emoji_styled",
         build: || {
             Ok(serde_json::to_value(

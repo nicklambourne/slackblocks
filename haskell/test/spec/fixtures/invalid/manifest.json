@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.8.0",
+  "spec_version": "1.9.0",
   "cases": [
     {
       "id": "text-empty",
@@ -1506,6 +1506,36 @@
       "category": "type-mismatch",
       "constraint": "auth.provider.message.surface",
       "description": "Auth-provider native construction rejects message surface."
+    },
+    {
+      "id": "rich-text-date-format-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.date.format.min_length",
+      "description": "Dates reject unsupported parents and empty display strings."
+    },
+    {
+      "id": "rich-text-date-timezone-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.date.timezone.min_length",
+      "description": "Dates reject unsupported parents and empty display strings."
+    },
+    {
+      "id": "rich-text-date-url-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.date.url.min_length",
+      "description": "Dates reject unsupported parents and empty display strings."
+    },
+    {
+      "id": "rich-text-date-fallback-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.date.fallback.min_length",
+      "description": "Dates reject unsupported parents and empty display strings."
+    },
+    {
+      "id": "rich-text-date-preformatted",
+      "category": "type-mismatch",
+      "constraint": "rich_text_preformatted.element",
+      "description": "Dates reject unsupported parents and empty display strings."
     }
   ]
 }

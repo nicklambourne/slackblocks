@@ -103,6 +103,7 @@ defmodule Slackblocks.Types do
           | Slackblocks.RichText.Section.t()
   @type rich_text_section_element ::
           Slackblocks.RichText.Channel.t()
+          | Slackblocks.RichText.Date.t()
           | Slackblocks.RichText.Emoji.t()
           | Slackblocks.RichText.Link.t()
           | Slackblocks.RichText.Text.t()

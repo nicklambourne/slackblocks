@@ -235,3 +235,40 @@ export function richTextQuote(
 ) {
   return create("rich_text_quote", { elements, ...options }, settings);
 }
+
+/** Date formatting extends the new inline style flags with code. */
+export interface RichTextDateStyle extends RichTextElementStyle {
+  /** Render the date as inline code. */
+  code?: boolean;
+}
+/** Inputs for Slack-rendered rich-text dates. */
+export interface RichTextDateInput {
+  /** Unix timestamp in whole seconds, including zero and negative values. */
+  timestamp: number;
+  /** Nonempty Slack token template, preserved verbatim. */
+  format: string;
+  /** Nonempty timezone passed to Slack without local conversion. */
+  timezone?: string;
+  /** Nonempty optional link target. */
+  url?: string;
+  /** Nonempty optional fallback text. */
+  fallback?: string;
+  /** Date style; explicit false is preserved. */
+  style?: RichTextDateStyle;
+}
+/** Wire payload for a rich-text date, including snake_case style keys. */
+export type RichTextDateWire = SlackWire<Omit<RichTextDateInput, "style"> & {
+  /** Slack date discriminator. */
+  type: "date";
+  /** Wire-format date style. */
+  style?: Omit<RichTextDateStyle, "clientHighlight"> & { client_highlight?: boolean };
+}>;
+/**
+ * Creates a date that Slack renders from a timestamp and template.
+ * @param input - Required timestamp and format plus optional display fields.
+ * @param settings - Per-call validation settings.
+ * @returns A validated rich-text date payload.
+ */
+export function richTextDate(input: RichTextDateInput, settings: FactorySettings = {}): RichTextDateWire {
+  return create("date", { ...input }, settings) as RichTextDateWire;
+}

@@ -1,0 +1,5 @@
+{
+  "type": "date",
+  "timestamp": 0,
+  "format": "{date_short}"
+}

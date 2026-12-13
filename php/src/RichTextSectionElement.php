@@ -6,7 +6,7 @@ declare(strict_types=1);
 
 namespace Slackblocks;
 
-/** An inline rich text element: text, a link, an emoji, or a channel, user, or user group mention. */
+/** An inline element for a rich text section or quote. Preformatted text accepts a narrower set. */
 interface RichTextSectionElement extends \JsonSerializable
 {
     /** Exports the Slack wire fields as a detached array.

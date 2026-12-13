@@ -365,6 +365,18 @@ internal static class SlackLimits
     /// <summary><c>rich_text.channel.tab_id.min_length</c></summary>
     public const int RichTextChannelTabIdMinLength = 1;
 
+    /// <summary><c>rich_text.date.fallback.min_length</c></summary>
+    public const int RichTextDateFallbackMinLength = 1;
+
+    /// <summary><c>rich_text.date.format.min_length</c></summary>
+    public const int RichTextDateFormatMinLength = 1;
+
+    /// <summary><c>rich_text.date.timezone.min_length</c></summary>
+    public const int RichTextDateTimezoneMinLength = 1;
+
+    /// <summary><c>rich_text.date.url.min_length</c></summary>
+    public const int RichTextDateUrlMinLength = 1;
+
     /// <summary><c>rich_text_input.max_lines.max</c></summary>
     public const int RichTextInputMaxLinesMax = 100;
 
