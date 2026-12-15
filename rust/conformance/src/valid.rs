@@ -2850,6 +2850,26 @@ pub const VALID: &[ValidCase] = &[
         parse: |v| WorkflowButtonElement::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
     },
     ValidCase {
+        id: "views/home_six_charts",
+        build: || {
+            let blocks = (0..6)
+                .map(|i| {
+                    DataVisualizationBlock::builder()
+                        .title("Chart")
+                        .block_id(format!("chart_{i}"))
+                        .chart(
+                            PieChart::builder()
+                                .segment(ChartSegment::builder().label("A").value(1).build()?)
+                                .build()?,
+                        )
+                        .build()
+                })
+                .collect::<Result<Vec<_>, ValidationError>>()?;
+            Ok(serde_json::to_value(HomeTabView::builder().blocks(blocks).build()?).unwrap())
+        },
+        parse: |v| HomeTabView::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
         id: "messages/message_two_charts",
         build: || {
             let blocks = (0..2)

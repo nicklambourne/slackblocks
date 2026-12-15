@@ -1,5 +1,9 @@
 # Spec changelog
 
+## 1.11.0 — Unreleased
+
+- Limit App Home to six data visualization blocks, including charts in layouts. A seventh chart now fails validation. Messages retain their separate two-chart limit.
+
 ## 1.10.0 — Slackblocks 4.0.2 (2026-12-13)
 
 - Add color, inline file and canvas message unfurl elements to all ten implementations. Keep file blocks distinct by native role, preserve timestamp strings and false flags, and reject empty supplied strings and preformatted placement. Count inline file display text toward plain and data table limits, excluding IDs and URLs.

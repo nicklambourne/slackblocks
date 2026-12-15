@@ -1341,6 +1341,10 @@ function validateKnownObject(
         limits.view.blocks.max_items,
       );
       validateSurfaceBlocks(object.blocks, type, child(path, "blocks"));
+      if (type === "home" &&
+          typedTotal(object.blocks, "data_visualization", () => 1) > limits.home.data_visualizations.max_items) {
+        throw new LengthError(path, "a Home tab may contain at most six data visualization blocks");
+      }
       if (compositeDescendants(object.blocks).reduce((total, block) => total +
           (block.type === "markdown" && typeof block.text === "string" ? Array.from(block.text).length : 0), 0) > limits.markdown.total_text.max_length) {
         throw new LengthError(path, "view markdown total exceeds 12,000 characters");

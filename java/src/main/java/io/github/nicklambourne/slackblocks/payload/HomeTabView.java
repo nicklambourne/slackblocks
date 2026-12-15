@@ -23,6 +23,8 @@ import java.util.Optional;
  * <ul>
  *   <li>Required: {@code blocks}.
  *   <li>Only blocks supported on the App Home tab are accepted.
+ *   <li>At most six data visualization blocks may appear across the Home tab, including layout
+ *       items (home.data_visualizations.max_items).
  *   <li>Markdown block text totals at most 12,000 Unicode code points across the view.
  * </ul>
  *

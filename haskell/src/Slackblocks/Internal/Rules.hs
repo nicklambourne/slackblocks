@@ -176,6 +176,8 @@ rules owner value = case owner of
     surface "modal" [Field "blocks"] (array (get "blocks"))
     check MissingRequired [Field "submit"] "view.submit.required" (present "submit" || not (any (any ((== String "input") . at "type") . descendants) (array (get "blocks"))))
   "HomeTabView" -> do
+    let charts = filter ((== String "data_visualization") . at "type") (concatMap descendants (array (get "blocks")))
+    check LengthExceeded [] "home.data_visualizations.max_items" (fromIntegral (length charts) <= limit "home.data_visualizations.max_items")
     viewMarkdown (array (get "blocks"))
     surface "home" [Field "blocks"] (array (get "blocks"))
   _ -> Right ()

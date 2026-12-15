@@ -2341,6 +2341,7 @@ func (b *HeaderBlockBuilder) BlockID(value string) *HeaderBlockBuilder {
 //
 //   - Required: Blocks.
 //   - Only blocks supported on the App Home tab are accepted.
+//   - At most six data visualization blocks may appear across the Home tab, including layout items (home.data_visualizations.max_items).
 //   - Markdown block text totals at most 12,000 Unicode code points across the view.
 //
 // See https://docs.slack.dev/surfaces/app-home for Slack's reference.
