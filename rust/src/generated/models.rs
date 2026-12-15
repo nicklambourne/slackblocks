@@ -7373,6 +7373,11 @@ impl ButtonElementBuilder {
                 "ButtonElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "ButtonElement.disabled",
+        )?;
         let wire = serde_json::to_value(&value).map_err(|e| {
             ValidationError::new(ErrorCategory::TypeMismatch, "ButtonElement", e.to_string())
         })?;
@@ -7744,6 +7749,11 @@ impl ChannelMultiSelectElementBuilder {
                 "ChannelMultiSelectElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "ChannelMultiSelectElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -8084,6 +8094,11 @@ impl ChannelSelectElementBuilder {
                 "ChannelSelectElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "ChannelSelectElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -8405,6 +8420,11 @@ impl CheckboxesElementBuilder {
                 "CheckboxesElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "CheckboxesElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -8811,6 +8831,11 @@ impl ConversationMultiSelectElementBuilder {
                 "ConversationMultiSelectElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "ConversationMultiSelectElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -9205,6 +9230,11 @@ impl ConversationSelectElementBuilder {
                 "ConversationSelectElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "ConversationSelectElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -9526,6 +9556,11 @@ impl DatePickerElementBuilder {
                 "DatePickerElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "DatePickerElement.disabled",
+        )?;
         let wire = serde_json::to_value(&value).map_err(|e| {
             ValidationError::new(
                 ErrorCategory::TypeMismatch,
@@ -9810,6 +9845,11 @@ impl DateTimePickerElementBuilder {
                 "DateTimePickerElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "DateTimePickerElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -10121,6 +10161,11 @@ impl EmailInputElementBuilder {
                 "EmailInputElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "EmailInputElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -10514,6 +10559,11 @@ impl ExternalMultiSelectElementBuilder {
                 "ExternalMultiSelectElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "ExternalMultiSelectElement.disabled",
+        )?;
         let wire = serde_json::to_value(&value).map_err(|e| {
             ValidationError::new(
                 ErrorCategory::TypeMismatch,
@@ -10877,6 +10927,11 @@ impl ExternalSelectElementBuilder {
                 "ExternalSelectElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "ExternalSelectElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -11123,6 +11178,11 @@ impl FeedbackButtonsElementBuilder {
                 "FeedbackButtonsElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "FeedbackButtonsElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -11398,6 +11458,11 @@ impl FileInputElementBuilder {
                 "FileInputElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "FileInputElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -11768,6 +11833,11 @@ impl IconButtonElementBuilder {
                 "IconButtonElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "IconButtonElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -12336,6 +12406,11 @@ impl NumberInputElementBuilder {
                 "NumberInputElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "NumberInputElement.disabled",
+        )?;
         let wire = serde_json::to_value(&value).map_err(|e| {
             ValidationError::new(
                 ErrorCategory::TypeMismatch,
@@ -12610,6 +12685,11 @@ impl OverflowElementBuilder {
                 "OverflowElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "OverflowElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -13023,6 +13103,11 @@ impl PlainTextInputElementBuilder {
                 "PlainTextInputElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "PlainTextInputElement.disabled",
+        )?;
         let wire = serde_json::to_value(&value).map_err(|e| {
             ValidationError::new(
                 ErrorCategory::TypeMismatch,
@@ -13345,6 +13430,11 @@ impl RadioButtonsElementBuilder {
                 "RadioButtonsElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "RadioButtonsElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -13732,6 +13822,11 @@ impl RichTextInputElementBuilder {
                 "RichTextInputElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "RichTextInputElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -14182,6 +14277,11 @@ impl StaticMultiSelectElementBuilder {
                 "StaticMultiSelectElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "StaticMultiSelectElement.disabled",
+        )?;
         let wire = serde_json::to_value(&value).map_err(|e| {
             ValidationError::new(
                 ErrorCategory::TypeMismatch,
@@ -14595,6 +14695,11 @@ impl StaticSelectElementBuilder {
                 "StaticSelectElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "StaticSelectElement.disabled",
+        )?;
         let wire = serde_json::to_value(&value).map_err(|e| {
             ValidationError::new(
                 ErrorCategory::TypeMismatch,
@@ -14945,6 +15050,11 @@ impl TimePickerElementBuilder {
                 "TimePickerElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "TimePickerElement.disabled",
+        )?;
         let wire = serde_json::to_value(&value).map_err(|e| {
             ValidationError::new(
                 ErrorCategory::TypeMismatch,
@@ -15266,6 +15376,11 @@ impl UrlInputElementBuilder {
                 "UrlInputElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "UrlInputElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -15626,6 +15741,11 @@ impl UserMultiSelectElementBuilder {
                 "UserMultiSelectElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "UserMultiSelectElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -15942,6 +16062,11 @@ impl UserSelectElementBuilder {
                 "UserSelectElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "UserSelectElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -16268,6 +16393,11 @@ impl WorkflowButtonElementBuilder {
                 "WorkflowButtonElement.disabled_reason",
             )?;
         }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "WorkflowButtonElement.disabled",
+        )?;
         Ok(value)
     }
 }

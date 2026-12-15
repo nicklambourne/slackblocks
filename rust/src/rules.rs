@@ -112,25 +112,29 @@ impl Serialize for PlanTasks<'_> {
     }
 }
 
+pub(crate) fn control_state(
+    disabled: Option<bool>,
+    has_reason: bool,
+    path: &str,
+) -> Result<(), ValidationError> {
+    match (has_reason, disabled) {
+        (true, None) => Err(fail(
+            C::MissingRequired,
+            path,
+            "required with disabled_reason",
+        )),
+        (true, Some(false)) => Err(fail(
+            C::InvalidUsage,
+            path,
+            "disabled_reason requires disabled to be true",
+        )),
+        _ => Ok(()),
+    }
+}
+
 pub(crate) fn validate(kind: &str, v: &Value, path: &str) -> Result<(), ValidationError> {
     let has = |key| v.get(key).is_some();
     let at = |key| format!("{path}.{key}");
-    if kind.ends_with("Element") && kind != "ImageElement" && has("disabled_reason") {
-        if !has("disabled") {
-            return Err(fail(
-                C::MissingRequired,
-                &at("disabled"),
-                "required with disabled_reason",
-            ));
-        }
-        if v["disabled"] != true {
-            return Err(fail(
-                C::InvalidUsage,
-                &at("disabled"),
-                "disabled_reason requires disabled to be true",
-            ));
-        }
-    }
     if kind == "ExternalMultiSelectElement" && has("focus_on_load") {
         return Err(fail(
             C::InvalidUsage,

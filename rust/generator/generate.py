@@ -576,6 +576,10 @@ def emit_model(t, registry):
             s.append(
                 f'if let Some(v) = &value.{ident(f["wire"])} {{ crate::rules::style(v, &{json.dumps(f["flags"])}, "{n}.{f["wire"]}")?; }}'
             )
+    if any(f["wire"] == "disabled_reason" for f in fs):
+        s.append(
+            f'crate::rules::control_state(value.disabled(), value.disabled_reason().is_some(), "{n}.disabled")?;'
+        )
     typed_rules = {
         "RawNumber": 'crate::rules::length(value.text().chars().count(), Some(1), None, "RawNumber.text")?;',
         "Attachment": 'crate::rules::attachment(&value, "Attachment")?;',
