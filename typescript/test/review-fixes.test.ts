@@ -651,3 +651,15 @@ describe("plain-table extension text", () => {
     expect(() => assertValid({ blocks: [table] })).not.toThrow();
   });
 });
+
+it("counts only modeled chart positions on Home", () => {
+  const chart = {
+    type: "data_visualization",
+    title: "Share",
+    chart: { type: "pie", segments: [{ label: "A", value: 1 }] },
+  };
+  const blocks = Array.from({ length: 6 }, () => chart);
+  const audit = { type: "divider", audit: chart };
+  expect(() => assertValid({ type: "home", blocks: [...blocks, audit] })).not.toThrow();
+  expect(() => assertValid({ type: "home", blocks: [...blocks, chart] })).toThrow(slackblocks.LengthError);
+});
