@@ -2,7 +2,19 @@ from __future__ import annotations
 
 import pytest
 
-from slackblocks import ChartSegment, DataVisualizationBlock, HomeTabView, Modal, PieChart
+from slackblocks import (
+    AreaChart,
+    AxisConfig,
+    BarChart,
+    ChartSegment,
+    DataPoint,
+    DataSeries,
+    DataVisualizationBlock,
+    HomeTabView,
+    LineChart,
+    Modal,
+    PieChart,
+)
 from slackblocks.blocks import DividerBlock, SectionBlock
 from slackblocks.errors import LengthError
 
@@ -70,3 +82,23 @@ def test_home_chart_limit_is_separate_from_the_top_level_limit() -> None:
     view.blocks[6] = charts[6]
     with pytest.raises(LengthError, match="six"):
         view.to_dict()
+
+
+def test_home_accepts_six_charts_of_mixed_kinds() -> None:
+    def series() -> list[DataSeries]:
+        return [DataSeries("Work", [DataPoint("Mon", 1), DataPoint("Tue", 2)])]
+
+    axis = AxisConfig(["Mon", "Tue"])
+    charts = [
+        PieChart([ChartSegment("Work", 1)]),
+        LineChart(series(), axis),
+        BarChart(series(), axis),
+        AreaChart(series(), axis),
+        PieChart([ChartSegment("Review", 2)]),
+        PieChart([ChartSegment("Shipped", 3)]),
+    ]
+    blocks = [
+        DataVisualizationBlock(f"Report {i}", chart, block_id=f"chart_{i}")
+        for i, chart in enumerate(charts)
+    ]
+    assert len(HomeTabView(blocks=blocks).to_dict()["blocks"]) == 6
