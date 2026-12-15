@@ -755,6 +755,10 @@ module ValidConstructions
         title_url: "https://example.com"
       )
     },
+    "elements/button_enabled" => -> { Slackblocks::ButtonElement.new(text: "Approve", disabled: false) },
+    "elements/button_disabled" => -> { Slackblocks::ButtonElement.new(text: "Approve", disabled: true) },
+    "elements/button_disabled_reason" => -> { Slackblocks::ButtonElement.new(text: "Approve", disabled: true, disabled_reason: "Pending") },
+    "elements/button_disabled_at_limit" => -> { Slackblocks::ButtonElement.new(text: "Approve", disabled: true, disabled_reason: "😀" * 150) },
     "elements/button_agent_prompt" => -> { Slackblocks::ButtonElement.new(text: "Summarize", agent_prompt: "Summarize this incident.") },
     "elements/button_agent_prompt_display" => -> { Slackblocks::ButtonElement.new(text: "Summarize", action_id: "summarize", agent_prompt: "Summarize this incident.", agent_prompt_display: "x" * 80) },
     "elements/button_agent_prompt_at_limit" => -> { Slackblocks::ButtonElement.new(text: "Summarize", agent_prompt: "😀" * 4000) },

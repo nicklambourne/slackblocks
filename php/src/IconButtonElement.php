@@ -47,6 +47,16 @@ final readonly class IconButtonElement extends Value implements Element, Context
      */
     public array|null $visibleToUserIds;
 
+    /** Sets whether interaction is disabled. Omit for Slack's enabled default.
+     * @var bool|null
+     */
+    public bool|null $disabled;
+
+    /** Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+     * @var PlainText|null
+     */
+    public PlainText|null $disabledReason;
+
     /**
      * @param PlainText|string $text Sets the text used as the button's accessible name.
      * @param IconButtonIcon $icon Sets the icon shown on the button.
@@ -55,6 +65,8 @@ final readonly class IconButtonElement extends Value implements Element, Context
      * @param Confirmation|null $confirm Sets a confirmation dialog shown before the action is sent.
      * @param string|null $accessibilityLabel Sets the label read by screen readers in place of the visible text.
      * @param list<string>|null $visibleToUserIds Adds the IDs of users who can see this button.
+     * @param bool|null $disabled Sets whether interaction is disabled. Omit for Slack's enabled default.
+     * @param PlainText|string|null $disabledReason Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
      * @param JsonObject|null $extensions Additional JSON fields; modeled names and type are reserved.
      */
     public function __construct(
@@ -66,6 +78,8 @@ final readonly class IconButtonElement extends Value implements Element, Context
         string|null $accessibilityLabel = null,
         array|null $visibleToUserIds = null,
         ?JsonObject $extensions = null,
+        bool|null $disabled = null,
+        PlainText|string|null $disabledReason = null,
     ) {
         $this->text = is_string($text) ? new PlainText($text) : $text;
         $this->icon = $icon;
@@ -74,6 +88,8 @@ final readonly class IconButtonElement extends Value implements Element, Context
         $this->confirm = $confirm;
         $this->accessibilityLabel = $accessibilityLabel;
         $this->visibleToUserIds = $visibleToUserIds === null ? null : Internal\Collections::copy($visibleToUserIds, 'IconButtonElement.visible_to_user_ids');
+        $this->disabled = $disabled;
+        $this->disabledReason = is_string($disabledReason) ? new PlainText($disabledReason) : $disabledReason;
         parent::__construct($extensions);
     }
 }

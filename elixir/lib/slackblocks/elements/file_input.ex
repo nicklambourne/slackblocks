@@ -10,15 +10,19 @@ defmodule Slackblocks.Elements.FileInput do
   * `action_id` — Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block. Optional; `nil` omits the field.
   * `filetypes` — Adds accepted file extensions, such as pdf or png. Optional; `nil` omits the field.
   * `max_files` — Sets the maximum number of files a user can upload. Optional; `nil` omits the field.
+  * `disabled` — Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; `nil` omits the field.
+  * `disabled_reason` — Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; `nil` omits the field.
   """
   alias Slackblocks.Internal.Value
   @enforce_keys []
-  defstruct action_id: nil, filetypes: nil, max_files: nil
+  defstruct action_id: nil, filetypes: nil, max_files: nil, disabled: nil, disabled_reason: nil
 
   @type t :: %__MODULE__{
           action_id: binary() | nil,
           filetypes: [binary()] | nil,
-          max_files: integer() | nil
+          max_files: integer() | nil,
+          disabled: boolean() | nil,
+          disabled_reason: Slackblocks.Objects.PlainText.t() | nil
         }
 
   @doc "Constructs and validates a value. Text conveniences apply to keyword input."

@@ -1174,6 +1174,28 @@ final class InvalidConformanceTest {
           invalid("RawNumber", map("type", "raw_number", "value", 0, "text", ""));
       case "text-empty" -> invalid("PlainText", text("plain_text", ""));
       case "text-too-long" -> invalid("PlainText", text("plain_text", repeated("x", 3001)));
+      case "disabled-reason-missing-flag" ->
+          typed("Button", "button", "text", plain("Approve"), "disabled_reason", plain("Pending"));
+      case "disabled-reason-false" ->
+          typed(
+              "Button",
+              "button",
+              "text",
+              plain("Approve"),
+              "disabled",
+              false,
+              "disabled_reason",
+              plain("Pending"));
+      case "disabled-reason-too-long" ->
+          typed(
+              "Button",
+              "button",
+              "text",
+              plain("Approve"),
+              "disabled",
+              true,
+              "disabled_reason",
+              plain(repeated("😀", 151)));
       case "button-agent-prompt-too-long" ->
           typed("Button", "button", "text", plain("A"), "agent_prompt", repeated("😀", 4001));
       case "button-agent-prompt-display-without-prompt" ->

@@ -13,11 +13,19 @@ import { create, createObject, dropEmpty } from "../internal.js";
 import { asText, type TextLike } from "./objects.js";
 import type { FactorySettings, JsonObject, SlackObject } from "../types.js";
 
+/** Shared interaction state for controls that can be disabled. */
+type ControlState = {
+  /** Omit to use Slack's default. Explicit false is preserved. */
+  disabled?: boolean;
+  /** Plain-text explanation (1–150 characters). Requires disabled: true. */
+  disabledReason?: TextLike;
+};
+
 /**
  * Configuration for a checkbox group, including its choices, initial selection,
  * confirmation step, and focus behavior.
  */
-export interface CheckboxesInput {
+export interface CheckboxesInput extends ControlState {
   /** Identifier returned when the checkbox selection changes, up to 255 characters. */
   actionId?: string;
   /** Up to ten option objects displayed as checkboxes. */
@@ -34,7 +42,7 @@ export interface CheckboxesInput {
  * Configuration for a calendar date picker, including its action identifier, initial ISO
  * date, prompt, and interaction behavior.
  */
-export interface DatePickerInput {
+export interface DatePickerInput extends ControlState {
   /** Identifier returned when a date is selected, up to 255 characters. */
   actionId?: string;
   /** Initially selected date in `YYYY-MM-DD` format. */
@@ -51,7 +59,7 @@ export interface DatePickerInput {
  * Configuration for a combined date-and-time picker whose initial and submitted values use
  * Unix timestamps in seconds.
  */
-export interface DateTimePickerInput {
+export interface DateTimePickerInput extends ControlState {
   /** Identifier returned when a date and time are selected, up to 255 characters. */
   actionId?: string;
   /** Initially selected date and time as a Unix timestamp in seconds. */
@@ -66,7 +74,7 @@ export interface DateTimePickerInput {
  * Configuration for an email-address input, including its initial value, empty-state
  * prompt, focus, and dispatch behavior.
  */
-export interface EmailElementInput {
+export interface EmailElementInput extends ControlState {
   /** Identifier used to find the submitted email value, up to 255 characters. */
   actionId?: string;
   /** Email address present when the input first loads. */
@@ -83,7 +91,7 @@ export interface EmailElementInput {
  * Configuration for a public-channel multi-select, including initial channels, selection
  * limit, confirmation step, and prompt.
  */
-export interface ChannelMultiSelectInput {
+export interface ChannelMultiSelectInput extends ControlState {
   /** Identifier returned when the selection changes, up to 255 characters. */
   actionId?: string;
   /** Public channel IDs selected when the menu first loads. */
@@ -102,7 +110,7 @@ export interface ChannelMultiSelectInput {
  * Configuration for a conversation multi-select, including initial conversations,
  * filtering, selection limits, and modal-aware defaults.
  */
-export interface ConversationMultiSelectInput {
+export interface ConversationMultiSelectInput extends ControlState {
   /** Identifier returned when the selection changes, up to 255 characters. */
   actionId?: string;
   /** Conversation IDs selected when the menu first loads. */
@@ -125,7 +133,7 @@ export interface ConversationMultiSelectInput {
  * Configuration for an externally populated multi-select, including query threshold,
  * initial options, selection limit, and prompt.
  */
-export interface ExternalMultiSelectInput {
+export interface ExternalMultiSelectInput extends ControlState {
   /** Identifier returned when the selection changes, up to 255 characters. */
   actionId?: string;
   /** Minimum typed characters before Slack requests options; defaults to three. */
@@ -146,7 +154,7 @@ export interface ExternalMultiSelectInput {
  * Configuration for a static multi-select. Supply either direct options or option groups,
  * never both.
  */
-export interface StaticMultiSelectInput {
+export interface StaticMultiSelectInput extends ControlState {
   /** Identifier returned when the selection changes, up to 255 characters. */
   actionId?: string;
   /** Up to 100 directly supplied options; mutually exclusive with `optionGroups`. */
@@ -169,7 +177,7 @@ export interface StaticMultiSelectInput {
  * Configuration for a workspace-user multi-select, including initial users, selection
  * limit, confirmation step, and prompt.
  */
-export interface UserMultiSelectInput {
+export interface UserMultiSelectInput extends ControlState {
   /** Identifier returned when the selection changes, up to 255 characters. */
   actionId?: string;
   /** User IDs selected when the menu first loads. */
@@ -188,7 +196,7 @@ export interface UserMultiSelectInput {
  * Configuration for a numeric input, including decimal support, initial value, permitted
  * range, prompt, and dispatch behavior.
  */
-export interface NumberElementInput {
+export interface NumberElementInput extends ControlState {
   /** Identifier used to find the submitted numeric value, up to 255 characters. */
   actionId?: string;
   /** Whether the input accepts decimal values as well as whole numbers. Slack requires it. */
@@ -211,7 +219,7 @@ export interface NumberElementInput {
  * Configuration for a compact overflow menu containing between two and five secondary
  * action options.
  */
-export interface OverflowInput {
+export interface OverflowInput extends ControlState {
   /** Identifier returned when an option is selected, up to 255 characters. */
   actionId?: string;
   /** Between two and five option objects displayed in the compact menu. */
@@ -224,7 +232,7 @@ export interface OverflowInput {
  * Configuration for a free-form text field, including multiline display, initial text,
  * character bounds, prompt, and dispatch behavior.
  */
-export interface PlainTextElementInput {
+export interface PlainTextElementInput extends ControlState {
   /** Identifier used to find the submitted text value, up to 255 characters. */
   actionId?: string;
   /** Text present when the input first loads. */
@@ -247,7 +255,7 @@ export interface PlainTextElementInput {
  * Configuration for a single-choice radio-button group, including its options, initial
  * choice, confirmation step, and focus behavior.
  */
-export interface RadioButtonsInput {
+export interface RadioButtonsInput extends ControlState {
   /** Identifier returned when the selection changes, up to 255 characters. */
   actionId?: string;
   /** Up to ten options displayed as radio buttons. */
@@ -264,7 +272,7 @@ export interface RadioButtonsInput {
  * Configuration for a public-channel single-select, including its initial channel, modal
  * response URL, confirmation step, and prompt.
  */
-export interface ChannelSelectInput {
+export interface ChannelSelectInput extends ControlState {
   /** Identifier returned when a channel is selected, up to 255 characters. */
   actionId?: string;
   /** Public channel ID selected when the menu first loads. */
@@ -283,7 +291,7 @@ export interface ChannelSelectInput {
  * Configuration for a conversation single-select, including filtering, modal-aware
  * defaults, response URL behavior, and prompt.
  */
-export interface ConversationSelectInput {
+export interface ConversationSelectInput extends ControlState {
   /** Identifier returned when a conversation is selected, up to 255 characters. */
   actionId?: string;
   /** Conversation ID selected when the menu first loads. */
@@ -306,7 +314,7 @@ export interface ConversationSelectInput {
  * Configuration for an externally populated single-select, including query threshold,
  * initial option, confirmation step, and prompt.
  */
-export interface ExternalSelectInput {
+export interface ExternalSelectInput extends ControlState {
   /** Identifier returned when an option is selected, up to 255 characters. */
   actionId?: string;
   /** Minimum typed characters before Slack requests options; defaults to three. */
@@ -325,7 +333,7 @@ export interface ExternalSelectInput {
  * Configuration for a static single-select. Supply either direct options or option groups,
  * never both.
  */
-export interface StaticSelectInput {
+export interface StaticSelectInput extends ControlState {
   /** Identifier returned when an option is selected, up to 255 characters. */
   actionId?: string;
   /** Up to 100 directly supplied options; mutually exclusive with `optionGroups`. */
@@ -346,7 +354,7 @@ export interface StaticSelectInput {
  * Configuration for a workspace-user single-select, including its initial user,
  * confirmation step, focus behavior, and prompt.
  */
-export interface UserSelectInput {
+export interface UserSelectInput extends ControlState {
   /** Identifier returned when a user is selected, up to 255 characters. */
   actionId?: string;
   /** User ID selected when the menu first loads. */
@@ -363,7 +371,7 @@ export interface UserSelectInput {
  * Configuration for a time-of-day picker, including its initial 24-hour time, timezone,
  * confirmation step, and prompt.
  */
-export interface TimePickerInput {
+export interface TimePickerInput extends ControlState {
   /** Identifier returned when a time is selected, up to 255 characters. */
   actionId?: string;
   /** Initially selected time in 24-hour `HH:mm` format. */
@@ -382,7 +390,7 @@ export interface TimePickerInput {
  * Configuration for a URL input, including its initial value, empty-state prompt, focus,
  * and dispatch behavior.
  */
-export interface UrlElementInput {
+export interface UrlElementInput extends ControlState {
   /** Identifier used to find the submitted URL, up to 255 characters. */
   actionId?: string;
   /** URL present when the input first loads. */
@@ -399,7 +407,7 @@ export interface UrlElementInput {
  * Configuration for a WYSIWYG rich-text editor, including initial content, prompt,
  * dispatch behavior, and visible line bounds.
  */
-export interface RichTextElementInput {
+export interface RichTextElementInput extends ControlState {
   /** Identifier used to find the submitted rich-text value, up to 255 characters. */
   actionId: string;
   /** Rich-text block, created with `richTextBlock`, present when the editor first loads. */
@@ -429,6 +437,9 @@ function element<Type extends string>(
   input: Record<string, unknown>,
   settings: FactorySettings,
 ): SlackObject<Type> {
+  if (typeof input.disabledReason === "string" && type !== "image" && type !== "url") {
+    input = { ...input, disabledReason: asText(input.disabledReason, "plain_text", settings) };
+  }
   return create(type, withPlaceholder(input, settings), settings);
 }
 
@@ -436,7 +447,7 @@ function element<Type extends string>(
  * Configuration for an interactive button, including its label, action identifier,
  * behavior, confirmation step, and accessibility text.
  */
-export interface ButtonInput {
+export interface ButtonInput extends ControlState {
   /** Prompt sent to Slackbot if AI is available; the app still receives an interaction. Maximum 4000 characters. */
   agentPrompt?: string;
   /** Collapsed Slackbot message text; requires agentPrompt and defaults to button text when omitted. */
@@ -461,7 +472,7 @@ export interface ButtonInput {
  * Configuration for a workflow button that launches a Slack link trigger with optional
  * interaction and accessibility settings.
  */
-export interface WorkflowButtonInput {
+export interface WorkflowButtonInput extends ControlState {
   /** Plain-text label displayed on the button. */
   text: TextLike;
   /** Workflow object created with `workflow`. */
@@ -562,7 +573,7 @@ export function feedbackButton(
  * @throws InvalidUsageError when either feedback choice is invalid.
  */
 export function feedbackButtons(
-  input: {
+  input: ControlState & {
     /** Positive choice created with `feedbackButton`. */
     positiveButton: JsonObject;
     /** Negative choice created with `feedbackButton`. */
@@ -584,7 +595,7 @@ export function feedbackButtons(
  * @throws InvalidUsageError when the icon or visible-user list is invalid.
  */
 export function iconButton(
-  input: {
+  input: ControlState & {
     /** Plain-text description of the icon action. */
     text: TextLike;
     /** Icon name. Slack currently accepts only `trash`. */
@@ -718,7 +729,7 @@ export function emailInput(
  * @throws InvalidUsageError when `maxFiles` is outside 1–10.
  */
 export function fileInput(
-  input: {
+  input: ControlState & {
     /** Identifier returned with submitted files. */
     actionId?: string;
     /** Optional allowed file extensions. */
@@ -738,7 +749,7 @@ export function fileInput(
       `expected a value between ${limits.file_input.max_files.min} and ${limits.file_input.max_files.max}`,
     );
   }
-  return create("file_input", input, settings);
+  return element("file_input", input, settings);
 }
 
 /**

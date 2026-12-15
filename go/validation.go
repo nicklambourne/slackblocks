@@ -511,6 +511,31 @@ func validateObjectContext(object Object, path string, inline bool) error {
 		}
 	}
 
+	if inputElementTypes[typeName] || typeName == "button" || typeName == "workflow_button" || typeName == "feedback_buttons" || typeName == "icon_button" || typeName == "overflow" {
+		flag, present := object["disabled"]
+		if _, ok := flag.(bool); present && !ok {
+			return validationError(TypeMismatch, child(path, "disabled"), "expected a boolean")
+		}
+		if raw, ok := object["disabled_reason"]; ok {
+			if !present {
+				return validationError(MissingRequired, child(path, "disabled"), "required with disabled_reason")
+			}
+			if flag != true {
+				return validationError(InvalidUsage, child(path, "disabled"), "disabled_reason requires disabled to be true")
+			}
+			location := child(path, "disabled_reason")
+			reason, err := objectAt(raw, location)
+			if err != nil {
+				return err
+			}
+			if objectType(reason) != "plain_text" {
+				return validationError(TypeMismatch, location, "expected plain text")
+			}
+			if err := textLength(reason, child(location, "text"), 1, limitElementDisabledReasonMaxLength); err != nil {
+				return err
+			}
+		}
+	}
 	switch typeName {
 	case "raw_number":
 		if err := textLength(object, child(path, "text"), 1, 0); err != nil {

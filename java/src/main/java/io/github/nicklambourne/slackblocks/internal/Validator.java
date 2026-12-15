@@ -215,6 +215,31 @@ public final class Validator {
   private static void validateObject(Map<String, Object> value, String path, boolean inline) {
     String wireType = value.get("type") instanceof String text ? text : "";
     String type = inline && wireType.equals("file") ? "rich_text_file" : wireType;
+    if (INPUT_ELEMENT_TYPES.contains(type)
+        || Set.of("button", "workflow_button", "feedback_buttons", "icon_button", "overflow")
+            .contains(type)) {
+      if (value.containsKey("disabled") && !(value.get("disabled") instanceof Boolean)) {
+        fail(ErrorCategory.TYPE_MISMATCH, child(path, "disabled"), "expected a boolean");
+      }
+      if (value.containsKey("disabled_reason")) {
+        if (!value.containsKey("disabled"))
+          fail(
+              ErrorCategory.MISSING_REQUIRED,
+              child(path, "disabled"),
+              "required with disabled_reason");
+        if (!Boolean.TRUE.equals(value.get("disabled")))
+          fail(
+              ErrorCategory.INVALID_USAGE,
+              child(path, "disabled"),
+              "disabled_reason requires disabled to be true");
+        String location = child(path, "disabled_reason");
+        Map<String, Object> reason = objectAt(value.get("disabled_reason"), location);
+        if (!"plain_text".equals(objectType(reason)))
+          fail(ErrorCategory.TYPE_MISMATCH, location, "expected plain text");
+        textLength(
+            reason, child(location, "text"), 1, SlackLimits.ELEMENT_DISABLED_REASON_MAX_LENGTH);
+      }
+    }
     for (String field : REQUIRED_FIELDS.getOrDefault(type, List.of())) {
       require(value, field, path);
     }

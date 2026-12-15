@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.11.0",
+  "spec_version": "1.12.0",
   "fixtures": [
     {
       "id": "attachments/attachment_multi_block",
@@ -924,6 +924,30 @@
       "description": "The maximum six charts in an App Home tab.",
       "since": "1.11.0",
       "slack_docs": "https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block/"
+    },
+    {
+      "id": "elements/button_enabled",
+      "description": "Explicit false enables a button.",
+      "since": "1.12.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/button-element/"
+    },
+    {
+      "id": "elements/button_disabled",
+      "description": "A disabled button with no explanation.",
+      "since": "1.12.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/button-element/"
+    },
+    {
+      "id": "elements/button_disabled_reason",
+      "description": "An explanation accompanies a disabled control.",
+      "since": "1.12.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/button-element/"
+    },
+    {
+      "id": "elements/button_disabled_at_limit",
+      "description": "A disabled reason at the Unicode boundary.",
+      "since": "1.12.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/button-element/"
     }
   ]
 }

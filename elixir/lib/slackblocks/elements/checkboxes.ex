@@ -12,17 +12,27 @@ defmodule Slackblocks.Elements.Checkboxes do
   * `initial_options` — Adds options that are selected when the element loads. Each must match an option in the element. Optional; `nil` omits the field.
   * `confirm` — Sets a confirmation dialog shown before the action is sent. Optional; `nil` omits the field.
   * `focus_on_load` — Sets whether the element receives focus when the view opens. Only one element per view may do so. Optional; `nil` omits the field.
+  * `disabled` — Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; `nil` omits the field.
+  * `disabled_reason` — Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; `nil` omits the field.
   """
   alias Slackblocks.Internal.Value
   @enforce_keys [:options]
-  defstruct action_id: nil, options: nil, initial_options: nil, confirm: nil, focus_on_load: nil
+  defstruct action_id: nil,
+            options: nil,
+            initial_options: nil,
+            confirm: nil,
+            focus_on_load: nil,
+            disabled: nil,
+            disabled_reason: nil
 
   @type t :: %__MODULE__{
           action_id: binary() | nil,
           options: [Slackblocks.Objects.Option.t()],
           initial_options: [Slackblocks.Objects.Option.t()] | nil,
           confirm: Slackblocks.Objects.Confirmation.t() | nil,
-          focus_on_load: boolean() | nil
+          focus_on_load: boolean() | nil,
+          disabled: boolean() | nil,
+          disabled_reason: Slackblocks.Objects.PlainText.t() | nil
         }
 
   @doc "Constructs and validates a value. Text conveniences apply to keyword input."

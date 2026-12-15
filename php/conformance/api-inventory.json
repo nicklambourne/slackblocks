@@ -786,6 +786,14 @@
             "agentPromptDisplay": {
                 "type": "?string",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -867,6 +875,22 @@
                     },
                     "agentPromptDisplay": {
                         "type": "?string",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -1157,6 +1181,14 @@
             "placeholder": {
                 "type": "?Slackblocks\\PlainText",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -1220,6 +1252,22 @@
                         "byReference": false,
                         "hasDefault": true,
                         "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
                     }
                 }
             }
@@ -1256,6 +1304,14 @@
                 "readonly": true
             },
             "placeholder": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
                 "type": "?Slackblocks\\PlainText",
                 "readonly": true
             }
@@ -1316,6 +1372,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -1427,6 +1499,14 @@
             "focusOnLoad": {
                 "type": "?bool",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -1476,6 +1556,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -2176,6 +2272,14 @@
             "placeholder": {
                 "type": "?Slackblocks\\PlainText",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -2255,6 +2359,22 @@
                         "byReference": false,
                         "hasDefault": true,
                         "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
                     }
                 }
             }
@@ -2299,6 +2419,14 @@
                 "readonly": true
             },
             "placeholder": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
                 "type": "?Slackblocks\\PlainText",
                 "readonly": true
             }
@@ -2375,6 +2503,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -2685,6 +2829,14 @@
             "placeholder": {
                 "type": "?Slackblocks\\PlainText",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -2740,6 +2892,22 @@
                         "byReference": false,
                         "hasDefault": true,
                         "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
                     }
                 }
             }
@@ -2769,6 +2937,14 @@
             },
             "focusOnLoad": {
                 "type": "?bool",
+                "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
                 "readonly": true
             }
         },
@@ -2812,6 +2988,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -2956,6 +3148,14 @@
             "placeholder": {
                 "type": "?Slackblocks\\PlainText",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -3006,6 +3206,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -3115,6 +3331,14 @@
             "placeholder": {
                 "type": "?Slackblocks\\PlainText",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -3186,6 +3410,22 @@
                         "byReference": false,
                         "hasDefault": true,
                         "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
                     }
                 }
             }
@@ -3222,6 +3462,14 @@
                 "readonly": true
             },
             "placeholder": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
                 "type": "?Slackblocks\\PlainText",
                 "readonly": true
             }
@@ -3282,6 +3530,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -3374,6 +3638,14 @@
             "actionId": {
                 "type": "?string",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -3406,6 +3678,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -3501,6 +3789,14 @@
             "maxFiles": {
                 "type": "?int",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -3535,6 +3831,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -3710,6 +4022,14 @@
             "visibleToUserIds": {
                 "type": "?array",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -3778,6 +4098,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -5208,6 +5544,14 @@
             "placeholder": {
                 "type": "?Slackblocks\\PlainText",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -5281,6 +5625,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -5433,6 +5793,14 @@
             "confirm": {
                 "type": "?Slackblocks\\Confirmation",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -5466,6 +5834,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -5692,6 +6076,14 @@
             "placeholder": {
                 "type": "?Slackblocks\\PlainText",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -5766,6 +6158,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -5867,6 +6275,14 @@
             "focusOnLoad": {
                 "type": "?bool",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -5916,6 +6332,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -6665,6 +7097,14 @@
             "maxLines": {
                 "type": "?int",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -6730,6 +7170,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -7555,6 +8011,14 @@
             "placeholder": {
                 "type": "?Slackblocks\\PlainText",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -7634,6 +8098,22 @@
                         "byReference": false,
                         "hasDefault": true,
                         "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
                     }
                 }
             }
@@ -7674,6 +8154,14 @@
                 "readonly": true
             },
             "placeholder": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
                 "type": "?Slackblocks\\PlainText",
                 "readonly": true
             }
@@ -7742,6 +8230,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -8072,6 +8576,14 @@
             "placeholder": {
                 "type": "?Slackblocks\\PlainText",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -8130,6 +8642,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -8219,6 +8747,14 @@
             "placeholder": {
                 "type": "?Slackblocks\\PlainText",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -8269,6 +8805,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -8361,6 +8913,14 @@
             "placeholder": {
                 "type": "?Slackblocks\\PlainText",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -8424,6 +8984,22 @@
                         "byReference": false,
                         "hasDefault": true,
                         "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
                     }
                 }
             }
@@ -8456,6 +9032,14 @@
                 "readonly": true
             },
             "placeholder": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
                 "type": "?Slackblocks\\PlainText",
                 "readonly": true
             }
@@ -8508,6 +9092,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -8652,7 +9252,7 @@
         "methods": [],
         "constants": {
             "PACKAGE": "4.0.2",
-            "SPEC": "1.11.0"
+            "SPEC": "1.12.0"
         }
     },
     "VideoBlock": {
@@ -9028,6 +9628,14 @@
             "accessibilityLabel": {
                 "type": "?string",
                 "readonly": true
+            },
+            "disabled": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "disabledReason": {
+                "type": "?Slackblocks\\PlainText",
+                "readonly": true
             }
         },
         "methods": {
@@ -9083,6 +9691,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabled": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "disabledReason": {
+                        "type": "Slackblocks\\PlainText|string|null",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,

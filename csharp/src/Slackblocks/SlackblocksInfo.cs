@@ -7,5 +7,5 @@ public static class SlackblocksInfo
     public const string Version = "4.0.2";
 
     /// <summary>The shared language-neutral specification this package implements.</summary>
-    public const string SpecVersion = "1.11.0";
+    public const string SpecVersion = "1.12.0";
 }

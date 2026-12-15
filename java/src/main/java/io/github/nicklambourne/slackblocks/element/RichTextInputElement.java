@@ -136,6 +136,29 @@ public final class RichTextInputElement extends BlockElement implements InputEle
     return TypedFields.optionalInt(fields, "RichTextInputElement", "max_lines");
   }
 
+  /**
+   * Returns whether interaction is disabled. Omit for Slack's enabled default.
+   *
+   * @return the value, or an empty optional when it was not set
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
+   */
+  public Optional<Boolean> getDisabled() {
+    return TypedFields.optional(fields, "RichTextInputElement", "disabled", Boolean.class);
+  }
+
+  /**
+   * Returns the {@code disabled_reason} field.
+   *
+   * @return the value, or an empty optional when it was not set
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
+   */
+  public Optional<PlainText> getDisabledReason() {
+    return TypedFields.optionalText(
+        fields, "RichTextInputElement", "disabled_reason", PlainText.class);
+  }
+
   @Override
   public Map<String, Object> toMap() {
     return values;
@@ -268,6 +291,48 @@ public final class RichTextInputElement extends BlockElement implements InputEle
      */
     public Builder maxLines(int value) {
       state.set("max_lines", value);
+      return this;
+    }
+
+    /**
+     * Sets whether interaction is disabled. Omit for Slack's enabled default.
+     *
+     * @param value value for Slack's {@code disabled} field
+     * @return this builder
+     */
+    public Builder disabled(boolean value) {
+      state.set("disabled", value);
+      return this;
+    }
+
+    /**
+     * Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be
+     * true.
+     *
+     * <p>Slack allows at most 150 characters. The string is sent as a {@code plain_text} text
+     * object.
+     *
+     * @param value text content
+     * @return this builder
+     */
+    public Builder disabledReason(String value) {
+      state.set(
+          "disabled_reason",
+          WireObjects.text("plain_text", Objects.requireNonNull(value, "disabledReason")));
+      return this;
+    }
+
+    /**
+     * Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be
+     * true.
+     *
+     * <p>Slack allows at most 150 characters.
+     *
+     * @param value a {@link PlainText} object
+     * @return this builder
+     */
+    public Builder disabledReason(PlainText value) {
+      state.set("disabled_reason", value);
       return this;
     }
 

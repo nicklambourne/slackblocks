@@ -21,6 +21,20 @@ final class ButtonPromptTest extends TestCase
         self::assertNull((new ButtonElement('Ask', agentPrompt: 'Ask Slackbot'))->agentPromptDisplay);
     }
 
+    public function testDisabledControlEditsAndLegacyExtensionPosition(): void
+    {
+        $ext = new JsonObject(['future' => false]);
+        $input = new \Slackblocks\PlainTextInputElement('value', null, null, null, null, null, null, null, $ext);
+        $locked = $input->with(disabled: true, disabledReason: 'Pending');
+        self::assertEquals($locked, \Slackblocks\PlainTextInputElement::fromJson($locked->toJson()));
+        $enabled = $locked->with(disabled: false, disabledReason: null);
+        self::assertFalse($enabled->disabled);
+        self::assertNull($enabled->disabledReason);
+        self::assertFalse(json_decode($enabled->toJson(), true)['future']);
+        $this->expectException(ValidationError::class);
+        ButtonElement::fromJson('{"type":"button","text":{"type":"plain_text","text":"A"},"disabled":true,"disabled_reason":"Pending"}');
+    }
+
     public function testCheckedIngressAndCopiesRetainValidation(): void
     {
         foreach (['agent_prompt', 'agent_prompt_display'] as $field) {

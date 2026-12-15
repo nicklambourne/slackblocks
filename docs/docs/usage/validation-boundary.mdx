@@ -2,6 +2,8 @@ import LanguageContent, { Python, TypeScript, Go, Java, CSharp, Ruby, Rust, PHP,
 
 # Validation boundaries
 
+A [disabled control](disabled-controls) may carry a plain-text reason of 1–150 characters. A missing flag gives `missing-required` and a false flag with a reason gives `invalid-usage`.
+
 Slackblocks checks the shared model and its declared contextual rules. Successful
 local construction is not a Slack API receipt: permissions, enabled features,
 receiving surfaces and write-path rules still apply. Native normalization and error

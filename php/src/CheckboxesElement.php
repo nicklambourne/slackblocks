@@ -37,12 +37,24 @@ final readonly class CheckboxesElement extends Value implements Element, InputEl
      */
     public bool|null $focusOnLoad;
 
+    /** Sets whether interaction is disabled. Omit for Slack's enabled default.
+     * @var bool|null
+     */
+    public bool|null $disabled;
+
+    /** Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+     * @var PlainText|null
+     */
+    public PlainText|null $disabledReason;
+
     /**
      * @param list<Option> $options Adds selectable options in display order.
      * @param string|null $actionId Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
      * @param list<Option>|null $initialOptions Adds options that are selected when the element loads. Each must match an option in the element.
      * @param Confirmation|null $confirm Sets a confirmation dialog shown before the action is sent.
      * @param bool|null $focusOnLoad Sets whether the element receives focus when the view opens. Only one element per view may do so.
+     * @param bool|null $disabled Sets whether interaction is disabled. Omit for Slack's enabled default.
+     * @param PlainText|string|null $disabledReason Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
      * @param JsonObject|null $extensions Additional JSON fields; modeled names and type are reserved.
      */
     public function __construct(
@@ -52,12 +64,16 @@ final readonly class CheckboxesElement extends Value implements Element, InputEl
         Confirmation|null $confirm = null,
         bool|null $focusOnLoad = null,
         ?JsonObject $extensions = null,
+        bool|null $disabled = null,
+        PlainText|string|null $disabledReason = null,
     ) {
         $this->actionId = $actionId;
         $this->options = Internal\Collections::copy($options, 'CheckboxesElement.options');
         $this->initialOptions = $initialOptions === null ? null : Internal\Collections::copy($initialOptions, 'CheckboxesElement.initial_options');
         $this->confirm = $confirm;
         $this->focusOnLoad = $focusOnLoad;
+        $this->disabled = $disabled;
+        $this->disabledReason = is_string($disabledReason) ? new PlainText($disabledReason) : $disabledReason;
         parent::__construct($extensions);
     }
 }

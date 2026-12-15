@@ -568,6 +568,22 @@ function validateKnownObject(
     }
   }
 
+  if (typeof type === "string" && (INPUT_ELEMENT_TYPES.has(type) || ["button", "workflow_button", "feedback_buttons", "icon_button", "overflow"].includes(type))) {
+    if (object.disabled !== undefined && typeof object.disabled !== "boolean") {
+      throw new TypeMismatchError(child(path, "disabled"), "expected a boolean");
+    }
+    if (object.disabled_reason !== undefined) {
+      if (object.disabled === undefined) throw new MissingRequiredError(child(path, "disabled"), "required with disabled_reason");
+      if (!object.disabled) throw new InvalidUsageError(child(path, "disabled"), "disabled_reason requires disabled to be true");
+      const location = child(path, "disabled_reason");
+      const reason = objectAt(object.disabled_reason, location);
+      if (reason.type !== "plain_text" || typeof reason.text !== "string") {
+        throw new TypeMismatchError(location, "expected plain text");
+      }
+      length(reason.text, child(location, "text"), limits.text.min_length, limits.element.disabled_reason.max_length);
+    }
+  }
+
   switch (type) {
     case "color":
     case "rich_text_file":

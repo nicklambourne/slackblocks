@@ -22,7 +22,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments. Required keywords: text.
 
 ```ruby
-def self.new: (text: String | PlainText, ?action_id: (String)?, ?url: (String)?, ?value: (String)?, ?style: (:primary | :danger)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?agent_prompt: (String)?, ?agent_prompt_display: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ButtonElement
+def self.new: (text: String | PlainText, ?action_id: (String)?, ?url: (String)?, ?value: (String)?, ?style: (:primary | :danger)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?agent_prompt: (String)?, ?agent_prompt_display: (String)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ButtonElement
 ```
 
 | Parameter | Description |
@@ -36,6 +36,8 @@ def self.new: (text: String | PlainText, ?action_id: (String)?, ?url: (String)?,
 | `accessibility_label` | Sets the label read by screen readers in place of the visible text. |
 | `agent_prompt` | Sets a prompt sent to Slackbot when AI is available to the clicking user. The app receives a block_actions payload in either case and must acknowledge it within three seconds. |
 | `agent_prompt_display` | Sets the collapsed Slackbot message text in place of the full prompt. Requires agent_prompt. Omit this field to let Slack use the button text; the full prompt remains expandable. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** ButtonElement
@@ -51,7 +53,7 @@ def self.new: (text: String | PlainText, ?action_id: (String)?, ?url: (String)?,
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (text: String | PlainText, ?action_id: (String)?, ?url: (String)?, ?value: (String)?, ?style: (:primary | :danger)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?agent_prompt: (String)?, ?agent_prompt_display: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ButtonElement
+def self.[]: (text: String | PlainText, ?action_id: (String)?, ?url: (String)?, ?value: (String)?, ?style: (:primary | :danger)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?agent_prompt: (String)?, ?agent_prompt_display: (String)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ButtonElement
 ```
 
 **Returns:** ButtonElement
@@ -152,6 +154,28 @@ def agent_prompt_display: () -> (String)?
 
 **Returns:** (String)?
 
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
 ### additional_fields
 
 Return frozen extension fields with normalized string keys.
@@ -216,7 +240,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?initial_channels: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ChannelMultiSelectElement
+def self.new: (?action_id: (String)?, ?initial_channels: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ChannelMultiSelectElement
 ```
 
 | Parameter | Description |
@@ -227,6 +251,8 @@ def self.new: (?action_id: (String)?, ?initial_channels: (Array[String])?, ?conf
 | `max_selected_items` | Sets the maximum number of items a user can select. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** ChannelMultiSelectElement
@@ -242,7 +268,7 @@ def self.new: (?action_id: (String)?, ?initial_channels: (Array[String])?, ?conf
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?initial_channels: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ChannelMultiSelectElement
+def self.[]: (?action_id: (String)?, ?initial_channels: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ChannelMultiSelectElement
 ```
 
 **Returns:** ChannelMultiSelectElement
@@ -313,6 +339,28 @@ def placeholder: () -> (PlainText)?
 
 **Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
 ### additional_fields
 
 Return frozen extension fields with normalized string keys.
@@ -368,7 +416,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?initial_channel: (String)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ChannelSelectElement
+def self.new: (?action_id: (String)?, ?initial_channel: (String)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ChannelSelectElement
 ```
 
 | Parameter | Description |
@@ -379,6 +427,8 @@ def self.new: (?action_id: (String)?, ?initial_channel: (String)?, ?response_url
 | `confirm` | Sets a confirmation dialog shown before the action is sent. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** ChannelSelectElement
@@ -394,7 +444,7 @@ def self.new: (?action_id: (String)?, ?initial_channel: (String)?, ?response_url
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?initial_channel: (String)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ChannelSelectElement
+def self.[]: (?action_id: (String)?, ?initial_channel: (String)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ChannelSelectElement
 ```
 
 **Returns:** ChannelSelectElement
@@ -465,6 +515,28 @@ def placeholder: () -> (PlainText)?
 
 **Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
 ### additional_fields
 
 Return frozen extension fields with normalized string keys.
@@ -520,7 +592,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments. Required keywords: options.
 
 ```ruby
-def self.new: (?action_id: (String)?, options: Array[Option], ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> CheckboxesElement
+def self.new: (?action_id: (String)?, options: Array[Option], ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> CheckboxesElement
 ```
 
 | Parameter | Description |
@@ -530,6 +602,8 @@ def self.new: (?action_id: (String)?, options: Array[Option], ?initial_options: 
 | `initial_options` | Adds options that are selected when the element loads. Each must match an option in the element. |
 | `confirm` | Sets a confirmation dialog shown before the action is sent. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** CheckboxesElement
@@ -538,19 +612,19 @@ def self.new: (?action_id: (String)?, options: Array[Option], ?initial_options: 
 | --- | --- |
 | [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
 
-**Related types:** [`CheckboxesElement`](/reference/ruby/elements#checkboxeselement), [`Confirmation`](/reference/ruby/objects#confirmation), [`Option`](/reference/ruby/objects#option)
+**Related types:** [`CheckboxesElement`](/reference/ruby/elements#checkboxeselement), [`Confirmation`](/reference/ruby/objects#confirmation), [`Option`](/reference/ruby/objects#option), [`PlainText`](/reference/ruby/objects#plaintext)
 
 ### .[]
 
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, options: Array[Option], ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> CheckboxesElement
+def self.[]: (?action_id: (String)?, options: Array[Option], ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> CheckboxesElement
 ```
 
 **Returns:** CheckboxesElement
 
-**Related types:** [`CheckboxesElement`](/reference/ruby/elements#checkboxeselement), [`Confirmation`](/reference/ruby/objects#confirmation), [`Option`](/reference/ruby/objects#option)
+**Related types:** [`CheckboxesElement`](/reference/ruby/elements#checkboxeselement), [`Confirmation`](/reference/ruby/objects#confirmation), [`Option`](/reference/ruby/objects#option), [`PlainText`](/reference/ruby/objects#plaintext)
 
 ### action_id
 
@@ -608,6 +682,28 @@ def focus_on_load: () -> (bool)?
 
 **Returns:** (bool)?
 
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
 ### additional_fields
 
 Return frozen extension fields with normalized string keys.
@@ -663,7 +759,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?initial_conversations: (Array[String])?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ConversationMultiSelectElement
+def self.new: (?action_id: (String)?, ?initial_conversations: (Array[String])?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ConversationMultiSelectElement
 ```
 
 | Parameter | Description |
@@ -676,6 +772,8 @@ def self.new: (?action_id: (String)?, ?initial_conversations: (Array[String])?, 
 | `max_selected_items` | Sets the maximum number of items a user can select. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** ConversationMultiSelectElement
@@ -691,7 +789,7 @@ def self.new: (?action_id: (String)?, ?initial_conversations: (Array[String])?, 
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?initial_conversations: (Array[String])?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ConversationMultiSelectElement
+def self.[]: (?action_id: (String)?, ?initial_conversations: (Array[String])?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ConversationMultiSelectElement
 ```
 
 **Returns:** ConversationMultiSelectElement
@@ -784,6 +882,28 @@ def placeholder: () -> (PlainText)?
 
 **Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
 ### additional_fields
 
 Return frozen extension fields with normalized string keys.
@@ -839,7 +959,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?initial_conversation: (String)?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ConversationSelectElement
+def self.new: (?action_id: (String)?, ?initial_conversation: (String)?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ConversationSelectElement
 ```
 
 | Parameter | Description |
@@ -852,6 +972,8 @@ def self.new: (?action_id: (String)?, ?initial_conversation: (String)?, ?default
 | `confirm` | Sets a confirmation dialog shown before the action is sent. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** ConversationSelectElement
@@ -867,7 +989,7 @@ def self.new: (?action_id: (String)?, ?initial_conversation: (String)?, ?default
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?initial_conversation: (String)?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ConversationSelectElement
+def self.[]: (?action_id: (String)?, ?initial_conversation: (String)?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ConversationSelectElement
 ```
 
 **Returns:** ConversationSelectElement
@@ -960,6 +1082,28 @@ def placeholder: () -> (PlainText)?
 
 **Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
 ### additional_fields
 
 Return frozen extension fields with normalized string keys.
@@ -1015,7 +1159,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?initial_date: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> DatePickerElement
+def self.new: (?action_id: (String)?, ?initial_date: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> DatePickerElement
 ```
 
 | Parameter | Description |
@@ -1025,6 +1169,8 @@ def self.new: (?action_id: (String)?, ?initial_date: (String)?, ?confirm: (Confi
 | `confirm` | Sets a confirmation dialog shown before the action is sent. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** DatePickerElement
@@ -1040,7 +1186,7 @@ def self.new: (?action_id: (String)?, ?initial_date: (String)?, ?confirm: (Confi
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?initial_date: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> DatePickerElement
+def self.[]: (?action_id: (String)?, ?initial_date: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> DatePickerElement
 ```
 
 **Returns:** DatePickerElement
@@ -1095,6 +1241,28 @@ Sets the placeholder text shown before a value is chosen. Wire key: placeholder.
 
 ```ruby
 def placeholder: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
 ```
 
 **Returns:** (PlainText)?
@@ -1156,7 +1324,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?initial_date_time: (Integer)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> DateTimePickerElement
+def self.new: (?action_id: (String)?, ?initial_date_time: (Integer)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> DateTimePickerElement
 ```
 
 | Parameter | Description |
@@ -1165,6 +1333,8 @@ def self.new: (?action_id: (String)?, ?initial_date_time: (Integer)?, ?confirm: 
 | `initial_date_time` | Sets the initially selected moment as a UNIX timestamp in seconds. |
 | `confirm` | Sets a confirmation dialog shown before the action is sent. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** DateTimePickerElement
@@ -1173,19 +1343,19 @@ def self.new: (?action_id: (String)?, ?initial_date_time: (Integer)?, ?confirm: 
 | --- | --- |
 | [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
 
-**Related types:** [`Confirmation`](/reference/ruby/objects#confirmation), [`DateTimePickerElement`](/reference/ruby/elements#datetimepickerelement)
+**Related types:** [`Confirmation`](/reference/ruby/objects#confirmation), [`DateTimePickerElement`](/reference/ruby/elements#datetimepickerelement), [`PlainText`](/reference/ruby/objects#plaintext)
 
 ### .[]
 
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?initial_date_time: (Integer)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> DateTimePickerElement
+def self.[]: (?action_id: (String)?, ?initial_date_time: (Integer)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> DateTimePickerElement
 ```
 
 **Returns:** DateTimePickerElement
 
-**Related types:** [`Confirmation`](/reference/ruby/objects#confirmation), [`DateTimePickerElement`](/reference/ruby/elements#datetimepickerelement)
+**Related types:** [`Confirmation`](/reference/ruby/objects#confirmation), [`DateTimePickerElement`](/reference/ruby/elements#datetimepickerelement), [`PlainText`](/reference/ruby/objects#plaintext)
 
 ### action_id
 
@@ -1228,6 +1398,28 @@ def focus_on_load: () -> (bool)?
 ```
 
 **Returns:** (bool)?
+
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
 ### additional_fields
 
@@ -1288,7 +1480,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> EmailInputElement
+def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> EmailInputElement
 ```
 
 | Parameter | Description |
@@ -1298,6 +1490,8 @@ def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_actio
 | `dispatch_action_config` | Sets which user interactions send a block_actions payload. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** EmailInputElement
@@ -1313,7 +1507,7 @@ def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_actio
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> EmailInputElement
+def self.[]: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> EmailInputElement
 ```
 
 **Returns:** EmailInputElement
@@ -1368,6 +1562,28 @@ Sets the placeholder text shown before a value is chosen. Wire key: placeholder.
 
 ```ruby
 def placeholder: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
 ```
 
 **Returns:** (PlainText)?
@@ -1429,7 +1645,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalMultiSelectElement
+def self.new: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalMultiSelectElement
 ```
 
 | Parameter | Description |
@@ -1441,6 +1657,8 @@ def self.new: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_op
 | `max_selected_items` | Sets the maximum number of items a user can select. |
 | `focus_on_load` | Deprecated compatibility parameter. Slack external multi-select menus do not support focus_on_load; omit it. Explicit true or false is rejected. |
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** ExternalMultiSelectElement
@@ -1456,7 +1674,7 @@ def self.new: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_op
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalMultiSelectElement
+def self.[]: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalMultiSelectElement
 ```
 
 **Returns:** ExternalMultiSelectElement
@@ -1539,6 +1757,28 @@ def placeholder: () -> (PlainText)?
 
 **Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
 ### additional_fields
 
 Return frozen extension fields with normalized string keys.
@@ -1594,7 +1834,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalSelectElement
+def self.new: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalSelectElement
 ```
 
 | Parameter | Description |
@@ -1605,6 +1845,8 @@ def self.new: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_op
 | `confirm` | Sets a confirmation dialog shown before the action is sent. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** ExternalSelectElement
@@ -1620,7 +1862,7 @@ def self.new: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_op
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalSelectElement
+def self.[]: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalSelectElement
 ```
 
 **Returns:** ExternalSelectElement
@@ -1693,6 +1935,28 @@ def placeholder: () -> (PlainText)?
 
 **Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
 ### additional_fields
 
 Return frozen extension fields with normalized string keys.
@@ -1748,7 +2012,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments. Required keywords: positive_button, negative_button.
 
 ```ruby
-def self.new: (positive_button: FeedbackButton, negative_button: FeedbackButton, ?action_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FeedbackButtonsElement
+def self.new: (positive_button: FeedbackButton, negative_button: FeedbackButton, ?action_id: (String)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FeedbackButtonsElement
 ```
 
 | Parameter | Description |
@@ -1756,6 +2020,8 @@ def self.new: (positive_button: FeedbackButton, negative_button: FeedbackButton,
 | `positive_button` | Sets the button for positive feedback. |
 | `negative_button` | Sets the button for negative feedback. |
 | `action_id` | Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** FeedbackButtonsElement
@@ -1764,19 +2030,19 @@ def self.new: (positive_button: FeedbackButton, negative_button: FeedbackButton,
 | --- | --- |
 | [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
 
-**Related types:** [`FeedbackButton`](/reference/ruby/objects#feedbackbutton), [`FeedbackButtonsElement`](/reference/ruby/elements#feedbackbuttonselement)
+**Related types:** [`FeedbackButton`](/reference/ruby/objects#feedbackbutton), [`FeedbackButtonsElement`](/reference/ruby/elements#feedbackbuttonselement), [`PlainText`](/reference/ruby/objects#plaintext)
 
 ### .[]
 
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (positive_button: FeedbackButton, negative_button: FeedbackButton, ?action_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FeedbackButtonsElement
+def self.[]: (positive_button: FeedbackButton, negative_button: FeedbackButton, ?action_id: (String)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FeedbackButtonsElement
 ```
 
 **Returns:** FeedbackButtonsElement
 
-**Related types:** [`FeedbackButton`](/reference/ruby/objects#feedbackbutton), [`FeedbackButtonsElement`](/reference/ruby/elements#feedbackbuttonselement)
+**Related types:** [`FeedbackButton`](/reference/ruby/objects#feedbackbutton), [`FeedbackButtonsElement`](/reference/ruby/elements#feedbackbuttonselement), [`PlainText`](/reference/ruby/objects#plaintext)
 
 ### positive_button
 
@@ -1811,6 +2077,28 @@ def action_id: () -> (String)?
 ```
 
 **Returns:** (String)?
+
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
 ### additional_fields
 
@@ -1867,7 +2155,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?filetypes: (Array[String])?, ?max_files: (Integer)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FileInputElement
+def self.new: (?action_id: (String)?, ?filetypes: (Array[String])?, ?max_files: (Integer)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FileInputElement
 ```
 
 | Parameter | Description |
@@ -1875,6 +2163,8 @@ def self.new: (?action_id: (String)?, ?filetypes: (Array[String])?, ?max_files: 
 | `action_id` | Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block. |
 | `filetypes` | Adds accepted file extensions, such as pdf or png. |
 | `max_files` | Sets the maximum number of files a user can upload. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** FileInputElement
@@ -1883,19 +2173,19 @@ def self.new: (?action_id: (String)?, ?filetypes: (Array[String])?, ?max_files: 
 | --- | --- |
 | [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
 
-**Related types:** [`FileInputElement`](/reference/ruby/elements#fileinputelement)
+**Related types:** [`FileInputElement`](/reference/ruby/elements#fileinputelement), [`PlainText`](/reference/ruby/objects#plaintext)
 
 ### .[]
 
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?filetypes: (Array[String])?, ?max_files: (Integer)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FileInputElement
+def self.[]: (?action_id: (String)?, ?filetypes: (Array[String])?, ?max_files: (Integer)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FileInputElement
 ```
 
 **Returns:** FileInputElement
 
-**Related types:** [`FileInputElement`](/reference/ruby/elements#fileinputelement)
+**Related types:** [`FileInputElement`](/reference/ruby/elements#fileinputelement), [`PlainText`](/reference/ruby/objects#plaintext)
 
 ### action_id
 
@@ -1926,6 +2216,28 @@ def max_files: () -> (Integer)?
 ```
 
 **Returns:** (Integer)?
+
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
 ### additional_fields
 
@@ -1982,7 +2294,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments. Required keywords: text.
 
 ```ruby
-def self.new: (text: String | PlainText, ?icon: (:trash)?, ?action_id: (String)?, ?value: (String)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?visible_to_user_ids: (Array[String])?, ?additional_fields: Hash[String | Symbol, untyped]?) -> IconButtonElement
+def self.new: (text: String | PlainText, ?icon: (:trash)?, ?action_id: (String)?, ?value: (String)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?visible_to_user_ids: (Array[String])?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> IconButtonElement
 ```
 
 | Parameter | Description |
@@ -1994,6 +2306,8 @@ def self.new: (text: String | PlainText, ?icon: (:trash)?, ?action_id: (String)?
 | `confirm` | Sets a confirmation dialog shown before the action is sent. |
 | `accessibility_label` | Sets the label read by screen readers in place of the visible text. |
 | `visible_to_user_ids` | Adds the IDs of users who can see this button. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** IconButtonElement
@@ -2009,7 +2323,7 @@ def self.new: (text: String | PlainText, ?icon: (:trash)?, ?action_id: (String)?
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (text: String | PlainText, ?icon: (:trash)?, ?action_id: (String)?, ?value: (String)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?visible_to_user_ids: (Array[String])?, ?additional_fields: Hash[String | Symbol, untyped]?) -> IconButtonElement
+def self.[]: (text: String | PlainText, ?icon: (:trash)?, ?action_id: (String)?, ?value: (String)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?visible_to_user_ids: (Array[String])?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> IconButtonElement
 ```
 
 **Returns:** IconButtonElement
@@ -2089,6 +2403,28 @@ def visible_to_user_ids: () -> (Array[String])?
 ```
 
 **Returns:** (Array[String])?
+
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
 ### additional_fields
 
@@ -2274,7 +2610,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments. Required keywords: is_decimal_allowed.
 
 ```ruby
-def self.new: (?action_id: (String)?, is_decimal_allowed: bool, ?initial_value: (String)?, ?min_value: (String | Integer | Float)?, ?max_value: (String | Integer | Float)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> NumberInputElement
+def self.new: (?action_id: (String)?, is_decimal_allowed: bool, ?initial_value: (String)?, ?min_value: (String | Integer | Float)?, ?max_value: (String | Integer | Float)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> NumberInputElement
 ```
 
 | Parameter | Description |
@@ -2287,6 +2623,8 @@ def self.new: (?action_id: (String)?, is_decimal_allowed: bool, ?initial_value: 
 | `dispatch_action_config` | Sets which user interactions send a block_actions payload. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** NumberInputElement
@@ -2302,7 +2640,7 @@ def self.new: (?action_id: (String)?, is_decimal_allowed: bool, ?initial_value: 
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, is_decimal_allowed: bool, ?initial_value: (String)?, ?min_value: (String | Integer | Float)?, ?max_value: (String | Integer | Float)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> NumberInputElement
+def self.[]: (?action_id: (String)?, is_decimal_allowed: bool, ?initial_value: (String)?, ?min_value: (String | Integer | Float)?, ?max_value: (String | Integer | Float)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> NumberInputElement
 ```
 
 **Returns:** NumberInputElement
@@ -2393,6 +2731,28 @@ def placeholder: () -> (PlainText)?
 
 **Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
 ### additional_fields
 
 Return frozen extension fields with normalized string keys.
@@ -2448,7 +2808,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments. Required keywords: options.
 
 ```ruby
-def self.new: (?action_id: (String)?, options: Array[Option], ?confirm: (Confirmation)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> OverflowElement
+def self.new: (?action_id: (String)?, options: Array[Option], ?confirm: (Confirmation)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> OverflowElement
 ```
 
 | Parameter | Description |
@@ -2456,6 +2816,8 @@ def self.new: (?action_id: (String)?, options: Array[Option], ?confirm: (Confirm
 | `action_id` | Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block. |
 | `options` | Adds selectable options in display order. |
 | `confirm` | Sets a confirmation dialog shown before the action is sent. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** OverflowElement
@@ -2464,19 +2826,19 @@ def self.new: (?action_id: (String)?, options: Array[Option], ?confirm: (Confirm
 | --- | --- |
 | [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
 
-**Related types:** [`Confirmation`](/reference/ruby/objects#confirmation), [`Option`](/reference/ruby/objects#option), [`OverflowElement`](/reference/ruby/elements#overflowelement)
+**Related types:** [`Confirmation`](/reference/ruby/objects#confirmation), [`Option`](/reference/ruby/objects#option), [`OverflowElement`](/reference/ruby/elements#overflowelement), [`PlainText`](/reference/ruby/objects#plaintext)
 
 ### .[]
 
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, options: Array[Option], ?confirm: (Confirmation)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> OverflowElement
+def self.[]: (?action_id: (String)?, options: Array[Option], ?confirm: (Confirmation)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> OverflowElement
 ```
 
 **Returns:** OverflowElement
 
-**Related types:** [`Confirmation`](/reference/ruby/objects#confirmation), [`Option`](/reference/ruby/objects#option), [`OverflowElement`](/reference/ruby/elements#overflowelement)
+**Related types:** [`Confirmation`](/reference/ruby/objects#confirmation), [`Option`](/reference/ruby/objects#option), [`OverflowElement`](/reference/ruby/elements#overflowelement), [`PlainText`](/reference/ruby/objects#plaintext)
 
 ### action_id
 
@@ -2511,6 +2873,28 @@ def confirm: () -> (Confirmation)?
 **Returns:** (Confirmation)?
 
 **Related types:** [`Confirmation`](/reference/ruby/objects#confirmation)
+
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
 ### additional_fields
 
@@ -2567,7 +2951,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?multiline: (bool)?, ?min_length: (Integer)?, ?max_length: (Integer)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> PlainTextInputElement
+def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?multiline: (bool)?, ?min_length: (Integer)?, ?max_length: (Integer)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> PlainTextInputElement
 ```
 
 | Parameter | Description |
@@ -2580,6 +2964,8 @@ def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?multiline: (bo
 | `dispatch_action_config` | Sets which user interactions send a block_actions payload. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** PlainTextInputElement
@@ -2595,7 +2981,7 @@ def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?multiline: (bo
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?initial_value: (String)?, ?multiline: (bool)?, ?min_length: (Integer)?, ?max_length: (Integer)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> PlainTextInputElement
+def self.[]: (?action_id: (String)?, ?initial_value: (String)?, ?multiline: (bool)?, ?min_length: (Integer)?, ?max_length: (Integer)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> PlainTextInputElement
 ```
 
 **Returns:** PlainTextInputElement
@@ -2686,6 +3072,28 @@ def placeholder: () -> (PlainText)?
 
 **Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
 ### additional_fields
 
 Return frozen extension fields with normalized string keys.
@@ -2741,7 +3149,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments. Required keywords: options.
 
 ```ruby
-def self.new: (?action_id: (String)?, options: Array[Option], ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RadioButtonsElement
+def self.new: (?action_id: (String)?, options: Array[Option], ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RadioButtonsElement
 ```
 
 | Parameter | Description |
@@ -2751,6 +3159,8 @@ def self.new: (?action_id: (String)?, options: Array[Option], ?initial_option: (
 | `initial_option` | Sets the option selected when the element loads. It must match an option in the element. |
 | `confirm` | Sets a confirmation dialog shown before the action is sent. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** RadioButtonsElement
@@ -2759,19 +3169,19 @@ def self.new: (?action_id: (String)?, options: Array[Option], ?initial_option: (
 | --- | --- |
 | [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
 
-**Related types:** [`Confirmation`](/reference/ruby/objects#confirmation), [`Option`](/reference/ruby/objects#option), [`RadioButtonsElement`](/reference/ruby/elements#radiobuttonselement)
+**Related types:** [`Confirmation`](/reference/ruby/objects#confirmation), [`Option`](/reference/ruby/objects#option), [`PlainText`](/reference/ruby/objects#plaintext), [`RadioButtonsElement`](/reference/ruby/elements#radiobuttonselement)
 
 ### .[]
 
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, options: Array[Option], ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RadioButtonsElement
+def self.[]: (?action_id: (String)?, options: Array[Option], ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RadioButtonsElement
 ```
 
 **Returns:** RadioButtonsElement
 
-**Related types:** [`Confirmation`](/reference/ruby/objects#confirmation), [`Option`](/reference/ruby/objects#option), [`RadioButtonsElement`](/reference/ruby/elements#radiobuttonselement)
+**Related types:** [`Confirmation`](/reference/ruby/objects#confirmation), [`Option`](/reference/ruby/objects#option), [`PlainText`](/reference/ruby/objects#plaintext), [`RadioButtonsElement`](/reference/ruby/elements#radiobuttonselement)
 
 ### action_id
 
@@ -2829,6 +3239,28 @@ def focus_on_load: () -> (bool)?
 
 **Returns:** (bool)?
 
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
 ### additional_fields
 
 Return frozen extension fields with normalized string keys.
@@ -2884,7 +3316,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments. Required keywords: action_id.
 
 ```ruby
-def self.new: (action_id: String, ?initial_value: (RichTextBlock)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?min_lines: (Integer)?, ?max_lines: (Integer)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextInputElement
+def self.new: (action_id: String, ?initial_value: (RichTextBlock)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?min_lines: (Integer)?, ?max_lines: (Integer)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextInputElement
 ```
 
 | Parameter | Description |
@@ -2896,6 +3328,8 @@ def self.new: (action_id: String, ?initial_value: (RichTextBlock)?, ?dispatch_ac
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
 | `min_lines` | Sets the minimum visible height of the input, in lines. |
 | `max_lines` | Sets the maximum visible height of the input, in lines. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** RichTextInputElement
@@ -2911,7 +3345,7 @@ def self.new: (action_id: String, ?initial_value: (RichTextBlock)?, ?dispatch_ac
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (action_id: String, ?initial_value: (RichTextBlock)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?min_lines: (Integer)?, ?max_lines: (Integer)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextInputElement
+def self.[]: (action_id: String, ?initial_value: (RichTextBlock)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?min_lines: (Integer)?, ?max_lines: (Integer)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextInputElement
 ```
 
 **Returns:** RichTextInputElement
@@ -2994,6 +3428,28 @@ def max_lines: () -> (Integer)?
 
 **Returns:** (Integer)?
 
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
 ### additional_fields
 
 Return frozen extension fields with normalized string keys.
@@ -3049,7 +3505,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticMultiSelectElement
+def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticMultiSelectElement
 ```
 
 | Parameter | Description |
@@ -3062,6 +3518,8 @@ def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups
 | `max_selected_items` | Sets the maximum number of items a user can select. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** StaticMultiSelectElement
@@ -3077,7 +3535,7 @@ def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticMultiSelectElement
+def self.[]: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticMultiSelectElement
 ```
 
 **Returns:** StaticMultiSelectElement
@@ -3174,6 +3632,28 @@ def placeholder: () -> (PlainText)?
 
 **Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
 ### additional_fields
 
 Return frozen extension fields with normalized string keys.
@@ -3229,7 +3709,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticSelectElement
+def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticSelectElement
 ```
 
 | Parameter | Description |
@@ -3241,6 +3721,8 @@ def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups
 | `confirm` | Sets a confirmation dialog shown before the action is sent. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** StaticSelectElement
@@ -3256,7 +3738,7 @@ def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticSelectElement
+def self.[]: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticSelectElement
 ```
 
 **Returns:** StaticSelectElement
@@ -3343,6 +3825,28 @@ def placeholder: () -> (PlainText)?
 
 **Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
 ### additional_fields
 
 Return frozen extension fields with normalized string keys.
@@ -3398,7 +3902,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?initial_time: (String)?, ?timezone: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> TimePickerElement
+def self.new: (?action_id: (String)?, ?initial_time: (String)?, ?timezone: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> TimePickerElement
 ```
 
 | Parameter | Description |
@@ -3409,6 +3913,8 @@ def self.new: (?action_id: (String)?, ?initial_time: (String)?, ?timezone: (Stri
 | `confirm` | Sets a confirmation dialog shown before the action is sent. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** TimePickerElement
@@ -3424,7 +3930,7 @@ def self.new: (?action_id: (String)?, ?initial_time: (String)?, ?timezone: (Stri
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?initial_time: (String)?, ?timezone: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> TimePickerElement
+def self.[]: (?action_id: (String)?, ?initial_time: (String)?, ?timezone: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> TimePickerElement
 ```
 
 **Returns:** TimePickerElement
@@ -3495,6 +4001,28 @@ def placeholder: () -> (PlainText)?
 
 **Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
 ### additional_fields
 
 Return frozen extension fields with normalized string keys.
@@ -3550,7 +4078,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UrlInputElement
+def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UrlInputElement
 ```
 
 | Parameter | Description |
@@ -3560,6 +4088,8 @@ def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_actio
 | `dispatch_action_config` | Sets which user interactions send a block_actions payload. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** UrlInputElement
@@ -3575,7 +4105,7 @@ def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_actio
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UrlInputElement
+def self.[]: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UrlInputElement
 ```
 
 **Returns:** UrlInputElement
@@ -3630,6 +4160,28 @@ Sets the placeholder text shown before a value is chosen. Wire key: placeholder.
 
 ```ruby
 def placeholder: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
 ```
 
 **Returns:** (PlainText)?
@@ -3691,7 +4243,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?initial_users: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UserMultiSelectElement
+def self.new: (?action_id: (String)?, ?initial_users: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UserMultiSelectElement
 ```
 
 | Parameter | Description |
@@ -3702,6 +4254,8 @@ def self.new: (?action_id: (String)?, ?initial_users: (Array[String])?, ?confirm
 | `max_selected_items` | Sets the maximum number of items a user can select. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** UserMultiSelectElement
@@ -3717,7 +4271,7 @@ def self.new: (?action_id: (String)?, ?initial_users: (Array[String])?, ?confirm
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?initial_users: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UserMultiSelectElement
+def self.[]: (?action_id: (String)?, ?initial_users: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UserMultiSelectElement
 ```
 
 **Returns:** UserMultiSelectElement
@@ -3788,6 +4342,28 @@ def placeholder: () -> (PlainText)?
 
 **Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
 ### additional_fields
 
 Return frozen extension fields with normalized string keys.
@@ -3843,7 +4419,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?initial_user: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UserSelectElement
+def self.new: (?action_id: (String)?, ?initial_user: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UserSelectElement
 ```
 
 | Parameter | Description |
@@ -3853,6 +4429,8 @@ def self.new: (?action_id: (String)?, ?initial_user: (String)?, ?confirm: (Confi
 | `confirm` | Sets a confirmation dialog shown before the action is sent. |
 | `focus_on_load` | Sets whether the element receives focus when the view opens. Only one element per view may do so. |
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** UserSelectElement
@@ -3868,7 +4446,7 @@ def self.new: (?action_id: (String)?, ?initial_user: (String)?, ?confirm: (Confi
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?initial_user: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UserSelectElement
+def self.[]: (?action_id: (String)?, ?initial_user: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UserSelectElement
 ```
 
 **Returns:** UserSelectElement
@@ -3923,6 +4501,28 @@ Sets the placeholder text shown before a value is chosen. Wire key: placeholder.
 
 ```ruby
 def placeholder: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
 ```
 
 **Returns:** (PlainText)?
@@ -3984,7 +4584,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments. Required keywords: text, workflow, action_id.
 
 ```ruby
-def self.new: (text: String | PlainText, workflow: Workflow, action_id: String, ?confirm: (Confirmation)?, ?style: (:primary | :danger)?, ?accessibility_label: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> WorkflowButtonElement
+def self.new: (text: String | PlainText, workflow: Workflow, action_id: String, ?confirm: (Confirmation)?, ?style: (:primary | :danger)?, ?accessibility_label: (String)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> WorkflowButtonElement
 ```
 
 | Parameter | Description |
@@ -3995,6 +4595,8 @@ def self.new: (text: String | PlainText, workflow: Workflow, action_id: String, 
 | `confirm` | Sets a confirmation dialog shown before the action is sent. |
 | `style` | Sets the button's emphasis. Omit it for the default neutral style. |
 | `accessibility_label` | Sets the label read by screen readers in place of the visible text. |
+| `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
+| `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** WorkflowButtonElement
@@ -4010,7 +4612,7 @@ def self.new: (text: String | PlainText, workflow: Workflow, action_id: String, 
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (text: String | PlainText, workflow: Workflow, action_id: String, ?confirm: (Confirmation)?, ?style: (:primary | :danger)?, ?accessibility_label: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> WorkflowButtonElement
+def self.[]: (text: String | PlainText, workflow: Workflow, action_id: String, ?confirm: (Confirmation)?, ?style: (:primary | :danger)?, ?accessibility_label: (String)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> WorkflowButtonElement
 ```
 
 **Returns:** WorkflowButtonElement
@@ -4082,6 +4684,28 @@ def accessibility_label: () -> (String)?
 ```
 
 **Returns:** (String)?
+
+### disabled
+
+Sets whether interaction is disabled. Omit for Slack's enabled default. Wire key: disabled.
+
+```ruby
+def disabled: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### disabled_reason
+
+Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Wire key: disabled_reason.
+
+```ruby
+def disabled_reason: () -> (PlainText)?
+```
+
+**Returns:** (PlainText)?
+
+**Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
 
 ### additional_fields
 

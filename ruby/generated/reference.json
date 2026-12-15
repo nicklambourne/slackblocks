@@ -955,6 +955,22 @@
           "readerType": "String",
           "required": false,
           "description": "Sets the collapsed Slackbot message text in place of the full prompt. Requires agent_prompt. Omit this field to let Slack use the button text; the full prompt remains expandable."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1012,6 +1028,22 @@
           "readerType": "PlainText",
           "required": false,
           "description": "Sets the placeholder text shown before a value is chosen."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1069,6 +1101,22 @@
           "readerType": "PlainText",
           "required": false,
           "description": "Sets the placeholder text shown before a value is chosen."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1118,6 +1166,22 @@
           "readerType": "bool",
           "required": false,
           "description": "Sets whether the element receives focus when the view opens. Only one element per view may do so."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1191,6 +1255,22 @@
           "readerType": "PlainText",
           "required": false,
           "description": "Sets the placeholder text shown before a value is chosen."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1264,6 +1344,22 @@
           "readerType": "PlainText",
           "required": false,
           "description": "Sets the placeholder text shown before a value is chosen."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1313,6 +1409,22 @@
           "readerType": "PlainText",
           "required": false,
           "description": "Sets the placeholder text shown before a value is chosen."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1354,6 +1466,22 @@
           "readerType": "bool",
           "required": false,
           "description": "Sets whether the element receives focus when the view opens. Only one element per view may do so."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1403,6 +1531,22 @@
           "readerType": "PlainText",
           "required": false,
           "description": "Sets the placeholder text shown before a value is chosen."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1468,6 +1612,22 @@
           "readerType": "PlainText",
           "required": false,
           "description": "Sets the placeholder text shown before a value is chosen."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1525,6 +1685,22 @@
           "readerType": "PlainText",
           "required": false,
           "description": "Sets the placeholder text shown before a value is chosen."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1558,6 +1734,22 @@
           "readerType": "String",
           "required": false,
           "description": "Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1591,6 +1783,22 @@
           "readerType": "Integer",
           "required": false,
           "description": "Sets the maximum number of files a user can upload."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1656,6 +1864,22 @@
           "readerType": "Array[String]",
           "required": false,
           "description": "Adds the IDs of users who can see this button."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1762,6 +1986,22 @@
           "readerType": "PlainText",
           "required": false,
           "description": "Sets the placeholder text shown before a value is chosen."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1795,6 +2035,22 @@
           "readerType": "Confirmation",
           "required": false,
           "description": "Sets a confirmation dialog shown before the action is sent."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1868,6 +2124,22 @@
           "readerType": "PlainText",
           "required": false,
           "description": "Sets the placeholder text shown before a value is chosen."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1917,6 +2189,22 @@
           "readerType": "bool",
           "required": false,
           "description": "Sets whether the element receives focus when the view opens. Only one element per view may do so."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -1982,6 +2270,22 @@
           "readerType": "Integer",
           "required": false,
           "description": "Sets the maximum visible height of the input, in lines."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -2055,6 +2359,22 @@
           "readerType": "PlainText",
           "required": false,
           "description": "Sets the placeholder text shown before a value is chosen."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -2120,6 +2440,22 @@
           "readerType": "PlainText",
           "required": false,
           "description": "Sets the placeholder text shown before a value is chosen."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -2177,6 +2513,22 @@
           "readerType": "PlainText",
           "required": false,
           "description": "Sets the placeholder text shown before a value is chosen."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -2226,6 +2578,22 @@
           "readerType": "PlainText",
           "required": false,
           "description": "Sets the placeholder text shown before a value is chosen."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -2283,6 +2651,22 @@
           "readerType": "PlainText",
           "required": false,
           "description": "Sets the placeholder text shown before a value is chosen."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -2332,6 +2716,22 @@
           "readerType": "PlainText",
           "required": false,
           "description": "Sets the placeholder text shown before a value is chosen."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },
@@ -2389,6 +2789,22 @@
           "readerType": "String",
           "required": false,
           "description": "Sets the label read by screen readers in place of the visible text."
+        },
+        {
+          "name": "disabled",
+          "wire": "disabled",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "name": "disabled_reason",
+          "wire": "disabled_reason",
+          "type": "String | PlainText",
+          "readerType": "PlainText",
+          "required": false,
+          "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true."
         }
       ]
     },

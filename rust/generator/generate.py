@@ -641,7 +641,7 @@ def emit_model(t, registry):
             s.append(
                 f'if !map.contains_key("{f["wire"]}") {{ map.insert("{f["wire"]}".into(), serde_json::json!({json.dumps(t["defaults"][f["wire"]])})); }}'
             )
-        if k == "text":
+        if k == "text" and f["wire"] != "disabled_reason":
             s.append(
                 f'crate::rules::coerce_text(map.get_mut("{f["wire"]}"), "{f.get("coerce", "plain_text")}");'
             )

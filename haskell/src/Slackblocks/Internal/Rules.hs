@@ -67,6 +67,9 @@ validateFields :: Text -> Value -> Result ()
 validateFields owner value = do
   checkJSONNumbers value
   mapM_ field (fieldConstraints owner)
+  when (has "disabled_reason" value && at "disabled_reason" value /= Null && any (\(key, _, _, _, _) -> key == "disabled_reason") (fieldConstraints owner)) $ do
+    check MissingRequired [Field "disabled"] "element.disabled_reason.requires_disabled" (at "disabled" value /= Null)
+    check InvalidUsage [Field "disabled"] "element.disabled_reason.disabled_true" (at "disabled" value == Bool True)
   rules owner value
   where
     field (key, kind, prefix, bounds, flags) = when (has key value && at key value /= Null) $ do

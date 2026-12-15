@@ -11,16 +11,25 @@ defmodule Slackblocks.Elements.DateTimePicker do
   * `initial_date_time` — Sets the initially selected moment as a UNIX timestamp in seconds. Optional; `nil` omits the field.
   * `confirm` — Sets a confirmation dialog shown before the action is sent. Optional; `nil` omits the field.
   * `focus_on_load` — Sets whether the element receives focus when the view opens. Only one element per view may do so. Optional; `nil` omits the field.
+  * `disabled` — Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; `nil` omits the field.
+  * `disabled_reason` — Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; `nil` omits the field.
   """
   alias Slackblocks.Internal.Value
   @enforce_keys []
-  defstruct action_id: nil, initial_date_time: nil, confirm: nil, focus_on_load: nil
+  defstruct action_id: nil,
+            initial_date_time: nil,
+            confirm: nil,
+            focus_on_load: nil,
+            disabled: nil,
+            disabled_reason: nil
 
   @type t :: %__MODULE__{
           action_id: binary() | nil,
           initial_date_time: integer() | nil,
           confirm: Slackblocks.Objects.Confirmation.t() | nil,
-          focus_on_load: boolean() | nil
+          focus_on_load: boolean() | nil,
+          disabled: boolean() | nil,
+          disabled_reason: Slackblocks.Objects.PlainText.t() | nil
         }
 
   @doc "Constructs and validates a value. Text conveniences apply to keyword input."

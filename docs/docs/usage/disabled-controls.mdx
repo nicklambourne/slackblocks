@@ -1,0 +1,188 @@
+import LanguageContent, { Haskell, CSharp, Go, Java, Python, Ruby, Rust, PHP, Elixir, TypeScript } from '@site/src/components/LanguageContent';
+
+# Disable a control
+
+Unreleased. Keep an action visible while a request is pending. Set `disabled`
+to true and give the user a short reason. When the request is ready, remove
+the reason and set the flag to false in the updated message or view.
+Keep checking permissions and request state in your action handler.
+
+The [button reference](https://docs.slack.dev/reference/block-kit/block-elements/button-element/)
+describes the optional tooltip. Slack expects a [plain-text object](https://docs.slack.dev/reference/block-kit/composition-objects/text-object/)
+containing 1–150 Unicode code points. Native string shortcuts produce this
+object. Leave both settings out for Slack's enabled default. A disabled
+control can omit the reason. Supplying a reason requires an explicit true flag.
+
+<LanguageContent>
+<Python>
+
+```python
+from slackblocks import Button
+
+button = Button(
+    "Approve", action_id="approve",
+    disabled=True, disabled_reason="Pending",
+)
+print(button)
+```
+
+</Python>
+<TypeScript>
+
+```typescript
+import { Button } from "@nicklambourne/slackblocks";
+
+const button = Button().text("Approve").actionId("approve")
+  .disabled(true).disabledReason("Pending").build();
+console.log(JSON.stringify(button));
+```
+
+</TypeScript>
+<Go>
+
+```go
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    slackblocks "github.com/nicklambourne/slackblocks/go/v4"
+)
+
+func main() {
+    button, err := slackblocks.NewButton().Text("Approve").ActionID("approve").
+        Disabled(true).DisabledReason("Pending").Build()
+    if err != nil { panic(err) }
+    wire, err := json.Marshal(button)
+    if err != nil { panic(err) }
+    fmt.Println(string(wire))
+}
+```
+
+</Go>
+<Java>
+
+```java
+import io.github.nicklambourne.slackblocks.element.ButtonElement;
+
+public final class Example {
+  public static void main(String[] args) {
+    var button = ButtonElement.builder("Approve", "approve")
+        .disabled(true).disabledReason("Pending").build();
+    System.out.println(button.toJson());
+  }
+}
+```
+
+</Java>
+<CSharp>
+
+```csharp
+using Slackblocks.Elements;
+
+var button = new ButtonElement("Approve", "approve",
+    disabled: true, disabledReason: "Pending");
+System.Console.WriteLine(button.ToJson());
+```
+
+</CSharp>
+<Ruby>
+
+```ruby
+require "slackblocks"
+
+button = Slackblocks::ButtonElement.new(
+  text: "Approve", action_id: "approve",
+  disabled: true, disabled_reason: "Pending"
+)
+puts button.to_json
+```
+
+</Ruby>
+<Rust>
+
+```rust
+use slackblocks::*;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let button = ButtonElement::builder().text("Approve").action_id("approve")
+        .disabled(true).disabled_reason("Pending").build()?;
+    println!("{}", serde_json::to_string(&button)?);
+    Ok(())
+}
+```
+
+</Rust>
+<PHP>
+
+```php
+<?php
+require 'vendor/autoload.php';
+
+$button = new Slackblocks\ButtonElement('Approve', 'approve',
+    disabled: true, disabledReason: 'Pending');
+echo $button->toJson();
+```
+
+</PHP>
+<Elixir>
+
+```elixir
+button = Slackblocks.Elements.Button.new!(
+  text: "Approve", action_id: "approve",
+  disabled: true, disabled_reason: "Pending"
+)
+Slackblocks.to_map!(button)
+```
+
+</Elixir>
+<Haskell>
+
+```haskell
+{-# LANGUAGE OverloadedStrings #-}
+import Slackblocks
+import Data.Aeson (encode)
+import qualified Data.ByteString.Lazy.Char8 as BL
+
+approve :: Result ButtonElement
+approve = do
+  label <- buildPlainText (plainText "Approve")
+  reason <- buildPlainText (plainText "Pending")
+  button <- buildButtonElement ((buttonElement label) {buttonElementActionId = Just "approve"})
+  withButtonElementDisabled (Just True) (Just reason) button
+
+main :: IO ()
+main = either (fail . show) (BL.putStrLn . encode) approve
+```
+
+</Haskell>
+</LanguageContent>
+
+```json
+{"type":"button","text":{"type":"plain_text","text":"Approve"},"action_id":"approve","disabled":true,"disabled_reason":{"type":"plain_text","text":"Pending"}}
+```
+
+## Where it applies
+
+The same two settings work on 26 controls in their existing parent blocks.
+
+- Buttons, workflow buttons, overflow menus, icon buttons and
+  [feedback buttons](https://docs.slack.dev/reference/block-kit/block-elements/feedback-buttons-element/).
+  Set the state once on the feedback pair.
+- Checkboxes, radio buttons, date, time and datetime pickers.
+- All five [select](https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element/)
+  and five [multi-select](https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/)
+  menus, including external data sources.
+- Plain-text, rich-text, number, email, URL and file inputs.
+
+Image elements and individual feedback choices have no such setting.
+A workflow modal's `submit_disabled` controls its submit button separately.
+The input block's `optional` setting still describes whether input is required.
+
+## Troubleshooting
+
+If Slack rejects an update that passed `blocks.validate`, check for a leftover
+`disabled_reason` on an enabled control. In workspace tests on 16 December
+2026, the schema check accepted this combination but message delivery rejected
+it. Slack preserved explicit false on both messages and App Home. Clients
+control how they display the explanation.

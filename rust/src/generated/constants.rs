@@ -1,6 +1,6 @@
 // Generated from the shared limits, vocabulary and manifest.
 /// Shared specification implemented by this crate.
-pub(crate) const SPEC_VERSION: &str = "1.11.0";
+pub(crate) const SPEC_VERSION: &str = "1.12.0";
 pub(crate) const LIMITS: &[(&str, i64)] = &[
     ("action_id.max_length", 255),
     ("actions.elements.max_items", 25),
@@ -78,6 +78,7 @@ pub(crate) const LIMITS: &[(&str, i64)] = &[
         "dispatch_action_configuration.trigger_actions_on.min_items",
         1,
     ),
+    ("element.disabled_reason.max_length", 150),
     ("email_input.placeholder.max_length", 150),
     ("feedback_button.accessibility_label.max_length", 75),
     ("feedback_button.text.max_length", 75),

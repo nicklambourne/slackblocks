@@ -10,6 +10,60 @@ pub struct ValidCase {
 
 pub const VALID: &[ValidCase] = &[
     ValidCase {
+        id: "elements/button_disabled_at_limit",
+        build: || {
+            Ok(serde_json::to_value(
+                ButtonElement::builder()
+                    .text("Approve")
+                    .disabled(true)
+                    .disabled_reason("😀".repeat(150))
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| ButtonElement::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "elements/button_disabled_reason",
+        build: || {
+            Ok(serde_json::to_value(
+                ButtonElement::builder()
+                    .text("Approve")
+                    .disabled(true)
+                    .disabled_reason("Pending")
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| ButtonElement::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "elements/button_disabled",
+        build: || {
+            Ok(serde_json::to_value(
+                ButtonElement::builder()
+                    .text("Approve")
+                    .disabled(true)
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| ButtonElement::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "elements/button_enabled",
+        build: || {
+            Ok(serde_json::to_value(
+                ButtonElement::builder()
+                    .text("Approve")
+                    .disabled(false)
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| ButtonElement::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
         id: "rich_text/color_minimal",
         build: || {
             Ok(serde_json::to_value(RichTextColor::builder().value("#aBc").build()?).unwrap())

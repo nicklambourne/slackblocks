@@ -874,7 +874,11 @@ valid112 = do
 
 validCases :: [(String, Result Value, Value -> Result Value)]
 validCases =
-  [ ("views/home_six_charts", sixHomeCharts, \value -> toJSON <$> (fromValue value :: Result HomeTabView)),
+  [ ("elements/button_disabled_at_limit", toJSON <$> disabledButton (Just True) (Just (T.replicate 150 "😀")), \value -> toJSON <$> (fromValue value :: Result ButtonElement)),
+    ("elements/button_disabled_reason", toJSON <$> disabledButton (Just True) (Just "Pending"), \value -> toJSON <$> (fromValue value :: Result ButtonElement)),
+    ("elements/button_disabled", toJSON <$> disabledButton (Just True) Nothing, \value -> toJSON <$> (fromValue value :: Result ButtonElement)),
+    ("elements/button_enabled", toJSON <$> disabledButton (Just False) Nothing, \value -> toJSON <$> (fromValue value :: Result ButtonElement)),
+    ("views/home_six_charts", sixHomeCharts, \value -> toJSON <$> (fromValue value :: Result HomeTabView)),
     ("rich_text/color_minimal", validRichTextReferences0, \value -> toJSON <$> (fromValue value :: Result RichTextColor)),
     ("rich_text/color_full", validRichTextReferences1, \value -> toJSON <$> (fromValue value :: Result RichTextColor)),
     ("rich_text/file_minimal", validRichTextReferences2, \value -> toJSON <$> (fromValue value :: Result RichTextFile)),
@@ -2214,7 +2218,10 @@ invalid188 = do
 
 invalidCases :: [(String, Maybe (Result ()), Result ())]
 invalidCases =
-  [ ("home-seven-charts", Just (sevenHomeCharts False), parseSevenCharts False),
+  [ ("disabled-reason-too-long", Just (void (disabledButton (Just True) (Just (T.replicate 151 "😀")))), void (fromValue (object ["type" .= String "button", "text" .= object ["type" .= String "plain_text", "text" .= String "Approve"], "disabled" .= Bool True, "disabled_reason" .= object ["type" .= String "plain_text", "text" .= String (T.replicate 151 "😀")]]) :: Result ButtonElement)),
+    ("disabled-reason-false", Just (void (disabledButton (Just False) (Just "Pending"))), void (fromValue (object ["type" .= String "button", "text" .= object ["type" .= String "plain_text", "text" .= String "Approve"], "disabled" .= Bool False, "disabled_reason" .= object ["type" .= String "plain_text", "text" .= String "Pending"]]) :: Result ButtonElement)),
+    ("disabled-reason-missing-flag", Just (void (disabledButton Nothing (Just "Pending"))), void (fromValue (object ["type" .= String "button", "text" .= object ["type" .= String "plain_text", "text" .= String "Approve"], "disabled_reason" .= object ["type" .= String "plain_text", "text" .= String "Pending"]]) :: Result ButtonElement)),
+    ("home-seven-charts", Just (sevenHomeCharts False), parseSevenCharts False),
     ("home-layout-seventh-chart", Just (sevenHomeCharts True), parseSevenCharts True),
     ("rich-text-color-value-empty", Just invalidRichTextReferences0, void (fromValue (object ["type" .= String "color", "value" .= String ""]) :: Result RichTextColor)),
     ("rich-text-color-preformatted", Just invalidRichTextReferences1, void (fromValue (object ["type" .= String "rich_text_preformatted", "elements" .= toJSON ([object ["type" .= String "color", "value" .= String "#aBc"]] :: [Value])]) :: Result RichTextCodeBlock)),
@@ -3471,3 +3478,10 @@ parseSevenCharts nested = do
   chart <- toJSON <$> homeChart 0
   let grid = object ["type" .= String "layout", "label" .= String "Layout", "rows" .= [object ["items" .= [object ["block" .= chart]]]]]
   void (fromValue (object ["type" .= String "home", "blocks" .= (replicate 6 chart <> [if nested then grid else chart])]) :: Result HomeTabView)
+
+disabledButton :: Maybe Bool -> Maybe T.Text -> Result ButtonElement
+disabledButton flag why = do
+  label <- buildPlainText (plainText "Approve")
+  reason <- traverse (buildPlainText . plainText) why
+  button <- buildButtonElement (buttonElement label)
+  withButtonElementDisabled flag reason button

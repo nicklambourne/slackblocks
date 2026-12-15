@@ -42,6 +42,16 @@ final readonly class WorkflowButtonElement extends Value implements Element
      */
     public string|null $accessibilityLabel;
 
+    /** Sets whether interaction is disabled. Omit for Slack's enabled default.
+     * @var bool|null
+     */
+    public bool|null $disabled;
+
+    /** Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+     * @var PlainText|null
+     */
+    public PlainText|null $disabledReason;
+
     /**
      * @param PlainText|string $text Sets the button label.
      * @param Workflow $workflow Sets the workflow started when the button is clicked.
@@ -49,6 +59,8 @@ final readonly class WorkflowButtonElement extends Value implements Element
      * @param Confirmation|null $confirm Sets a confirmation dialog shown before the action is sent.
      * @param ButtonStyle|null $style Sets the button's emphasis. Omit it for the default neutral style.
      * @param string|null $accessibilityLabel Sets the label read by screen readers in place of the visible text.
+     * @param bool|null $disabled Sets whether interaction is disabled. Omit for Slack's enabled default.
+     * @param PlainText|string|null $disabledReason Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
      * @param JsonObject|null $extensions Additional JSON fields; modeled names and type are reserved.
      */
     public function __construct(
@@ -59,6 +71,8 @@ final readonly class WorkflowButtonElement extends Value implements Element
         ButtonStyle|null $style = null,
         string|null $accessibilityLabel = null,
         ?JsonObject $extensions = null,
+        bool|null $disabled = null,
+        PlainText|string|null $disabledReason = null,
     ) {
         $this->text = is_string($text) ? new PlainText($text) : $text;
         $this->workflow = $workflow;
@@ -66,6 +80,8 @@ final readonly class WorkflowButtonElement extends Value implements Element
         $this->confirm = $confirm;
         $this->style = $style;
         $this->accessibilityLabel = $accessibilityLabel;
+        $this->disabled = $disabled;
+        $this->disabledReason = is_string($disabledReason) ? new PlainText($disabledReason) : $disabledReason;
         parent::__construct($extensions);
     }
 }

@@ -13,6 +13,9 @@ final class InvalidConstructions
     public static function all(): array
     {
         return [
+            'disabled-reason-too-long' => static fn(): S\Value => new S\ButtonElement(text: "Approve", disabled: true, disabledReason: str_repeat("😀", 151)),
+            'disabled-reason-false' => static fn(): S\Value => new S\ButtonElement(text: "Approve", disabled: false, disabledReason: "Pending"),
+            'disabled-reason-missing-flag' => static fn(): S\Value => new S\ButtonElement(text: "Approve", disabledReason: "Pending"),
             "rich-text-color-value-empty" => static fn(): S\Value => new S\RichTextColor(value: ""),
             "rich-text-color-preformatted" => static fn(): S\Value => new S\RichTextCodeBlock(elements: [new S\RichTextColor(value: "#aBc")]),
             "rich-text-file-file-id-empty" => static fn(): S\Value => new S\RichTextFile(fileId: ""),

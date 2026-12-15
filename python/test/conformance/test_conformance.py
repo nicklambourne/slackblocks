@@ -691,6 +691,13 @@ INVALID_CASES: dict[str, Callable[[], object]] = {
     ),
     "text-empty": lambda: Text(""),
     "text-too-long": lambda: Text("x" * 3001),
+    "disabled-reason-missing-flag": lambda: Button(text="Approve", disabled_reason="Pending"),
+    "disabled-reason-false": lambda: Button(
+        text="Approve", disabled=False, disabled_reason="Pending"
+    ),
+    "disabled-reason-too-long": lambda: Button(
+        text="Approve", disabled=True, disabled_reason="😀" * 151
+    ),
     "button-agent-prompt-too-long": lambda: Button(text="A", agent_prompt="😀" * 4001),
     "button-agent-prompt-display-without-prompt": lambda: Button(text="A", agent_prompt_display=""),
     "button-action-id-too-long": lambda: Button(

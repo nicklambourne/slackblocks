@@ -1293,6 +1293,30 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => nil,
           :limits => nil,
           :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
+          :flags => []
         }
       ],
       :roles => ["Element"]
@@ -1371,6 +1395,30 @@ defmodule Slackblocks.Internal.Schema do
           :has_default => false,
           :coerce => "plain_text",
           :limits => "select.placeholder",
+          :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
           :flags => []
         }
       ],
@@ -1451,6 +1499,30 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => "plain_text",
           :limits => "select.placeholder",
           :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
+          :flags => []
         }
       ],
       :roles => ["InputElement", "Element"]
@@ -1517,6 +1589,30 @@ defmodule Slackblocks.Internal.Schema do
           :has_default => false,
           :coerce => nil,
           :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
           :flags => []
         }
       ],
@@ -1621,6 +1717,30 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => "plain_text",
           :limits => "select.placeholder",
           :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
+          :flags => []
         }
       ],
       :roles => ["InputElement", "Element"]
@@ -1724,6 +1844,30 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => "plain_text",
           :limits => "select.placeholder",
           :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
+          :flags => []
         }
       ],
       :roles => ["InputElement", "Element"]
@@ -1791,6 +1935,30 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => "plain_text",
           :limits => "date_picker.placeholder",
           :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
+          :flags => []
         }
       ],
       :roles => ["InputElement", "Element"]
@@ -1845,6 +2013,30 @@ defmodule Slackblocks.Internal.Schema do
           :has_default => false,
           :coerce => nil,
           :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
           :flags => []
         }
       ],
@@ -1912,6 +2104,30 @@ defmodule Slackblocks.Internal.Schema do
           :has_default => false,
           :coerce => "plain_text",
           :limits => "email_input.placeholder",
+          :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
           :flags => []
         }
       ],
@@ -2004,6 +2220,30 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => "plain_text",
           :limits => "select.placeholder",
           :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
+          :flags => []
         }
       ],
       :roles => ["InputElement", "Element"]
@@ -2083,6 +2323,30 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => "plain_text",
           :limits => "select.placeholder",
           :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
+          :flags => []
         }
       ],
       :roles => ["InputElement", "Element"]
@@ -2126,6 +2390,30 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => nil,
           :limits => "action_id",
           :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
+          :flags => []
         }
       ],
       :roles => ["ContextActionsElement", "Element"]
@@ -2168,6 +2456,30 @@ defmodule Slackblocks.Internal.Schema do
           :has_default => false,
           :coerce => nil,
           :limits => "file_input.max_files",
+          :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
           :flags => []
         }
       ],
@@ -2259,6 +2571,30 @@ defmodule Slackblocks.Internal.Schema do
           :has_default => false,
           :coerce => nil,
           :limits => "icon_button.visible_to_user_ids",
+          :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
           :flags => []
         }
       ],
@@ -2406,6 +2742,30 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => "plain_text",
           :limits => "number_input.placeholder",
           :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
+          :flags => []
         }
       ],
       :roles => ["InputElement", "Element"]
@@ -2448,6 +2808,30 @@ defmodule Slackblocks.Internal.Schema do
           :has_default => false,
           :coerce => nil,
           :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
           :flags => []
         }
       ],
@@ -2552,6 +2936,30 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => "plain_text",
           :limits => "plain_text_input.placeholder",
           :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
+          :flags => []
         }
       ],
       :roles => ["InputElement", "Element"]
@@ -2618,6 +3026,30 @@ defmodule Slackblocks.Internal.Schema do
           :has_default => false,
           :coerce => nil,
           :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
           :flags => []
         }
       ],
@@ -2709,6 +3141,30 @@ defmodule Slackblocks.Internal.Schema do
           :has_default => false,
           :coerce => nil,
           :limits => "rich_text_input.max_lines",
+          :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
           :flags => []
         }
       ],
@@ -2813,6 +3269,30 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => "plain_text",
           :limits => "select.placeholder",
           :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
+          :flags => []
         }
       ],
       :roles => ["InputElement", "Element"]
@@ -2904,6 +3384,30 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => "plain_text",
           :limits => "select.placeholder",
           :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
+          :flags => []
         }
       ],
       :roles => ["InputElement", "Element"]
@@ -2983,6 +3487,30 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => "plain_text",
           :limits => "time_picker.placeholder",
           :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
+          :flags => []
         }
       ],
       :roles => ["InputElement", "Element"]
@@ -3049,6 +3577,30 @@ defmodule Slackblocks.Internal.Schema do
           :has_default => false,
           :coerce => "plain_text",
           :limits => "url_input.placeholder",
+          :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
           :flags => []
         }
       ],
@@ -3129,6 +3681,30 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => "plain_text",
           :limits => "select.placeholder",
           :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
+          :flags => []
         }
       ],
       :roles => ["InputElement", "Element"]
@@ -3195,6 +3771,30 @@ defmodule Slackblocks.Internal.Schema do
           :has_default => false,
           :coerce => "plain_text",
           :limits => "select.placeholder",
+          :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
           :flags => []
         }
       ],
@@ -3274,6 +3874,30 @@ defmodule Slackblocks.Internal.Schema do
           :has_default => false,
           :coerce => nil,
           :limits => "workflow_button.accessibility_label",
+          :flags => []
+        },
+        %{
+          :key => :disabled,
+          :wire => "disabled",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :disabled_reason,
+          :wire => "disabled_reason",
+          :kind => :text,
+          :type => "PlainText",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => "plain_text",
+          :limits => "element.disabled_reason",
           :flags => []
         }
       ],
@@ -5739,6 +6363,7 @@ defmodule Slackblocks.Internal.Schema do
     "LayoutGridLines" => %{:none => "none", :rows => "rows", :outer => "outer"}
   }
   @limits %{
+    "element.disabled_reason.max_length" => 150,
     "rich_text.channel.tab_id.min_length" => 1,
     "rich_text.date.format.min_length" => 1,
     "rich_text.date.timezone.min_length" => 1,

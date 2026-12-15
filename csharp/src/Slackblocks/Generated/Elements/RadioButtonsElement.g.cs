@@ -16,12 +16,32 @@ namespace Slackblocks.Elements;
 [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Slackblocks.Internal.SlackObjectJsonConverterFactory))]
 public sealed partial class RadioButtonsElement : global::Slackblocks.SlackObject, global::Slackblocks.Elements.IInputElement
 {
+    /// <summary>Preserves the original constructor for compiled consumers.</summary>
+    /// <param name="actionId">The identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block. Slack allows at most 255 characters.</param>
+    /// <param name="options">Selectable options in display order. Required. Must contain between 1 and 10 items.</param>
+    /// <param name="initialOption">The option selected when the element loads. It must match an option in the element.</param>
+    /// <param name="confirm">A confirmation dialog shown before the action is sent.</param>
+    /// <param name="focusOnLoad">Whether the element receives focus when the view opens. Only one element per view may do so.</param>
+    /// <param name="additionalFields">Slack fields that have no named parameter yet, such as a field Slack introduced after this release. Values must be strings, numbers, booleans, lists, dictionaries, JSON nodes, or slackblocks values, and are validated with the rest of the object. Typed properties do not reflect them, and a field cannot be set both here and through its named parameter.</param>
+    public RadioButtonsElement(
+        string? actionId,
+        global::System.Collections.Generic.IEnumerable<global::Slackblocks.Objects.Option> options,
+        global::Slackblocks.Objects.Option? initialOption,
+        global::Slackblocks.Objects.Confirmation? confirm,
+        bool? focusOnLoad,
+        global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields)
+        : this(actionId, options, initialOption, confirm, focusOnLoad, additionalFields, null, null)
+    {
+    }
+
     /// <summary>Creates and validates a <see cref="RadioButtonsElement"/>.</summary>
     /// <param name="actionId">The identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block. Slack allows at most 255 characters.</param>
     /// <param name="options">Selectable options in display order. Required. Must contain between 1 and 10 items.</param>
     /// <param name="initialOption">The option selected when the element loads. It must match an option in the element.</param>
     /// <param name="confirm">A confirmation dialog shown before the action is sent.</param>
     /// <param name="focusOnLoad">Whether the element receives focus when the view opens. Only one element per view may do so.</param>
+    /// <param name="disabled">Whether interaction is disabled. Omit for Slack's enabled default.</param>
+    /// <param name="disabledReason">Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Slack allows at most 150 characters. A string is sent as a <c>plain_text</c> text object.</param>
     /// <param name="additionalFields">Slack fields that have no named parameter yet, such as a field Slack introduced after this release. Values must be strings, numbers, booleans, lists, dictionaries, JSON nodes, or slackblocks values, and are validated with the rest of the object. Typed properties do not reflect them, and a field cannot be set both here and through its named parameter.</param>
     /// <exception cref="global::Slackblocks.ValidationException">The value breaks a Block Kit rule, such as a missing required field or an exceeded length limit.</exception>
     /// <exception cref="global::System.ArgumentException">A collection contains <see langword="null"/>, or an additional field cannot be written as JSON or repeats a named parameter.</exception>
@@ -31,7 +51,9 @@ public sealed partial class RadioButtonsElement : global::Slackblocks.SlackObjec
         global::Slackblocks.Objects.Option? initialOption = null,
         global::Slackblocks.Objects.Confirmation? confirm = null,
         bool? focusOnLoad = null,
-        global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields = null)
+        global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields = null,
+        bool? disabled = null,
+        global::Slackblocks.Objects.PlainText? disabledReason = null)
     {
         var wire = new global::Slackblocks.Internal.WireBuilder("RadioButtonsElement", "radio_buttons");
         ActionId = wire.String("action_id", actionId);
@@ -39,6 +61,8 @@ public sealed partial class RadioButtonsElement : global::Slackblocks.SlackObjec
         InitialOption = wire.Object("initial_option", initialOption);
         Confirm = wire.Object("confirm", confirm);
         FocusOnLoad = wire.Boolean("focus_on_load", focusOnLoad);
+        Disabled = wire.Boolean("disabled", disabled);
+        DisabledReason = wire.Text("disabled_reason", disabledReason, "plain_text");
         Initialize(wire.Build(additionalFields));
     }
 
@@ -61,4 +85,12 @@ public sealed partial class RadioButtonsElement : global::Slackblocks.SlackObjec
     /// <summary>Gets whether the element receives focus when the view opens. Only one element per view may do so.</summary>
     /// <value>The value, or <see langword="null"/> when it was not set.</value>
     public bool? FocusOnLoad { get; }
+
+    /// <summary>Gets whether interaction is disabled. Omit for Slack's enabled default.</summary>
+    /// <value>The value, or <see langword="null"/> when it was not set.</value>
+    public bool? Disabled { get; }
+
+    /// <summary>Gets the <c>disabled_reason</c> field.</summary>
+    /// <value>The value, or <see langword="null"/> when it was not set.</value>
+    public global::Slackblocks.Objects.PlainText? DisabledReason { get; }
 }

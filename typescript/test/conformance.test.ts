@@ -357,6 +357,10 @@ function constructRichText(input: FixtureInput): unknown {
 }
 
 function constructFixture(id: string, expected: FixtureInput): unknown {
+  if (id === "elements/button_enabled") return api.Button().text("Approve").disabled(false).build();
+  if (id === "elements/button_disabled") return api.Button().text("Approve").disabled(true).build();
+  if (id === "elements/button_disabled_reason") return api.Button().text("Approve").disabled(true).disabledReason("Pending").build();
+  if (id === "elements/button_disabled_at_limit") return api.Button().text("Approve").disabled(true).disabledReason("😀".repeat(150)).build();
   if (id === "elements/button_agent_prompt") return api.Button().text("Summarize").agentPrompt("Summarize this incident.").build();
   if (id === "elements/button_agent_prompt_display") return api.Button().text("Summarize").actionId("summarize").agentPrompt("Summarize this incident.").agentPromptDisplay("x".repeat(80)).build();
   if (id === "elements/button_agent_prompt_at_limit") return api.Button().text("Summarize").agentPrompt("😀".repeat(4000)).build();
@@ -545,6 +549,9 @@ const invalidCases: Record<string, () => unknown> = {
   "rich-text-file-url-empty": () => richTextFile({fileId: "F12345678", url: ""}),
   "text-empty": () => plainText(""),
   "text-too-long": () => plainText("x".repeat(3001)),
+  "disabled-reason-missing-flag": () => api.Button().text("Approve").disabledReason("Pending").build(),
+  "disabled-reason-false": () => api.Button().text("Approve").disabled(false).disabledReason("Pending").build(),
+  "disabled-reason-too-long": () => api.Button().text("Approve").disabled(true).disabledReason("😀".repeat(151)).build(),
   "button-agent-prompt-too-long": () => api.Button().text("A").agentPrompt("😀".repeat(4001)).build(),
   "button-agent-prompt-display-without-prompt": () => api.Button().text("A").agentPromptDisplay("").build(),
   "button-action-id-too-long": () =>

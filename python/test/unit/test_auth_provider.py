@@ -96,3 +96,15 @@ def test_parser_rejects_invalid_fallback_discriminators(kind):
     wire["fallback"] = [{"type": kind}]
     with pytest.raises(TypeMismatchError):
         AuthProviderBlock.from_dict(wire)
+
+
+@pytest.mark.parametrize(("flag", "reason"), [(False, None), (True, "Pending")])
+def test_overflow_preserves_control_state(flag, reason):
+    menu = OverflowMenu(
+        "account", [Option("Switch", "switch")], disabled=flag, disabled_reason=reason
+    )
+    wire = json.loads(str(AuthProviderBlock("github", "GitHub", False, accessory=menu)))
+    assert json.loads(str(AuthProviderBlock.from_dict(wire))) == wire
+    wire["accessory"]["disabled_reason"] = "invalid"
+    with pytest.raises(TypeMismatchError):
+        AuthProviderBlock.from_dict(wire)

@@ -1,0 +1,12 @@
+{
+  "type": "button",
+  "text": {
+    "type": "plain_text",
+    "text": "Approve"
+  },
+  "disabled": true,
+  "disabled_reason": {
+    "type": "plain_text",
+    "text": "Pending"
+  }
+}

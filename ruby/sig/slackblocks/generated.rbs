@@ -428,10 +428,12 @@ module Slackblocks
     attr_reader accessibility_label: (String)?
     attr_reader agent_prompt: (String)?
     attr_reader agent_prompt_display: (String)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (text: String | PlainText, ?action_id: (String)?, ?url: (String)?, ?value: (String)?, ?style: (:primary | :danger)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?agent_prompt: (String)?, ?agent_prompt_display: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (text: String | PlainText, ?action_id: (String)?, ?url: (String)?, ?value: (String)?, ?style: (:primary | :danger)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?agent_prompt: (String)?, ?agent_prompt_display: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ButtonElement
-    def self.[]: (text: String | PlainText, ?action_id: (String)?, ?url: (String)?, ?value: (String)?, ?style: (:primary | :danger)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?agent_prompt: (String)?, ?agent_prompt_display: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ButtonElement
+    def initialize: (text: String | PlainText, ?action_id: (String)?, ?url: (String)?, ?value: (String)?, ?style: (:primary | :danger)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?agent_prompt: (String)?, ?agent_prompt_display: (String)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (text: String | PlainText, ?action_id: (String)?, ?url: (String)?, ?value: (String)?, ?style: (:primary | :danger)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?agent_prompt: (String)?, ?agent_prompt_display: (String)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ButtonElement
+    def self.[]: (text: String | PlainText, ?action_id: (String)?, ?url: (String)?, ?value: (String)?, ?style: (:primary | :danger)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?agent_prompt: (String)?, ?agent_prompt_display: (String)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ButtonElement
   end
 
   class ChannelMultiSelectElement
@@ -444,10 +446,12 @@ module Slackblocks
     attr_reader max_selected_items: (Integer)?
     attr_reader focus_on_load: (bool)?
     attr_reader placeholder: (PlainText)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?initial_channels: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?initial_channels: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ChannelMultiSelectElement
-    def self.[]: (?action_id: (String)?, ?initial_channels: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ChannelMultiSelectElement
+    def initialize: (?action_id: (String)?, ?initial_channels: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?initial_channels: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ChannelMultiSelectElement
+    def self.[]: (?action_id: (String)?, ?initial_channels: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ChannelMultiSelectElement
   end
 
   class ChannelSelectElement
@@ -460,10 +464,12 @@ module Slackblocks
     attr_reader confirm: (Confirmation)?
     attr_reader focus_on_load: (bool)?
     attr_reader placeholder: (PlainText)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?initial_channel: (String)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?initial_channel: (String)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ChannelSelectElement
-    def self.[]: (?action_id: (String)?, ?initial_channel: (String)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ChannelSelectElement
+    def initialize: (?action_id: (String)?, ?initial_channel: (String)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?initial_channel: (String)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ChannelSelectElement
+    def self.[]: (?action_id: (String)?, ?initial_channel: (String)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ChannelSelectElement
   end
 
   class CheckboxesElement
@@ -475,10 +481,12 @@ module Slackblocks
     attr_reader initial_options: (Array[Option])?
     attr_reader confirm: (Confirmation)?
     attr_reader focus_on_load: (bool)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (options: Array[Option], ?action_id: (String)?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (options: Array[Option], ?action_id: (String)?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> CheckboxesElement
-    def self.[]: (options: Array[Option], ?action_id: (String)?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> CheckboxesElement
+    def initialize: (options: Array[Option], ?action_id: (String)?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (options: Array[Option], ?action_id: (String)?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> CheckboxesElement
+    def self.[]: (options: Array[Option], ?action_id: (String)?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> CheckboxesElement
   end
 
   class ConversationMultiSelectElement
@@ -493,10 +501,12 @@ module Slackblocks
     attr_reader max_selected_items: (Integer)?
     attr_reader focus_on_load: (bool)?
     attr_reader placeholder: (PlainText)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?initial_conversations: (Array[String])?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?initial_conversations: (Array[String])?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ConversationMultiSelectElement
-    def self.[]: (?action_id: (String)?, ?initial_conversations: (Array[String])?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ConversationMultiSelectElement
+    def initialize: (?action_id: (String)?, ?initial_conversations: (Array[String])?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?initial_conversations: (Array[String])?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ConversationMultiSelectElement
+    def self.[]: (?action_id: (String)?, ?initial_conversations: (Array[String])?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ConversationMultiSelectElement
   end
 
   class ConversationSelectElement
@@ -511,10 +521,12 @@ module Slackblocks
     attr_reader confirm: (Confirmation)?
     attr_reader focus_on_load: (bool)?
     attr_reader placeholder: (PlainText)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?initial_conversation: (String)?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?initial_conversation: (String)?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ConversationSelectElement
-    def self.[]: (?action_id: (String)?, ?initial_conversation: (String)?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ConversationSelectElement
+    def initialize: (?action_id: (String)?, ?initial_conversation: (String)?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?initial_conversation: (String)?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ConversationSelectElement
+    def self.[]: (?action_id: (String)?, ?initial_conversation: (String)?, ?default_to_current_conversation: (bool)?, ?filter: (ConversationFilter)?, ?response_url_enabled: (bool)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ConversationSelectElement
   end
 
   class DatePickerElement
@@ -526,10 +538,12 @@ module Slackblocks
     attr_reader confirm: (Confirmation)?
     attr_reader focus_on_load: (bool)?
     attr_reader placeholder: (PlainText)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?initial_date: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?initial_date: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> DatePickerElement
-    def self.[]: (?action_id: (String)?, ?initial_date: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> DatePickerElement
+    def initialize: (?action_id: (String)?, ?initial_date: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?initial_date: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> DatePickerElement
+    def self.[]: (?action_id: (String)?, ?initial_date: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> DatePickerElement
   end
 
   class DateTimePickerElement
@@ -540,10 +554,12 @@ module Slackblocks
     attr_reader initial_date_time: (Integer)?
     attr_reader confirm: (Confirmation)?
     attr_reader focus_on_load: (bool)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?initial_date_time: (Integer)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?initial_date_time: (Integer)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> DateTimePickerElement
-    def self.[]: (?action_id: (String)?, ?initial_date_time: (Integer)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> DateTimePickerElement
+    def initialize: (?action_id: (String)?, ?initial_date_time: (Integer)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?initial_date_time: (Integer)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> DateTimePickerElement
+    def self.[]: (?action_id: (String)?, ?initial_date_time: (Integer)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> DateTimePickerElement
   end
 
   class EmailInputElement
@@ -555,10 +571,12 @@ module Slackblocks
     attr_reader dispatch_action_config: (DispatchActionConfiguration)?
     attr_reader focus_on_load: (bool)?
     attr_reader placeholder: (PlainText)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> EmailInputElement
-    def self.[]: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> EmailInputElement
+    def initialize: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> EmailInputElement
+    def self.[]: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> EmailInputElement
   end
 
   class ExternalMultiSelectElement
@@ -572,10 +590,12 @@ module Slackblocks
     attr_reader max_selected_items: (Integer)?
     attr_reader focus_on_load: (bool)?
     attr_reader placeholder: (PlainText)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalMultiSelectElement
-    def self.[]: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalMultiSelectElement
+    def initialize: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalMultiSelectElement
+    def self.[]: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalMultiSelectElement
   end
 
   class ExternalSelectElement
@@ -588,10 +608,12 @@ module Slackblocks
     attr_reader confirm: (Confirmation)?
     attr_reader focus_on_load: (bool)?
     attr_reader placeholder: (PlainText)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalSelectElement
-    def self.[]: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalSelectElement
+    def initialize: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalSelectElement
+    def self.[]: (?action_id: (String)?, ?min_query_length: (Integer)?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalSelectElement
   end
 
   class FeedbackButtonsElement
@@ -601,10 +623,12 @@ module Slackblocks
     attr_reader positive_button: FeedbackButton
     attr_reader negative_button: FeedbackButton
     attr_reader action_id: (String)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (positive_button: FeedbackButton, negative_button: FeedbackButton, ?action_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (positive_button: FeedbackButton, negative_button: FeedbackButton, ?action_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FeedbackButtonsElement
-    def self.[]: (positive_button: FeedbackButton, negative_button: FeedbackButton, ?action_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FeedbackButtonsElement
+    def initialize: (positive_button: FeedbackButton, negative_button: FeedbackButton, ?action_id: (String)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (positive_button: FeedbackButton, negative_button: FeedbackButton, ?action_id: (String)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FeedbackButtonsElement
+    def self.[]: (positive_button: FeedbackButton, negative_button: FeedbackButton, ?action_id: (String)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FeedbackButtonsElement
   end
 
   class FileInputElement
@@ -614,10 +638,12 @@ module Slackblocks
     attr_reader action_id: (String)?
     attr_reader filetypes: (Array[String])?
     attr_reader max_files: (Integer)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?filetypes: (Array[String])?, ?max_files: (Integer)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?filetypes: (Array[String])?, ?max_files: (Integer)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FileInputElement
-    def self.[]: (?action_id: (String)?, ?filetypes: (Array[String])?, ?max_files: (Integer)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FileInputElement
+    def initialize: (?action_id: (String)?, ?filetypes: (Array[String])?, ?max_files: (Integer)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?filetypes: (Array[String])?, ?max_files: (Integer)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FileInputElement
+    def self.[]: (?action_id: (String)?, ?filetypes: (Array[String])?, ?max_files: (Integer)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FileInputElement
   end
 
   class IconButtonElement
@@ -631,10 +657,12 @@ module Slackblocks
     attr_reader confirm: (Confirmation)?
     attr_reader accessibility_label: (String)?
     attr_reader visible_to_user_ids: (Array[String])?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (text: String | PlainText, ?icon: (:trash)?, ?action_id: (String)?, ?value: (String)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?visible_to_user_ids: (Array[String])?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (text: String | PlainText, ?icon: (:trash)?, ?action_id: (String)?, ?value: (String)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?visible_to_user_ids: (Array[String])?, ?additional_fields: Hash[String | Symbol, untyped]?) -> IconButtonElement
-    def self.[]: (text: String | PlainText, ?icon: (:trash)?, ?action_id: (String)?, ?value: (String)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?visible_to_user_ids: (Array[String])?, ?additional_fields: Hash[String | Symbol, untyped]?) -> IconButtonElement
+    def initialize: (text: String | PlainText, ?icon: (:trash)?, ?action_id: (String)?, ?value: (String)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?visible_to_user_ids: (Array[String])?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (text: String | PlainText, ?icon: (:trash)?, ?action_id: (String)?, ?value: (String)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?visible_to_user_ids: (Array[String])?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> IconButtonElement
+    def self.[]: (text: String | PlainText, ?icon: (:trash)?, ?action_id: (String)?, ?value: (String)?, ?confirm: (Confirmation)?, ?accessibility_label: (String)?, ?visible_to_user_ids: (Array[String])?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> IconButtonElement
   end
 
   class ImageElement
@@ -662,10 +690,12 @@ module Slackblocks
     attr_reader dispatch_action_config: (DispatchActionConfiguration)?
     attr_reader focus_on_load: (bool)?
     attr_reader placeholder: (PlainText)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (is_decimal_allowed: bool, ?action_id: (String)?, ?initial_value: (String)?, ?min_value: (String | Integer | Float)?, ?max_value: (String | Integer | Float)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (is_decimal_allowed: bool, ?action_id: (String)?, ?initial_value: (String)?, ?min_value: (String | Integer | Float)?, ?max_value: (String | Integer | Float)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> NumberInputElement
-    def self.[]: (is_decimal_allowed: bool, ?action_id: (String)?, ?initial_value: (String)?, ?min_value: (String | Integer | Float)?, ?max_value: (String | Integer | Float)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> NumberInputElement
+    def initialize: (is_decimal_allowed: bool, ?action_id: (String)?, ?initial_value: (String)?, ?min_value: (String | Integer | Float)?, ?max_value: (String | Integer | Float)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (is_decimal_allowed: bool, ?action_id: (String)?, ?initial_value: (String)?, ?min_value: (String | Integer | Float)?, ?max_value: (String | Integer | Float)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> NumberInputElement
+    def self.[]: (is_decimal_allowed: bool, ?action_id: (String)?, ?initial_value: (String)?, ?min_value: (String | Integer | Float)?, ?max_value: (String | Integer | Float)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> NumberInputElement
   end
 
   class OverflowElement
@@ -674,10 +704,12 @@ module Slackblocks
     attr_reader action_id: (String)?
     attr_reader options: Array[Option]
     attr_reader confirm: (Confirmation)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (options: Array[Option], ?action_id: (String)?, ?confirm: (Confirmation)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (options: Array[Option], ?action_id: (String)?, ?confirm: (Confirmation)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> OverflowElement
-    def self.[]: (options: Array[Option], ?action_id: (String)?, ?confirm: (Confirmation)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> OverflowElement
+    def initialize: (options: Array[Option], ?action_id: (String)?, ?confirm: (Confirmation)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (options: Array[Option], ?action_id: (String)?, ?confirm: (Confirmation)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> OverflowElement
+    def self.[]: (options: Array[Option], ?action_id: (String)?, ?confirm: (Confirmation)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> OverflowElement
   end
 
   class PlainTextInputElement
@@ -692,10 +724,12 @@ module Slackblocks
     attr_reader dispatch_action_config: (DispatchActionConfiguration)?
     attr_reader focus_on_load: (bool)?
     attr_reader placeholder: (PlainText)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?initial_value: (String)?, ?multiline: (bool)?, ?min_length: (Integer)?, ?max_length: (Integer)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?multiline: (bool)?, ?min_length: (Integer)?, ?max_length: (Integer)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> PlainTextInputElement
-    def self.[]: (?action_id: (String)?, ?initial_value: (String)?, ?multiline: (bool)?, ?min_length: (Integer)?, ?max_length: (Integer)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> PlainTextInputElement
+    def initialize: (?action_id: (String)?, ?initial_value: (String)?, ?multiline: (bool)?, ?min_length: (Integer)?, ?max_length: (Integer)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?multiline: (bool)?, ?min_length: (Integer)?, ?max_length: (Integer)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> PlainTextInputElement
+    def self.[]: (?action_id: (String)?, ?initial_value: (String)?, ?multiline: (bool)?, ?min_length: (Integer)?, ?max_length: (Integer)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> PlainTextInputElement
   end
 
   class RadioButtonsElement
@@ -707,10 +741,12 @@ module Slackblocks
     attr_reader initial_option: (Option)?
     attr_reader confirm: (Confirmation)?
     attr_reader focus_on_load: (bool)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (options: Array[Option], ?action_id: (String)?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (options: Array[Option], ?action_id: (String)?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RadioButtonsElement
-    def self.[]: (options: Array[Option], ?action_id: (String)?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RadioButtonsElement
+    def initialize: (options: Array[Option], ?action_id: (String)?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (options: Array[Option], ?action_id: (String)?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RadioButtonsElement
+    def self.[]: (options: Array[Option], ?action_id: (String)?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RadioButtonsElement
   end
 
   class RichTextInputElement
@@ -724,10 +760,12 @@ module Slackblocks
     attr_reader placeholder: (PlainText)?
     attr_reader min_lines: (Integer)?
     attr_reader max_lines: (Integer)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (action_id: String, ?initial_value: (RichTextBlock)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?min_lines: (Integer)?, ?max_lines: (Integer)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (action_id: String, ?initial_value: (RichTextBlock)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?min_lines: (Integer)?, ?max_lines: (Integer)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextInputElement
-    def self.[]: (action_id: String, ?initial_value: (RichTextBlock)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?min_lines: (Integer)?, ?max_lines: (Integer)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextInputElement
+    def initialize: (action_id: String, ?initial_value: (RichTextBlock)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?min_lines: (Integer)?, ?max_lines: (Integer)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (action_id: String, ?initial_value: (RichTextBlock)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?min_lines: (Integer)?, ?max_lines: (Integer)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextInputElement
+    def self.[]: (action_id: String, ?initial_value: (RichTextBlock)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?min_lines: (Integer)?, ?max_lines: (Integer)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextInputElement
   end
 
   class StaticMultiSelectElement
@@ -742,10 +780,12 @@ module Slackblocks
     attr_reader max_selected_items: (Integer)?
     attr_reader focus_on_load: (bool)?
     attr_reader placeholder: (PlainText)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticMultiSelectElement
-    def self.[]: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticMultiSelectElement
+    def initialize: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticMultiSelectElement
+    def self.[]: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_options: (Array[Option])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticMultiSelectElement
   end
 
   class StaticSelectElement
@@ -759,10 +799,12 @@ module Slackblocks
     attr_reader confirm: (Confirmation)?
     attr_reader focus_on_load: (bool)?
     attr_reader placeholder: (PlainText)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticSelectElement
-    def self.[]: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticSelectElement
+    def initialize: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticSelectElement
+    def self.[]: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticSelectElement
   end
 
   class TimePickerElement
@@ -775,10 +817,12 @@ module Slackblocks
     attr_reader confirm: (Confirmation)?
     attr_reader focus_on_load: (bool)?
     attr_reader placeholder: (PlainText)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?initial_time: (String)?, ?timezone: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?initial_time: (String)?, ?timezone: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> TimePickerElement
-    def self.[]: (?action_id: (String)?, ?initial_time: (String)?, ?timezone: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> TimePickerElement
+    def initialize: (?action_id: (String)?, ?initial_time: (String)?, ?timezone: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?initial_time: (String)?, ?timezone: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> TimePickerElement
+    def self.[]: (?action_id: (String)?, ?initial_time: (String)?, ?timezone: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> TimePickerElement
   end
 
   class UrlInputElement
@@ -790,10 +834,12 @@ module Slackblocks
     attr_reader dispatch_action_config: (DispatchActionConfiguration)?
     attr_reader focus_on_load: (bool)?
     attr_reader placeholder: (PlainText)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UrlInputElement
-    def self.[]: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UrlInputElement
+    def initialize: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UrlInputElement
+    def self.[]: (?action_id: (String)?, ?initial_value: (String)?, ?dispatch_action_config: (DispatchActionConfiguration)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UrlInputElement
   end
 
   class UserMultiSelectElement
@@ -806,10 +852,12 @@ module Slackblocks
     attr_reader max_selected_items: (Integer)?
     attr_reader focus_on_load: (bool)?
     attr_reader placeholder: (PlainText)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?initial_users: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?initial_users: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UserMultiSelectElement
-    def self.[]: (?action_id: (String)?, ?initial_users: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UserMultiSelectElement
+    def initialize: (?action_id: (String)?, ?initial_users: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?initial_users: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UserMultiSelectElement
+    def self.[]: (?action_id: (String)?, ?initial_users: (Array[String])?, ?confirm: (Confirmation)?, ?max_selected_items: (Integer)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UserMultiSelectElement
   end
 
   class UserSelectElement
@@ -821,10 +869,12 @@ module Slackblocks
     attr_reader confirm: (Confirmation)?
     attr_reader focus_on_load: (bool)?
     attr_reader placeholder: (PlainText)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?initial_user: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?initial_user: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UserSelectElement
-    def self.[]: (?action_id: (String)?, ?initial_user: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UserSelectElement
+    def initialize: (?action_id: (String)?, ?initial_user: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?initial_user: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UserSelectElement
+    def self.[]: (?action_id: (String)?, ?initial_user: (String)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> UserSelectElement
   end
 
   class WorkflowButtonElement
@@ -836,10 +886,12 @@ module Slackblocks
     attr_reader confirm: (Confirmation)?
     attr_reader style: (:primary | :danger)?
     attr_reader accessibility_label: (String)?
+    attr_reader disabled: (bool)?
+    attr_reader disabled_reason: (PlainText)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (text: String | PlainText, workflow: Workflow, action_id: String, ?confirm: (Confirmation)?, ?style: (:primary | :danger)?, ?accessibility_label: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (text: String | PlainText, workflow: Workflow, action_id: String, ?confirm: (Confirmation)?, ?style: (:primary | :danger)?, ?accessibility_label: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> WorkflowButtonElement
-    def self.[]: (text: String | PlainText, workflow: Workflow, action_id: String, ?confirm: (Confirmation)?, ?style: (:primary | :danger)?, ?accessibility_label: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> WorkflowButtonElement
+    def initialize: (text: String | PlainText, workflow: Workflow, action_id: String, ?confirm: (Confirmation)?, ?style: (:primary | :danger)?, ?accessibility_label: (String)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (text: String | PlainText, workflow: Workflow, action_id: String, ?confirm: (Confirmation)?, ?style: (:primary | :danger)?, ?accessibility_label: (String)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> WorkflowButtonElement
+    def self.[]: (text: String | PlainText, workflow: Workflow, action_id: String, ?confirm: (Confirmation)?, ?style: (:primary | :danger)?, ?accessibility_label: (String)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> WorkflowButtonElement
   end
 
   class AreaChart

@@ -4,6 +4,24 @@ defmodule Slackblocks.Internal.Rules do
   import Slackblocks.Internal.Value, only: [fail: 3]
 
   def validate(name, wire, path, context) do
+    if Map.has_key?(wire, "disabled_reason") and String.ends_with?(name, "Element") and
+         name != "ImageElement" do
+      case Map.fetch(wire, "disabled") do
+        :error ->
+          fail(:missing_required, path ++ ["disabled"], "required with disabled_reason")
+
+        {:ok, true} ->
+          :ok
+
+        _ ->
+          fail(
+            :invalid_usage,
+            path ++ ["disabled"],
+            "disabled_reason requires disabled to be true"
+          )
+      end
+    end
+
     local(name, wire, path)
 
     if name == "TaskCardBlock" and context not in [:local, :plan] and wire["status"] == "pending",

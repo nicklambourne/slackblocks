@@ -47,6 +47,16 @@ final readonly class RichTextInputElement extends Value implements Element, Inpu
      */
     public int|null $maxLines;
 
+    /** Sets whether interaction is disabled. Omit for Slack's enabled default.
+     * @var bool|null
+     */
+    public bool|null $disabled;
+
+    /** Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+     * @var PlainText|null
+     */
+    public PlainText|null $disabledReason;
+
     /**
      * @param string $actionId Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
      * @param RichTextBlock|null $initialValue Sets the rich text present when the input loads.
@@ -55,6 +65,8 @@ final readonly class RichTextInputElement extends Value implements Element, Inpu
      * @param PlainText|string|null $placeholder Sets the placeholder text shown before a value is chosen.
      * @param int|null $minLines Sets the minimum visible height of the input, in lines.
      * @param int|null $maxLines Sets the maximum visible height of the input, in lines.
+     * @param bool|null $disabled Sets whether interaction is disabled. Omit for Slack's enabled default.
+     * @param PlainText|string|null $disabledReason Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
      * @param JsonObject|null $extensions Additional JSON fields; modeled names and type are reserved.
      */
     public function __construct(
@@ -66,6 +78,8 @@ final readonly class RichTextInputElement extends Value implements Element, Inpu
         int|null $minLines = null,
         int|null $maxLines = null,
         ?JsonObject $extensions = null,
+        bool|null $disabled = null,
+        PlainText|string|null $disabledReason = null,
     ) {
         $this->actionId = $actionId;
         $this->initialValue = $initialValue;
@@ -74,6 +88,8 @@ final readonly class RichTextInputElement extends Value implements Element, Inpu
         $this->placeholder = is_string($placeholder) ? new PlainText($placeholder) : $placeholder;
         $this->minLines = $minLines;
         $this->maxLines = $maxLines;
+        $this->disabled = $disabled;
+        $this->disabledReason = is_string($disabledReason) ? new PlainText($disabledReason) : $disabledReason;
         parent::__construct($extensions);
     }
 }

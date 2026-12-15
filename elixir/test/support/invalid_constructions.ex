@@ -4,6 +4,20 @@ defmodule Slackblocks.Test.InvalidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"disabled-reason-too-long",
+       fn ->
+         Elements.Button.new!(
+           text: "Approve",
+           disabled: true,
+           disabled_reason: String.duplicate("😀", 151)
+         )
+       end},
+      {"disabled-reason-false",
+       fn ->
+         Elements.Button.new!(text: "Approve", disabled: false, disabled_reason: "Pending")
+       end},
+      {"disabled-reason-missing-flag",
+       fn -> Elements.Button.new!(text: "Approve", disabled_reason: "Pending") end},
       {"rich-text-color-value-empty", fn -> RichText.Color.new!(value: "") end},
       {"rich-text-color-preformatted",
        fn ->
