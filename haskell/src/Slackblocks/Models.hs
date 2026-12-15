@@ -2350,7 +2350,7 @@ data ButtonElementFields = ButtonElementFields
     buttonElementAgentPrompt :: Maybe (Text),
     -- | Sets the collapsed Slackbot message text in place of the full prompt. Requires agent_prompt. Omit this field to let Slack use the button text; the full prompt remains expandable. Optional; Nothing omits the field. Factory default: @Nothing@.
     buttonElementAgentPromptDisplay :: Maybe (Text),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withButtonElementDisabled' to change it. Other modeled and reserved keys are rejected.
     buttonElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2383,11 +2383,11 @@ wireButtonElement fields =
 
 instance ToJSON ButtonElement where toJSON (CheckedButtonElement fields _ _) = wireButtonElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 buttonElementDisabled :: ButtonElement -> Maybe Bool
 buttonElementDisabled (CheckedButtonElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 buttonElementDisabledReason :: ButtonElement -> Maybe PlainText
 buttonElementDisabledReason (CheckedButtonElement _ _ reason) = reason
 
@@ -2433,7 +2433,7 @@ data ChannelMultiSelectElementFields = ChannelMultiSelectElementFields
     channelMultiSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     channelMultiSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withChannelMultiSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     channelMultiSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2466,11 +2466,11 @@ wireChannelMultiSelectElement fields =
 
 instance ToJSON ChannelMultiSelectElement where toJSON (CheckedChannelMultiSelectElement fields _ _) = wireChannelMultiSelectElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 channelMultiSelectElementDisabled :: ChannelMultiSelectElement -> Maybe Bool
 channelMultiSelectElementDisabled (CheckedChannelMultiSelectElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 channelMultiSelectElementDisabledReason :: ChannelMultiSelectElement -> Maybe PlainText
 channelMultiSelectElementDisabledReason (CheckedChannelMultiSelectElement _ _ reason) = reason
 
@@ -2514,7 +2514,7 @@ data ChannelSelectElementFields = ChannelSelectElementFields
     channelSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     channelSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withChannelSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     channelSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2547,11 +2547,11 @@ wireChannelSelectElement fields =
 
 instance ToJSON ChannelSelectElement where toJSON (CheckedChannelSelectElement fields _ _) = wireChannelSelectElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 channelSelectElementDisabled :: ChannelSelectElement -> Maybe Bool
 channelSelectElementDisabled (CheckedChannelSelectElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 channelSelectElementDisabledReason :: ChannelSelectElement -> Maybe PlainText
 channelSelectElementDisabledReason (CheckedChannelSelectElement _ _ reason) = reason
 
@@ -2592,7 +2592,7 @@ data CheckboxesElementFields = CheckboxesElementFields
     checkboxesElementConfirm :: Maybe (ConfirmationDialogue),
     -- | Sets whether the element receives focus when the view opens. Only one element per view may do so. Optional; Nothing omits the field. Factory default: @Nothing@.
     checkboxesElementFocusOnLoad :: Maybe (Bool),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withCheckboxesElementDisabled' to change it. Other modeled and reserved keys are rejected.
     checkboxesElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2625,11 +2625,11 @@ wireCheckboxesElement fields =
 
 instance ToJSON CheckboxesElement where toJSON (CheckedCheckboxesElement fields _ _) = wireCheckboxesElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 checkboxesElementDisabled :: CheckboxesElement -> Maybe Bool
 checkboxesElementDisabled (CheckedCheckboxesElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 checkboxesElementDisabledReason :: CheckboxesElement -> Maybe PlainText
 checkboxesElementDisabledReason (CheckedCheckboxesElement _ _ reason) = reason
 
@@ -2675,7 +2675,7 @@ data ConversationMultiSelectElementFields = ConversationMultiSelectElementFields
     conversationMultiSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     conversationMultiSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withConversationMultiSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     conversationMultiSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2708,11 +2708,11 @@ wireConversationMultiSelectElement fields =
 
 instance ToJSON ConversationMultiSelectElement where toJSON (CheckedConversationMultiSelectElement fields _ _) = wireConversationMultiSelectElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 conversationMultiSelectElementDisabled :: ConversationMultiSelectElement -> Maybe Bool
 conversationMultiSelectElementDisabled (CheckedConversationMultiSelectElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 conversationMultiSelectElementDisabledReason :: ConversationMultiSelectElement -> Maybe PlainText
 conversationMultiSelectElementDisabledReason (CheckedConversationMultiSelectElement _ _ reason) = reason
 
@@ -2762,7 +2762,7 @@ data ConversationSelectElementFields = ConversationSelectElementFields
     conversationSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     conversationSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withConversationSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     conversationSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2795,11 +2795,11 @@ wireConversationSelectElement fields =
 
 instance ToJSON ConversationSelectElement where toJSON (CheckedConversationSelectElement fields _ _) = wireConversationSelectElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 conversationSelectElementDisabled :: ConversationSelectElement -> Maybe Bool
 conversationSelectElementDisabled (CheckedConversationSelectElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 conversationSelectElementDisabledReason :: ConversationSelectElement -> Maybe PlainText
 conversationSelectElementDisabledReason (CheckedConversationSelectElement _ _ reason) = reason
 
@@ -2843,7 +2843,7 @@ data DatePickerElementFields = DatePickerElementFields
     datePickerElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @date_picker.placeholder@.
     datePickerElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withDatePickerElementDisabled' to change it. Other modeled and reserved keys are rejected.
     datePickerElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2876,11 +2876,11 @@ wireDatePickerElement fields =
 
 instance ToJSON DatePickerElement where toJSON (CheckedDatePickerElement fields _ _) = wireDatePickerElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 datePickerElementDisabled :: DatePickerElement -> Maybe Bool
 datePickerElementDisabled (CheckedDatePickerElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 datePickerElementDisabledReason :: DatePickerElement -> Maybe PlainText
 datePickerElementDisabledReason (CheckedDatePickerElement _ _ reason) = reason
 
@@ -2918,7 +2918,7 @@ data DateTimePickerElementFields = DateTimePickerElementFields
     dateTimePickerElementConfirm :: Maybe (ConfirmationDialogue),
     -- | Sets whether the element receives focus when the view opens. Only one element per view may do so. Optional; Nothing omits the field. Factory default: @Nothing@.
     dateTimePickerElementFocusOnLoad :: Maybe (Bool),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withDateTimePickerElementDisabled' to change it. Other modeled and reserved keys are rejected.
     dateTimePickerElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2951,11 +2951,11 @@ wireDateTimePickerElement fields =
 
 instance ToJSON DateTimePickerElement where toJSON (CheckedDateTimePickerElement fields _ _) = wireDateTimePickerElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 dateTimePickerElementDisabled :: DateTimePickerElement -> Maybe Bool
 dateTimePickerElementDisabled (CheckedDateTimePickerElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 dateTimePickerElementDisabledReason :: DateTimePickerElement -> Maybe PlainText
 dateTimePickerElementDisabledReason (CheckedDateTimePickerElement _ _ reason) = reason
 
@@ -2994,7 +2994,7 @@ data EmailInputElementFields = EmailInputElementFields
     emailInputElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @email_input.placeholder@.
     emailInputElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withEmailInputElementDisabled' to change it. Other modeled and reserved keys are rejected.
     emailInputElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3027,11 +3027,11 @@ wireEmailInputElement fields =
 
 instance ToJSON EmailInputElement where toJSON (CheckedEmailInputElement fields _ _) = wireEmailInputElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 emailInputElementDisabled :: EmailInputElement -> Maybe Bool
 emailInputElementDisabled (CheckedEmailInputElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 emailInputElementDisabledReason :: EmailInputElement -> Maybe PlainText
 emailInputElementDisabledReason (CheckedEmailInputElement _ _ reason) = reason
 
@@ -3076,7 +3076,7 @@ data ExternalMultiSelectElementFields = ExternalMultiSelectElementFields
     externalMultiSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     externalMultiSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withExternalMultiSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     externalMultiSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3109,11 +3109,11 @@ wireExternalMultiSelectElement fields =
 
 instance ToJSON ExternalMultiSelectElement where toJSON (CheckedExternalMultiSelectElement fields _ _) = wireExternalMultiSelectElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 externalMultiSelectElementDisabled :: ExternalMultiSelectElement -> Maybe Bool
 externalMultiSelectElementDisabled (CheckedExternalMultiSelectElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 externalMultiSelectElementDisabledReason :: ExternalMultiSelectElement -> Maybe PlainText
 externalMultiSelectElementDisabledReason (CheckedExternalMultiSelectElement _ _ reason) = reason
 
@@ -3158,7 +3158,7 @@ data ExternalSelectElementFields = ExternalSelectElementFields
     externalSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     externalSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withExternalSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     externalSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3191,11 +3191,11 @@ wireExternalSelectElement fields =
 
 instance ToJSON ExternalSelectElement where toJSON (CheckedExternalSelectElement fields _ _) = wireExternalSelectElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 externalSelectElementDisabled :: ExternalSelectElement -> Maybe Bool
 externalSelectElementDisabled (CheckedExternalSelectElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 externalSelectElementDisabledReason :: ExternalSelectElement -> Maybe PlainText
 externalSelectElementDisabledReason (CheckedExternalSelectElement _ _ reason) = reason
 
@@ -3233,7 +3233,7 @@ data FeedbackButtonsElementFields = FeedbackButtonsElementFields
     feedbackButtonsElementNegativeButton :: FeedbackButton,
     -- | Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @action_id@.
     feedbackButtonsElementActionId :: Maybe (Text),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withFeedbackButtonsElementDisabled' to change it. Other modeled and reserved keys are rejected.
     feedbackButtonsElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3266,11 +3266,11 @@ wireFeedbackButtonsElement fields =
 
 instance ToJSON FeedbackButtonsElement where toJSON (CheckedFeedbackButtonsElement fields _ _) = wireFeedbackButtonsElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 feedbackButtonsElementDisabled :: FeedbackButtonsElement -> Maybe Bool
 feedbackButtonsElementDisabled (CheckedFeedbackButtonsElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 feedbackButtonsElementDisabledReason :: FeedbackButtonsElement -> Maybe PlainText
 feedbackButtonsElementDisabledReason (CheckedFeedbackButtonsElement _ _ reason) = reason
 
@@ -3304,7 +3304,7 @@ data FileInputElementFields = FileInputElementFields
     fileInputElementFiletypes :: Maybe ([Text]),
     -- | Sets the maximum number of files a user can upload. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @file_input.max_files@.
     fileInputElementMaxFiles :: Maybe (Integer),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withFileInputElementDisabled' to change it. Other modeled and reserved keys are rejected.
     fileInputElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3337,11 +3337,11 @@ wireFileInputElement fields =
 
 instance ToJSON FileInputElement where toJSON (CheckedFileInputElement fields _ _) = wireFileInputElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 fileInputElementDisabled :: FileInputElement -> Maybe Bool
 fileInputElementDisabled (CheckedFileInputElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 fileInputElementDisabledReason :: FileInputElement -> Maybe PlainText
 fileInputElementDisabledReason (CheckedFileInputElement _ _ reason) = reason
 
@@ -3384,7 +3384,7 @@ data IconButtonElementFields = IconButtonElementFields
     iconButtonElementAccessibilityLabel :: Maybe (Text),
     -- | Adds the IDs of users who can see this button. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @icon_button.visible_to_user_ids@.
     iconButtonElementVisibleToUserIds :: Maybe ([Text]),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withIconButtonElementDisabled' to change it. Other modeled and reserved keys are rejected.
     iconButtonElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3417,11 +3417,11 @@ wireIconButtonElement fields =
 
 instance ToJSON IconButtonElement where toJSON (CheckedIconButtonElement fields _ _) = wireIconButtonElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 iconButtonElementDisabled :: IconButtonElement -> Maybe Bool
 iconButtonElementDisabled (CheckedIconButtonElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 iconButtonElementDisabledReason :: IconButtonElement -> Maybe PlainText
 iconButtonElementDisabledReason (CheckedIconButtonElement _ _ reason) = reason
 
@@ -3523,7 +3523,7 @@ data NumberInputElementFields = NumberInputElementFields
     numberInputElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @number_input.placeholder@.
     numberInputElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withNumberInputElementDisabled' to change it. Other modeled and reserved keys are rejected.
     numberInputElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3556,11 +3556,11 @@ wireNumberInputElement fields =
 
 instance ToJSON NumberInputElement where toJSON (CheckedNumberInputElement fields _ _) = wireNumberInputElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 numberInputElementDisabled :: NumberInputElement -> Maybe Bool
 numberInputElementDisabled (CheckedNumberInputElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 numberInputElementDisabledReason :: NumberInputElement -> Maybe PlainText
 numberInputElementDisabledReason (CheckedNumberInputElement _ _ reason) = reason
 
@@ -3599,7 +3599,7 @@ data OverflowElementFields = OverflowElementFields
     overflowElementOptions :: [SelectOption],
     -- | Sets a confirmation dialog shown before the action is sent. Optional; Nothing omits the field. Factory default: @Nothing@.
     overflowElementConfirm :: Maybe (ConfirmationDialogue),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withOverflowElementDisabled' to change it. Other modeled and reserved keys are rejected.
     overflowElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3632,11 +3632,11 @@ wireOverflowElement fields =
 
 instance ToJSON OverflowElement where toJSON (CheckedOverflowElement fields _ _) = wireOverflowElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 overflowElementDisabled :: OverflowElement -> Maybe Bool
 overflowElementDisabled (CheckedOverflowElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 overflowElementDisabledReason :: OverflowElement -> Maybe PlainText
 overflowElementDisabledReason (CheckedOverflowElement _ _ reason) = reason
 
@@ -3681,7 +3681,7 @@ data PlainTextInputElementFields = PlainTextInputElementFields
     plainTextInputElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @plain_text_input.placeholder@.
     plainTextInputElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withPlainTextInputElementDisabled' to change it. Other modeled and reserved keys are rejected.
     plainTextInputElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3714,11 +3714,11 @@ wirePlainTextInputElement fields =
 
 instance ToJSON PlainTextInputElement where toJSON (CheckedPlainTextInputElement fields _ _) = wirePlainTextInputElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 plainTextInputElementDisabled :: PlainTextInputElement -> Maybe Bool
 plainTextInputElementDisabled (CheckedPlainTextInputElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 plainTextInputElementDisabledReason :: PlainTextInputElement -> Maybe PlainText
 plainTextInputElementDisabledReason (CheckedPlainTextInputElement _ _ reason) = reason
 
@@ -3762,7 +3762,7 @@ data RadioButtonsElementFields = RadioButtonsElementFields
     radioButtonsElementConfirm :: Maybe (ConfirmationDialogue),
     -- | Sets whether the element receives focus when the view opens. Only one element per view may do so. Optional; Nothing omits the field. Factory default: @Nothing@.
     radioButtonsElementFocusOnLoad :: Maybe (Bool),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withRadioButtonsElementDisabled' to change it. Other modeled and reserved keys are rejected.
     radioButtonsElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3795,11 +3795,11 @@ wireRadioButtonsElement fields =
 
 instance ToJSON RadioButtonsElement where toJSON (CheckedRadioButtonsElement fields _ _) = wireRadioButtonsElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 radioButtonsElementDisabled :: RadioButtonsElement -> Maybe Bool
 radioButtonsElementDisabled (CheckedRadioButtonsElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 radioButtonsElementDisabledReason :: RadioButtonsElement -> Maybe PlainText
 radioButtonsElementDisabledReason (CheckedRadioButtonsElement _ _ reason) = reason
 
@@ -3843,7 +3843,7 @@ data RichTextInputElementFields = RichTextInputElementFields
     richTextInputElementMinLines :: Maybe (Integer),
     -- | Sets the maximum visible height of the input, in lines. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text_input.max_lines@.
     richTextInputElementMaxLines :: Maybe (Integer),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withRichTextInputElementDisabled' to change it. Other modeled and reserved keys are rejected.
     richTextInputElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3876,11 +3876,11 @@ wireRichTextInputElement fields =
 
 instance ToJSON RichTextInputElement where toJSON (CheckedRichTextInputElement fields _ _) = wireRichTextInputElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 richTextInputElementDisabled :: RichTextInputElement -> Maybe Bool
 richTextInputElementDisabled (CheckedRichTextInputElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 richTextInputElementDisabledReason :: RichTextInputElement -> Maybe PlainText
 richTextInputElementDisabledReason (CheckedRichTextInputElement _ _ reason) = reason
 
@@ -3930,7 +3930,7 @@ data StaticMultiSelectElementFields = StaticMultiSelectElementFields
     staticMultiSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     staticMultiSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withStaticMultiSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     staticMultiSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3963,11 +3963,11 @@ wireStaticMultiSelectElement fields =
 
 instance ToJSON StaticMultiSelectElement where toJSON (CheckedStaticMultiSelectElement fields _ _) = wireStaticMultiSelectElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 staticMultiSelectElementDisabled :: StaticMultiSelectElement -> Maybe Bool
 staticMultiSelectElementDisabled (CheckedStaticMultiSelectElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 staticMultiSelectElementDisabledReason :: StaticMultiSelectElement -> Maybe PlainText
 staticMultiSelectElementDisabledReason (CheckedStaticMultiSelectElement _ _ reason) = reason
 
@@ -4016,7 +4016,7 @@ data StaticSelectElementFields = StaticSelectElementFields
     staticSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     staticSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withStaticSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     staticSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -4049,11 +4049,11 @@ wireStaticSelectElement fields =
 
 instance ToJSON StaticSelectElement where toJSON (CheckedStaticSelectElement fields _ _) = wireStaticSelectElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 staticSelectElementDisabled :: StaticSelectElement -> Maybe Bool
 staticSelectElementDisabled (CheckedStaticSelectElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 staticSelectElementDisabledReason :: StaticSelectElement -> Maybe PlainText
 staticSelectElementDisabledReason (CheckedStaticSelectElement _ _ reason) = reason
 
@@ -4098,7 +4098,7 @@ data TimePickerElementFields = TimePickerElementFields
     timePickerElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @time_picker.placeholder@.
     timePickerElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withTimePickerElementDisabled' to change it. Other modeled and reserved keys are rejected.
     timePickerElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -4131,11 +4131,11 @@ wireTimePickerElement fields =
 
 instance ToJSON TimePickerElement where toJSON (CheckedTimePickerElement fields _ _) = wireTimePickerElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 timePickerElementDisabled :: TimePickerElement -> Maybe Bool
 timePickerElementDisabled (CheckedTimePickerElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 timePickerElementDisabledReason :: TimePickerElement -> Maybe PlainText
 timePickerElementDisabledReason (CheckedTimePickerElement _ _ reason) = reason
 
@@ -4176,7 +4176,7 @@ data UrlInputElementFields = UrlInputElementFields
     urlInputElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @url_input.placeholder@.
     urlInputElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withUrlInputElementDisabled' to change it. Other modeled and reserved keys are rejected.
     urlInputElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -4209,11 +4209,11 @@ wireUrlInputElement fields =
 
 instance ToJSON UrlInputElement where toJSON (CheckedUrlInputElement fields _ _) = wireUrlInputElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 urlInputElementDisabled :: UrlInputElement -> Maybe Bool
 urlInputElementDisabled (CheckedUrlInputElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 urlInputElementDisabledReason :: UrlInputElement -> Maybe PlainText
 urlInputElementDisabledReason (CheckedUrlInputElement _ _ reason) = reason
 
@@ -4255,7 +4255,7 @@ data UserMultiSelectElementFields = UserMultiSelectElementFields
     userMultiSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     userMultiSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withUserMultiSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     userMultiSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -4288,11 +4288,11 @@ wireUserMultiSelectElement fields =
 
 instance ToJSON UserMultiSelectElement where toJSON (CheckedUserMultiSelectElement fields _ _) = wireUserMultiSelectElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 userMultiSelectElementDisabled :: UserMultiSelectElement -> Maybe Bool
 userMultiSelectElementDisabled (CheckedUserMultiSelectElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 userMultiSelectElementDisabledReason :: UserMultiSelectElement -> Maybe PlainText
 userMultiSelectElementDisabledReason (CheckedUserMultiSelectElement _ _ reason) = reason
 
@@ -4334,7 +4334,7 @@ data UserSelectElementFields = UserSelectElementFields
     userSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     userSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withUserSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     userSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -4367,11 +4367,11 @@ wireUserSelectElement fields =
 
 instance ToJSON UserSelectElement where toJSON (CheckedUserSelectElement fields _ _) = wireUserSelectElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 userSelectElementDisabled :: UserSelectElement -> Maybe Bool
 userSelectElementDisabled (CheckedUserSelectElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 userSelectElementDisabledReason :: UserSelectElement -> Maybe PlainText
 userSelectElementDisabledReason (CheckedUserSelectElement _ _ reason) = reason
 
@@ -4413,7 +4413,7 @@ data WorkflowButtonElementFields = WorkflowButtonElementFields
     workflowButtonElementStyle :: Maybe (ButtonStyle),
     -- | Sets the label read by screen readers in place of the visible text. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @workflow_button.accessibility_label@.
     workflowButtonElementAccessibilityLabel :: Maybe (Text),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withWorkflowButtonElementDisabled' to change it. Other modeled and reserved keys are rejected.
     workflowButtonElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -4446,11 +4446,11 @@ wireWorkflowButtonElement fields =
 
 instance ToJSON WorkflowButtonElement where toJSON (CheckedWorkflowButtonElement fields _ _) = wireWorkflowButtonElement fields
 
--- | Read the explicit flag, preserving False and omission.
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
 workflowButtonElementDisabled :: WorkflowButtonElement -> Maybe Bool
 workflowButtonElementDisabled (CheckedWorkflowButtonElement _ flag _) = flag
 
--- | Read the optional plain-text explanation.
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
 workflowButtonElementDisabledReason :: WorkflowButtonElement -> Maybe PlainText
 workflowButtonElementDisabledReason (CheckedWorkflowButtonElement _ _ reason) = reason
 

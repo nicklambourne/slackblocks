@@ -29,9 +29,14 @@ for (const [domain, type, member] of [
 }
 
 const button = pages.get("elements").split(/^## ButtonElement$/m)[1].split(/^## /m)[0];
-assert.equal([...button.matchAll(/^### ButtonElement — `[^`]+`$/gm)].length, 2, "both button constructor overloads must be documented");
+assert.equal([...button.matchAll(/^### ButtonElement — `[^`]+`$/gm)].length, 3, "all three button constructor overloads must be documented");
 assert.match(button, /public ButtonElement\([^\n]+additionalFields\)\n```/, "the original button constructor must remain documented");
-assert.match(button, /public ButtonElement\([^\n]+additionalFields = null, string\? agentPrompt = null, string\? agentPromptDisplay = null\)\n```/, "the extended button constructor must document prompt parameters after additionalFields");
+assert.match(button, /public ButtonElement\([^\n]+additionalFields, string\? agentPrompt, string\? agentPromptDisplay\)\n```/, "the original prompt overload must remain documented");
+assert.match(button, /public ButtonElement\([^\n]+additionalFields = null, string\? agentPrompt = null, string\? agentPromptDisplay = null, bool\? disabled = null, PlainText\? disabledReason = null\)\n```/, "the optional control state must follow the existing prompt parameters");
+assert.match(button, /^### Disabled$/m);
+assert.match(button, /^### DisabledReason$/m);
+assert.match(button, /^public bool\? Disabled \{ get; \}$/m);
+assert.match(button, /^public PlainText\? DisabledReason \{ get; \}$/m);
 assert.match(button, /^### AgentPrompt$/m);
 assert.match(button, /^### AgentPromptDisplay$/m);
 

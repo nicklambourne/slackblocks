@@ -144,6 +144,17 @@ instance FromJSON RichTextEmoji where parseJSON = checkedParser
 '''
 
 
+def field_doc(t, f, enums):
+    description = f['description']
+    if f.get('required'):
+        description += ' Required.'
+    else:
+        description += ' Optional; Nothing omits the field. Factory default: @' + default(t, f, enums) + '@.'
+    if f.get('limits'):
+        description += ' Shared limit: @' + f['limits'] + '@.'
+    return description
+
+
 def generate(model):
     roles = resolve(model)
     exports = ['packageVersion', 'specVersion']
@@ -177,8 +188,12 @@ def generate(model):
                           else f'newtype {n} = Checked{n} {n}Fields')
         pattern = f'Checked{n} fields' + (' _ _' if control else '')
         lines += [representation + ' deriving (Eq, Show)', f'-- | Editable construction input. Call \'build{n}\' before encoding.', f'data {n}Fields = {n}Fields']
-        fielddecls = [(fieldname(t,f), native(f) if f.get('required') else 'Maybe ('+native(f)+')',f['description'] + (' Required.' if f.get('required') else ' Optional; Nothing omits the field. Factory default: @' + default(t, f, enums) + '@.') + (' Shared limit: @' + f['limits'] + '@.' if f.get('limits') else '')) for f in fs]
-        fielddecls.append((factory+'Extensions', 'Map Text Value', 'Unmodeled extension fields. Reserved and modeled keys are rejected.'))
+        fielddecls = [(fieldname(t,f), native(f) if f.get('required') else 'Maybe ('+native(f)+')', field_doc(t, f, enums)) for f in fs]
+        extension_doc = 'Unmodeled extension fields. Reserved and modeled keys are rejected.'
+        if control:
+            extension_doc = (f"Inspected fields retain the checked control state here for record compatibility. "
+                             f"Use 'with{n}Disabled' to change it. Other modeled and reserved keys are rejected.")
+        fielddecls.append((factory+'Extensions', 'Map Text Value', extension_doc))
         for i,(fn,typ,desc) in enumerate(fielddecls):
             lines += [('  { ' if i==0 else '  , ') + fn + ' :: ' + typ + ' -- ^ ' + desc]
         lines += ['  } deriving (Eq, Show)', f'-- | Start editable fields for {n}; required arguments follow the signature.', '-- Optional fields start absent except the explicit shared defaults; no block ID is invented.', f'-- Finish with \'build{n}\' to validate before JSON encoding.', f'{factory} :: ' + ' -> '.join([native(f) for f in required]+[n+'Fields'])]
@@ -214,10 +229,11 @@ def generate(model):
             lines.insert(position, '  standaloneTask (wireTaskCardBlock fields)')
         lines += ['    '+ ' <> '.join(pieces),f'instance ToJSON {n} where toJSON ({pattern}) = wire{n} fields']
         if control:
-            lines += [f'-- | Read the explicit flag, preserving False and omission.',
+            fields = {f['wire']: f for f in t['fields']}
+            lines += ['-- | ' + field_doc(t, fields['disabled'], enums),
                       f'{factory}Disabled :: {n} -> Maybe Bool',
                       f'{factory}Disabled (Checked{n} _ flag _) = flag',
-                      '-- | Read the optional plain-text explanation.',
+                      '-- | ' + field_doc(t, fields['disabled_reason'], enums),
                       f'{factory}DisabledReason :: {n} -> Maybe PlainText',
                       f'{factory}DisabledReason (Checked{n} _ _ reason) = reason',
                       '-- | Replace both settings. A reason requires Just True. Nothing removes a field.',

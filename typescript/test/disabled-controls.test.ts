@@ -1,16 +1,19 @@
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { Button, button, assertValid, TypeMismatchError } from "../src/index.js";
 
 it("executes the literal disabled control guide and compares its JSON", () => {
-  const source=readFileSync(new URL("../../docs/docs/usage/disabled-controls.mdx",import.meta.url),"utf8");
-  const code=source.match(/\x60\x60\x60typescript\n([\s\S]*?)\n\x60\x60\x60/)![1]!;
-  const expected=JSON.parse(source.match(/\x60\x60\x60json\n([\s\S]*?)\n\x60\x60\x60/)![1]!);
-  const output:string[]=[];
-  new Function("Button","console",code.replace(/^import .*;$/m,""))(Button,{log:(value:string)=>output.push(value)});
-  expect(output.map(value=>JSON.parse(value))).toEqual([expected]);
+  const source = readFileSync(new URL("../../docs/docs/usage/disabled-controls.mdx", import.meta.url), "utf8");
+  const code = source.match(/```typescript\n([\s\S]*?)\n```/)?.[1];
+  const expected = source.match(/```json\n([\s\S]*?)\n```/)?.[1];
+  assert.ok(code && expected, "missing the TypeScript control example or its expected JSON");
+  const output: string[] = [];
+  new Function("Button", "console", code.replace(/^import .*;$/m, ""))(Button, {
+    log: (value: string) => output.push(value),
+  });
+  expect(output.map(value => JSON.parse(value))).toEqual([JSON.parse(expected)]);
 });
-
 
 it("rejects malformed control wire fields and preserves explicit false", () => {
   const base = button({ text: "Approve", disabled: false });
