@@ -33,7 +33,8 @@ final class SlackSdkInteropTest {
     assertEquals("Pending", button.getDisabledReason().orElseThrow().getText());
     var received = new java.util.concurrent.atomic.AtomicReference<String>();
     var server =
-        com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+        com.sun.net.httpserver.HttpServer.create(
+            new java.net.InetSocketAddress(java.net.InetAddress.getLoopbackAddress(), 0), 0);
     server.createContext(
         "/chat.postMessage",
         exchange -> {
@@ -53,7 +54,17 @@ final class SlackSdkInteropTest {
     server.start();
     try {
       var config = new com.slack.api.SlackConfig();
-      config.setMethodsEndpointUrlPrefix("http://127.0.0.1:" + server.getAddress().getPort() + "/");
+      var address = server.getAddress();
+      config.setMethodsEndpointUrlPrefix(
+          new java.net.URI(
+                  "http",
+                  null,
+                  address.getAddress().getHostAddress(),
+                  address.getPort(),
+                  "/",
+                  null,
+                  null)
+              .toASCIIString());
       var slack = com.slack.api.Slack.getInstance(config);
       try {
         var actions = ActionsBlock.builder().elements(List.of(button, ready)).build();
