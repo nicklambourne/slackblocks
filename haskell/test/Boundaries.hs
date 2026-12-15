@@ -5,6 +5,7 @@ import Control.Monad (forM_, unless)
 import Data.Aeson (ToJSON (..), Value (..), object, (.=))
 import Data.List.NonEmpty qualified as NE
 import Data.Map.Strict qualified as Map
+import Data.Maybe (isNothing)
 import Data.Text qualified as T
 import Slackblocks
 
@@ -35,7 +36,7 @@ main = do
   edited <- accept (buildButtonElement ((inspectButtonElement locked) {buttonElementValue = Just "changed"}))
   assert "edits preserve state" (buttonElementDisabled edited == Just True && buttonElementDisabledReason edited == Just explanation)
   unlocked <- accept (withButtonElementDisabled (Just False) Nothing edited)
-  assert "explicit false" (buttonElementDisabled unlocked == Just False && buttonElementDisabledReason unlocked == Nothing)
+  assert "explicit false" (buttonElementDisabled unlocked == Just False && isNothing (buttonElementDisabledReason unlocked))
   nullControl <- accept (buildButtonElement (legacyButton {buttonElementExtensions = Map.insert "disabled" Null extra}))
   assert "optional null is absent" (nullControl == originalButton)
   restored <- accept (withButtonElementDisabled Nothing Nothing locked)
