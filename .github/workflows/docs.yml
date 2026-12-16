@@ -165,7 +165,7 @@ jobs:
           mix deps.get --check-locked
 
       - name: Install Haskell for compiled reference and executable examples
-        uses: haskell-actions/setup@0f8e8c99d88aeb3fbfd523f1ef2c6f762d10d64d # v2
+        uses: haskell-actions/setup@32491538473d282b03c60123adbd44def9677079 # v2
         with:
           ghc-version: "9.6.7"
           cabal-version: "3.16.1.0"
