@@ -186,3 +186,8 @@ If Slack rejects an update that passed `blocks.validate`, check for a leftover
 2026, the schema check accepted this combination but message delivery rejected
 it. Slack preserved explicit false on both messages and App Home. Clients
 control how they display the explanation.
+
+On 19 December 2026, Slack accepted a `views.update` call in a live modal
+with a disabled static select as a section accessory and a plain-text
+explanation. This checks the update itself. Test keyboard behavior and how
+the explanation appears in the Slack clients your users rely on.
