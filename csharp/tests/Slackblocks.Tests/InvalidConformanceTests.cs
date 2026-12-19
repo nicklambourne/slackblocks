@@ -270,6 +270,8 @@ public sealed class InvalidConformanceTests
             "table-content-too-long" => Typed("TableBlock", "table", "rows", Items(Items(Obj("raw_number", "value", 1, "text", Repeated("😀", 10001))))),
             "table-total-content-too-long" => Case("Message", Map("channel", "C123", "blocks", Items(Obj("table", "rows", Items(Items(RawText(Repeated("😀", 5000))))), Obj("table", "rows", Items(Items(Obj("raw_number", "value", 1, "text", Repeated("😀", 5001)))))))),
             "data-table-content-too-long" => DataTable(Items(Items(RawText("Name")), Items(RawText(Repeated("x", 20000)))), "Names"),
+            "home-seven-charts" => HomeCharts(false),
+            "home-layout-seventh-chart" => HomeCharts(true),
             "message-too-many-charts" => Case("Message", Map("channel", "C123", "blocks", Enumerable.Repeat(Obj("data_visualization", "title", "Chart", "chart", Obj("pie", "segments", Items(Segment("A", 1)))), 3).ToList())),
             "data-visualization-title-too-long" => Typed("DataVisualizationBlock", "data_visualization", "title", Repeated("x", 51), "chart", Obj("pie", "segments", Items(Segment("A", 1)))),
             "pie-chart-empty" => Typed("PieChart", "pie", "segments", Items()),
@@ -345,6 +347,13 @@ public sealed class InvalidConformanceTests
         IEnumerable<object?> items => new JsonArray(items.Select(ToNode).ToArray()),
         _ => throw new InvalidOperationException("Unsupported test value " + value.GetType()),
     };
+
+    private static Invalid HomeCharts(bool nested)
+    {
+        var chart = Obj("data_visualization", "title", "Chart", "chart", Obj("pie", "segments", Items(Segment("A", 1))));
+        var last = nested ? Obj("layout", "label", "Layout", "rows", Items(Map("items", Items(Map("block", chart))))) : chart;
+        return Case("HomeTabView", Map("type", "home", "blocks", Items(chart, chart, chart, chart, chart, chart, last)));
+    }
 
     private static Invalid Case(string name, Dictionary<string, object?> value) => new(name, value);
 

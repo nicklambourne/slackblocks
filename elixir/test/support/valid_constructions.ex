@@ -1703,6 +1703,22 @@ defmodule Slackblocks.Test.ValidConstructions do
            action_id: "run_workflow"
          )
        end},
+      {"views/home_six_charts",
+       fn ->
+         Views.Home.new!(
+           blocks:
+             for index <- 0..5 do
+               Blocks.DataVisualization.new!(
+                 block_id: "chart_#{index}",
+                 title: "Chart",
+                 chart:
+                   Objects.PieChart.new!(
+                     segments: [Objects.ChartSegment.new!(label: "A", value: 1)]
+                   )
+               )
+             end
+         )
+       end},
       {"messages/message_two_charts",
        fn ->
          Slackblocks.Message.new!(

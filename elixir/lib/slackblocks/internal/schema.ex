@@ -5905,6 +5905,7 @@ defmodule Slackblocks.Internal.Schema do
     "message.channel.min_length" => 1,
     "message.blocks.max_items" => 50,
     "message.attachments.max_items" => 100,
+    "home.data_visualizations.max_items" => 6,
     "view.blocks.max_items" => 100,
     "view.private_metadata.max_length" => 3_000,
     "view.callback_id.max_length" => 255,

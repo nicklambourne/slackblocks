@@ -234,6 +234,9 @@ public final class SlackLimits {
   /** {@code header.text.max_length} */
   public static final int HEADER_TEXT_MAX_LENGTH = 150;
 
+  /** {@code home.data_visualizations.max_items} */
+  public static final int HOME_DATA_VISUALIZATIONS_MAX_ITEMS = 6;
+
   /** {@code icon_button.accessibility_label.max_length} */
   public static final int ICON_BUTTON_ACCESSIBILITY_LABEL_MAX_LENGTH = 75;
 

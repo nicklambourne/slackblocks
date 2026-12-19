@@ -4576,6 +4576,13 @@ main = either (fail . show) (LBS.putStrLn . encode) $ do
 
 Slack can render pie charts or axis-based bar, area, and line charts directly from Block Kit data.
 
+[Slack allows up to six charts on an App Home tab and two per message](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block/).
+Charts in layout rows count toward the same total, including a layout inside a container.
+For example, a Home tab with five charts at the top level can include one more in a layout.
+A container cannot hold a chart directly. Charts are unavailable in modals.
+
+The next release checks the Home total when you build the view. If you have seven charts, combine related series or let users switch datasets. The 100-block Home limit still applies separately.
+
 Required: `title` (up to 50 characters) and `chart`.
 
 <Tabs>

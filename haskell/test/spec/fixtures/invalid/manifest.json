@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.10.0",
+  "spec_version": "1.11.0",
   "cases": [
     {
       "id": "text-empty",
@@ -1590,6 +1590,18 @@
       "category": "length-exceeded",
       "constraint": "rich_text.file.url.min_length",
       "description": "Inline references reject empty identity/display strings, unsupported styles and preformatted placement."
+    },
+    {
+      "id": "home-seven-charts",
+      "category": "length-exceeded",
+      "constraint": "home.data_visualizations.max_items",
+      "description": "Seven top-level charts exceed the Home chart limit."
+    },
+    {
+      "id": "home-layout-seventh-chart",
+      "category": "length-exceeded",
+      "constraint": "layout.home.chart_total",
+      "description": "A chart inside a layout counts towards the Home total."
     }
   ]
 }

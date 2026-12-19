@@ -239,6 +239,9 @@ internal static class SlackLimits
     /// <summary><c>header.text.max_length</c></summary>
     public const int HeaderTextMaxLength = 150;
 
+    /// <summary><c>home.data_visualizations.max_items</c></summary>
+    public const int HomeDataVisualizationsMaxItems = 6;
+
     /// <summary><c>icon_button.accessibility_label.max_length</c></summary>
     public const int IconButtonAccessibilityLabelMaxLength = 75;
 

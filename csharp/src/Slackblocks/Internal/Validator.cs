@@ -910,6 +910,10 @@ internal static partial class Validator
         var blocks = ListAt(value["blocks"], Child(path, "blocks"));
         SliceLength(blocks, Child(path, "blocks"), 0, SlackLimits.ViewBlocksMaxItems);
         ValidateSurface(blocks, type, Child(path, "blocks"));
+        if (type == "home" && ChartCount(value["blocks"]) > SlackLimits.HomeDataVisualizationsMaxItems)
+        {
+            Fail(ErrorCategory.LengthExceeded, path, "a Home tab may contain at most six data visualization blocks");
+        }
         var markdownTotal = 0;
         var dataTableTotal = 0;
         var tableTotal = 0;

@@ -1,0 +1,90 @@
+{
+  "checked_on": "2026-12-16",
+  "timezone": "Australia/Sydney",
+  "sources": [
+    "https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block/",
+    "https://docs.slack.dev/reference/views/home-tab-views/",
+    "https://docs.slack.dev/reference/methods/views.publish/"
+  ],
+  "probe": "Six or seven pie charts. The final chart is top-level, in a layout row with a wide item and standard divider, directly in a container, or in a layout inside a container (combined). The first five or six charts are top-level.",
+  "results": {
+    "validate-home-direct-6": {
+      "method": "blocks.validate",
+      "ok": true
+    },
+    "validate-home-direct-7": {
+      "method": "blocks.validate",
+      "ok": true
+    },
+    "validate-home-layout-6": {
+      "method": "blocks.validate",
+      "ok": true
+    },
+    "validate-home-layout-7": {
+      "method": "blocks.validate",
+      "ok": true
+    },
+    "validate-home-container-6": {
+      "method": "blocks.validate",
+      "ok": false,
+      "error": "invalid_view",
+      "reason": "direct container child rejected"
+    },
+    "validate-home-container-7": {
+      "method": "blocks.validate",
+      "ok": false,
+      "error": "invalid_view",
+      "reason": "direct container child rejected"
+    },
+    "validate-home-combined-6": {
+      "method": "blocks.validate",
+      "ok": true
+    },
+    "validate-home-combined-7": {
+      "method": "blocks.validate",
+      "ok": true
+    },
+    "home-direct-6": {
+      "method": "views.publish",
+      "ok": true
+    },
+    "home-direct-7": {
+      "method": "views.publish",
+      "ok": false,
+      "error": "invalid_arguments",
+      "reason": "six-chart maximum exceeded"
+    },
+    "chart-layout-6": {
+      "method": "views.publish",
+      "ok": true
+    },
+    "chart-layout-7": {
+      "method": "views.publish",
+      "ok": false,
+      "error": "invalid_arguments",
+      "reason": "six-chart maximum exceeded"
+    },
+    "chart-container-6": {
+      "method": "views.publish",
+      "ok": false,
+      "error": "invalid_arguments",
+      "reason": "direct container child rejected"
+    },
+    "chart-container-7": {
+      "method": "views.publish",
+      "ok": false,
+      "error": "invalid_arguments",
+      "reason": "direct container child rejected"
+    },
+    "chart-combined-6": {
+      "method": "views.publish",
+      "ok": true
+    },
+    "chart-combined-7": {
+      "method": "views.publish",
+      "ok": false,
+      "error": "invalid_arguments",
+      "reason": "six-chart maximum exceeded"
+    }
+  }
+}
