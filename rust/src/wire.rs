@@ -16,11 +16,19 @@ pub(crate) fn object(
     tag: &str,
     path: &str,
 ) -> Result<Map<String, Value>, ValidationError> {
+    tagged_object(value, tag, "type", path)
+}
+pub(crate) fn tagged_object(
+    value: Value,
+    tag: &str,
+    key: &str,
+    path: &str,
+) -> Result<Map<String, Value>, ValidationError> {
     let Value::Object(mut map) = value else {
         return Err(mismatch(path, "an object"));
     };
-    if !tag.is_empty() && map.remove("type").as_ref().and_then(Value::as_str) != Some(tag) {
-        return Err(mismatch(&format!("{path}.type"), tag));
+    if !tag.is_empty() && map.remove(key).as_ref().and_then(Value::as_str) != Some(tag) {
+        return Err(mismatch(&format!("{path}.{key}"), tag));
     }
     Ok(map)
 }

@@ -1902,6 +1902,8 @@ pub enum RichTextSectionElement {
     User(RichTextUser),
     /// A user group mention inside rich text.
     UserGroup(RichTextUserGroup),
+    /// An inline source citation for rich-text sections and quotes.
+    Citation(RichTextCitation),
 }
 impl Serialize for RichTextSectionElement {
     fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
@@ -1916,6 +1918,7 @@ impl Serialize for RichTextSectionElement {
             Self::Text(v) => v.serialize(s),
             Self::User(v) => v.serialize(s),
             Self::UserGroup(v) => v.serialize(s),
+            Self::Citation(v) => v.serialize(s),
         }
     }
 }
@@ -1934,6 +1937,7 @@ impl FromWire for RichTextSectionElement {
             Some("text") => RichTextText::from_wire(value, path).map(Into::into),
             Some("user") => RichTextUser::from_wire(value, path).map(Into::into),
             Some("usergroup") => RichTextUserGroup::from_wire(value, path).map(Into::into),
+            Some("citation") => RichTextCitation::from_wire(value, path).map(Into::into),
             _ => Err(wire::mismatch(
                 &format!("{path}.type"),
                 "a RichTextSectionElement discriminator",
@@ -2001,6 +2005,11 @@ impl From<RichTextUser> for RichTextSectionElement {
 impl From<RichTextUserGroup> for RichTextSectionElement {
     fn from(value: RichTextUserGroup) -> Self {
         Self::UserGroup(value)
+    }
+}
+impl From<RichTextCitation> for RichTextSectionElement {
+    fn from(value: RichTextCitation) -> Self {
+        Self::Citation(value)
     }
 }
 /// A block that can occupy a layout item; it must also be valid on the enclosing surface.
@@ -2427,6 +2436,84 @@ impl From<TableBlock> for AuthProviderFallback {
 impl From<VideoBlock> for AuthProviderFallback {
     fn from(value: VideoBlock) -> Self {
         Self::VideoBlock(Box::new(value))
+    }
+}
+/// A citation source identified by citation_type.
+#[derive(Clone, Debug, PartialEq)]
+#[non_exhaustive]
+pub enum CitationDetails {
+    /// Source metadata for a file citation.
+    FileCitationDetails(FileCitationDetails),
+    /// Source metadata for a external citation.
+    ExternalCitationDetails(ExternalCitationDetails),
+    /// Source metadata for a web citation.
+    WebCitationDetails(WebCitationDetails),
+    /// Source metadata for a message citation.
+    MessageCitationDetails(MessageCitationDetails),
+    /// Source metadata for a memory citation.
+    MemoryCitationDetails(MemoryCitationDetails),
+}
+impl Serialize for CitationDetails {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        match self {
+            Self::FileCitationDetails(v) => v.serialize(s),
+            Self::ExternalCitationDetails(v) => v.serialize(s),
+            Self::WebCitationDetails(v) => v.serialize(s),
+            Self::MessageCitationDetails(v) => v.serialize(s),
+            Self::MemoryCitationDetails(v) => v.serialize(s),
+        }
+    }
+}
+impl FromWire for CitationDetails {
+    fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {
+        match value.get("citation_type").and_then(Value::as_str) {
+            Some("file") => FileCitationDetails::from_wire(value, path).map(Into::into),
+            Some("external") => ExternalCitationDetails::from_wire(value, path).map(Into::into),
+            Some("web") => WebCitationDetails::from_wire(value, path).map(Into::into),
+            Some("message") => MessageCitationDetails::from_wire(value, path).map(Into::into),
+            Some("memory") => MemoryCitationDetails::from_wire(value, path).map(Into::into),
+            _ => Err(wire::mismatch(
+                &format!("{path}.citation_type"),
+                "a CitationDetails discriminator",
+            )),
+        }
+    }
+}
+impl TryFrom<Value> for CitationDetails {
+    type Error = ValidationError;
+    fn try_from(value: Value) -> Result<Self, ValidationError> {
+        Self::from_wire(value, "CitationDetails")
+    }
+}
+impl<'de> Deserialize<'de> for CitationDetails {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        Self::try_from(Value::deserialize(deserializer)?).map_err(serde::de::Error::custom)
+    }
+}
+
+impl From<FileCitationDetails> for CitationDetails {
+    fn from(value: FileCitationDetails) -> Self {
+        Self::FileCitationDetails(value)
+    }
+}
+impl From<ExternalCitationDetails> for CitationDetails {
+    fn from(value: ExternalCitationDetails) -> Self {
+        Self::ExternalCitationDetails(value)
+    }
+}
+impl From<WebCitationDetails> for CitationDetails {
+    fn from(value: WebCitationDetails) -> Self {
+        Self::WebCitationDetails(value)
+    }
+}
+impl From<MessageCitationDetails> for CitationDetails {
+    fn from(value: MessageCitationDetails) -> Self {
+        Self::MessageCitationDetails(value)
+    }
+}
+impl From<MemoryCitationDetails> for CitationDetails {
+    fn from(value: MemoryCitationDetails) -> Self {
+        Self::MemoryCitationDetails(value)
     }
 }
 /// A block that holds interactive elements such as buttons and menus.
@@ -25681,6 +25768,998 @@ impl TryFrom<Value> for AuthProviderBlock {
     }
 }
 impl<'de> Deserialize<'de> for AuthProviderBlock {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        Self::try_from(Value::deserialize(deserializer)?).map_err(serde::de::Error::custom)
+    }
+}
+
+/// Source metadata for a file citation.
+///
+/// [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/).
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct FileCitationDetails {
+    file_id: String,
+    descriptor: Option<String>,
+    extensions: Map<String, Value>,
+}
+/// Consuming builder for [`FileCitationDetails`]. Validation runs in [`Self::build`].
+#[derive(Clone, Debug)]
+pub struct FileCitationDetailsBuilder {
+    file_id: Option<String>,
+    descriptor: Option<String>,
+    extensions: Map<String, Value>,
+}
+impl Default for FileCitationDetailsBuilder {
+    fn default() -> Self {
+        Self {
+            file_id: None,
+            descriptor: None,
+            extensions: Map::new(),
+        }
+    }
+}
+impl FileCitationDetails {
+    /// Starts a builder with the documented model defaults.
+    pub fn builder() -> FileCitationDetailsBuilder {
+        FileCitationDetailsBuilder::default()
+    }
+    /// Moves every field into an editable builder, preserving explicit omissions.
+    pub fn into_builder(self) -> FileCitationDetailsBuilder {
+        FileCitationDetailsBuilder {
+            file_id: Some(self.file_id),
+            descriptor: self.descriptor,
+            extensions: self.extensions,
+        }
+    }
+    /// Borrows or copies `file_id`. Identifies the Slack file.
+    pub fn file_id(&self) -> &str {
+        &self.file_id
+    }
+    /// Borrows or copies `descriptor`. Describes the file.
+    pub fn descriptor(&self) -> Option<&str> {
+        self.descriptor.as_deref()
+    }
+    /// Borrows checked, unmodeled JSON extension fields.
+    pub fn extensions(&self) -> &Map<String, Value> {
+        &self.extensions
+    }
+    fn serialize_value<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut map = serializer.serialize_map(None)?;
+        map.serialize_entry("citation_type", "file")?;
+        map.serialize_entry("file_id", &self.file_id)?;
+        if let Some(value) = &self.descriptor {
+            map.serialize_entry("descriptor", value)?;
+        }
+        for (key, value) in &self.extensions {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl FileCitationDetailsBuilder {
+    /// Identifies the Slack file.
+    pub fn file_id(mut self, value: impl Into<String>) -> Self {
+        self.file_id = Some(value.into());
+        self
+    }
+    /// Describes the file.
+    pub fn descriptor(mut self, value: impl Into<String>) -> Self {
+        self.descriptor = Some(value.into());
+        self
+    }
+    /// Omits `descriptor`, including any model default.
+    pub fn clear_descriptor(mut self) -> Self {
+        self.descriptor = None;
+        self
+    }
+    /// Adds or replaces an unmodeled extension; reserved names fail at build time.
+    pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
+        self.extensions.insert(key.into(), value.into());
+        self
+    }
+    /// Validates all fields and their receiving context.
+    ///
+    /// # Errors
+    /// Returns a [`ValidationError`] for missing fields, invalid values, reserved
+    /// extension names, or unsupported field combinations and child contexts.
+    pub fn build(self) -> Result<FileCitationDetails, ValidationError> {
+        let file_id = wire::required(self.file_id, "FileCitationDetails.file_id")?;
+        let descriptor = self.descriptor;
+        wire::extensions(
+            &self.extensions,
+            &["file_id", "descriptor", "citation_type"],
+            "FileCitationDetails",
+        )?;
+        let value = FileCitationDetails {
+            file_id,
+            descriptor,
+            extensions: self.extensions,
+        };
+        {
+            let v = &value.file_id;
+            crate::rules::length(
+                v.chars().count(),
+                Some(1),
+                None,
+                "FileCitationDetails.file_id",
+            )?;
+        }
+        if let Some(v) = &value.descriptor {
+            crate::rules::length(
+                v.chars().count(),
+                Some(1),
+                None,
+                "FileCitationDetails.descriptor",
+            )?;
+        }
+        Ok(value)
+    }
+}
+impl Serialize for FileCitationDetails {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        self.serialize_value(s)
+    }
+}
+impl FromWire for FileCitationDetails {
+    fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {
+        let mut map = wire::tagged_object(value, "file", "citation_type", path)?;
+        let file_id = wire::field::<String>(&mut map, "file_id", path)?;
+        let descriptor = wire::field::<String>(&mut map, "descriptor", path)?;
+        FileCitationDetailsBuilder {
+            file_id,
+            descriptor,
+            extensions: map,
+        }
+        .build()
+        .map_err(|e| e.at(path))
+    }
+}
+impl TryFrom<Value> for FileCitationDetails {
+    type Error = ValidationError;
+    fn try_from(value: Value) -> Result<Self, ValidationError> {
+        Self::from_wire(value, "FileCitationDetails")
+    }
+}
+impl<'de> Deserialize<'de> for FileCitationDetails {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        Self::try_from(Value::deserialize(deserializer)?).map_err(serde::de::Error::custom)
+    }
+}
+
+/// Source metadata for a external citation.
+///
+/// [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/).
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct ExternalCitationDetails {
+    app_name: String,
+    app_icon_url: String,
+    extensions: Map<String, Value>,
+}
+/// Consuming builder for [`ExternalCitationDetails`]. Validation runs in [`Self::build`].
+#[derive(Clone, Debug)]
+pub struct ExternalCitationDetailsBuilder {
+    app_name: Option<String>,
+    app_icon_url: Option<String>,
+    extensions: Map<String, Value>,
+}
+impl Default for ExternalCitationDetailsBuilder {
+    fn default() -> Self {
+        Self {
+            app_name: None,
+            app_icon_url: None,
+            extensions: Map::new(),
+        }
+    }
+}
+impl ExternalCitationDetails {
+    /// Starts a builder with the documented model defaults.
+    pub fn builder() -> ExternalCitationDetailsBuilder {
+        ExternalCitationDetailsBuilder::default()
+    }
+    /// Moves every field into an editable builder, preserving explicit omissions.
+    pub fn into_builder(self) -> ExternalCitationDetailsBuilder {
+        ExternalCitationDetailsBuilder {
+            app_name: Some(self.app_name),
+            app_icon_url: Some(self.app_icon_url),
+            extensions: self.extensions,
+        }
+    }
+    /// Borrows or copies `app_name`. Names the source app.
+    pub fn app_name(&self) -> &str {
+        &self.app_name
+    }
+    /// Borrows or copies `app_icon_url`. Sets the source app icon URL.
+    pub fn app_icon_url(&self) -> &str {
+        &self.app_icon_url
+    }
+    /// Borrows checked, unmodeled JSON extension fields.
+    pub fn extensions(&self) -> &Map<String, Value> {
+        &self.extensions
+    }
+    fn serialize_value<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut map = serializer.serialize_map(None)?;
+        map.serialize_entry("citation_type", "external")?;
+        map.serialize_entry("app_name", &self.app_name)?;
+        map.serialize_entry("app_icon_url", &self.app_icon_url)?;
+        for (key, value) in &self.extensions {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl ExternalCitationDetailsBuilder {
+    /// Names the source app.
+    pub fn app_name(mut self, value: impl Into<String>) -> Self {
+        self.app_name = Some(value.into());
+        self
+    }
+    /// Sets the source app icon URL.
+    pub fn app_icon_url(mut self, value: impl Into<String>) -> Self {
+        self.app_icon_url = Some(value.into());
+        self
+    }
+    /// Adds or replaces an unmodeled extension; reserved names fail at build time.
+    pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
+        self.extensions.insert(key.into(), value.into());
+        self
+    }
+    /// Validates all fields and their receiving context.
+    ///
+    /// # Errors
+    /// Returns a [`ValidationError`] for missing fields, invalid values, reserved
+    /// extension names, or unsupported field combinations and child contexts.
+    pub fn build(self) -> Result<ExternalCitationDetails, ValidationError> {
+        let app_name = wire::required(self.app_name, "ExternalCitationDetails.app_name")?;
+        let app_icon_url =
+            wire::required(self.app_icon_url, "ExternalCitationDetails.app_icon_url")?;
+        wire::extensions(
+            &self.extensions,
+            &["app_name", "app_icon_url", "citation_type"],
+            "ExternalCitationDetails",
+        )?;
+        let value = ExternalCitationDetails {
+            app_name,
+            app_icon_url,
+            extensions: self.extensions,
+        };
+        {
+            let v = &value.app_name;
+            crate::rules::length(
+                v.chars().count(),
+                Some(1),
+                None,
+                "ExternalCitationDetails.app_name",
+            )?;
+        }
+        {
+            let v = &value.app_icon_url;
+            crate::rules::length(
+                v.chars().count(),
+                Some(1),
+                None,
+                "ExternalCitationDetails.app_icon_url",
+            )?;
+        }
+        Ok(value)
+    }
+}
+impl Serialize for ExternalCitationDetails {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        self.serialize_value(s)
+    }
+}
+impl FromWire for ExternalCitationDetails {
+    fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {
+        let mut map = wire::tagged_object(value, "external", "citation_type", path)?;
+        let app_name = wire::field::<String>(&mut map, "app_name", path)?;
+        let app_icon_url = wire::field::<String>(&mut map, "app_icon_url", path)?;
+        ExternalCitationDetailsBuilder {
+            app_name,
+            app_icon_url,
+            extensions: map,
+        }
+        .build()
+        .map_err(|e| e.at(path))
+    }
+}
+impl TryFrom<Value> for ExternalCitationDetails {
+    type Error = ValidationError;
+    fn try_from(value: Value) -> Result<Self, ValidationError> {
+        Self::from_wire(value, "ExternalCitationDetails")
+    }
+}
+impl<'de> Deserialize<'de> for ExternalCitationDetails {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        Self::try_from(Value::deserialize(deserializer)?).map_err(serde::de::Error::custom)
+    }
+}
+
+/// Source metadata for a web citation.
+///
+/// [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/).
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct WebCitationDetails {
+    display_name: String,
+    title: Option<String>,
+    snippet: Option<String>,
+    extensions: Map<String, Value>,
+}
+/// Consuming builder for [`WebCitationDetails`]. Validation runs in [`Self::build`].
+#[derive(Clone, Debug)]
+pub struct WebCitationDetailsBuilder {
+    display_name: Option<String>,
+    title: Option<String>,
+    snippet: Option<String>,
+    extensions: Map<String, Value>,
+}
+impl Default for WebCitationDetailsBuilder {
+    fn default() -> Self {
+        Self {
+            display_name: None,
+            title: None,
+            snippet: None,
+            extensions: Map::new(),
+        }
+    }
+}
+impl WebCitationDetails {
+    /// Starts a builder with the documented model defaults.
+    pub fn builder() -> WebCitationDetailsBuilder {
+        WebCitationDetailsBuilder::default()
+    }
+    /// Moves every field into an editable builder, preserving explicit omissions.
+    pub fn into_builder(self) -> WebCitationDetailsBuilder {
+        WebCitationDetailsBuilder {
+            display_name: Some(self.display_name),
+            title: self.title,
+            snippet: self.snippet,
+            extensions: self.extensions,
+        }
+    }
+    /// Borrows or copies `display_name`. Names the source website.
+    pub fn display_name(&self) -> &str {
+        &self.display_name
+    }
+    /// Borrows or copies `title`. Sets the page title.
+    pub fn title(&self) -> Option<&str> {
+        self.title.as_deref()
+    }
+    /// Borrows or copies `snippet`. Quotes a short excerpt.
+    pub fn snippet(&self) -> Option<&str> {
+        self.snippet.as_deref()
+    }
+    /// Borrows checked, unmodeled JSON extension fields.
+    pub fn extensions(&self) -> &Map<String, Value> {
+        &self.extensions
+    }
+    fn serialize_value<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut map = serializer.serialize_map(None)?;
+        map.serialize_entry("citation_type", "web")?;
+        map.serialize_entry("display_name", &self.display_name)?;
+        if let Some(value) = &self.title {
+            map.serialize_entry("title", value)?;
+        }
+        if let Some(value) = &self.snippet {
+            map.serialize_entry("snippet", value)?;
+        }
+        for (key, value) in &self.extensions {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl WebCitationDetailsBuilder {
+    /// Names the source website.
+    pub fn display_name(mut self, value: impl Into<String>) -> Self {
+        self.display_name = Some(value.into());
+        self
+    }
+    /// Sets the page title.
+    pub fn title(mut self, value: impl Into<String>) -> Self {
+        self.title = Some(value.into());
+        self
+    }
+    /// Omits `title`, including any model default.
+    pub fn clear_title(mut self) -> Self {
+        self.title = None;
+        self
+    }
+    /// Quotes a short excerpt.
+    pub fn snippet(mut self, value: impl Into<String>) -> Self {
+        self.snippet = Some(value.into());
+        self
+    }
+    /// Omits `snippet`, including any model default.
+    pub fn clear_snippet(mut self) -> Self {
+        self.snippet = None;
+        self
+    }
+    /// Adds or replaces an unmodeled extension; reserved names fail at build time.
+    pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
+        self.extensions.insert(key.into(), value.into());
+        self
+    }
+    /// Validates all fields and their receiving context.
+    ///
+    /// # Errors
+    /// Returns a [`ValidationError`] for missing fields, invalid values, reserved
+    /// extension names, or unsupported field combinations and child contexts.
+    pub fn build(self) -> Result<WebCitationDetails, ValidationError> {
+        let display_name = wire::required(self.display_name, "WebCitationDetails.display_name")?;
+        let title = self.title;
+        let snippet = self.snippet;
+        wire::extensions(
+            &self.extensions,
+            &["display_name", "title", "snippet", "citation_type"],
+            "WebCitationDetails",
+        )?;
+        let value = WebCitationDetails {
+            display_name,
+            title,
+            snippet,
+            extensions: self.extensions,
+        };
+        {
+            let v = &value.display_name;
+            crate::rules::length(
+                v.chars().count(),
+                Some(1),
+                None,
+                "WebCitationDetails.display_name",
+            )?;
+        }
+        if let Some(v) = &value.title {
+            crate::rules::length(v.chars().count(), Some(1), None, "WebCitationDetails.title")?;
+        }
+        if let Some(v) = &value.snippet {
+            crate::rules::length(
+                v.chars().count(),
+                Some(1),
+                None,
+                "WebCitationDetails.snippet",
+            )?;
+        }
+        Ok(value)
+    }
+}
+impl Serialize for WebCitationDetails {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        self.serialize_value(s)
+    }
+}
+impl FromWire for WebCitationDetails {
+    fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {
+        let mut map = wire::tagged_object(value, "web", "citation_type", path)?;
+        let display_name = wire::field::<String>(&mut map, "display_name", path)?;
+        let title = wire::field::<String>(&mut map, "title", path)?;
+        let snippet = wire::field::<String>(&mut map, "snippet", path)?;
+        WebCitationDetailsBuilder {
+            display_name,
+            title,
+            snippet,
+            extensions: map,
+        }
+        .build()
+        .map_err(|e| e.at(path))
+    }
+}
+impl TryFrom<Value> for WebCitationDetails {
+    type Error = ValidationError;
+    fn try_from(value: Value) -> Result<Self, ValidationError> {
+        Self::from_wire(value, "WebCitationDetails")
+    }
+}
+impl<'de> Deserialize<'de> for WebCitationDetails {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        Self::try_from(Value::deserialize(deserializer)?).map_err(serde::de::Error::custom)
+    }
+}
+
+/// Source metadata for a message citation.
+///
+/// [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/).
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MessageCitationDetails {
+    channel: String,
+    message_ts: String,
+    extensions: Map<String, Value>,
+}
+/// Consuming builder for [`MessageCitationDetails`]. Validation runs in [`Self::build`].
+#[derive(Clone, Debug)]
+pub struct MessageCitationDetailsBuilder {
+    channel: Option<String>,
+    message_ts: Option<String>,
+    extensions: Map<String, Value>,
+}
+impl Default for MessageCitationDetailsBuilder {
+    fn default() -> Self {
+        Self {
+            channel: None,
+            message_ts: None,
+            extensions: Map::new(),
+        }
+    }
+}
+impl MessageCitationDetails {
+    /// Starts a builder with the documented model defaults.
+    pub fn builder() -> MessageCitationDetailsBuilder {
+        MessageCitationDetailsBuilder::default()
+    }
+    /// Moves every field into an editable builder, preserving explicit omissions.
+    pub fn into_builder(self) -> MessageCitationDetailsBuilder {
+        MessageCitationDetailsBuilder {
+            channel: Some(self.channel),
+            message_ts: Some(self.message_ts),
+            extensions: self.extensions,
+        }
+    }
+    /// Borrows or copies `channel`. Identifies the source channel.
+    pub fn channel(&self) -> &str {
+        &self.channel
+    }
+    /// Borrows or copies `message_ts`. Preserves the message timestamp as an exact string.
+    pub fn message_ts(&self) -> &str {
+        &self.message_ts
+    }
+    /// Borrows checked, unmodeled JSON extension fields.
+    pub fn extensions(&self) -> &Map<String, Value> {
+        &self.extensions
+    }
+    fn serialize_value<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut map = serializer.serialize_map(None)?;
+        map.serialize_entry("citation_type", "message")?;
+        map.serialize_entry("channel", &self.channel)?;
+        map.serialize_entry("message_ts", &self.message_ts)?;
+        for (key, value) in &self.extensions {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl MessageCitationDetailsBuilder {
+    /// Identifies the source channel.
+    pub fn channel(mut self, value: impl Into<String>) -> Self {
+        self.channel = Some(value.into());
+        self
+    }
+    /// Preserves the message timestamp as an exact string.
+    pub fn message_ts(mut self, value: impl Into<String>) -> Self {
+        self.message_ts = Some(value.into());
+        self
+    }
+    /// Adds or replaces an unmodeled extension; reserved names fail at build time.
+    pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
+        self.extensions.insert(key.into(), value.into());
+        self
+    }
+    /// Validates all fields and their receiving context.
+    ///
+    /// # Errors
+    /// Returns a [`ValidationError`] for missing fields, invalid values, reserved
+    /// extension names, or unsupported field combinations and child contexts.
+    pub fn build(self) -> Result<MessageCitationDetails, ValidationError> {
+        let channel = wire::required(self.channel, "MessageCitationDetails.channel")?;
+        let message_ts = wire::required(self.message_ts, "MessageCitationDetails.message_ts")?;
+        wire::extensions(
+            &self.extensions,
+            &["channel", "message_ts", "citation_type"],
+            "MessageCitationDetails",
+        )?;
+        let value = MessageCitationDetails {
+            channel,
+            message_ts,
+            extensions: self.extensions,
+        };
+        {
+            let v = &value.channel;
+            crate::rules::length(
+                v.chars().count(),
+                Some(1),
+                None,
+                "MessageCitationDetails.channel",
+            )?;
+        }
+        {
+            let v = &value.message_ts;
+            crate::rules::length(
+                v.chars().count(),
+                Some(1),
+                None,
+                "MessageCitationDetails.message_ts",
+            )?;
+        }
+        Ok(value)
+    }
+}
+impl Serialize for MessageCitationDetails {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        self.serialize_value(s)
+    }
+}
+impl FromWire for MessageCitationDetails {
+    fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {
+        let mut map = wire::tagged_object(value, "message", "citation_type", path)?;
+        let channel = wire::field::<String>(&mut map, "channel", path)?;
+        let message_ts = wire::field::<String>(&mut map, "message_ts", path)?;
+        MessageCitationDetailsBuilder {
+            channel,
+            message_ts,
+            extensions: map,
+        }
+        .build()
+        .map_err(|e| e.at(path))
+    }
+}
+impl TryFrom<Value> for MessageCitationDetails {
+    type Error = ValidationError;
+    fn try_from(value: Value) -> Result<Self, ValidationError> {
+        Self::from_wire(value, "MessageCitationDetails")
+    }
+}
+impl<'de> Deserialize<'de> for MessageCitationDetails {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        Self::try_from(Value::deserialize(deserializer)?).map_err(serde::de::Error::custom)
+    }
+}
+
+/// Source metadata for a memory citation.
+///
+/// [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/).
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct MemoryCitationDetails {
+    memory_id: String,
+    extensions: Map<String, Value>,
+}
+/// Consuming builder for [`MemoryCitationDetails`]. Validation runs in [`Self::build`].
+#[derive(Clone, Debug)]
+pub struct MemoryCitationDetailsBuilder {
+    memory_id: Option<String>,
+    extensions: Map<String, Value>,
+}
+impl Default for MemoryCitationDetailsBuilder {
+    fn default() -> Self {
+        Self {
+            memory_id: None,
+            extensions: Map::new(),
+        }
+    }
+}
+impl MemoryCitationDetails {
+    /// Starts a builder with the documented model defaults.
+    pub fn builder() -> MemoryCitationDetailsBuilder {
+        MemoryCitationDetailsBuilder::default()
+    }
+    /// Moves every field into an editable builder, preserving explicit omissions.
+    pub fn into_builder(self) -> MemoryCitationDetailsBuilder {
+        MemoryCitationDetailsBuilder {
+            memory_id: Some(self.memory_id),
+            extensions: self.extensions,
+        }
+    }
+    /// Borrows or copies `memory_id`. Identifies the cited memory.
+    pub fn memory_id(&self) -> &str {
+        &self.memory_id
+    }
+    /// Borrows checked, unmodeled JSON extension fields.
+    pub fn extensions(&self) -> &Map<String, Value> {
+        &self.extensions
+    }
+    fn serialize_value<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut map = serializer.serialize_map(None)?;
+        map.serialize_entry("citation_type", "memory")?;
+        map.serialize_entry("memory_id", &self.memory_id)?;
+        for (key, value) in &self.extensions {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl MemoryCitationDetailsBuilder {
+    /// Identifies the cited memory.
+    pub fn memory_id(mut self, value: impl Into<String>) -> Self {
+        self.memory_id = Some(value.into());
+        self
+    }
+    /// Adds or replaces an unmodeled extension; reserved names fail at build time.
+    pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
+        self.extensions.insert(key.into(), value.into());
+        self
+    }
+    /// Validates all fields and their receiving context.
+    ///
+    /// # Errors
+    /// Returns a [`ValidationError`] for missing fields, invalid values, reserved
+    /// extension names, or unsupported field combinations and child contexts.
+    pub fn build(self) -> Result<MemoryCitationDetails, ValidationError> {
+        let memory_id = wire::required(self.memory_id, "MemoryCitationDetails.memory_id")?;
+        wire::extensions(
+            &self.extensions,
+            &["memory_id", "citation_type"],
+            "MemoryCitationDetails",
+        )?;
+        let value = MemoryCitationDetails {
+            memory_id,
+            extensions: self.extensions,
+        };
+        {
+            let v = &value.memory_id;
+            crate::rules::length(
+                v.chars().count(),
+                Some(1),
+                None,
+                "MemoryCitationDetails.memory_id",
+            )?;
+        }
+        Ok(value)
+    }
+}
+impl Serialize for MemoryCitationDetails {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        self.serialize_value(s)
+    }
+}
+impl FromWire for MemoryCitationDetails {
+    fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {
+        let mut map = wire::tagged_object(value, "memory", "citation_type", path)?;
+        let memory_id = wire::field::<String>(&mut map, "memory_id", path)?;
+        MemoryCitationDetailsBuilder {
+            memory_id,
+            extensions: map,
+        }
+        .build()
+        .map_err(|e| e.at(path))
+    }
+}
+impl TryFrom<Value> for MemoryCitationDetails {
+    type Error = ValidationError;
+    fn try_from(value: Value) -> Result<Self, ValidationError> {
+        Self::from_wire(value, "MemoryCitationDetails")
+    }
+}
+impl<'de> Deserialize<'de> for MemoryCitationDetails {
+    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        Self::try_from(Value::deserialize(deserializer)?).map_err(serde::de::Error::custom)
+    }
+}
+
+/// An inline source citation for rich-text sections and quotes.
+///
+/// [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/).
+
+#[derive(Clone, Debug, PartialEq)]
+pub struct RichTextCitation {
+    url: String,
+    text: String,
+    details: CitationDetails,
+    index: Option<JsonNumber>,
+    from_llm: Option<bool>,
+    is_slack_url: Option<bool>,
+    extensions: Map<String, Value>,
+}
+/// Consuming builder for [`RichTextCitation`]. Validation runs in [`Self::build`].
+#[derive(Clone, Debug)]
+pub struct RichTextCitationBuilder {
+    url: Option<String>,
+    text: Option<String>,
+    details: Option<CitationDetails>,
+    index: Option<JsonNumber>,
+    from_llm: Option<bool>,
+    is_slack_url: Option<bool>,
+    extensions: Map<String, Value>,
+}
+impl Default for RichTextCitationBuilder {
+    fn default() -> Self {
+        Self {
+            url: None,
+            text: None,
+            details: None,
+            index: None,
+            from_llm: None,
+            is_slack_url: None,
+            extensions: Map::new(),
+        }
+    }
+}
+impl RichTextCitation {
+    /// Starts a builder with the documented model defaults.
+    pub fn builder() -> RichTextCitationBuilder {
+        RichTextCitationBuilder::default()
+    }
+    /// Moves every field into an editable builder, preserving explicit omissions.
+    pub fn into_builder(self) -> RichTextCitationBuilder {
+        RichTextCitationBuilder {
+            url: Some(self.url),
+            text: Some(self.text),
+            details: Some(self.details),
+            index: self.index,
+            from_llm: self.from_llm,
+            is_slack_url: self.is_slack_url,
+            extensions: self.extensions,
+        }
+    }
+    /// Borrows or copies `url`. Links to the cited source.
+    pub fn url(&self) -> &str {
+        &self.url
+    }
+    /// Borrows or copies `text`. Sets the visible citation label.
+    pub fn text(&self) -> &str {
+        &self.text
+    }
+    /// Borrows or copies `details`. Identifies the source variant.
+    pub fn details(&self) -> &CitationDetails {
+        &self.details
+    }
+    /// Borrows or copies `index`. Sets a finite citation number without an implicit default.
+    pub fn index(&self) -> Option<&JsonNumber> {
+        self.index.as_ref()
+    }
+    /// Borrows or copies `from_llm`. Indicates model-generated content.
+    pub fn from_llm(&self) -> Option<bool> {
+        self.from_llm
+    }
+    /// Borrows or copies `is_slack_url`. Indicates a Slack URL.
+    pub fn is_slack_url(&self) -> Option<bool> {
+        self.is_slack_url
+    }
+    /// Borrows checked, unmodeled JSON extension fields.
+    pub fn extensions(&self) -> &Map<String, Value> {
+        &self.extensions
+    }
+    fn serialize_value<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut map = serializer.serialize_map(None)?;
+        map.serialize_entry("type", "citation")?;
+        map.serialize_entry("url", &self.url)?;
+        map.serialize_entry("text", &self.text)?;
+        map.serialize_entry("details", &self.details)?;
+        if let Some(value) = &self.index {
+            map.serialize_entry("index", value)?;
+        }
+        if let Some(value) = &self.from_llm {
+            map.serialize_entry("from_llm", value)?;
+        }
+        if let Some(value) = &self.is_slack_url {
+            map.serialize_entry("is_slack_url", value)?;
+        }
+        for (key, value) in &self.extensions {
+            map.serialize_entry(key, value)?;
+        }
+        map.end()
+    }
+}
+impl RichTextCitationBuilder {
+    /// Links to the cited source.
+    pub fn url(mut self, value: impl Into<String>) -> Self {
+        self.url = Some(value.into());
+        self
+    }
+    /// Sets the visible citation label.
+    pub fn text(mut self, value: impl Into<String>) -> Self {
+        self.text = Some(value.into());
+        self
+    }
+    /// Identifies the source variant.
+    pub fn details(mut self, value: impl Into<CitationDetails>) -> Self {
+        self.details = Some(value.into());
+        self
+    }
+    /// Sets a finite citation number without an implicit default.
+    pub fn index(mut self, value: impl Into<JsonNumber>) -> Self {
+        self.index = Some(value.into());
+        self
+    }
+    /// Omits `index`, including any model default.
+    pub fn clear_index(mut self) -> Self {
+        self.index = None;
+        self
+    }
+    /// Indicates model-generated content.
+    pub fn from_llm(mut self, value: bool) -> Self {
+        self.from_llm = Some(value);
+        self
+    }
+    /// Omits `from_llm`, including any model default.
+    pub fn clear_from_llm(mut self) -> Self {
+        self.from_llm = None;
+        self
+    }
+    /// Indicates a Slack URL.
+    pub fn is_slack_url(mut self, value: bool) -> Self {
+        self.is_slack_url = Some(value);
+        self
+    }
+    /// Omits `is_slack_url`, including any model default.
+    pub fn clear_is_slack_url(mut self) -> Self {
+        self.is_slack_url = None;
+        self
+    }
+    /// Adds or replaces an unmodeled extension; reserved names fail at build time.
+    pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
+        self.extensions.insert(key.into(), value.into());
+        self
+    }
+    /// Validates all fields and their receiving context.
+    ///
+    /// # Errors
+    /// Returns a [`ValidationError`] for missing fields, invalid values, reserved
+    /// extension names, or unsupported field combinations and child contexts.
+    pub fn build(self) -> Result<RichTextCitation, ValidationError> {
+        let url = wire::required(self.url, "RichTextCitation.url")?;
+        let text = wire::required(self.text, "RichTextCitation.text")?;
+        let details = wire::required(self.details, "RichTextCitation.details")?;
+        let index = self.index;
+        let from_llm = self.from_llm;
+        let is_slack_url = self.is_slack_url;
+        wire::extensions(
+            &self.extensions,
+            &[
+                "url",
+                "text",
+                "details",
+                "index",
+                "from_llm",
+                "is_slack_url",
+            ],
+            "RichTextCitation",
+        )?;
+        let value = RichTextCitation {
+            url,
+            text,
+            details,
+            index,
+            from_llm,
+            is_slack_url,
+            extensions: self.extensions,
+        };
+        {
+            let v = &value.url;
+            crate::rules::length(v.chars().count(), Some(1), None, "RichTextCitation.url")?;
+        }
+        {
+            let v = &value.text;
+            crate::rules::length(v.chars().count(), Some(1), None, "RichTextCitation.text")?;
+        }
+        Ok(value)
+    }
+}
+impl Serialize for RichTextCitation {
+    fn serialize<S: Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        self.serialize_value(s)
+    }
+}
+impl FromWire for RichTextCitation {
+    fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {
+        let mut map = wire::object(value, "citation", path)?;
+        let url = wire::field::<String>(&mut map, "url", path)?;
+        let text = wire::field::<String>(&mut map, "text", path)?;
+        let details = wire::field::<CitationDetails>(&mut map, "details", path)?;
+        let index = wire::field::<JsonNumber>(&mut map, "index", path)?;
+        let from_llm = wire::field::<bool>(&mut map, "from_llm", path)?;
+        let is_slack_url = wire::field::<bool>(&mut map, "is_slack_url", path)?;
+        RichTextCitationBuilder {
+            url,
+            text,
+            details,
+            index,
+            from_llm,
+            is_slack_url,
+            extensions: map,
+        }
+        .build()
+        .map_err(|e| e.at(path))
+    }
+}
+impl TryFrom<Value> for RichTextCitation {
+    type Error = ValidationError;
+    fn try_from(value: Value) -> Result<Self, ValidationError> {
+        Self::from_wire(value, "RichTextCitation")
+    }
+}
+impl<'de> Deserialize<'de> for RichTextCitation {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         Self::try_from(Value::deserialize(deserializer)?).map_err(serde::de::Error::custom)
     }

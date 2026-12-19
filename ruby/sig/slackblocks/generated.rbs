@@ -42,6 +42,9 @@ module Slackblocks
   module AuthProviderFallback
   end
 
+  module CitationDetails
+  end
+
   module AlertLevel
     DEFAULT: :default
     INFO: :info
@@ -1472,6 +1475,76 @@ module Slackblocks
     def initialize: (value: String, name: String | PlainText, is_connected: bool, ?description: (String | PlainText)?, ?icon_url: (String)?, ?auth_url: (String)?, ?disconnect_url: (String)?, ?connected_identity: (String | PlainText)?, ?connected_context: (String | PlainText)?, ?accessory: (OverflowElement)?, ?fallback: (Array[AuthProviderFallback])?, ?block_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
     def self.new: (value: String, name: String | PlainText, is_connected: bool, ?description: (String | PlainText)?, ?icon_url: (String)?, ?auth_url: (String)?, ?disconnect_url: (String)?, ?connected_identity: (String | PlainText)?, ?connected_context: (String | PlainText)?, ?accessory: (OverflowElement)?, ?fallback: (Array[AuthProviderFallback])?, ?block_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> AuthProviderBlock
     def self.[]: (value: String, name: String | PlainText, is_connected: bool, ?description: (String | PlainText)?, ?icon_url: (String)?, ?auth_url: (String)?, ?disconnect_url: (String)?, ?connected_identity: (String | PlainText)?, ?connected_context: (String | PlainText)?, ?accessory: (OverflowElement)?, ?fallback: (Array[AuthProviderFallback])?, ?block_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> AuthProviderBlock
+  end
+
+  class FileCitationDetails
+    include Value
+    include CitationDetails
+    attr_reader file_id: String
+    attr_reader descriptor: (String)?
+    attr_reader additional_fields: Hash[String, untyped]
+    def initialize: (file_id: String, ?descriptor: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (file_id: String, ?descriptor: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FileCitationDetails
+    def self.[]: (file_id: String, ?descriptor: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FileCitationDetails
+  end
+
+  class ExternalCitationDetails
+    include Value
+    include CitationDetails
+    attr_reader app_name: String
+    attr_reader app_icon_url: String
+    attr_reader additional_fields: Hash[String, untyped]
+    def initialize: (app_name: String, app_icon_url: String, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (app_name: String, app_icon_url: String, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalCitationDetails
+    def self.[]: (app_name: String, app_icon_url: String, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalCitationDetails
+  end
+
+  class WebCitationDetails
+    include Value
+    include CitationDetails
+    attr_reader display_name: String
+    attr_reader title: (String)?
+    attr_reader snippet: (String)?
+    attr_reader additional_fields: Hash[String, untyped]
+    def initialize: (display_name: String, ?title: (String)?, ?snippet: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (display_name: String, ?title: (String)?, ?snippet: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> WebCitationDetails
+    def self.[]: (display_name: String, ?title: (String)?, ?snippet: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> WebCitationDetails
+  end
+
+  class MessageCitationDetails
+    include Value
+    include CitationDetails
+    attr_reader channel: String
+    attr_reader message_ts: String
+    attr_reader additional_fields: Hash[String, untyped]
+    def initialize: (channel: String, message_ts: String, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (channel: String, message_ts: String, ?additional_fields: Hash[String | Symbol, untyped]?) -> MessageCitationDetails
+    def self.[]: (channel: String, message_ts: String, ?additional_fields: Hash[String | Symbol, untyped]?) -> MessageCitationDetails
+  end
+
+  class MemoryCitationDetails
+    include Value
+    include CitationDetails
+    attr_reader memory_id: String
+    attr_reader additional_fields: Hash[String, untyped]
+    def initialize: (memory_id: String, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (memory_id: String, ?additional_fields: Hash[String | Symbol, untyped]?) -> MemoryCitationDetails
+    def self.[]: (memory_id: String, ?additional_fields: Hash[String | Symbol, untyped]?) -> MemoryCitationDetails
+  end
+
+  class RichTextCitation
+    include Value
+    include RichTextSectionElement
+    attr_reader url: String
+    attr_reader text: String
+    attr_reader details: CitationDetails
+    attr_reader index: (Integer | Float)?
+    attr_reader from_llm: (bool)?
+    attr_reader is_slack_url: (bool)?
+    attr_reader additional_fields: Hash[String, untyped]
+    def initialize: (url: String, text: String, details: CitationDetails, ?index: (Integer | Float)?, ?from_llm: (bool)?, ?is_slack_url: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (url: String, text: String, details: CitationDetails, ?index: (Integer | Float)?, ?from_llm: (bool)?, ?is_slack_url: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextCitation
+    def self.[]: (url: String, text: String, details: CitationDetails, ?index: (Integer | Float)?, ?from_llm: (bool)?, ?is_slack_url: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextCitation
   end
 
   module StyleFlags

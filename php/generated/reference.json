@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.15.0",
+  "spec_version": "1.16.0",
   "types": [
     {
       "name": "ActionsBlock",
@@ -5398,6 +5398,236 @@
         "Icon URLs require HTTPS; auth and disconnect URLs require HTTPS or HTTP localhost/127.0.0.1 development URLs.",
         "Accessory action IDs cannot use auth_provider_connect or auth_provider_disconnect."
       ]
+    },
+    {
+      "name": "FileCitationDetails",
+      "package": "object",
+      "goConstructor": "NewFileCitationDetails",
+      "wireType": "file",
+      "description": "Source metadata for a file citation.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/",
+      "implements": [
+        "CitationDetails"
+      ],
+      "defaults": {},
+      "fields": [
+        {
+          "method": "fileId",
+          "goMethod": "FileID",
+          "wire": "file_id",
+          "kind": "string",
+          "description": "Identifies the Slack file.",
+          "limits": "rich_text.citation.file_id",
+          "required": true
+        },
+        {
+          "method": "descriptor",
+          "goMethod": "Descriptor",
+          "wire": "descriptor",
+          "kind": "string",
+          "description": "Describes the file.",
+          "limits": "rich_text.citation.descriptor"
+        }
+      ],
+      "rules": [],
+      "discriminator": "citation_type"
+    },
+    {
+      "name": "ExternalCitationDetails",
+      "package": "object",
+      "goConstructor": "NewExternalCitationDetails",
+      "wireType": "external",
+      "description": "Source metadata for a external citation.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/",
+      "implements": [
+        "CitationDetails"
+      ],
+      "defaults": {},
+      "fields": [
+        {
+          "method": "appName",
+          "goMethod": "AppName",
+          "wire": "app_name",
+          "kind": "string",
+          "description": "Names the source app.",
+          "limits": "rich_text.citation.app_name",
+          "required": true
+        },
+        {
+          "method": "appIconUrl",
+          "goMethod": "AppIconURL",
+          "wire": "app_icon_url",
+          "kind": "string",
+          "description": "Sets the source app icon URL.",
+          "limits": "rich_text.citation.app_icon_url",
+          "required": true
+        }
+      ],
+      "rules": [],
+      "discriminator": "citation_type"
+    },
+    {
+      "name": "WebCitationDetails",
+      "package": "object",
+      "goConstructor": "NewWebCitationDetails",
+      "wireType": "web",
+      "description": "Source metadata for a web citation.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/",
+      "implements": [
+        "CitationDetails"
+      ],
+      "defaults": {},
+      "fields": [
+        {
+          "method": "displayName",
+          "goMethod": "DisplayName",
+          "wire": "display_name",
+          "kind": "string",
+          "description": "Names the source website.",
+          "limits": "rich_text.citation.display_name",
+          "required": true
+        },
+        {
+          "method": "title",
+          "goMethod": "Title",
+          "wire": "title",
+          "kind": "string",
+          "description": "Sets the page title.",
+          "limits": "rich_text.citation.title"
+        },
+        {
+          "method": "snippet",
+          "goMethod": "Snippet",
+          "wire": "snippet",
+          "kind": "string",
+          "description": "Quotes a short excerpt.",
+          "limits": "rich_text.citation.snippet"
+        }
+      ],
+      "rules": [],
+      "discriminator": "citation_type"
+    },
+    {
+      "name": "MessageCitationDetails",
+      "package": "object",
+      "goConstructor": "NewMessageCitationDetails",
+      "wireType": "message",
+      "description": "Source metadata for a message citation.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/",
+      "implements": [
+        "CitationDetails"
+      ],
+      "defaults": {},
+      "fields": [
+        {
+          "method": "channel",
+          "goMethod": "Channel",
+          "wire": "channel",
+          "kind": "string",
+          "description": "Identifies the source channel.",
+          "limits": "rich_text.citation.channel",
+          "required": true
+        },
+        {
+          "method": "messageTs",
+          "goMethod": "MessageTS",
+          "wire": "message_ts",
+          "kind": "string",
+          "description": "Preserves the message timestamp as an exact string.",
+          "limits": "rich_text.citation.message_ts",
+          "required": true
+        }
+      ],
+      "rules": [],
+      "discriminator": "citation_type"
+    },
+    {
+      "name": "MemoryCitationDetails",
+      "package": "object",
+      "goConstructor": "NewMemoryCitationDetails",
+      "wireType": "memory",
+      "description": "Source metadata for a memory citation.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/",
+      "implements": [
+        "CitationDetails"
+      ],
+      "defaults": {},
+      "fields": [
+        {
+          "method": "memoryId",
+          "goMethod": "MemoryID",
+          "wire": "memory_id",
+          "kind": "string",
+          "description": "Identifies the cited memory.",
+          "limits": "rich_text.citation.memory_id",
+          "required": true
+        }
+      ],
+      "rules": [],
+      "discriminator": "citation_type"
+    },
+    {
+      "name": "RichTextCitation",
+      "package": "object",
+      "goConstructor": "NewRichTextCitation",
+      "wireType": "citation",
+      "description": "An inline source citation for rich-text sections and quotes.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/",
+      "implements": [
+        "RichTextSectionElement"
+      ],
+      "defaults": {},
+      "fields": [
+        {
+          "method": "url",
+          "goMethod": "URL",
+          "wire": "url",
+          "kind": "string",
+          "description": "Links to the cited source.",
+          "limits": "rich_text.citation.url",
+          "required": true
+        },
+        {
+          "method": "text",
+          "goMethod": "Text",
+          "wire": "text",
+          "kind": "string",
+          "description": "Sets the visible citation label.",
+          "limits": "rich_text.citation.text",
+          "required": true
+        },
+        {
+          "method": "details",
+          "goMethod": "Details",
+          "wire": "details",
+          "kind": "object",
+          "description": "Identifies the source variant.",
+          "type": "CitationDetails",
+          "required": true
+        },
+        {
+          "method": "index",
+          "goMethod": "Index",
+          "wire": "index",
+          "kind": "number",
+          "description": "Sets a finite citation number without an implicit default."
+        },
+        {
+          "method": "fromLlm",
+          "goMethod": "FromLLM",
+          "wire": "from_llm",
+          "kind": "boolean",
+          "description": "Indicates model-generated content."
+        },
+        {
+          "method": "isSlackUrl",
+          "goMethod": "IsSlackURL",
+          "wire": "is_slack_url",
+          "kind": "boolean",
+          "description": "Indicates a Slack URL."
+        }
+      ],
+      "rules": []
     }
   ],
   "interfaces": [
@@ -5470,6 +5700,11 @@
       "package": "block",
       "name": "AuthProviderFallback",
       "description": "A supported stable block rendered by clients that do not recognize auth-provider blocks."
+    },
+    {
+      "package": "object",
+      "name": "CitationDetails",
+      "description": "A citation source identified by citation_type."
     }
   ],
   "enums": [

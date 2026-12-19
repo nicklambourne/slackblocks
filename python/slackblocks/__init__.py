@@ -112,9 +112,15 @@ from .objects import (
     Workflow,
 )
 from .rich_text.elements import (
+    CitationDetails,
+    ExternalCitationDetails,
+    FileCitationDetails,
+    MemoryCitationDetails,
+    MessageCitationDetails,
     RichText,
     RichTextCanvasMessageUnfurl,
     RichTextChannel,
+    RichTextCitation,
     RichTextColor,
     RichTextDate,
     RichTextElement,
@@ -123,6 +129,7 @@ from .rich_text.elements import (
     RichTextLink,
     RichTextUser,
     RichTextUserGroup,
+    WebCitationDetails,
 )
 from .rich_text.objects import (
     RichTextCodeBlock,
@@ -137,7 +144,7 @@ name = "slackblocks"
 
 # The version of the shared conformance spec (spec/SPEC.md) this
 # implementation conforms to.
-SPEC_VERSION: str = "1.15.0"
+SPEC_VERSION: str = "1.16.0"
 
 # Literal exports are visible to strict external type checkers.
 __all__ = [
@@ -233,6 +240,13 @@ __all__ = [
     "RichTextElement",
     "RichTextEmoji",
     "RichTextDate",
+    "FileCitationDetails",
+    "ExternalCitationDetails",
+    "WebCitationDetails",
+    "MessageCitationDetails",
+    "MemoryCitationDetails",
+    "RichTextCitation",
+    "CitationDetails",
     "RichTextColor",
     "RichTextFile",
     "RichTextCanvasMessageUnfurl",

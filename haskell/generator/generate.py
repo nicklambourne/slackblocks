@@ -220,7 +220,7 @@ def generate(model):
             lines += [f'  let fields = input {{ {factory}Extensions = Map.filterWithKey (\\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) ({factory}Extensions input) }}']
         if extended_style:
             lines += [f'  _ <- {factory}ContentStyle fields']
-        lines += [f'  checkExtensions {hslist(string(f["wire"]) for f in fs if not extended_style or f["wire"]!="style")} ({factory}Extensions fields)']
+        lines += [f'  checkExtensions {hslist([string(f["wire"]) for f in fs if not extended_style or f["wire"]!="style"] + ([string(t["discriminator"])] if "discriminator" in t else []))} ({factory}Extensions fields)']
         if control:
             lines += [f'  obj <- wireObject {string(t["wireType"])} (wire{n} fields)',
                       '  flag <- optionalField "disabled" obj',
@@ -232,7 +232,7 @@ def generate(model):
         lines += [f'  validateFields {string(t["name"])} (wire{n} fields)',
                   '  pure (Checked' + n + ' fields' + (' flag reason' if control else '') + ')',
                   f'wire{n} :: {n}Fields -> Value',f'wire{n} fields = object $']
-        pieces = ['['+'"type" .= ('+string(t['wireType'])+' :: Text)'+']'] if t['wireType'] else ['[]']
+        pieces = ['['+string(t.get('discriminator','type'))+' .= ('+string(t['wireType'])+' :: Text)'+']'] if t['wireType'] else ['[]']
         for f in fs:
             value = fieldname(t,f)+' fields'
             if t['name']=='PlanBlock' and f['wire']=='tasks': value='map (stripTag . toJSON) ('+value+')'
@@ -304,7 +304,8 @@ def generate(model):
                       'decodeTaskCard constructor value = do']
         else:
             lines += [f'instance FromSlackJSON {n} where', '  fromSlackJSON value = do']
-        lines += [f'    fields <- wireObject {string(t["wireType"])} value']
+        reader = 'wireObject' if 'discriminator' not in t else 'taggedObject ' + string(t['discriminator'])
+        lines += [f'    fields <- {reader} {string(t["wireType"])} value']
         if any(f['kind'] in {'int', 'long'} and f.get('limits') for f in fs):
             lines += [f'    checkIntegerBounds {string(t["name"])} (Object fields)']
         for f in fs:
@@ -343,7 +344,7 @@ def generate(model):
         n=name(role); exports.append(n)
         lines += ['-- | Closed role: only checked members may enter this position.',f'data {n} = '+' | '.join(n+name(t['name'])+' '+name(t['name']) for t in members)+' deriving (Eq, Show)',f'instance ToJSON {n} where']
         lines += ['  toJSON ('+n+name(t['name'])+' value) = toJSON value' for t in members]
-        lines += [f'instance FromSlackJSON {n} where','  fromSlackJSON value = do','    tag <- wireTag value','    case tag of']
+        lines += [f'instance FromSlackJSON {n} where','  fromSlackJSON value = do','    tag <- wireTag value' if 'discriminator' not in members[0] else '    tag <- wireObject "" value >>= required "citation_type" :: Result Text','    case tag of']
         for t in members:
             tn=name(t['name']); fn=lower(tn)+'As'+role
             check = role=='Block' and t['name']=='TaskCardBlock'

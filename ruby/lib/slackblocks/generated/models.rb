@@ -42,6 +42,9 @@ module Slackblocks
   module AuthProviderFallback
   end
 
+  module CitationDetails
+  end
+
   module AlertLevel
     DEFAULT = :default
     INFO = :info
@@ -1113,5 +1116,65 @@ module Slackblocks
   AuthProviderBlock.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "value", "wire" => "value", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "auth_provider.value", "required" => true}, {"name" => "name", "wire" => "name", "kind" => "text", "target" => "PlainText", "coerce" => "plain_text", "flags" => nil, "limits" => "auth_provider.name", "required" => true}, {"name" => "is_connected", "wire" => "is_connected", "kind" => "boolean", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => true}, {"name" => "description", "wire" => "description", "kind" => "text", "target" => "PlainText", "coerce" => "plain_text", "flags" => nil, "limits" => "auth_provider.description", "required" => false}, {"name" => "icon_url", "wire" => "icon_url", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "auth_provider.url", "required" => false}, {"name" => "auth_url", "wire" => "auth_url", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "auth_provider.url", "required" => false}, {"name" => "disconnect_url", "wire" => "disconnect_url", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "auth_provider.url", "required" => false}, {"name" => "connected_identity", "wire" => "connected_identity", "kind" => "text", "target" => "PlainText", "coerce" => "plain_text", "flags" => nil, "limits" => "auth_provider.connected_identity", "required" => false}, {"name" => "connected_context", "wire" => "connected_context", "kind" => "text", "target" => "PlainText", "coerce" => "plain_text", "flags" => nil, "limits" => "auth_provider.connected_context", "required" => false}, {"name" => "accessory", "wire" => "accessory", "kind" => "object", "target" => "OverflowElement", "coerce" => nil, "flags" => nil, "limits" => nil, "required" => false}, {"name" => "fallback", "wire" => "fallback", "kind" => "list", "target" => "AuthProviderFallback", "coerce" => nil, "flags" => nil, "limits" => "auth_provider.fallback", "required" => false}, {"name" => "block_id", "wire" => "block_id", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "block_id", "required" => false}]))
   AuthProviderBlock.const_set(:DEFAULTS, Value.deep_freeze({}))
   AuthProviderBlock.singleton_class.prepend(KeywordOnly)
+
+  class FileCitationDetails
+    include Value
+    include CitationDetails
+    attr_reader :file_id, :descriptor, :additional_fields
+  end
+  FileCitationDetails.const_set(:WIRE_TYPE, "file")
+  FileCitationDetails.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "file_id", "wire" => "file_id", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.citation.file_id", "required" => true}, {"name" => "descriptor", "wire" => "descriptor", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.citation.descriptor", "required" => false}]))
+  FileCitationDetails.const_set(:DEFAULTS, Value.deep_freeze({}))
+  FileCitationDetails.singleton_class.prepend(KeywordOnly)
+
+  class ExternalCitationDetails
+    include Value
+    include CitationDetails
+    attr_reader :app_name, :app_icon_url, :additional_fields
+  end
+  ExternalCitationDetails.const_set(:WIRE_TYPE, "external")
+  ExternalCitationDetails.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "app_name", "wire" => "app_name", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.citation.app_name", "required" => true}, {"name" => "app_icon_url", "wire" => "app_icon_url", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.citation.app_icon_url", "required" => true}]))
+  ExternalCitationDetails.const_set(:DEFAULTS, Value.deep_freeze({}))
+  ExternalCitationDetails.singleton_class.prepend(KeywordOnly)
+
+  class WebCitationDetails
+    include Value
+    include CitationDetails
+    attr_reader :display_name, :title, :snippet, :additional_fields
+  end
+  WebCitationDetails.const_set(:WIRE_TYPE, "web")
+  WebCitationDetails.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "display_name", "wire" => "display_name", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.citation.display_name", "required" => true}, {"name" => "title", "wire" => "title", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.citation.title", "required" => false}, {"name" => "snippet", "wire" => "snippet", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.citation.snippet", "required" => false}]))
+  WebCitationDetails.const_set(:DEFAULTS, Value.deep_freeze({}))
+  WebCitationDetails.singleton_class.prepend(KeywordOnly)
+
+  class MessageCitationDetails
+    include Value
+    include CitationDetails
+    attr_reader :channel, :message_ts, :additional_fields
+  end
+  MessageCitationDetails.const_set(:WIRE_TYPE, "message")
+  MessageCitationDetails.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "channel", "wire" => "channel", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.citation.channel", "required" => true}, {"name" => "message_ts", "wire" => "message_ts", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.citation.message_ts", "required" => true}]))
+  MessageCitationDetails.const_set(:DEFAULTS, Value.deep_freeze({}))
+  MessageCitationDetails.singleton_class.prepend(KeywordOnly)
+
+  class MemoryCitationDetails
+    include Value
+    include CitationDetails
+    attr_reader :memory_id, :additional_fields
+  end
+  MemoryCitationDetails.const_set(:WIRE_TYPE, "memory")
+  MemoryCitationDetails.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "memory_id", "wire" => "memory_id", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.citation.memory_id", "required" => true}]))
+  MemoryCitationDetails.const_set(:DEFAULTS, Value.deep_freeze({}))
+  MemoryCitationDetails.singleton_class.prepend(KeywordOnly)
+
+  class RichTextCitation
+    include Value
+    include RichTextSectionElement
+    attr_reader :url, :text, :details, :index, :from_llm, :is_slack_url, :additional_fields
+  end
+  RichTextCitation.const_set(:WIRE_TYPE, "citation")
+  RichTextCitation.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "url", "wire" => "url", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.citation.url", "required" => true}, {"name" => "text", "wire" => "text", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => "rich_text.citation.text", "required" => true}, {"name" => "details", "wire" => "details", "kind" => "object", "target" => "CitationDetails", "coerce" => nil, "flags" => nil, "limits" => nil, "required" => true}, {"name" => "index", "wire" => "index", "kind" => "number", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => false}, {"name" => "from_llm", "wire" => "from_llm", "kind" => "boolean", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => false}, {"name" => "is_slack_url", "wire" => "is_slack_url", "kind" => "boolean", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => false}]))
+  RichTextCitation.const_set(:DEFAULTS, Value.deep_freeze({}))
+  RichTextCitation.singleton_class.prepend(KeywordOnly)
 
 end

@@ -590,6 +590,36 @@ module Slackblocks.Models
     authProviderBlock,
     buildAuthProviderBlock,
     inspectAuthProviderBlock,
+    FileCitationDetails,
+    FileCitationDetailsFields (..),
+    fileCitationDetails,
+    buildFileCitationDetails,
+    inspectFileCitationDetails,
+    ExternalCitationDetails,
+    ExternalCitationDetailsFields (..),
+    externalCitationDetails,
+    buildExternalCitationDetails,
+    inspectExternalCitationDetails,
+    WebCitationDetails,
+    WebCitationDetailsFields (..),
+    webCitationDetails,
+    buildWebCitationDetails,
+    inspectWebCitationDetails,
+    MessageCitationDetails,
+    MessageCitationDetailsFields (..),
+    messageCitationDetails,
+    buildMessageCitationDetails,
+    inspectMessageCitationDetails,
+    MemoryCitationDetails,
+    MemoryCitationDetailsFields (..),
+    memoryCitationDetails,
+    buildMemoryCitationDetails,
+    inspectMemoryCitationDetails,
+    RichTextCitation,
+    RichTextCitationFields (..),
+    richTextCitation,
+    buildRichTextCitation,
+    inspectRichTextCitation,
     PlanTask,
     buildPlanTask,
     inspectPlanTask,
@@ -808,6 +838,8 @@ module Slackblocks.Models
     matchRichTextSectionElementRichTextUser,
     richTextUserGroupAsRichTextSectionElement,
     matchRichTextSectionElementRichTextUserGroup,
+    richTextCitationAsRichTextSectionElement,
+    matchRichTextSectionElementRichTextCitation,
     LayoutChild,
     actionsBlockAsLayoutChild,
     matchLayoutChildActionsBlock,
@@ -875,6 +907,17 @@ module Slackblocks.Models
     matchAuthProviderFallbackTableBlock,
     videoBlockAsAuthProviderFallback,
     matchAuthProviderFallbackVideoBlock,
+    CitationDetails,
+    fileCitationDetailsAsCitationDetails,
+    matchCitationDetailsFileCitationDetails,
+    externalCitationDetailsAsCitationDetails,
+    matchCitationDetailsExternalCitationDetails,
+    webCitationDetailsAsCitationDetails,
+    matchCitationDetailsWebCitationDetails,
+    messageCitationDetailsAsCitationDetails,
+    matchCitationDetailsMessageCitationDetails,
+    memoryCitationDetailsAsCitationDetails,
+    matchCitationDetailsMemoryCitationDetails,
   )
 where
 
@@ -897,7 +940,7 @@ specVersion :: Text
 
 packageVersion = "4.0.2"
 
-specVersion = "1.15.0"
+specVersion = "1.16.0"
 
 -- | Severity levels supported by alert blocks.
 data AlertLevel
@@ -7173,6 +7216,312 @@ instance FromSlackJSON AuthProviderBlock where
 
 instance FromJSON AuthProviderBlock where parseJSON = checkedParser
 
+-- | Source metadata for a file citation.
+--
+-- <https://docs.slack.dev/reference/block-kit/block-elements/citation-element/>
+newtype FileCitationDetails = CheckedFileCitationDetails FileCitationDetailsFields deriving (Eq, Show)
+
+-- | Editable construction input. Call 'buildFileCitationDetails' before encoding.
+data FileCitationDetailsFields = FileCitationDetailsFields
+  { -- | Identifies the Slack file. Required. Shared limit: @rich_text.citation.file_id@.
+    fileCitationDetailsFileId :: Text,
+    -- | Describes the file. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text.citation.descriptor@.
+    fileCitationDetailsDescriptor :: Maybe (Text),
+    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    fileCitationDetailsExtensions :: Map Text Value
+  }
+  deriving (Eq, Show)
+
+-- | Start editable fields for FileCitationDetails; required arguments follow the signature.
+-- Optional fields start absent except the explicit shared defaults; no block ID is invented.
+-- Finish with 'buildFileCitationDetails' to validate before JSON encoding.
+fileCitationDetails :: Text -> FileCitationDetailsFields
+fileCitationDetails arg0 = FileCitationDetailsFields (arg0) (Nothing) (Map.empty)
+
+-- | Inspect immutable construction fields. Rebuild edits with 'buildFileCitationDetails' to revalidate.
+inspectFileCitationDetails :: FileCitationDetails -> FileCitationDetailsFields
+inspectFileCitationDetails (CheckedFileCitationDetails fields) = fields
+
+-- | Validate fields, extensions and receiving context. Return structured errors or a checked FileCitationDetails.
+buildFileCitationDetails :: FileCitationDetailsFields -> Result FileCitationDetails
+buildFileCitationDetails fields = do
+  checkExtensions ["file_id", "descriptor", "citation_type"] (fileCitationDetailsExtensions fields)
+  validateFields "FileCitationDetails" (wireFileCitationDetails fields)
+  pure (CheckedFileCitationDetails fields)
+
+wireFileCitationDetails :: FileCitationDetailsFields -> Value
+wireFileCitationDetails fields =
+  object $
+    ["citation_type" .= ("file" :: Text)] <> ["file_id" .= (fileCitationDetailsFileId fields)] <> optional "descriptor" (fileCitationDetailsDescriptor fields) <> extensionPairs (fileCitationDetailsExtensions fields)
+
+instance ToJSON FileCitationDetails where toJSON (CheckedFileCitationDetails fields) = wireFileCitationDetails fields
+
+instance FromSlackJSON FileCitationDetails where
+  fromSlackJSON value = do
+    fields <- taggedObject "citation_type" "file" value
+    parsedFileId <- required "file_id" fields
+    parsedDescriptor <- optionalField "descriptor" fields
+    buildFileCitationDetails (FileCitationDetailsFields parsedFileId parsedDescriptor (remaining ["file_id", "descriptor"] fields))
+
+instance FromJSON FileCitationDetails where parseJSON = checkedParser
+
+-- | Source metadata for a external citation.
+--
+-- <https://docs.slack.dev/reference/block-kit/block-elements/citation-element/>
+newtype ExternalCitationDetails = CheckedExternalCitationDetails ExternalCitationDetailsFields deriving (Eq, Show)
+
+-- | Editable construction input. Call 'buildExternalCitationDetails' before encoding.
+data ExternalCitationDetailsFields = ExternalCitationDetailsFields
+  { -- | Names the source app. Required. Shared limit: @rich_text.citation.app_name@.
+    externalCitationDetailsAppName :: Text,
+    -- | Sets the source app icon URL. Required. Shared limit: @rich_text.citation.app_icon_url@.
+    externalCitationDetailsAppIconUrl :: Text,
+    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    externalCitationDetailsExtensions :: Map Text Value
+  }
+  deriving (Eq, Show)
+
+-- | Start editable fields for ExternalCitationDetails; required arguments follow the signature.
+-- Optional fields start absent except the explicit shared defaults; no block ID is invented.
+-- Finish with 'buildExternalCitationDetails' to validate before JSON encoding.
+externalCitationDetails :: Text -> Text -> ExternalCitationDetailsFields
+externalCitationDetails arg0 arg1 = ExternalCitationDetailsFields (arg0) (arg1) (Map.empty)
+
+-- | Inspect immutable construction fields. Rebuild edits with 'buildExternalCitationDetails' to revalidate.
+inspectExternalCitationDetails :: ExternalCitationDetails -> ExternalCitationDetailsFields
+inspectExternalCitationDetails (CheckedExternalCitationDetails fields) = fields
+
+-- | Validate fields, extensions and receiving context. Return structured errors or a checked ExternalCitationDetails.
+buildExternalCitationDetails :: ExternalCitationDetailsFields -> Result ExternalCitationDetails
+buildExternalCitationDetails fields = do
+  checkExtensions ["app_name", "app_icon_url", "citation_type"] (externalCitationDetailsExtensions fields)
+  validateFields "ExternalCitationDetails" (wireExternalCitationDetails fields)
+  pure (CheckedExternalCitationDetails fields)
+
+wireExternalCitationDetails :: ExternalCitationDetailsFields -> Value
+wireExternalCitationDetails fields =
+  object $
+    ["citation_type" .= ("external" :: Text)] <> ["app_name" .= (externalCitationDetailsAppName fields)] <> ["app_icon_url" .= (externalCitationDetailsAppIconUrl fields)] <> extensionPairs (externalCitationDetailsExtensions fields)
+
+instance ToJSON ExternalCitationDetails where toJSON (CheckedExternalCitationDetails fields) = wireExternalCitationDetails fields
+
+instance FromSlackJSON ExternalCitationDetails where
+  fromSlackJSON value = do
+    fields <- taggedObject "citation_type" "external" value
+    parsedAppName <- required "app_name" fields
+    parsedAppIconUrl <- required "app_icon_url" fields
+    buildExternalCitationDetails (ExternalCitationDetailsFields parsedAppName parsedAppIconUrl (remaining ["app_name", "app_icon_url"] fields))
+
+instance FromJSON ExternalCitationDetails where parseJSON = checkedParser
+
+-- | Source metadata for a web citation.
+--
+-- <https://docs.slack.dev/reference/block-kit/block-elements/citation-element/>
+newtype WebCitationDetails = CheckedWebCitationDetails WebCitationDetailsFields deriving (Eq, Show)
+
+-- | Editable construction input. Call 'buildWebCitationDetails' before encoding.
+data WebCitationDetailsFields = WebCitationDetailsFields
+  { -- | Names the source website. Required. Shared limit: @rich_text.citation.display_name@.
+    webCitationDetailsDisplayName :: Text,
+    -- | Sets the page title. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text.citation.title@.
+    webCitationDetailsTitle :: Maybe (Text),
+    -- | Quotes a short excerpt. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text.citation.snippet@.
+    webCitationDetailsSnippet :: Maybe (Text),
+    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    webCitationDetailsExtensions :: Map Text Value
+  }
+  deriving (Eq, Show)
+
+-- | Start editable fields for WebCitationDetails; required arguments follow the signature.
+-- Optional fields start absent except the explicit shared defaults; no block ID is invented.
+-- Finish with 'buildWebCitationDetails' to validate before JSON encoding.
+webCitationDetails :: Text -> WebCitationDetailsFields
+webCitationDetails arg0 = WebCitationDetailsFields (arg0) (Nothing) (Nothing) (Map.empty)
+
+-- | Inspect immutable construction fields. Rebuild edits with 'buildWebCitationDetails' to revalidate.
+inspectWebCitationDetails :: WebCitationDetails -> WebCitationDetailsFields
+inspectWebCitationDetails (CheckedWebCitationDetails fields) = fields
+
+-- | Validate fields, extensions and receiving context. Return structured errors or a checked WebCitationDetails.
+buildWebCitationDetails :: WebCitationDetailsFields -> Result WebCitationDetails
+buildWebCitationDetails fields = do
+  checkExtensions ["display_name", "title", "snippet", "citation_type"] (webCitationDetailsExtensions fields)
+  validateFields "WebCitationDetails" (wireWebCitationDetails fields)
+  pure (CheckedWebCitationDetails fields)
+
+wireWebCitationDetails :: WebCitationDetailsFields -> Value
+wireWebCitationDetails fields =
+  object $
+    ["citation_type" .= ("web" :: Text)] <> ["display_name" .= (webCitationDetailsDisplayName fields)] <> optional "title" (webCitationDetailsTitle fields) <> optional "snippet" (webCitationDetailsSnippet fields) <> extensionPairs (webCitationDetailsExtensions fields)
+
+instance ToJSON WebCitationDetails where toJSON (CheckedWebCitationDetails fields) = wireWebCitationDetails fields
+
+instance FromSlackJSON WebCitationDetails where
+  fromSlackJSON value = do
+    fields <- taggedObject "citation_type" "web" value
+    parsedDisplayName <- required "display_name" fields
+    parsedTitle <- optionalField "title" fields
+    parsedSnippet <- optionalField "snippet" fields
+    buildWebCitationDetails (WebCitationDetailsFields parsedDisplayName parsedTitle parsedSnippet (remaining ["display_name", "title", "snippet"] fields))
+
+instance FromJSON WebCitationDetails where parseJSON = checkedParser
+
+-- | Source metadata for a message citation.
+--
+-- <https://docs.slack.dev/reference/block-kit/block-elements/citation-element/>
+newtype MessageCitationDetails = CheckedMessageCitationDetails MessageCitationDetailsFields deriving (Eq, Show)
+
+-- | Editable construction input. Call 'buildMessageCitationDetails' before encoding.
+data MessageCitationDetailsFields = MessageCitationDetailsFields
+  { -- | Identifies the source channel. Required. Shared limit: @rich_text.citation.channel@.
+    messageCitationDetailsChannel :: Text,
+    -- | Preserves the message timestamp as an exact string. Required. Shared limit: @rich_text.citation.message_ts@.
+    messageCitationDetailsMessageTs :: Text,
+    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    messageCitationDetailsExtensions :: Map Text Value
+  }
+  deriving (Eq, Show)
+
+-- | Start editable fields for MessageCitationDetails; required arguments follow the signature.
+-- Optional fields start absent except the explicit shared defaults; no block ID is invented.
+-- Finish with 'buildMessageCitationDetails' to validate before JSON encoding.
+messageCitationDetails :: Text -> Text -> MessageCitationDetailsFields
+messageCitationDetails arg0 arg1 = MessageCitationDetailsFields (arg0) (arg1) (Map.empty)
+
+-- | Inspect immutable construction fields. Rebuild edits with 'buildMessageCitationDetails' to revalidate.
+inspectMessageCitationDetails :: MessageCitationDetails -> MessageCitationDetailsFields
+inspectMessageCitationDetails (CheckedMessageCitationDetails fields) = fields
+
+-- | Validate fields, extensions and receiving context. Return structured errors or a checked MessageCitationDetails.
+buildMessageCitationDetails :: MessageCitationDetailsFields -> Result MessageCitationDetails
+buildMessageCitationDetails fields = do
+  checkExtensions ["channel", "message_ts", "citation_type"] (messageCitationDetailsExtensions fields)
+  validateFields "MessageCitationDetails" (wireMessageCitationDetails fields)
+  pure (CheckedMessageCitationDetails fields)
+
+wireMessageCitationDetails :: MessageCitationDetailsFields -> Value
+wireMessageCitationDetails fields =
+  object $
+    ["citation_type" .= ("message" :: Text)] <> ["channel" .= (messageCitationDetailsChannel fields)] <> ["message_ts" .= (messageCitationDetailsMessageTs fields)] <> extensionPairs (messageCitationDetailsExtensions fields)
+
+instance ToJSON MessageCitationDetails where toJSON (CheckedMessageCitationDetails fields) = wireMessageCitationDetails fields
+
+instance FromSlackJSON MessageCitationDetails where
+  fromSlackJSON value = do
+    fields <- taggedObject "citation_type" "message" value
+    parsedChannel <- required "channel" fields
+    parsedMessageTs <- required "message_ts" fields
+    buildMessageCitationDetails (MessageCitationDetailsFields parsedChannel parsedMessageTs (remaining ["channel", "message_ts"] fields))
+
+instance FromJSON MessageCitationDetails where parseJSON = checkedParser
+
+-- | Source metadata for a memory citation.
+--
+-- <https://docs.slack.dev/reference/block-kit/block-elements/citation-element/>
+newtype MemoryCitationDetails = CheckedMemoryCitationDetails MemoryCitationDetailsFields deriving (Eq, Show)
+
+-- | Editable construction input. Call 'buildMemoryCitationDetails' before encoding.
+data MemoryCitationDetailsFields = MemoryCitationDetailsFields
+  { -- | Identifies the cited memory. Required. Shared limit: @rich_text.citation.memory_id@.
+    memoryCitationDetailsMemoryId :: Text,
+    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    memoryCitationDetailsExtensions :: Map Text Value
+  }
+  deriving (Eq, Show)
+
+-- | Start editable fields for MemoryCitationDetails; required arguments follow the signature.
+-- Optional fields start absent except the explicit shared defaults; no block ID is invented.
+-- Finish with 'buildMemoryCitationDetails' to validate before JSON encoding.
+memoryCitationDetails :: Text -> MemoryCitationDetailsFields
+memoryCitationDetails arg0 = MemoryCitationDetailsFields (arg0) (Map.empty)
+
+-- | Inspect immutable construction fields. Rebuild edits with 'buildMemoryCitationDetails' to revalidate.
+inspectMemoryCitationDetails :: MemoryCitationDetails -> MemoryCitationDetailsFields
+inspectMemoryCitationDetails (CheckedMemoryCitationDetails fields) = fields
+
+-- | Validate fields, extensions and receiving context. Return structured errors or a checked MemoryCitationDetails.
+buildMemoryCitationDetails :: MemoryCitationDetailsFields -> Result MemoryCitationDetails
+buildMemoryCitationDetails fields = do
+  checkExtensions ["memory_id", "citation_type"] (memoryCitationDetailsExtensions fields)
+  validateFields "MemoryCitationDetails" (wireMemoryCitationDetails fields)
+  pure (CheckedMemoryCitationDetails fields)
+
+wireMemoryCitationDetails :: MemoryCitationDetailsFields -> Value
+wireMemoryCitationDetails fields =
+  object $
+    ["citation_type" .= ("memory" :: Text)] <> ["memory_id" .= (memoryCitationDetailsMemoryId fields)] <> extensionPairs (memoryCitationDetailsExtensions fields)
+
+instance ToJSON MemoryCitationDetails where toJSON (CheckedMemoryCitationDetails fields) = wireMemoryCitationDetails fields
+
+instance FromSlackJSON MemoryCitationDetails where
+  fromSlackJSON value = do
+    fields <- taggedObject "citation_type" "memory" value
+    parsedMemoryId <- required "memory_id" fields
+    buildMemoryCitationDetails (MemoryCitationDetailsFields parsedMemoryId (remaining ["memory_id"] fields))
+
+instance FromJSON MemoryCitationDetails where parseJSON = checkedParser
+
+-- | An inline source citation for rich-text sections and quotes.
+--
+-- <https://docs.slack.dev/reference/block-kit/block-elements/citation-element/>
+newtype RichTextCitation = CheckedRichTextCitation RichTextCitationFields deriving (Eq, Show)
+
+-- | Editable construction input. Call 'buildRichTextCitation' before encoding.
+data RichTextCitationFields = RichTextCitationFields
+  { -- | Links to the cited source. Required. Shared limit: @rich_text.citation.url@.
+    richTextCitationUrl :: Text,
+    -- | Sets the visible citation label. Required. Shared limit: @rich_text.citation.text@.
+    richTextCitationText :: Text,
+    -- | Identifies the source variant. Required.
+    richTextCitationDetails :: CitationDetails,
+    -- | Sets a finite citation number without an implicit default. Optional; Nothing omits the field. Factory default: @Nothing@.
+    richTextCitationIndex :: Maybe (Scientific),
+    -- | Indicates model-generated content. Optional; Nothing omits the field. Factory default: @Nothing@.
+    richTextCitationFromLlm :: Maybe (Bool),
+    -- | Indicates a Slack URL. Optional; Nothing omits the field. Factory default: @Nothing@.
+    richTextCitationIsSlackUrl :: Maybe (Bool),
+    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    richTextCitationExtensions :: Map Text Value
+  }
+  deriving (Eq, Show)
+
+-- | Start editable fields for RichTextCitation; required arguments follow the signature.
+-- Optional fields start absent except the explicit shared defaults; no block ID is invented.
+-- Finish with 'buildRichTextCitation' to validate before JSON encoding.
+richTextCitation :: Text -> Text -> CitationDetails -> RichTextCitationFields
+richTextCitation arg0 arg1 arg2 = RichTextCitationFields (arg0) (arg1) (arg2) (Nothing) (Nothing) (Nothing) (Map.empty)
+
+-- | Inspect immutable construction fields. Rebuild edits with 'buildRichTextCitation' to revalidate.
+inspectRichTextCitation :: RichTextCitation -> RichTextCitationFields
+inspectRichTextCitation (CheckedRichTextCitation fields) = fields
+
+-- | Validate fields, extensions and receiving context. Return structured errors or a checked RichTextCitation.
+buildRichTextCitation :: RichTextCitationFields -> Result RichTextCitation
+buildRichTextCitation fields = do
+  checkExtensions ["url", "text", "details", "index", "from_llm", "is_slack_url"] (richTextCitationExtensions fields)
+  validateFields "RichTextCitation" (wireRichTextCitation fields)
+  pure (CheckedRichTextCitation fields)
+
+wireRichTextCitation :: RichTextCitationFields -> Value
+wireRichTextCitation fields =
+  object $
+    ["type" .= ("citation" :: Text)] <> ["url" .= (richTextCitationUrl fields)] <> ["text" .= (richTextCitationText fields)] <> ["details" .= (richTextCitationDetails fields)] <> optional "index" (richTextCitationIndex fields) <> optional "from_llm" (richTextCitationFromLlm fields) <> optional "is_slack_url" (richTextCitationIsSlackUrl fields) <> extensionPairs (richTextCitationExtensions fields)
+
+instance ToJSON RichTextCitation where toJSON (CheckedRichTextCitation fields) = wireRichTextCitation fields
+
+instance FromSlackJSON RichTextCitation where
+  fromSlackJSON value = do
+    fields <- wireObject "citation" value
+    parsedUrl <- required "url" fields
+    parsedText <- required "text" fields
+    parsedDetails <- required "details" fields
+    parsedIndex <- optionalField "index" fields
+    parsedFromLlm <- optionalField "from_llm" fields
+    parsedIsSlackUrl <- optionalField "is_slack_url" fields
+    buildRichTextCitation (RichTextCitationFields parsedUrl parsedText parsedDetails parsedIndex parsedFromLlm parsedIsSlackUrl (remaining ["url", "text", "details", "index", "from_llm", "is_slack_url"] fields))
+
+instance FromJSON RichTextCitation where parseJSON = checkedParser
+
 -- | A task in a plan. Unlike a standalone task card, it may be pending.
 newtype PlanTask = CheckedPlanTask TaskCardBlock deriving (Eq, Show)
 
@@ -8339,7 +8688,7 @@ matchRichTextBlockElementRichTextSection (RichTextBlockElementRichTextSection va
 matchRichTextBlockElementRichTextSection _ = Nothing
 
 -- | Closed role: only checked members may enter this position.
-data RichTextSectionElement = RichTextSectionElementRichTextChannel RichTextChannel | RichTextSectionElementRichTextDate RichTextDate | RichTextSectionElementRichTextColor RichTextColor | RichTextSectionElementRichTextFile RichTextFile | RichTextSectionElementRichTextCanvasMessageUnfurl RichTextCanvasMessageUnfurl | RichTextSectionElementRichTextEmoji RichTextEmoji | RichTextSectionElementRichTextLink RichTextLink | RichTextSectionElementRichTextText RichTextText | RichTextSectionElementRichTextUser RichTextUser | RichTextSectionElementRichTextUserGroup RichTextUserGroup deriving (Eq, Show)
+data RichTextSectionElement = RichTextSectionElementRichTextChannel RichTextChannel | RichTextSectionElementRichTextDate RichTextDate | RichTextSectionElementRichTextColor RichTextColor | RichTextSectionElementRichTextFile RichTextFile | RichTextSectionElementRichTextCanvasMessageUnfurl RichTextCanvasMessageUnfurl | RichTextSectionElementRichTextEmoji RichTextEmoji | RichTextSectionElementRichTextLink RichTextLink | RichTextSectionElementRichTextText RichTextText | RichTextSectionElementRichTextUser RichTextUser | RichTextSectionElementRichTextUserGroup RichTextUserGroup | RichTextSectionElementRichTextCitation RichTextCitation deriving (Eq, Show)
 
 instance ToJSON RichTextSectionElement where
   toJSON (RichTextSectionElementRichTextChannel value) = toJSON value
@@ -8352,6 +8701,7 @@ instance ToJSON RichTextSectionElement where
   toJSON (RichTextSectionElementRichTextText value) = toJSON value
   toJSON (RichTextSectionElementRichTextUser value) = toJSON value
   toJSON (RichTextSectionElementRichTextUserGroup value) = toJSON value
+  toJSON (RichTextSectionElementRichTextCitation value) = toJSON value
 
 instance FromSlackJSON RichTextSectionElement where
   fromSlackJSON value = do
@@ -8367,6 +8717,7 @@ instance FromSlackJSON RichTextSectionElement where
       "text" -> RichTextSectionElementRichTextText <$> fromSlackJSON value
       "user" -> RichTextSectionElementRichTextUser <$> fromSlackJSON value
       "usergroup" -> RichTextSectionElementRichTextUserGroup <$> fromSlackJSON value
+      "citation" -> RichTextSectionElementRichTextCitation <$> fromSlackJSON value
       _ -> failure TypeMismatch [Field "type"] "role" "unsupported child type"
 
 instance FromJSON RichTextSectionElement where parseJSON = checkedParser
@@ -8460,6 +8811,15 @@ richTextUserGroupAsRichTextSectionElement = RichTextSectionElementRichTextUserGr
 matchRichTextSectionElementRichTextUserGroup :: RichTextSectionElement -> Maybe RichTextUserGroup
 matchRichTextSectionElementRichTextUserGroup (RichTextSectionElementRichTextUserGroup value) = Just value
 matchRichTextSectionElementRichTextUserGroup _ = Nothing
+
+-- | Place a checked RichTextCitation in the RichTextSectionElement role. The receiving parent retains its contextual validation.
+richTextCitationAsRichTextSectionElement :: RichTextCitation -> RichTextSectionElement
+richTextCitationAsRichTextSectionElement = RichTextSectionElementRichTextCitation
+
+-- | Return the RichTextCitation member when present, otherwise Nothing; no unchecked cast.
+matchRichTextSectionElementRichTextCitation :: RichTextSectionElement -> Maybe RichTextCitation
+matchRichTextSectionElementRichTextCitation (RichTextSectionElementRichTextCitation value) = Just value
+matchRichTextSectionElementRichTextCitation _ = Nothing
 
 -- | Closed role: only checked members may enter this position.
 data LayoutChild = LayoutChildActionsBlock ActionsBlock | LayoutChildAlertBlock AlertBlock | LayoutChildCardBlock CardBlock | LayoutChildCarouselBlock CarouselBlock | LayoutChildContainerBlock ContainerBlock | LayoutChildContextBlock ContextBlock | LayoutChildDataTableBlock DataTableBlock | LayoutChildDataVisualizationBlock DataVisualizationBlock | LayoutChildDividerBlock DividerBlock | LayoutChildFileBlock FileBlock | LayoutChildHeaderBlock HeaderBlock | LayoutChildImageBlock ImageBlock | LayoutChildInputBlock InputBlock | LayoutChildRichTextBlock RichTextBlock | LayoutChildSectionBlock SectionBlock | LayoutChildTableBlock TableBlock | LayoutChildVideoBlock VideoBlock deriving (Eq, Show)
@@ -8851,3 +9211,71 @@ videoBlockAsAuthProviderFallback = AuthProviderFallbackVideoBlock
 matchAuthProviderFallbackVideoBlock :: AuthProviderFallback -> Maybe VideoBlock
 matchAuthProviderFallbackVideoBlock (AuthProviderFallbackVideoBlock value) = Just value
 matchAuthProviderFallbackVideoBlock _ = Nothing
+
+-- | Closed role: only checked members may enter this position.
+data CitationDetails = CitationDetailsFileCitationDetails FileCitationDetails | CitationDetailsExternalCitationDetails ExternalCitationDetails | CitationDetailsWebCitationDetails WebCitationDetails | CitationDetailsMessageCitationDetails MessageCitationDetails | CitationDetailsMemoryCitationDetails MemoryCitationDetails deriving (Eq, Show)
+
+instance ToJSON CitationDetails where
+  toJSON (CitationDetailsFileCitationDetails value) = toJSON value
+  toJSON (CitationDetailsExternalCitationDetails value) = toJSON value
+  toJSON (CitationDetailsWebCitationDetails value) = toJSON value
+  toJSON (CitationDetailsMessageCitationDetails value) = toJSON value
+  toJSON (CitationDetailsMemoryCitationDetails value) = toJSON value
+
+instance FromSlackJSON CitationDetails where
+  fromSlackJSON value = do
+    tag <- wireObject "" value >>= required "citation_type" :: Result Text
+    case tag of
+      "file" -> CitationDetailsFileCitationDetails <$> fromSlackJSON value
+      "external" -> CitationDetailsExternalCitationDetails <$> fromSlackJSON value
+      "web" -> CitationDetailsWebCitationDetails <$> fromSlackJSON value
+      "message" -> CitationDetailsMessageCitationDetails <$> fromSlackJSON value
+      "memory" -> CitationDetailsMemoryCitationDetails <$> fromSlackJSON value
+      _ -> failure TypeMismatch [Field "type"] "role" "unsupported child type"
+
+instance FromJSON CitationDetails where parseJSON = checkedParser
+
+-- | Place a checked FileCitationDetails in the CitationDetails role. The receiving parent retains its contextual validation.
+fileCitationDetailsAsCitationDetails :: FileCitationDetails -> CitationDetails
+fileCitationDetailsAsCitationDetails = CitationDetailsFileCitationDetails
+
+-- | Return the FileCitationDetails member when present, otherwise Nothing; no unchecked cast.
+matchCitationDetailsFileCitationDetails :: CitationDetails -> Maybe FileCitationDetails
+matchCitationDetailsFileCitationDetails (CitationDetailsFileCitationDetails value) = Just value
+matchCitationDetailsFileCitationDetails _ = Nothing
+
+-- | Place a checked ExternalCitationDetails in the CitationDetails role. The receiving parent retains its contextual validation.
+externalCitationDetailsAsCitationDetails :: ExternalCitationDetails -> CitationDetails
+externalCitationDetailsAsCitationDetails = CitationDetailsExternalCitationDetails
+
+-- | Return the ExternalCitationDetails member when present, otherwise Nothing; no unchecked cast.
+matchCitationDetailsExternalCitationDetails :: CitationDetails -> Maybe ExternalCitationDetails
+matchCitationDetailsExternalCitationDetails (CitationDetailsExternalCitationDetails value) = Just value
+matchCitationDetailsExternalCitationDetails _ = Nothing
+
+-- | Place a checked WebCitationDetails in the CitationDetails role. The receiving parent retains its contextual validation.
+webCitationDetailsAsCitationDetails :: WebCitationDetails -> CitationDetails
+webCitationDetailsAsCitationDetails = CitationDetailsWebCitationDetails
+
+-- | Return the WebCitationDetails member when present, otherwise Nothing; no unchecked cast.
+matchCitationDetailsWebCitationDetails :: CitationDetails -> Maybe WebCitationDetails
+matchCitationDetailsWebCitationDetails (CitationDetailsWebCitationDetails value) = Just value
+matchCitationDetailsWebCitationDetails _ = Nothing
+
+-- | Place a checked MessageCitationDetails in the CitationDetails role. The receiving parent retains its contextual validation.
+messageCitationDetailsAsCitationDetails :: MessageCitationDetails -> CitationDetails
+messageCitationDetailsAsCitationDetails = CitationDetailsMessageCitationDetails
+
+-- | Return the MessageCitationDetails member when present, otherwise Nothing; no unchecked cast.
+matchCitationDetailsMessageCitationDetails :: CitationDetails -> Maybe MessageCitationDetails
+matchCitationDetailsMessageCitationDetails (CitationDetailsMessageCitationDetails value) = Just value
+matchCitationDetailsMessageCitationDetails _ = Nothing
+
+-- | Place a checked MemoryCitationDetails in the CitationDetails role. The receiving parent retains its contextual validation.
+memoryCitationDetailsAsCitationDetails :: MemoryCitationDetails -> CitationDetails
+memoryCitationDetailsAsCitationDetails = CitationDetailsMemoryCitationDetails
+
+-- | Return the MemoryCitationDetails member when present, otherwise Nothing; no unchecked cast.
+matchCitationDetailsMemoryCitationDetails :: CitationDetails -> Maybe MemoryCitationDetails
+matchCitationDetailsMemoryCitationDetails (CitationDetailsMemoryCitationDetails value) = Just value
+matchCitationDetailsMemoryCitationDetails _ = Nothing

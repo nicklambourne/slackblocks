@@ -579,6 +579,22 @@
     "fn options < I , T > (mut self , values : I) -> Self where I : IntoIterator < Item = T > , T : Into < SelectOption > ,",
     "impl Default"
   ],
+  "CitationDetails": [
+    "impl Deserialize < 'de >",
+    "impl From < ExternalCitationDetails >",
+    "impl From < FileCitationDetails >",
+    "impl From < MemoryCitationDetails >",
+    "impl From < MessageCitationDetails >",
+    "impl From < WebCitationDetails >",
+    "impl FromWire",
+    "impl Serialize",
+    "impl TryFrom < Value >",
+    "variant ExternalCitationDetails (ExternalCitationDetails)",
+    "variant FileCitationDetails (FileCitationDetails)",
+    "variant MemoryCitationDetails (MemoryCitationDetails)",
+    "variant MessageCitationDetails (MessageCitationDetails)",
+    "variant WebCitationDetails (WebCitationDetails)"
+  ],
   "ColumnAlign": [
     "const fn as_str (self) -> & 'static str",
     "impl Deserialize < 'de >",
@@ -1173,6 +1189,24 @@
     "variant OutOfRange ",
     "variant TypeMismatch "
   ],
+  "ExternalCitationDetails": [
+    "fn app_icon_url (& self) -> & str",
+    "fn app_name (& self) -> & str",
+    "fn builder () -> ExternalCitationDetailsBuilder",
+    "fn extensions (& self) -> & Map < String , Value >",
+    "fn into_builder (self) -> ExternalCitationDetailsBuilder",
+    "impl Deserialize < 'de >",
+    "impl FromWire",
+    "impl Serialize",
+    "impl TryFrom < Value >"
+  ],
+  "ExternalCitationDetailsBuilder": [
+    "fn app_icon_url (mut self , value : impl Into < String >) -> Self",
+    "fn app_name (mut self , value : impl Into < String >) -> Self",
+    "fn build (self) -> Result < ExternalCitationDetails , ValidationError >",
+    "fn extension (mut self , key : impl Into < String > , value : impl Into < Value >) -> Self",
+    "impl Default"
+  ],
   "ExternalMultiSelectElement": [
     "fn action_id (& self) -> Option < & str >",
     "fn builder () -> ExternalMultiSelectElementBuilder",
@@ -1320,6 +1354,25 @@
     "fn extension (mut self , key : impl Into < String > , value : impl Into < Value >) -> Self",
     "fn external_id (mut self , value : impl Into < String >) -> Self",
     "fn source (mut self , value : impl Into < String >) -> Self",
+    "impl Default"
+  ],
+  "FileCitationDetails": [
+    "fn builder () -> FileCitationDetailsBuilder",
+    "fn descriptor (& self) -> Option < & str >",
+    "fn extensions (& self) -> & Map < String , Value >",
+    "fn file_id (& self) -> & str",
+    "fn into_builder (self) -> FileCitationDetailsBuilder",
+    "impl Deserialize < 'de >",
+    "impl FromWire",
+    "impl Serialize",
+    "impl TryFrom < Value >"
+  ],
+  "FileCitationDetailsBuilder": [
+    "fn build (self) -> Result < FileCitationDetails , ValidationError >",
+    "fn clear_descriptor (mut self) -> Self",
+    "fn descriptor (mut self , value : impl Into < String >) -> Self",
+    "fn extension (mut self , key : impl Into < String > , value : impl Into < Value >) -> Self",
+    "fn file_id (mut self , value : impl Into < String >) -> Self",
     "impl Default"
   ],
   "FileInputElement": [
@@ -1836,6 +1889,40 @@
     "fn verbatim (mut self , value : bool) -> Self",
     "impl Default"
   ],
+  "MemoryCitationDetails": [
+    "fn builder () -> MemoryCitationDetailsBuilder",
+    "fn extensions (& self) -> & Map < String , Value >",
+    "fn into_builder (self) -> MemoryCitationDetailsBuilder",
+    "fn memory_id (& self) -> & str",
+    "impl Deserialize < 'de >",
+    "impl FromWire",
+    "impl Serialize",
+    "impl TryFrom < Value >"
+  ],
+  "MemoryCitationDetailsBuilder": [
+    "fn build (self) -> Result < MemoryCitationDetails , ValidationError >",
+    "fn extension (mut self , key : impl Into < String > , value : impl Into < Value >) -> Self",
+    "fn memory_id (mut self , value : impl Into < String >) -> Self",
+    "impl Default"
+  ],
+  "MessageCitationDetails": [
+    "fn builder () -> MessageCitationDetailsBuilder",
+    "fn channel (& self) -> & str",
+    "fn extensions (& self) -> & Map < String , Value >",
+    "fn into_builder (self) -> MessageCitationDetailsBuilder",
+    "fn message_ts (& self) -> & str",
+    "impl Deserialize < 'de >",
+    "impl FromWire",
+    "impl Serialize",
+    "impl TryFrom < Value >"
+  ],
+  "MessageCitationDetailsBuilder": [
+    "fn build (self) -> Result < MessageCitationDetails , ValidationError >",
+    "fn channel (mut self , value : impl Into < String >) -> Self",
+    "fn extension (mut self , key : impl Into < String > , value : impl Into < Value >) -> Self",
+    "fn message_ts (mut self , value : impl Into < String >) -> Self",
+    "impl Default"
+  ],
   "MessagePayload": [
     "fn attachments (& self) -> Option < & [Attachment] >",
     "fn blocks (& self) -> Option < & [Block] >",
@@ -2308,6 +2395,35 @@
     "fn tab_id (mut self , value : impl Into < String >) -> Self",
     "impl Default"
   ],
+  "RichTextCitation": [
+    "fn builder () -> RichTextCitationBuilder",
+    "fn details (& self) -> & CitationDetails",
+    "fn extensions (& self) -> & Map < String , Value >",
+    "fn from_llm (& self) -> Option < bool >",
+    "fn index (& self) -> Option < & JsonNumber >",
+    "fn into_builder (self) -> RichTextCitationBuilder",
+    "fn is_slack_url (& self) -> Option < bool >",
+    "fn text (& self) -> & str",
+    "fn url (& self) -> & str",
+    "impl Deserialize < 'de >",
+    "impl FromWire",
+    "impl Serialize",
+    "impl TryFrom < Value >"
+  ],
+  "RichTextCitationBuilder": [
+    "fn build (self) -> Result < RichTextCitation , ValidationError >",
+    "fn clear_from_llm (mut self) -> Self",
+    "fn clear_index (mut self) -> Self",
+    "fn clear_is_slack_url (mut self) -> Self",
+    "fn details (mut self , value : impl Into < CitationDetails >) -> Self",
+    "fn extension (mut self , key : impl Into < String > , value : impl Into < Value >) -> Self",
+    "fn from_llm (mut self , value : bool) -> Self",
+    "fn index (mut self , value : impl Into < JsonNumber >) -> Self",
+    "fn is_slack_url (mut self , value : bool) -> Self",
+    "fn text (mut self , value : impl Into < String >) -> Self",
+    "fn url (mut self , value : impl Into < String >) -> Self",
+    "impl Default"
+  ],
   "RichTextCodeBlock": [
     "fn border (& self) -> Option < i64 >",
     "fn builder () -> RichTextCodeBlockBuilder",
@@ -2572,6 +2688,7 @@
     "impl Deserialize < 'de >",
     "impl From < RichTextCanvasMessageUnfurl >",
     "impl From < RichTextChannel >",
+    "impl From < RichTextCitation >",
     "impl From < RichTextColor >",
     "impl From < RichTextDate >",
     "impl From < RichTextEmoji >",
@@ -2585,6 +2702,7 @@
     "impl TryFrom < Value >",
     "variant CanvasMessageUnfurl (RichTextCanvasMessageUnfurl)",
     "variant Channel (RichTextChannel)",
+    "variant Citation (RichTextCitation)",
     "variant Color (RichTextColor)",
     "variant Date (RichTextDate)",
     "variant Emoji (RichTextEmoji)",
@@ -3215,6 +3333,28 @@
     "fn title (mut self , value : impl Into < PlainTextInput >) -> Self",
     "fn title_url (mut self , value : impl Into < String >) -> Self",
     "fn video_url (mut self , value : impl Into < String >) -> Self",
+    "impl Default"
+  ],
+  "WebCitationDetails": [
+    "fn builder () -> WebCitationDetailsBuilder",
+    "fn display_name (& self) -> & str",
+    "fn extensions (& self) -> & Map < String , Value >",
+    "fn into_builder (self) -> WebCitationDetailsBuilder",
+    "fn snippet (& self) -> Option < & str >",
+    "fn title (& self) -> Option < & str >",
+    "impl Deserialize < 'de >",
+    "impl FromWire",
+    "impl Serialize",
+    "impl TryFrom < Value >"
+  ],
+  "WebCitationDetailsBuilder": [
+    "fn build (self) -> Result < WebCitationDetails , ValidationError >",
+    "fn clear_snippet (mut self) -> Self",
+    "fn clear_title (mut self) -> Self",
+    "fn display_name (mut self , value : impl Into < String >) -> Self",
+    "fn extension (mut self , key : impl Into < String > , value : impl Into < Value >) -> Self",
+    "fn snippet (mut self , value : impl Into < String >) -> Self",
+    "fn title (mut self , value : impl Into < String >) -> Self",
     "impl Default"
   ],
   "WebhookMessage": [

@@ -4528,6 +4528,188 @@
           "description": "Sets a stable identifier for the block."
         }
       ]
+    },
+    {
+      "name": "FileCitationDetails",
+      "package": "object",
+      "description": "Source metadata for a file citation.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/",
+      "wireType": "file",
+      "fields": [
+        {
+          "name": "file_id",
+          "wire": "file_id",
+          "type": "String",
+          "readerType": "String",
+          "required": true,
+          "description": "Identifies the Slack file."
+        },
+        {
+          "name": "descriptor",
+          "wire": "descriptor",
+          "type": "String",
+          "readerType": "String",
+          "required": false,
+          "description": "Describes the file."
+        }
+      ]
+    },
+    {
+      "name": "ExternalCitationDetails",
+      "package": "object",
+      "description": "Source metadata for a external citation.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/",
+      "wireType": "external",
+      "fields": [
+        {
+          "name": "app_name",
+          "wire": "app_name",
+          "type": "String",
+          "readerType": "String",
+          "required": true,
+          "description": "Names the source app."
+        },
+        {
+          "name": "app_icon_url",
+          "wire": "app_icon_url",
+          "type": "String",
+          "readerType": "String",
+          "required": true,
+          "description": "Sets the source app icon URL."
+        }
+      ]
+    },
+    {
+      "name": "WebCitationDetails",
+      "package": "object",
+      "description": "Source metadata for a web citation.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/",
+      "wireType": "web",
+      "fields": [
+        {
+          "name": "display_name",
+          "wire": "display_name",
+          "type": "String",
+          "readerType": "String",
+          "required": true,
+          "description": "Names the source website."
+        },
+        {
+          "name": "title",
+          "wire": "title",
+          "type": "String",
+          "readerType": "String",
+          "required": false,
+          "description": "Sets the page title."
+        },
+        {
+          "name": "snippet",
+          "wire": "snippet",
+          "type": "String",
+          "readerType": "String",
+          "required": false,
+          "description": "Quotes a short excerpt."
+        }
+      ]
+    },
+    {
+      "name": "MessageCitationDetails",
+      "package": "object",
+      "description": "Source metadata for a message citation.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/",
+      "wireType": "message",
+      "fields": [
+        {
+          "name": "channel",
+          "wire": "channel",
+          "type": "String",
+          "readerType": "String",
+          "required": true,
+          "description": "Identifies the source channel."
+        },
+        {
+          "name": "message_ts",
+          "wire": "message_ts",
+          "type": "String",
+          "readerType": "String",
+          "required": true,
+          "description": "Preserves the message timestamp as an exact string."
+        }
+      ]
+    },
+    {
+      "name": "MemoryCitationDetails",
+      "package": "object",
+      "description": "Source metadata for a memory citation.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/",
+      "wireType": "memory",
+      "fields": [
+        {
+          "name": "memory_id",
+          "wire": "memory_id",
+          "type": "String",
+          "readerType": "String",
+          "required": true,
+          "description": "Identifies the cited memory."
+        }
+      ]
+    },
+    {
+      "name": "RichTextCitation",
+      "package": "object",
+      "description": "An inline source citation for rich-text sections and quotes.",
+      "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/",
+      "wireType": "citation",
+      "fields": [
+        {
+          "name": "url",
+          "wire": "url",
+          "type": "String",
+          "readerType": "String",
+          "required": true,
+          "description": "Links to the cited source."
+        },
+        {
+          "name": "text",
+          "wire": "text",
+          "type": "String",
+          "readerType": "String",
+          "required": true,
+          "description": "Sets the visible citation label."
+        },
+        {
+          "name": "details",
+          "wire": "details",
+          "type": "CitationDetails",
+          "readerType": "CitationDetails",
+          "required": true,
+          "description": "Identifies the source variant."
+        },
+        {
+          "name": "index",
+          "wire": "index",
+          "type": "Integer | Float",
+          "readerType": "Integer | Float",
+          "required": false,
+          "description": "Sets a finite citation number without an implicit default."
+        },
+        {
+          "name": "from_llm",
+          "wire": "from_llm",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Indicates model-generated content."
+        },
+        {
+          "name": "is_slack_url",
+          "wire": "is_slack_url",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Indicates a Slack URL."
+        }
+      ]
     }
   ]
 }

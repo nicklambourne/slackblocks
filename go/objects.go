@@ -168,3 +168,33 @@ func NewRichTextFile() *RichTextFileBuilder {
 func NewRichTextCanvasMessageUnfurl() *RichTextCanvasMessageUnfurlBuilder {
 	return newRichTextCanvasMessageUnfurlBuilder(newBuilder("RichTextCanvasMessageUnfurl", "canvas_message_unfurl"))
 }
+
+// NewFileCitationDetails creates a checked builder for file citations.
+func NewFileCitationDetails() *FileCitationDetailsBuilder {
+	return newFileCitationDetailsBuilder(newBuilder("FileCitationDetails", "").set("citation_type", "file"))
+}
+
+// NewExternalCitationDetails creates a checked builder for external citations.
+func NewExternalCitationDetails() *ExternalCitationDetailsBuilder {
+	return newExternalCitationDetailsBuilder(newBuilder("ExternalCitationDetails", "").set("citation_type", "external"))
+}
+
+// NewWebCitationDetails creates a checked builder for web citations.
+func NewWebCitationDetails() *WebCitationDetailsBuilder {
+	return newWebCitationDetailsBuilder(newBuilder("WebCitationDetails", "").set("citation_type", "web"))
+}
+
+// NewMessageCitationDetails creates a checked builder for message citations.
+func NewMessageCitationDetails() *MessageCitationDetailsBuilder {
+	return newMessageCitationDetailsBuilder(newBuilder("MessageCitationDetails", "").set("citation_type", "message"))
+}
+
+// NewMemoryCitationDetails creates a checked builder for memory citations.
+func NewMemoryCitationDetails() *MemoryCitationDetailsBuilder {
+	return newMemoryCitationDetailsBuilder(newBuilder("MemoryCitationDetails", "").set("citation_type", "memory"))
+}
+
+// NewRichTextCitation creates a checked builder for citation citations.
+func NewRichTextCitation() *RichTextCitationBuilder {
+	return newRichTextCitationBuilder(newBuilder("RichTextCitation", "citation"))
+}

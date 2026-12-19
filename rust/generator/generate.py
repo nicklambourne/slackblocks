@@ -508,7 +508,7 @@ def emit_model(t, registry):
         "let mut map = serializer.serialize_map(None)?;",
     ]
     if t["wireType"]:
-        entry = f'map.serialize_entry("type", "{t["wireType"]}")?;'
+        entry = f'map.serialize_entry("{t.get("discriminator", "type")}", "{t["wireType"]}")?;'
         s.append(f"if tagged {{ {entry} }}" if n == "TaskCardBlock" else entry)
     for f in fs:
         id = ident(f["wire"])
@@ -562,6 +562,8 @@ def emit_model(t, registry):
                 f'if {id}.is_some_and(|v| !v.is_finite()) {{ return Err(ValidationError::new(ErrorCategory::OutOfRange,"{n}.{f["wire"]}","expected a finite number")); }}'
             )
     field_names = ", ".join(json.dumps(f["wire"]) for f in fs)
+    if "discriminator" in t:
+        field_names += ", " + json.dumps(t["discriminator"])
     s += [
         f'wire::extensions(&self.extensions, &[{field_names}], "{n}")?;',
         f"let value = {n} {{"
@@ -635,7 +637,7 @@ def emit_model(t, registry):
         "}",
         f"impl Serialize for {n} {{ fn serialize<S: Serializer>(&self, s: S)->Result<S::Ok,S::Error> {{ self.serialize_value(s{tagged}) }} }}",
         f"impl FromWire for {n} {{ fn from_wire(value: Value, path: &str) -> Result<Self,ValidationError> {{",
-        f'let mut map = wire::object(value,"{t["wireType"]}",path)?;',
+        f'let mut map = wire::object(value,"{t["wireType"]}",path)?;' if "discriminator" not in t else f'let mut map = wire::tagged_object(value,"{t["wireType"]}","{t["discriminator"]}",path)?;',
     ]
     for f in fs:
         id = ident(f["wire"])
@@ -717,6 +719,7 @@ def generate(model, registry=None):
     for role, members in roles.items():
         exports.append(role)
         desc = next(i["description"] for i in model["interfaces"] if i["name"] == role)
+        discriminator = members[0].get("discriminator", "type")
         s += [
             docs(desc),
             "#[derive(Clone, Debug, PartialEq)]",
@@ -734,14 +737,14 @@ def generate(model, registry=None):
         s += [f"Self::{variant(t['name'], role)}(v) => v.serialize(s)," for t in members]
         s += [
             "}}}",
-            f'impl FromWire for {role} {{ fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {{ match value.get("type").and_then(Value::as_str) {{',
+            f'impl FromWire for {role} {{ fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {{ match value.get("{discriminator}").and_then(Value::as_str) {{',
         ]
         s += [
             f'Some("{t["wireType"]}") => {name(t["name"])}::from_wire(value,path).map(Into::into),'
             for t in members
         ]
         s += [
-            f'_ => Err(wire::mismatch(&format!("{{path}}.type"), "a {role} discriminator")),',
+            f'_ => Err(wire::mismatch(&format!("{{path}}.{discriminator}"), "a {role} discriminator")),',
             "}}}",
             serde_ingress(role),
         ]

@@ -81,9 +81,14 @@ from slackblocks import (
 )
 from slackblocks.errors import InvalidUsageError
 from slackblocks.rich_text import (
+    ExternalCitationDetails,
+    FileCitationDetails,
+    MemoryCitationDetails,
+    MessageCitationDetails,
     RichText,
     RichTextCanvasMessageUnfurl,
     RichTextChannel,
+    RichTextCitation,
     RichTextCodeBlock,
     RichTextColor,
     RichTextDate,
@@ -91,6 +96,7 @@ from slackblocks.rich_text import (
     RichTextList,
     RichTextQuote,
     RichTextSection,
+    WebCitationDetails,
 )
 
 from .valid_constructions import CONSTRUCTIONS
@@ -233,6 +239,66 @@ INVALID_CASES: dict[str, Callable[[], object]] = {
         ]
     ),
     "rich-text-file-text-empty": lambda: RichTextFile(file_id="F12345678", text=""),
+    "rich-text-citation-file-id-empty": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=FileCitationDetails(file_id="", descriptor="Brief"),
+    ),
+    "rich-text-citation-descriptor-empty": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=FileCitationDetails(file_id="F12345678", descriptor=""),
+    ),
+    "rich-text-citation-app-name-empty": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=ExternalCitationDetails(app_name="", app_icon_url="https://example.com/icon.png"),
+    ),
+    "rich-text-citation-app-icon-url-empty": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=ExternalCitationDetails(app_name="Docs", app_icon_url=""),
+    ),
+    "rich-text-citation-display-name-empty": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=WebCitationDetails(display_name="", title="Guide", snippet="Read the guide"),
+    ),
+    "rich-text-citation-title-empty": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=WebCitationDetails(display_name="Slack", title="", snippet="Read the guide"),
+    ),
+    "rich-text-citation-snippet-empty": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=WebCitationDetails(display_name="Slack", title="Guide", snippet=""),
+    ),
+    "rich-text-citation-url-empty": lambda: RichTextCitation(
+        url="",
+        text="Developer documentation",
+        details=WebCitationDetails(display_name="Slack", title="Guide", snippet="Read the guide"),
+    ),
+    "rich-text-citation-text-empty": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="",
+        details=WebCitationDetails(display_name="Slack", title="Guide", snippet="Read the guide"),
+    ),
+    "rich-text-citation-channel-empty": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=MessageCitationDetails(channel="", message_ts="1701000042.010000"),
+    ),
+    "rich-text-citation-message-ts-empty": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=MessageCitationDetails(channel="C12345678", message_ts=""),
+    ),
+    "rich-text-citation-memory-id-empty": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=MemoryCitationDetails(memory_id=""),
+    ),
     "rich-text-file-url-empty": lambda: RichTextFile(file_id="F12345678", url=""),
     "rich-text-date-format-empty": lambda: RichTextDate(timestamp=0, format=""),
     "rich-text-date-timezone-empty": lambda: RichTextDate(

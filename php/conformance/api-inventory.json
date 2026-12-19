@@ -1583,6 +1583,29 @@
         },
         "constants": []
     },
+    "CitationDetails": {
+        "kind": "interface",
+        "readonly": false,
+        "interfaces": [
+            "JsonSerializable"
+        ],
+        "properties": [],
+        "methods": {
+            "toArray": {
+                "static": false,
+                "return": "array",
+                "byReference": false,
+                "parameters": []
+            },
+            "toJson": {
+                "static": false,
+                "return": "string",
+                "byReference": false,
+                "parameters": []
+            }
+        },
+        "constants": []
+    },
     "Color": {
         "kind": "class",
         "readonly": false,
@@ -3295,6 +3318,56 @@
             "InvalidUsage": "invalid-usage"
         }
     },
+    "ExternalCitationDetails": {
+        "kind": "class",
+        "readonly": true,
+        "interfaces": [
+            "JsonSerializable",
+            "Slackblocks\\CitationDetails"
+        ],
+        "properties": {
+            "appName": {
+                "type": "string",
+                "readonly": true
+            },
+            "appIconUrl": {
+                "type": "string",
+                "readonly": true
+            }
+        },
+        "methods": {
+            "__construct": {
+                "static": false,
+                "return": "",
+                "byReference": false,
+                "parameters": {
+                    "appName": {
+                        "type": "string",
+                        "optional": false,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": false
+                    },
+                    "appIconUrl": {
+                        "type": "string",
+                        "optional": false,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": false
+                    },
+                    "extensions": {
+                        "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    }
+                }
+            }
+        },
+        "constants": []
+    },
     "ExternalMultiSelectElement": {
         "kind": "class",
         "readonly": true,
@@ -3749,6 +3822,57 @@
                         "default": "remote"
                     },
                     "blockId": {
+                        "type": "?string",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "extensions": {
+                        "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    }
+                }
+            }
+        },
+        "constants": []
+    },
+    "FileCitationDetails": {
+        "kind": "class",
+        "readonly": true,
+        "interfaces": [
+            "JsonSerializable",
+            "Slackblocks\\CitationDetails"
+        ],
+        "properties": {
+            "fileId": {
+                "type": "string",
+                "readonly": true
+            },
+            "descriptor": {
+                "type": "?string",
+                "readonly": true
+            }
+        },
+        "methods": {
+            "__construct": {
+                "static": false,
+                "return": "",
+                "byReference": false,
+                "parameters": {
+                    "fileId": {
+                        "type": "string",
+                        "optional": false,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": false
+                    },
+                    "descriptor": {
                         "type": "?string",
                         "optional": true,
                         "variadic": false,
@@ -5131,6 +5255,95 @@
                 "return": "string",
                 "byReference": false,
                 "parameters": []
+            }
+        },
+        "constants": []
+    },
+    "MemoryCitationDetails": {
+        "kind": "class",
+        "readonly": true,
+        "interfaces": [
+            "JsonSerializable",
+            "Slackblocks\\CitationDetails"
+        ],
+        "properties": {
+            "memoryId": {
+                "type": "string",
+                "readonly": true
+            }
+        },
+        "methods": {
+            "__construct": {
+                "static": false,
+                "return": "",
+                "byReference": false,
+                "parameters": {
+                    "memoryId": {
+                        "type": "string",
+                        "optional": false,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": false
+                    },
+                    "extensions": {
+                        "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    }
+                }
+            }
+        },
+        "constants": []
+    },
+    "MessageCitationDetails": {
+        "kind": "class",
+        "readonly": true,
+        "interfaces": [
+            "JsonSerializable",
+            "Slackblocks\\CitationDetails"
+        ],
+        "properties": {
+            "channel": {
+                "type": "string",
+                "readonly": true
+            },
+            "messageTs": {
+                "type": "string",
+                "readonly": true
+            }
+        },
+        "methods": {
+            "__construct": {
+                "static": false,
+                "return": "",
+                "byReference": false,
+                "parameters": {
+                    "channel": {
+                        "type": "string",
+                        "optional": false,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": false
+                    },
+                    "messageTs": {
+                        "type": "string",
+                        "optional": false,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": false
+                    },
+                    "extensions": {
+                        "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    }
+                }
             }
         },
         "constants": []
@@ -6700,6 +6913,103 @@
                     },
                     "tabId": {
                         "type": "?string",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    }
+                }
+            }
+        },
+        "constants": []
+    },
+    "RichTextCitation": {
+        "kind": "class",
+        "readonly": true,
+        "interfaces": [
+            "JsonSerializable",
+            "Slackblocks\\RichTextSectionElement"
+        ],
+        "properties": {
+            "url": {
+                "type": "string",
+                "readonly": true
+            },
+            "text": {
+                "type": "string",
+                "readonly": true
+            },
+            "details": {
+                "type": "Slackblocks\\CitationDetails",
+                "readonly": true
+            },
+            "index": {
+                "type": "int|float|null",
+                "readonly": true
+            },
+            "fromLlm": {
+                "type": "?bool",
+                "readonly": true
+            },
+            "isSlackUrl": {
+                "type": "?bool",
+                "readonly": true
+            }
+        },
+        "methods": {
+            "__construct": {
+                "static": false,
+                "return": "",
+                "byReference": false,
+                "parameters": {
+                    "url": {
+                        "type": "string",
+                        "optional": false,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": false
+                    },
+                    "text": {
+                        "type": "string",
+                        "optional": false,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": false
+                    },
+                    "details": {
+                        "type": "Slackblocks\\CitationDetails",
+                        "optional": false,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": false
+                    },
+                    "index": {
+                        "type": "int|float|null",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "fromLlm": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "isSlackUrl": {
+                        "type": "?bool",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "extensions": {
+                        "type": "?Slackblocks\\JsonObject",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -9288,7 +9598,7 @@
         "methods": [],
         "constants": {
             "PACKAGE": "4.0.2",
-            "SPEC": "1.15.0"
+            "SPEC": "1.16.0"
         }
     },
     "VideoBlock": {
@@ -9418,6 +9728,69 @@
                         "default": null
                     },
                     "titleUrl": {
+                        "type": "?string",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "extensions": {
+                        "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    }
+                }
+            }
+        },
+        "constants": []
+    },
+    "WebCitationDetails": {
+        "kind": "class",
+        "readonly": true,
+        "interfaces": [
+            "JsonSerializable",
+            "Slackblocks\\CitationDetails"
+        ],
+        "properties": {
+            "displayName": {
+                "type": "string",
+                "readonly": true
+            },
+            "title": {
+                "type": "?string",
+                "readonly": true
+            },
+            "snippet": {
+                "type": "?string",
+                "readonly": true
+            }
+        },
+        "methods": {
+            "__construct": {
+                "static": false,
+                "return": "",
+                "byReference": false,
+                "parameters": {
+                    "displayName": {
+                        "type": "string",
+                        "optional": false,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": false
+                    },
+                    "title": {
+                        "type": "?string",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "snippet": {
                         "type": "?string",
                         "optional": true,
                         "variadic": false,

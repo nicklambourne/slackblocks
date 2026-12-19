@@ -6,6 +6,15 @@ namespace Slackblocks.Tests;
 
 public sealed class RichTextStylesTests
 {
+    [Theory]
+    [InlineData("type")]
+    [InlineData("citation_type")]
+    public void CitationSourceRejectsDiscriminatorOverrides(string key)
+    {
+        Assert.Throws<ArgumentException>(() =>
+            new WebCitationDetails("Docs", additionalFields: new Dictionary<string, object?> { [key] = "file" }));
+    }
+
     [Fact]
     public void PreformattedRejectsStyledEmojiOnly()
     {

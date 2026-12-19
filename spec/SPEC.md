@@ -1,6 +1,6 @@
 # slackblocks conformance specification
 
-Version 1.15.0 defines the language-neutral contract for slackblocks implementations.
+Version 1.16.0 defines the language-neutral contract for slackblocks implementations.
 
 For the end-to-end maintenance workflow, follow
 [Adding New Block Kit Features](../docs/docs/contributing/maintaining-block-kit.mdx),
@@ -85,6 +85,10 @@ Standalone and nested [task cards](https://docs.slack.dev/reference/block-kit/bl
 ### Support underline, highlight, client highlight and unlink on rich text and links (1.15.0)
 
 For inline text and links the style keys are bold, italic, strike, code, underline, highlight, client_highlight and unlink. Each accepts a Boolean. Omit unset keys. An explicit false remains present. Mention and emoji restrictions are unchanged.
+
+### Add rich-text citations and five typed sources (1.16.0)
+
+A [citation](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/) is inline in a section or quote, including sections inside lists. Require url, text and details. The details discriminator is citation_type. Require file_id for file, app_name and app_icon_url for external, display_name for web, channel and exact string message_ts for message, and memory_id for memory. Preserve optional numeric index and explicit false flags. Count only display text in table budgets pending confirmation of Slack's counting rule.
 
 ### Disabled controls (1.12.0)
 

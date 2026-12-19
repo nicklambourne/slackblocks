@@ -4,6 +4,128 @@ defmodule Slackblocks.Test.InvalidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"rich-text-citation-memory-id-empty",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details: RichText.MemoryCitationDetails.new!(memory_id: "")
+         )
+       end},
+      {"rich-text-citation-message-ts-empty",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details: RichText.MessageCitationDetails.new!(channel: "C12345678", message_ts: "")
+         )
+       end},
+      {"rich-text-citation-channel-empty",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details:
+             RichText.MessageCitationDetails.new!(channel: "", message_ts: "1701000042.010000")
+         )
+       end},
+      {"rich-text-citation-text-empty",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "",
+           details:
+             RichText.WebCitationDetails.new!(
+               display_name: "Slack",
+               title: "Guide",
+               snippet: "Read the guide"
+             )
+         )
+       end},
+      {"rich-text-citation-url-empty",
+       fn ->
+         RichText.Citation.new!(
+           url: "",
+           text: "Developer documentation",
+           details:
+             RichText.WebCitationDetails.new!(
+               display_name: "Slack",
+               title: "Guide",
+               snippet: "Read the guide"
+             )
+         )
+       end},
+      {"rich-text-citation-snippet-empty",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details:
+             RichText.WebCitationDetails.new!(display_name: "Slack", title: "Guide", snippet: "")
+         )
+       end},
+      {"rich-text-citation-title-empty",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details:
+             RichText.WebCitationDetails.new!(
+               display_name: "Slack",
+               title: "",
+               snippet: "Read the guide"
+             )
+         )
+       end},
+      {"rich-text-citation-display-name-empty",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details:
+             RichText.WebCitationDetails.new!(
+               display_name: "",
+               title: "Guide",
+               snippet: "Read the guide"
+             )
+         )
+       end},
+      {"rich-text-citation-app-icon-url-empty",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details: RichText.ExternalCitationDetails.new!(app_name: "Docs", app_icon_url: "")
+         )
+       end},
+      {"rich-text-citation-app-name-empty",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details:
+             RichText.ExternalCitationDetails.new!(
+               app_name: "",
+               app_icon_url: "https://example.com/icon.png"
+             )
+         )
+       end},
+      {"rich-text-citation-descriptor-empty",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details: RichText.FileCitationDetails.new!(file_id: "F12345678", descriptor: "")
+         )
+       end},
+      {"rich-text-citation-file-id-empty",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details: RichText.FileCitationDetails.new!(file_id: "", descriptor: "Brief")
+         )
+       end},
       {"disabled-reason-too-long",
        fn ->
          Elements.Button.new!(

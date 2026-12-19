@@ -1,5 +1,9 @@
 # Spec changelog
 
+## 1.16.0 — Unreleased
+
+- Add rich-text citations and five typed sources.
+
 ## 1.15.0 — Unreleased
 
 - Support underline, highlight, client highlight and unlink on rich text and links.

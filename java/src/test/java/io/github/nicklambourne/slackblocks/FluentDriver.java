@@ -86,7 +86,7 @@ final class FluentDriver {
     String wireType = spec.get("wireType").getAsString();
     for (Map.Entry<String, JsonElement> entry : object.entrySet()) {
       String key = entry.getKey();
-      if (key.equals("type")
+      if (key.equals(spec.has("discriminator") ? spec.get("discriminator").getAsString() : "type")
           && entry.getValue().isJsonPrimitive()
           && entry.getValue().getAsString().equals(wireType)) {
         continue;
@@ -110,10 +110,11 @@ final class FluentDriver {
     if (types.containsKey(expected.getSimpleName()) && expected.getName().startsWith(BASE)) {
       return expected.getSimpleName();
     }
-    if (!object.has("type") || !object.get("type").isJsonPrimitive()) {
+    String tag = expected.getSimpleName().equals("CitationDetails") ? "citation_type" : "type";
+    if (!object.has(tag) || !object.get(tag).isJsonPrimitive()) {
       return null;
     }
-    String wire = object.get("type").getAsString();
+    String wire = object.get(tag).getAsString();
     List<String> candidates = new ArrayList<>();
     for (JsonObject spec : types.values()) {
       if (spec.get("wireType").getAsString().equals(wire)

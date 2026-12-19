@@ -44,6 +44,7 @@ import {
   richTextChannel as createRichTextChannel,
   richTextCodeBlock as createRichTextCodeBlock,
   richTextEmoji as createRichTextEmoji,
+  richTextCitation as createRichTextCitation,
   richTextDate as createRichTextDate,
   richTextColor as createRichTextColor,
   richTextFile as createRichTextFile,
@@ -569,4 +570,12 @@ export function RichTextFile(): FluentBuilder<FirstInput<typeof createRichTextFi
 /** A canvas message reference inside a rich-text section, quote or list item. The timestamp remains a string, preserving every fractional digit. */
 export function RichTextCanvasMessageUnfurl(): FluentBuilder<FirstInput<typeof createRichTextCanvasMessageUnfurl>, ReturnType<typeof createRichTextCanvasMessageUnfurl>> {
   return createFluentBuilder(createRichTextCanvasMessageUnfurl, {fields: ["rootMessageTs", "rootMessageChannel", "style"]});
+}
+
+/**
+ * Cite a source inside a rich-text section or quote. Supply the URL, display
+ * text and one typed source. Omit index to leave numbering unspecified.
+ */
+export function RichTextCitation(): FluentBuilder<FirstInput<typeof createRichTextCitation>, ReturnType<typeof createRichTextCitation>> {
+  return createFluentBuilder(createRichTextCitation, {fields: ["url", "text", "details", "index", "fromLlm", "isSlackUrl"]});
 }

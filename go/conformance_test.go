@@ -92,6 +92,16 @@ func TestRelaxedFixturesThroughFluentBuilders(t *testing.T) {
 		"blocks/task_icon":                      slackblocks.NewTaskCardBlock().TaskID("read").Title("Read").Status("complete").Icon(slackblocks.NewSlackIcon().Name("book")).HideTitle(false).Sources(slackblocks.NewURLSource().URL("https://docs.slack.dev/").Text("Docs")).BlockID("task"),
 		"rich_text/text_content_style":          slackblocks.NewRichText().Text("Sample").Style(slackblocks.RichTextStyle{"underline": true, "highlight": true, "client_highlight": false, "unlink": false, "code": false}),
 		"rich_text/link_content_style":          slackblocks.NewRichTextLink().URL("https://example.com").Style(slackblocks.RichTextStyle{"underline": true, "highlight": true, "client_highlight": false, "unlink": false, "code": false}),
+		"rich_text/citation_file_minimal":       slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewFileCitationDetails().FileID("F12345678")),
+		"rich_text/citation_file_full":          slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewFileCitationDetails().FileID("F12345678").Descriptor("Brief")).Index(0).FromLLM(false).IsSlackURL(false),
+		"rich_text/citation_external_minimal":   slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewExternalCitationDetails().AppName("Docs").AppIconURL("https://example.com/icon.png")),
+		"rich_text/citation_external_full":      slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewExternalCitationDetails().AppName("Docs").AppIconURL("https://example.com/icon.png")).Index(1).FromLLM(false).IsSlackURL(false),
+		"rich_text/citation_web_minimal":        slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewWebCitationDetails().DisplayName("Slack")),
+		"rich_text/citation_web_full":           slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewWebCitationDetails().DisplayName("Slack").Title("Guide").Snippet("Read the guide")).Index(1.5).FromLLM(false).IsSlackURL(false),
+		"rich_text/citation_message_minimal":    slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewMessageCitationDetails().Channel("C12345678").MessageTS("1701000042.010000")),
+		"rich_text/citation_message_full":       slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewMessageCitationDetails().Channel("C12345678").MessageTS("1701000042.010000")).Index(-1).FromLLM(false).IsSlackURL(true),
+		"rich_text/citation_memory_minimal":     slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewMemoryCitationDetails().MemoryID("M12345678")),
+		"rich_text/citation_memory_full":        slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewMemoryCitationDetails().MemoryID("M12345678")).Index(2).FromLLM(false).IsSlackURL(false),
 		"elements/button_agent_prompt":          slackblocks.NewButton().Text("Summarize").AgentPrompt("Summarize this incident."),
 		"elements/button_agent_prompt_display":  slackblocks.NewButton().Text("Summarize").ActionID("summarize").AgentPrompt("Summarize this incident.").AgentPromptDisplay(strings.Repeat("x", 80)),
 		"elements/button_agent_prompt_at_limit": slackblocks.NewButton().Text("Summarize").AgentPrompt(strings.Repeat("😀", 4000)),
@@ -271,6 +281,8 @@ func fixtureBuilder(object map[string]any, fixtureID string) fixtureBuilderValue
 		return slackblocks.NewEmailInput()
 	case "color":
 		return slackblocks.NewRichTextColor()
+	case "citation":
+		return slackblocks.NewRichTextCitation()
 	case "canvas_message_unfurl":
 		return slackblocks.NewRichTextCanvasMessageUnfurl()
 	case "date":

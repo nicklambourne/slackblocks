@@ -117,7 +117,7 @@ internal sealed class FixtureDriver
 
         foreach (var (key, value) in obj)
         {
-            if (handled.Contains(key) || (key == "type" && JsonValue(value, out var discriminator) && discriminator == wireType))
+            if (handled.Contains(key) || (key == (spec["discriminator"]?.GetValue<string>() ?? "type") && JsonValue(value, out var discriminator) && discriminator == wireType))
             {
                 continue;
             }
@@ -154,7 +154,7 @@ internal sealed class FixtureDriver
             return expected.Name;
         }
 
-        if (!JsonValue(obj["type"], out var wire))
+        if (!JsonValue(obj[expected.Name == "ICitationDetails" ? "citation_type" : "type"], out var wire))
         {
             return null;
         }

@@ -115,6 +115,12 @@ final class BuilderMethodsTest {
     sample("RichTextSection", section);
     sample("RichTextBlockElement", section);
     sample("RichTextText", richText);
+    sample(
+        "CitationDetails",
+        () ->
+            io.github.nicklambourne.slackblocks.object.WebCitationDetails.builder()
+                .displayName("Source")
+                .build());
     sample("RichTextSectionElement", richText);
     sample("TableCell", () -> RawText.of("x"));
     sample("DataTableCell", () -> RawText.of("x"));

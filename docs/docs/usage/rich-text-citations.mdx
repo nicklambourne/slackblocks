@@ -1,0 +1,159 @@
+import LanguageContent, { Haskell, CSharp, Go, Java, Python, Ruby, Rust, PHP, Elixir, TypeScript } from '@site/src/components/LanguageContent';
+
+# Cite a source in rich text
+
+Unreleased. Add a [citation](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/) to a rich-text section or quote. In a list, put the citation inside a section. Preformatted text cannot contain citations.
+
+Supply a URL, visible text and exactly one source. A source uses `citation_type` without a nested `type`. Keep the timestamp as a string, including trailing zeros.
+
+| Source | Required fields | Optional fields |
+| --- | --- | --- |
+| `file` | `file_id` | `descriptor` |
+| `external` | `app_name`, `app_icon_url` | None |
+| `web` | `display_name` | `title`, `snippet` |
+| `message` | `channel`, `message_ts` | None |
+| `memory` | `memory_id` | None |
+
+Omit `index` to leave it unset or provide a finite number. The optional `from_llm` and `is_slack_url` flags preserve explicit false. Table validation counts the visible label. Slack's validator did not establish how it measures source metadata.
+
+<LanguageContent>
+<Python>
+
+```python
+from slackblocks import RichTextCitation, WebCitationDetails
+
+value = RichTextCitation(url="https://docs.slack.dev/", text="Developer documentation", details=WebCitationDetails(display_name="Slack"))
+print(value)
+```
+
+</Python>
+<TypeScript>
+
+```typescript
+import { RichTextCitation } from "@nicklambourne/slackblocks";
+
+const value = RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "web", displayName: "Slack"}).build();
+console.log(JSON.stringify(value));
+```
+
+</TypeScript>
+<Go>
+
+```go
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    slackblocks "github.com/nicklambourne/slackblocks/go/v4"
+)
+
+func main() {
+    value, err := slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewWebCitationDetails().DisplayName("Slack")).Build()
+    if err != nil { panic(err) }
+    wire, err := json.Marshal(value)
+    if err != nil { panic(err) }
+    fmt.Println(string(wire))
+}
+```
+
+</Go>
+<Java>
+
+```java
+import io.github.nicklambourne.slackblocks.object.*;
+
+public final class Example {
+  public static void main(String[] args) {
+    var value = RichTextCitation.builder().url("https://docs.slack.dev/").text("Developer documentation").details(WebCitationDetails.builder().displayName("Slack").build()).build();
+    System.out.println(value.toJson());
+  }
+}
+```
+
+</Java>
+<CSharp>
+
+```csharp
+using Slackblocks.Objects;
+
+var value = new RichTextCitation("https://docs.slack.dev/", "Developer documentation", new WebCitationDetails("Slack"));
+System.Console.WriteLine(value.ToJson());
+```
+
+</CSharp>
+<Ruby>
+
+```ruby
+require "slackblocks"
+
+value = Slackblocks::RichTextCitation.new(url: "https://docs.slack.dev/", text: "Developer documentation", details: Slackblocks::WebCitationDetails.new(display_name: "Slack"))
+puts value.to_json
+```
+
+</Ruby>
+<Rust>
+
+```rust
+use slackblocks::*;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let value = RichTextCitation::builder().url("https://docs.slack.dev/").text("Developer documentation").details(WebCitationDetails::builder().display_name("Slack").build()?).build()?;
+    println!("{}", serde_json::to_string(&value)?);
+    Ok(())
+}
+```
+
+</Rust>
+<PHP>
+
+```php
+<?php
+require 'vendor/autoload.php';
+use Slackblocks as S;
+
+$value = new S\RichTextCitation(url: "https://docs.slack.dev/", text: "Developer documentation", details: new S\WebCitationDetails(displayName: "Slack"));
+echo $value->toJson();
+```
+
+</PHP>
+<Elixir>
+
+```elixir
+alias Slackblocks.{RichText}
+value = RichText.Citation.new!(url: "https://docs.slack.dev/", text: "Developer documentation", details: RichText.WebCitationDetails.new!(display_name: "Slack"))
+Slackblocks.to_map!(value)
+```
+
+</Elixir>
+<Haskell>
+
+```haskell
+{-# LANGUAGE OverloadedStrings #-}
+import Slackblocks
+import Data.Aeson (encode)
+import qualified Data.ByteString.Lazy.Char8 as BL
+
+example :: Result RichTextCitation
+example = do
+  source <- buildWebCitationDetails (webCitationDetails "Slack")
+  buildRichTextCitation (richTextCitation "https://docs.slack.dev/" "Developer documentation" (webCitationDetailsAsCitationDetails source))
+
+main :: IO ()
+main = either (fail . show) (BL.putStrLn . encode) example
+```
+
+</Haskell>
+</LanguageContent>
+
+```json
+{
+  "type": "citation",
+  "url": "https://docs.slack.dev/",
+  "text": "Developer documentation",
+  "details": {
+    "citation_type": "web",
+    "display_name": "Slack"
+  }
+}
+```
