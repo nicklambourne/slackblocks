@@ -334,6 +334,8 @@ export interface ExternalSelectInput extends ControlState {
  * never both.
  */
 export interface StaticSelectInput extends ControlState {
+  /** Show filtering search, request a plain list, or omit for Slack’s default. */
+  showSearchInput?: boolean;
   /** Identifier returned when an option is selected, up to 255 characters. */
   actionId?: string;
   /** Up to 100 directly supplied options; mutually exclusive with `optionGroups`. */

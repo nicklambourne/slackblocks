@@ -58,6 +58,11 @@ final readonly class StaticSelectElement extends Value implements Element, Input
      */
     public PlainText|null $disabledReason;
 
+    /** Shows a filtering search box when true or a plain list when false. Omit to follow Slack’s desktop default.
+     * @var bool|null
+     */
+    public bool|null $showSearchInput;
+
     /**
      * @param string|null $actionId Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
      * @param list<Option>|null $options Adds selectable options in display order.
@@ -68,6 +73,7 @@ final readonly class StaticSelectElement extends Value implements Element, Input
      * @param PlainText|string|null $placeholder Sets the placeholder text shown before a value is chosen.
      * @param bool|null $disabled Sets whether interaction is disabled. Omit for Slack's enabled default.
      * @param PlainText|string|null $disabledReason Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+     * @param bool|null $showSearchInput Shows a filtering search box when true or a plain list when false. Omit to follow Slack’s desktop default.
      * @param JsonObject|null $extensions Additional JSON fields; modeled names and type are reserved.
      */
     public function __construct(
@@ -81,6 +87,7 @@ final readonly class StaticSelectElement extends Value implements Element, Input
         ?JsonObject $extensions = null,
         bool|null $disabled = null,
         PlainText|string|null $disabledReason = null,
+        bool|null $showSearchInput = null,
     ) {
         $this->actionId = $actionId;
         $this->options = $options === null ? null : Internal\Collections::copy($options, 'StaticSelectElement.options');
@@ -91,6 +98,7 @@ final readonly class StaticSelectElement extends Value implements Element, Input
         $this->placeholder = is_string($placeholder) ? new PlainText($placeholder) : $placeholder;
         $this->disabled = $disabled;
         $this->disabledReason = is_string($disabledReason) ? new PlainText($disabledReason) : $disabledReason;
+        $this->showSearchInput = $showSearchInput;
         parent::__construct($extensions);
     }
 }

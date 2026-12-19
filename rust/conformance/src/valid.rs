@@ -10,6 +10,42 @@ pub struct ValidCase {
 
 pub const VALID: &[ValidCase] = &[
     ValidCase {
+        id: "elements/select_search_true",
+        build: || {
+            Ok(serde_json::to_value(
+                StaticSelectElement::builder()
+                    .options(vec![
+                        SelectOption::builder()
+                            .text(PlainText::builder().text("A").build()?)
+                            .value("a")
+                            .build()?,
+                    ])
+                    .show_search_input(true)
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| StaticSelectElement::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "elements/select_search_false",
+        build: || {
+            Ok(serde_json::to_value(
+                StaticSelectElement::builder()
+                    .options(vec![
+                        SelectOption::builder()
+                            .text(PlainText::builder().text("A").build()?)
+                            .value("a")
+                            .build()?,
+                    ])
+                    .show_search_input(false)
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| StaticSelectElement::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
         id: "elements/button_disabled_at_limit",
         build: || {
             Ok(serde_json::to_value(

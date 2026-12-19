@@ -1612,6 +1612,8 @@ class StaticSelectMenu(_Control):
         placeholder: a plain-text `Text` object (max 150 chars) that shows
             in the input when it's initially rendered.
 
+        show_search_input: show a search box, hide it, or leave unset for Slack’s default.
+
     Throws:
         InvalidUsageError: if any of the provided arguments fail validation.
     """
@@ -1627,10 +1629,13 @@ class StaticSelectMenu(_Control):
         placeholder: TextLike | None = None,
         disabled: bool | None = None,
         disabled_reason: TextLike | None = None,
+        show_search_input: bool | None = None,
     ) -> None:
         super().__init__(
             type_=ElementType.STATIC_SELECT_MENU, disabled=disabled, disabled_reason=disabled_reason
         )
+        self.show_search_input = show_search_input
+        self._validate_search()
         self.action_id = validate_action_id(action_id, allow_none=True)
         if options and option_groups:
             raise MutualExclusivityError(
@@ -1685,10 +1690,16 @@ class StaticSelectMenu(_Control):
             allow_none=True,
         )
 
+    def _validate_search(self) -> None:
+        if self.show_search_input is not None and not isinstance(self.show_search_input, bool):
+            raise TypeMismatchError("show_search_input must be a boolean")
+
     def _resolve(self) -> dict[str, Any]:
+        self._validate_search()
         return resolve(
             {
                 **self._attributes(),
+                "show_search_input": self.show_search_input,
                 "action_id": self.action_id,
                 "options": self.options if self.options else None,
                 "option_groups": self.option_groups if self.option_groups else None,

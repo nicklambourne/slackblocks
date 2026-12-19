@@ -826,6 +826,9 @@ function validateKnownObject(
       break;
     case "static_select":
     case "multi_static_select":
+      if (object.type === "static_select" && object.show_search_input !== undefined && typeof object.show_search_input !== "boolean") {
+        throw new TypeMismatchError(child(path, "show_search_input"), "expected a boolean");
+      }
       if (object.options !== undefined && object.option_groups !== undefined) {
         throw new MutualExclusivityError(
           path,

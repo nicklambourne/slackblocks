@@ -3161,6 +3161,13 @@
           "coerce": "plain_text",
           "description": "Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.",
           "limits": "element.disabled_reason"
+        },
+        {
+          "method": "showSearchInput",
+          "goMethod": "ShowSearchInput",
+          "wire": "show_search_input",
+          "kind": "boolean",
+          "description": "Shows a filtering search box when true or a plain list when false. Omit to follow Slack’s desktop default."
         }
       ],
       "rules": [
@@ -5681,5 +5688,5 @@
       ]
     }
   ],
-  "spec_version": "1.12.0"
+  "spec_version": "1.13.0"
 }

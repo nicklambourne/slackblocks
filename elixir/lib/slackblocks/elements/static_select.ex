@@ -16,6 +16,7 @@ defmodule Slackblocks.Elements.StaticSelect do
   * `placeholder` — Sets the placeholder text shown before a value is chosen. Optional; `nil` omits the field.
   * `disabled` — Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; `nil` omits the field.
   * `disabled_reason` — Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; `nil` omits the field.
+  * `show_search_input` — Shows a filtering search box when true or a plain list when false. Omit to follow Slack’s desktop default. Optional; `nil` omits the field.
   """
   alias Slackblocks.Internal.Value
   @enforce_keys []
@@ -27,7 +28,8 @@ defmodule Slackblocks.Elements.StaticSelect do
             focus_on_load: nil,
             placeholder: nil,
             disabled: nil,
-            disabled_reason: nil
+            disabled_reason: nil,
+            show_search_input: nil
 
   @type t :: %__MODULE__{
           action_id: binary() | nil,
@@ -38,7 +40,8 @@ defmodule Slackblocks.Elements.StaticSelect do
           focus_on_load: boolean() | nil,
           placeholder: Slackblocks.Objects.PlainText.t() | nil,
           disabled: boolean() | nil,
-          disabled_reason: Slackblocks.Objects.PlainText.t() | nil
+          disabled_reason: Slackblocks.Objects.PlainText.t() | nil,
+          show_search_input: boolean() | nil
         }
 
   @doc "Constructs and validates a value. Text conveniences apply to keyword input."

@@ -296,6 +296,9 @@ func (b *builder) Filetypes(values ...string) *builder {
 // Filter sets a conversation filter.
 func (b *builder) Filter(value any) *builder { return b.set("filter", value) }
 
+// ShowSearchInput requests a search box or plain list on a single static menu.
+func (b *builder) ShowSearchInput(value bool) *builder { return b.set("show_search_input", value) }
+
 // Disabled sets whether this control accepts interactions.
 func (b *builder) Disabled(value bool) *builder { return b.set("disabled", value) }
 

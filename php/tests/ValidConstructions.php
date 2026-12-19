@@ -13,6 +13,8 @@ final class ValidConstructions
     public static function all(): array
     {
         return [
+            'elements/select_search_true' => static fn(): S\Value => new S\StaticSelectElement(options: [new S\Option(text: new S\PlainText(text: "A"), value: "a")], showSearchInput: true),
+            'elements/select_search_false' => static fn(): S\Value => new S\StaticSelectElement(options: [new S\Option(text: new S\PlainText(text: "A"), value: "a")], showSearchInput: false),
             'elements/button_disabled_at_limit' => static fn(): S\Value => new S\ButtonElement(text: "Approve", disabled: true, disabledReason: str_repeat("😀", 150)),
             'elements/button_disabled_reason' => static fn(): S\Value => new S\ButtonElement(text: "Approve", disabled: true, disabledReason: "Pending"),
             'elements/button_disabled' => static fn(): S\Value => new S\ButtonElement(text: "Approve", disabled: true),

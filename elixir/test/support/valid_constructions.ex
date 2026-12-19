@@ -4,6 +4,20 @@ defmodule Slackblocks.Test.ValidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"elements/select_search_true",
+       fn ->
+         Elements.StaticSelect.new!(
+           options: [Objects.Option.new!(text: Objects.PlainText.new!(text: "A"), value: "a")],
+           show_search_input: true
+         )
+       end},
+      {"elements/select_search_false",
+       fn ->
+         Elements.StaticSelect.new!(
+           options: [Objects.Option.new!(text: Objects.PlainText.new!(text: "A"), value: "a")],
+           show_search_input: false
+         )
+       end},
       {"elements/button_disabled_at_limit",
        fn ->
          Elements.Button.new!(
