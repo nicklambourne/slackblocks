@@ -10,6 +10,46 @@ pub struct ValidCase {
 
 pub const VALID: &[ValidCase] = &[
     ValidCase {
+        id: "rich_text/link_content_style",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextLink::builder()
+                    .url("https://example.com")
+                    .style(
+                        RichTextStyle::new()
+                            .underline(true)
+                            .highlight(true)
+                            .client_highlight(false)
+                            .unlink(false)
+                            .code(false),
+                    )
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextLink::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/text_content_style",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextText::builder()
+                    .text("Sample")
+                    .style(
+                        RichTextStyle::new()
+                            .underline(true)
+                            .highlight(true)
+                            .client_highlight(false)
+                            .unlink(false)
+                            .code(false),
+                    )
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextText::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
         id: "blocks/task_icon",
         build: || {
             Ok(serde_json::to_value(

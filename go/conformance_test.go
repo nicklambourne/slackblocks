@@ -90,6 +90,8 @@ func TestRelaxedFixturesThroughFluentBuilders(t *testing.T) {
 		"elements/select_search_true":           slackblocks.NewStaticSelect().Options(slackblocks.NewOption().Text("A").Value("a")).ShowSearchInput(true),
 		"blocks/plan_task_sources":              slackblocks.NewPlanBlock().Title("Plan").Tasks(slackblocks.NewTaskCardBlock().TaskID("read").Title("Read").Status("complete").Icon(slackblocks.NewSlackIcon().Name("book")).HideTitle(true).Sources(slackblocks.NewURLSource().URL("https://docs.slack.dev/").Text("Docs"))).BlockID("plan"),
 		"blocks/task_icon":                      slackblocks.NewTaskCardBlock().TaskID("read").Title("Read").Status("complete").Icon(slackblocks.NewSlackIcon().Name("book")).HideTitle(false).Sources(slackblocks.NewURLSource().URL("https://docs.slack.dev/").Text("Docs")).BlockID("task"),
+		"rich_text/text_content_style":          slackblocks.NewRichText().Text("Sample").Style(slackblocks.RichTextStyle{"underline": true, "highlight": true, "client_highlight": false, "unlink": false, "code": false}),
+		"rich_text/link_content_style":          slackblocks.NewRichTextLink().URL("https://example.com").Style(slackblocks.RichTextStyle{"underline": true, "highlight": true, "client_highlight": false, "unlink": false, "code": false}),
 		"elements/button_agent_prompt":          slackblocks.NewButton().Text("Summarize").AgentPrompt("Summarize this incident."),
 		"elements/button_agent_prompt_display":  slackblocks.NewButton().Text("Summarize").ActionID("summarize").AgentPrompt("Summarize this incident.").AgentPromptDisplay(strings.Repeat("x", 80)),
 		"elements/button_agent_prompt_at_limit": slackblocks.NewButton().Text("Summarize").AgentPrompt(strings.Repeat("😀", 4000)),

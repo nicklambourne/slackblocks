@@ -8,7 +8,7 @@ defmodule Slackblocks.RichText.Text do
   ## Fields
 
   * `text` — Sets the text content. Required.
-  * `style` — Sets the visual style. Optional; `nil` omits the field.
+  * `style` — Sets optional rich-text flags including underline and unlink. Explicit false is preserved. Optional; `nil` omits the field.
   """
   alias Slackblocks.Internal.Value
   @enforce_keys [:text]

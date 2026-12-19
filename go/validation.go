@@ -333,7 +333,11 @@ func validateObjectContext(object Object, path string, inline bool) error {
 		typeName = "rich_text_file"
 	}
 	switch typeName {
-	case "text", "link", "channel", "user", "usergroup":
+	case "text", "link":
+		if err := validateInlineStyle(object, path, "bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", "unlink"); err != nil {
+			return err
+		}
+	case "channel", "user", "usergroup":
 		if style, ok := object["style"].(Object); ok {
 			if _, present := style["underline"]; present {
 				return validationError(TypeMismatch, child(path, "style.underline"), "underline is not supported by this element")

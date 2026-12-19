@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.14.0",
+  "spec_version": "1.15.0",
   "fixtures": [
     {
       "id": "attachments/attachment_multi_block",
@@ -972,6 +972,18 @@
       "description": "Task icon, title visibility and URL source.",
       "since": "1.14.0",
       "slack_docs": "https://docs.slack.dev/reference/block-kit/blocks/task-card-block/"
+    },
+    {
+      "id": "rich_text/text_content_style",
+      "description": "Mixed style flags and explicit false on text.",
+      "since": "1.15.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/text-element/"
+    },
+    {
+      "id": "rich_text/link_content_style",
+      "description": "Mixed style flags and explicit false on link.",
+      "since": "1.15.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/link-element/"
     }
   ]
 }

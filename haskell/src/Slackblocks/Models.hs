@@ -474,6 +474,8 @@ module Slackblocks.Models
     inspectRichTextEmoji,
     withRichTextEmojiStyle,
     richTextEmojiStyle,
+    withRichTextLinkContentStyle,
+    richTextLinkContentStyle,
     RichTextLink,
     RichTextLinkFields (..),
     richTextLink,
@@ -494,6 +496,8 @@ module Slackblocks.Models
     richTextSection,
     buildRichTextSection,
     inspectRichTextSection,
+    withRichTextTextContentStyle,
+    richTextTextContentStyle,
     RichTextText,
     RichTextTextFields (..),
     richTextText,
@@ -891,7 +895,7 @@ specVersion :: Text
 
 packageVersion = "4.0.2"
 
-specVersion = "1.14.0"
+specVersion = "1.15.0"
 
 -- | Severity levels supported by alert blocks.
 data AlertLevel
@@ -5905,7 +5909,7 @@ data RichTextLinkFields = RichTextLinkFields
     richTextLinkUrl :: Text,
     -- | Sets the visible link text. Slack shows the URL when omitted. Optional; Nothing omits the field. Factory default: @Nothing@.
     richTextLinkText :: Maybe (Text),
-    -- | Sets the visual style. Optional; Nothing omits the field. Factory default: @Nothing@.
+    -- | Sets optional rich-text flags including underline and unlink. Explicit false is preserved. Optional; Nothing omits the field. Factory default: @Nothing@.
     richTextLinkStyle :: Maybe (RichTextStyle),
     -- | Sets whether Slack treats the link as unsafe. Optional; Nothing omits the field. Factory default: @Nothing@.
     richTextLinkUnsafe :: Maybe (Bool),
@@ -5927,7 +5931,8 @@ inspectRichTextLink (CheckedRichTextLink fields) = fields
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked RichTextLink.
 buildRichTextLink :: RichTextLinkFields -> Result RichTextLink
 buildRichTextLink fields = do
-  checkExtensions ["url", "text", "style", "unsafe"] (richTextLinkExtensions fields)
+  _ <- richTextLinkContentStyle fields
+  checkExtensions ["url", "text", "unsafe"] (richTextLinkExtensions fields)
   validateFields "RichTextLink" (wireRichTextLink fields)
   pure (CheckedRichTextLink fields)
 
@@ -5938,14 +5943,27 @@ wireRichTextLink fields =
 
 instance ToJSON RichTextLink where toJSON (CheckedRichTextLink fields) = wireRichTextLink fields
 
+-- | Replace the style including underline, or clear it with Nothing.
+withRichTextLinkContentStyle :: Maybe RichTextElementStyle -> RichTextLinkFields -> RichTextLinkFields
+withRichTextLinkContentStyle value fields = fields {richTextLinkStyle = Nothing, richTextLinkExtensions = Map.alter (const (toJSON <$> value)) "style" (richTextLinkExtensions fields)}
+
+-- | Read either style representation and reject conflicting input.
+richTextLinkContentStyle :: RichTextLinkFields -> Result (Maybe RichTextElementStyle)
+richTextLinkContentStyle fields = case (richTextLinkStyle fields, Map.lookup "style" (richTextLinkExtensions fields)) of
+  (legacy, Nothing) -> pure (fromRichTextStyle <$> legacy)
+  (Nothing, Just raw) -> Just <$> fromSlackJSON raw
+  _ -> failure InvalidUsage [Field "style"] "extensions.reserved" "duplicate style"
+
 instance FromSlackJSON RichTextLink where
   fromSlackJSON value = do
     fields <- wireObject "link" value
     parsedUrl <- required "url" fields
     parsedText <- optionalField "text" fields
-    parsedStyle <- optionalField "style" fields
+    content <- optionalField "style" fields :: Result (Maybe RichTextElementStyle)
+    parsedStyle <- case content >>= elementStyleUnderline of Nothing -> optionalField "style" fields; Just _ -> pure Nothing
     parsedUnsafe <- optionalField "unsafe" fields
-    buildRichTextLink (RichTextLinkFields parsedUrl parsedText parsedStyle parsedUnsafe (remaining ["url", "text", "style", "unsafe"] fields))
+    let applyStyle = case content >>= elementStyleUnderline of Nothing -> id; Just _ -> withRichTextLinkContentStyle content
+    buildRichTextLink . applyStyle $ (RichTextLinkFields parsedUrl parsedText parsedStyle parsedUnsafe (remaining ["url", "text", "style", "unsafe"] fields))
 
 instance FromJSON RichTextLink where parseJSON = checkedParser
 
@@ -6113,7 +6131,7 @@ newtype RichTextText = CheckedRichTextText RichTextTextFields deriving (Eq, Show
 data RichTextTextFields = RichTextTextFields
   { -- | Sets the text content. Required.
     richTextTextText :: Text,
-    -- | Sets the visual style. Optional; Nothing omits the field. Factory default: @Nothing@.
+    -- | Sets optional rich-text flags including underline and unlink. Explicit false is preserved. Optional; Nothing omits the field. Factory default: @Nothing@.
     richTextTextStyle :: Maybe (RichTextStyle),
     -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
     richTextTextExtensions :: Map Text Value
@@ -6133,7 +6151,8 @@ inspectRichTextText (CheckedRichTextText fields) = fields
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked RichTextText.
 buildRichTextText :: RichTextTextFields -> Result RichTextText
 buildRichTextText fields = do
-  checkExtensions ["text", "style"] (richTextTextExtensions fields)
+  _ <- richTextTextContentStyle fields
+  checkExtensions ["text"] (richTextTextExtensions fields)
   validateFields "RichTextText" (wireRichTextText fields)
   pure (CheckedRichTextText fields)
 
@@ -6144,12 +6163,25 @@ wireRichTextText fields =
 
 instance ToJSON RichTextText where toJSON (CheckedRichTextText fields) = wireRichTextText fields
 
+-- | Replace the style including underline, or clear it with Nothing.
+withRichTextTextContentStyle :: Maybe RichTextElementStyle -> RichTextTextFields -> RichTextTextFields
+withRichTextTextContentStyle value fields = fields {richTextTextStyle = Nothing, richTextTextExtensions = Map.alter (const (toJSON <$> value)) "style" (richTextTextExtensions fields)}
+
+-- | Read either style representation and reject conflicting input.
+richTextTextContentStyle :: RichTextTextFields -> Result (Maybe RichTextElementStyle)
+richTextTextContentStyle fields = case (richTextTextStyle fields, Map.lookup "style" (richTextTextExtensions fields)) of
+  (legacy, Nothing) -> pure (fromRichTextStyle <$> legacy)
+  (Nothing, Just raw) -> Just <$> fromSlackJSON raw
+  _ -> failure InvalidUsage [Field "style"] "extensions.reserved" "duplicate style"
+
 instance FromSlackJSON RichTextText where
   fromSlackJSON value = do
     fields <- wireObject "text" value
     parsedText <- required "text" fields
-    parsedStyle <- optionalField "style" fields
-    buildRichTextText (RichTextTextFields parsedText parsedStyle (remaining ["text", "style"] fields))
+    content <- optionalField "style" fields :: Result (Maybe RichTextElementStyle)
+    parsedStyle <- case content >>= elementStyleUnderline of Nothing -> optionalField "style" fields; Just _ -> pure Nothing
+    let applyStyle = case content >>= elementStyleUnderline of Nothing -> id; Just _ -> withRichTextTextContentStyle content
+    buildRichTextText . applyStyle $ (RichTextTextFields parsedText parsedStyle (remaining ["text", "style"] fields))
 
 instance FromJSON RichTextText where parseJSON = checkedParser
 

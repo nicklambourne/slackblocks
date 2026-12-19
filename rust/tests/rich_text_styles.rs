@@ -33,12 +33,14 @@ fn typed_emoji_style_roundtrip_and_rejection() {
 }
 
 #[test]
-fn new_style_flag_does_not_expand_legacy_receivers() {
-    assert!(
-        slackblocks::RichTextLink::builder()
-            .url("https://example.com")
-            .style(RichTextStyle::new().underline(false))
-            .build()
-            .is_err()
+fn link_preserves_false_underline() {
+    let link = slackblocks::RichTextLink::builder()
+        .url("https://example.com")
+        .style(RichTextStyle::new().underline(false))
+        .build()
+        .unwrap();
+    assert_eq!(
+        serde_json::to_value(link).unwrap()["style"],
+        json!({"underline":false})
     );
 }

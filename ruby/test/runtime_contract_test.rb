@@ -70,7 +70,7 @@ class RuntimeContractTest < Minitest::Test
 
   def test_style_membership_and_extension_keys
     assert_category("type-mismatch") do
-      Slackblocks::RichTextLink.new(url: "https://example.com", style: Slackblocks::RichTextStyle.new(highlight: true))
+      Slackblocks::RichTextEmoji.new(name: "wave", style: Slackblocks::RichTextStyle.new(code: false))
     end
     assert_category("type-mismatch") do
       Slackblocks::RichTextText.new(text: "A", style: Slackblocks::RichTextStyle.new(additional_fields: {future: true}))

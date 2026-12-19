@@ -500,7 +500,7 @@ function validateKnownObject(
       }
     });
   }
-  if (["text", "link", "channel", "user", "usergroup"].includes(type as string) && object.style && typeof object.style === "object" && !Array.isArray(object.style) && object.style.underline !== undefined) {
+  if (["channel", "user", "usergroup"].includes(type as string) && object.style && typeof object.style === "object" && !Array.isArray(object.style) && object.style.underline !== undefined) {
     throw new TypeMismatchError(child(path, "style.underline"), "underline is not supported by this element");
   }
   if (type === "multi_external_select" && object.focus_on_load !== undefined) {
@@ -612,6 +612,10 @@ function validateKnownObject(
       ]);
       break;
     }
+    case "link":
+    case "text":
+      validateInlineStyle(object, path, ["bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", "unlink"]);
+      break;
     case "date":
       if (typeof object.timestamp !== "number" || !Number.isSafeInteger(object.timestamp)) {
         throw new TypeMismatchError(child(path, "timestamp"), "expected safe integer Unix seconds");

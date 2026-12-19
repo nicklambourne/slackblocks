@@ -301,7 +301,7 @@ public final class Validator {
           objectAt(value.get("filter"), child(path, "filter")), child(path, "filter"));
     }
 
-    if (Set.of("text", "link", "channel", "user", "usergroup").contains(type)
+    if (Set.of("channel", "user", "usergroup").contains(type)
         && value.get("style") instanceof Map<?, ?> style
         && style.containsKey("underline")) {
       fail(
@@ -360,6 +360,19 @@ public final class Validator {
                 "underline",
                 "unlink"));
       }
+      case "text", "link" ->
+          validateInlineStyle(
+              value,
+              path,
+              Set.of(
+                  "bold",
+                  "italic",
+                  "strike",
+                  "code",
+                  "highlight",
+                  "client_highlight",
+                  "underline",
+                  "unlink"));
       case "date" -> {
         Object timestamp = value.get("timestamp");
         if (!(timestamp instanceof Number number)

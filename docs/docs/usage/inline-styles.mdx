@@ -1,0 +1,149 @@
+import LanguageContent, { Haskell, CSharp, Go, Java, Python, Ruby, Rust, PHP, Elixir, TypeScript } from '@site/src/components/LanguageContent';
+
+# Style text and links
+
+Unreleased. [Text](https://docs.slack.dev/reference/block-kit/block-elements/text-element/) and [links](https://docs.slack.dev/reference/block-kit/block-elements/link-element/) accept bold, italic, strike, code, highlight, client highlight, underline and unlink. Each is optional. An unset style stays absent. Explicit false survives serialization.
+
+For a non-clickable URL set `unlink` to true and keep the URL. Put the inline element in a rich-text section or quote, a section within a list, or a supported code block. A Slack client may render style hints differently. Keep emoji, date and mention style rules specific to those elements.
+
+<LanguageContent>
+<Python>
+
+```python
+from slackblocks import RichTextLink
+
+value = RichTextLink("https://example.com", underline=True, highlight=True, client_highlight=False, unlink=False, code=False)
+print(value)
+```
+
+</Python>
+<TypeScript>
+
+```typescript
+import { RichTextLink } from "@nicklambourne/slackblocks";
+
+const value = RichTextLink().url("https://example.com").style({ underline: true, highlight: true, clientHighlight: false, unlink: false, code: false }).build();
+console.log(JSON.stringify(value));
+```
+
+</TypeScript>
+<Go>
+
+```go
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    slackblocks "github.com/nicklambourne/slackblocks/go/v4"
+)
+
+func main() {
+    value, err := slackblocks.NewRichTextLink().URL("https://example.com").Style(slackblocks.RichTextStyle{"underline": true, "highlight": true, "client_highlight": false, "unlink": false, "code": false}).Build()
+    if err != nil { panic(err) }
+    wire, err := json.Marshal(value)
+    if err != nil { panic(err) }
+    fmt.Println(string(wire))
+}
+```
+
+</Go>
+<Java>
+
+```java
+import io.github.nicklambourne.slackblocks.object.*;
+
+public final class Example {
+  public static void main(String[] args) {
+    var value = RichTextLink.builder().url("https://example.com").style(RichTextStyle.builder().underline(true).highlight(true).clientHighlight(false).unlink(false).code(false).build()).build();
+    System.out.println(value.toJson());
+  }
+}
+```
+
+</Java>
+<CSharp>
+
+```csharp
+using Slackblocks.Objects;
+
+var value = new RichTextLink("https://example.com", style: new RichTextStyle(underline: true, highlight: true, clientHighlight: false, unlink: false, code: false));
+System.Console.WriteLine(value.ToJson());
+```
+
+</CSharp>
+<Ruby>
+
+```ruby
+require "slackblocks"
+
+value = Slackblocks::RichTextLink.new(url: "https://example.com", style: Slackblocks::RichTextStyle.new(underline: true, highlight: true, client_highlight: false, unlink: false, code: false))
+puts value.to_json
+```
+
+</Ruby>
+<Rust>
+
+```rust
+use slackblocks::*;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let value = RichTextLink::builder().url("https://example.com").style(RichTextStyle::new().underline(true).highlight(true).client_highlight(false).unlink(false).code(false)).build()?;
+    println!("{}", serde_json::to_string(&value)?);
+    Ok(())
+}
+```
+
+</Rust>
+<PHP>
+
+```php
+<?php
+require 'vendor/autoload.php';
+use Slackblocks as S;
+
+$value = new S\RichTextLink(url: "https://example.com", style: new S\RichTextStyle(underline: true, highlight: true, clientHighlight: false, unlink: false, code: false));
+echo $value->toJson();
+```
+
+</PHP>
+<Elixir>
+
+```elixir
+alias Slackblocks.{RichText}
+value = RichText.Link.new!(url: "https://example.com", style: RichText.Style.new!(underline: true, highlight: true, client_highlight: false, unlink: false, code: false))
+Slackblocks.to_map!(value)
+```
+
+</Elixir>
+<Haskell>
+
+```haskell
+{-# LANGUAGE OverloadedStrings #-}
+import Slackblocks
+import Data.Aeson (encode)
+import qualified Data.ByteString.Lazy.Char8 as BL
+
+example :: Result RichTextLink
+example = buildRichTextLink (withRichTextLinkContentStyle (Just (richTextElementStyle {elementStyleUnderline = Just True, elementStyleHighlight = Just True, elementStyleClientHighlight = Just False, elementStyleUnlink = Just False, elementStyleCode = Just False})) (richTextLink "https://example.com"))
+
+main :: IO ()
+main = either (fail . show) (BL.putStrLn . encode) example
+```
+
+</Haskell>
+</LanguageContent>
+
+```json
+{
+  "type": "link",
+  "style": {
+    "underline": true,
+    "highlight": true,
+    "client_highlight": false,
+    "unlink": false,
+    "code": false
+  },
+  "url": "https://example.com"
+}
+```

@@ -3953,8 +3953,10 @@ func (b *RichTextBuilder) Text(value string) *RichTextBuilder {
 	return b
 }
 
-// Style sets the visual style. Pass an Object of boolean flags, such as `Object{"bold": true}`.
-// Supported flags: "bold", "italic", "strike", and "code".
+// Style sets optional rich-text flags including underline and unlink. Explicit false is
+// preserved. Pass an Object of boolean flags, such as `Object{"bold": true}`. Supported flags:
+// "bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", and
+// "unlink".
 func (b *RichTextBuilder) Style(value RichTextStyle) *RichTextBuilder {
 	b.core.Style(value.object())
 	return b
@@ -4365,8 +4367,10 @@ func (b *RichTextLinkBuilder) Text(value string) *RichTextLinkBuilder {
 	return b
 }
 
-// Style sets the visual style. Pass an Object of boolean flags, such as `Object{"bold": true}`.
-// Supported flags: "bold", "italic", "strike", and "code".
+// Style sets optional rich-text flags including underline and unlink. Explicit false is
+// preserved. Pass an Object of boolean flags, such as `Object{"bold": true}`. Supported flags:
+// "bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", and
+// "unlink".
 func (b *RichTextLinkBuilder) Style(value RichTextStyle) *RichTextLinkBuilder {
 	b.core.Style(value.object())
 	return b

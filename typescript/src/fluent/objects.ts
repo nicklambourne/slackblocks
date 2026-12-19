@@ -55,6 +55,7 @@ import {
   richTextUser as createRichTextUser,
   richTextUserGroup as createRichTextUserGroup,
   type RichTextStyle,
+  type RichTextContentStyle,
   type RichTextChannelStyle,
   type RichTextElementStyle,
 } from "../legacy/rich-text.js";
@@ -383,7 +384,7 @@ interface RichTextBuilderInput {
   /** Text content for this run. */
   text: string;
   /** Optional Slack rich-text styling. */
-  style?: RichTextStyle;
+  style?: RichTextContentStyle;
 }
 
 /**

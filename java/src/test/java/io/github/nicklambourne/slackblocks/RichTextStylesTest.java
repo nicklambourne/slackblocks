@@ -40,13 +40,13 @@ class RichTextStylesTest {
   }
 
   @org.junit.jupiter.api.Test
-  void underlineDoesNotExpandLegacyLinkStyles() {
-    org.junit.jupiter.api.Assertions.assertThrows(
-        ValidationException.class,
-        () ->
-            io.github.nicklambourne.slackblocks.object.RichTextLink.builder()
-                .url("https://example.com")
-                .style(RichTextStyle.builder().underline(false).build())
-                .build());
+  void explicitFalseLinkUnderlineIsPreserved() {
+    var link =
+        io.github.nicklambourne.slackblocks.object.RichTextLink.builder()
+            .url("https://example.com")
+            .style(RichTextStyle.builder().underline(false).build())
+            .build();
+    org.junit.jupiter.api.Assertions.assertEquals(
+        Map.of("underline", false), link.getStyle().orElseThrow().toMap());
   }
 }

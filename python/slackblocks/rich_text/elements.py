@@ -76,6 +76,10 @@ class RichText(RichTextElement):
         strike: whether to render the given text with a "strikethrough".
         code: whether to render the given text as an inline code snippet
             (monospaced).
+        underline: underline the content.
+        highlight: highlight the content.
+        client_highlight: request Slack client highlighting.
+        unlink: display without an active link.
     """
 
     def __init__(
@@ -85,6 +89,10 @@ class RichText(RichTextElement):
         italic: bool | None = None,
         strike: bool | None = None,
         code: bool | None = None,
+        highlight: bool | None = None,
+        client_highlight: bool | None = None,
+        underline: bool | None = None,
+        unlink: bool | None = None,
     ) -> None:
         super().__init__(type_=RichTextElementType.TEXT)
         self.text = text
@@ -92,6 +100,12 @@ class RichText(RichTextElement):
         self.italic = italic
         self.strike = strike
         self.code = code
+        self.unlink = validate_type(unlink, bool, "unlink", allow_none=True)
+        self.underline = validate_type(underline, bool, "underline", allow_none=True)
+        self.client_highlight = validate_type(
+            client_highlight, bool, "client_highlight", allow_none=True
+        )
+        self.highlight = validate_type(highlight, bool, "highlight", allow_none=True)
 
     def _resolve(self) -> dict[str, Any]:
         return omit_none(
@@ -99,7 +113,16 @@ class RichText(RichTextElement):
                 **super()._resolve(),
                 "text": self.text,
                 "style": _style_dict(
-                    bold=self.bold, italic=self.italic, strike=self.strike, code=self.code
+                    bold=self.bold,
+                    italic=self.italic,
+                    strike=self.strike,
+                    code=self.code,
+                    unlink=validate_type(self.unlink, bool, "unlink", allow_none=True),
+                    underline=validate_type(self.underline, bool, "underline", allow_none=True),
+                    client_highlight=validate_type(
+                        self.client_highlight, bool, "client_highlight", allow_none=True
+                    ),
+                    highlight=validate_type(self.highlight, bool, "highlight", allow_none=True),
                 ),
             }
         )
@@ -265,6 +288,10 @@ class RichTextLink(RichTextElement):
         strike: whether to render the given text with a "strikethrough".
         code: whether to render the given text as an inline code snippet
             (monospaced).
+        underline: underline the content.
+        highlight: highlight the content.
+        client_highlight: request Slack client highlighting.
+        unlink: display without an active link.
     """
 
     def __init__(
@@ -276,6 +303,10 @@ class RichTextLink(RichTextElement):
         italic: bool | None = None,
         strike: bool | None = None,
         code: bool | None = None,
+        highlight: bool | None = None,
+        client_highlight: bool | None = None,
+        underline: bool | None = None,
+        unlink: bool | None = None,
     ) -> None:
         super().__init__(type_=RichTextElementType.LINK)
         self.url = url
@@ -285,6 +316,12 @@ class RichTextLink(RichTextElement):
         self.italic = italic
         self.strike = strike
         self.code = code
+        self.unlink = validate_type(unlink, bool, "unlink", allow_none=True)
+        self.underline = validate_type(underline, bool, "underline", allow_none=True)
+        self.client_highlight = validate_type(
+            client_highlight, bool, "client_highlight", allow_none=True
+        )
+        self.highlight = validate_type(highlight, bool, "highlight", allow_none=True)
 
     def _resolve(self) -> dict[str, Any]:
         return omit_none(
@@ -294,7 +331,16 @@ class RichTextLink(RichTextElement):
                 "text": self.text,
                 "unsafe": self.unsafe,
                 "style": _style_dict(
-                    bold=self.bold, italic=self.italic, strike=self.strike, code=self.code
+                    bold=self.bold,
+                    italic=self.italic,
+                    strike=self.strike,
+                    code=self.code,
+                    unlink=validate_type(self.unlink, bool, "unlink", allow_none=True),
+                    underline=validate_type(self.underline, bool, "underline", allow_none=True),
+                    client_highlight=validate_type(
+                        self.client_highlight, bool, "client_highlight", allow_none=True
+                    ),
+                    highlight=validate_type(self.highlight, bool, "highlight", allow_none=True),
                 ),
             }
         )

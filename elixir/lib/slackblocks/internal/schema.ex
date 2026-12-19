@@ -5035,7 +5035,16 @@ defmodule Slackblocks.Internal.Schema do
           :has_default => false,
           :coerce => nil,
           :limits => nil,
-          :flags => ["bold", "italic", "strike", "code"]
+          :flags => [
+            "bold",
+            "italic",
+            "strike",
+            "code",
+            "highlight",
+            "client_highlight",
+            "underline",
+            "unlink"
+          ]
         },
         %{
           :key => :unsafe,
@@ -5195,7 +5204,16 @@ defmodule Slackblocks.Internal.Schema do
           :has_default => false,
           :coerce => nil,
           :limits => nil,
-          :flags => ["bold", "italic", "strike", "code"]
+          :flags => [
+            "bold",
+            "italic",
+            "strike",
+            "code",
+            "highlight",
+            "client_highlight",
+            "underline",
+            "unlink"
+          ]
         }
       ],
       :roles => ["RichTextSectionElement"]

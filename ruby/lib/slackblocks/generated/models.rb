@@ -913,7 +913,7 @@ module Slackblocks
     attr_reader :url, :text, :style, :unsafe, :additional_fields
   end
   RichTextLink.const_set(:WIRE_TYPE, "link")
-  RichTextLink.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "url", "wire" => "url", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => true}, {"name" => "text", "wire" => "text", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => false}, {"name" => "style", "wire" => "style", "kind" => "style", "target" => nil, "coerce" => nil, "flags" => ["bold", "italic", "strike", "code"], "limits" => nil, "required" => false}, {"name" => "unsafe", "wire" => "unsafe", "kind" => "boolean", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => false}]))
+  RichTextLink.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "url", "wire" => "url", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => true}, {"name" => "text", "wire" => "text", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => false}, {"name" => "style", "wire" => "style", "kind" => "style", "target" => nil, "coerce" => nil, "flags" => ["bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", "unlink"], "limits" => nil, "required" => false}, {"name" => "unsafe", "wire" => "unsafe", "kind" => "boolean", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => false}]))
   RichTextLink.const_set(:DEFAULTS, Value.deep_freeze({}))
   RichTextLink.singleton_class.prepend(KeywordOnly)
 
@@ -953,7 +953,7 @@ module Slackblocks
     attr_reader :text, :style, :additional_fields
   end
   RichTextText.const_set(:WIRE_TYPE, "text")
-  RichTextText.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "text", "wire" => "text", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => true}, {"name" => "style", "wire" => "style", "kind" => "style", "target" => nil, "coerce" => nil, "flags" => ["bold", "italic", "strike", "code"], "limits" => nil, "required" => false}]))
+  RichTextText.const_set(:FIELD_SPECS, Value.deep_freeze([{"name" => "text", "wire" => "text", "kind" => "string", "target" => nil, "coerce" => nil, "flags" => nil, "limits" => nil, "required" => true}, {"name" => "style", "wire" => "style", "kind" => "style", "target" => nil, "coerce" => nil, "flags" => ["bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", "unlink"], "limits" => nil, "required" => false}]))
   RichTextText.const_set(:DEFAULTS, Value.deep_freeze({}))
   RichTextText.singleton_class.prepend(KeywordOnly)
 

@@ -181,6 +181,11 @@ def generate(model):
         if n == 'TaskCardBlock':
             fs = [f for f in fs if f['wire'] not in {'icon', 'hide_title'}]
             exports += ['withTaskCardOptions', 'taskCardOptions']
+        extended_style = n in {'RichTextLink', 'RichTextText'}
+        if extended_style:
+            # Retain positional records and the existing RichTextStyle field.
+            fs = [dict(f, flags=[]) if f['kind']=='style' else f for f in fs]
+            exports += ['with'+n+'ContentStyle', factory+'ContentStyle']
         if n == 'StaticSelectElement':
             fs = [f for f in fs if f['wire'] != 'show_search_input']
             exports += ['withStaticSelectElementShowSearchInput', 'staticSelectElementShowSearchInput']
@@ -213,7 +218,9 @@ def generate(model):
                   f'-- | Validate fields, extensions and receiving context. Return structured errors or a checked {n}.', f'build{n} :: {n}Fields -> Result {n}',f'build{n} {"input" if control else "fields"} = do']
         if control:
             lines += [f'  let fields = input {{ {factory}Extensions = Map.filterWithKey (\\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) ({factory}Extensions input) }}']
-        lines += [f'  checkExtensions {hslist(string(f["wire"]) for f in fs)} ({factory}Extensions fields)']
+        if extended_style:
+            lines += [f'  _ <- {factory}ContentStyle fields']
+        lines += [f'  checkExtensions {hslist(string(f["wire"]) for f in fs if not extended_style or f["wire"]!="style")} ({factory}Extensions fields)']
         if control:
             lines += [f'  obj <- wireObject {string(t["wireType"])} (wire{n} fields)',
                       '  flag <- optionalField "disabled" obj',
@@ -252,6 +259,16 @@ def generate(model):
                       f'  let ext = {factory}Extensions fields',
                       '      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext',
                       f'   in build{n} (fields {{ {factory}Extensions = updated }})']
+        if extended_style:
+            lines += [f'-- | Replace the style including underline, or clear it with Nothing.',
+                      f'with{n}ContentStyle :: Maybe RichTextElementStyle -> {n}Fields -> {n}Fields',
+                      f'with{n}ContentStyle value fields = fields {{ {factory}Style = Nothing, {factory}Extensions = Map.alter (const (toJSON <$> value)) "style" ({factory}Extensions fields) }}',
+                      '-- | Read either style representation and reject conflicting input.',
+                      f'{factory}ContentStyle :: {n}Fields -> Result (Maybe RichTextElementStyle)',
+                      f'{factory}ContentStyle fields = case ({factory}Style fields, Map.lookup "style" ({factory}Extensions fields)) of',
+                      '  (legacy, Nothing) -> pure (fromRichTextStyle <$> legacy)',
+                      '  (Nothing, Just raw) -> Just <$> fromSlackJSON raw',
+                      '  _ -> failure InvalidUsage [Field "style"] "extensions.reserved" "duplicate style"']
         if n == 'StaticSelectElement':
             lines += ['-- | Set search explicitly or restore the default with Nothing.',
                       'withStaticSelectElementShowSearchInput :: Maybe Bool -> StaticSelectElement -> Result StaticSelectElement',
@@ -290,9 +307,15 @@ def generate(model):
                 expression = f'{method} {string(f["wire"])} (coerceField {string(f["wire"])} {string(f.get("coerce","plain_text"))} fields)'
             if t['name']=='PlanBlock' and f['wire']=='tasks':
                 expression = f'{method} "tasks" (restoreTasks fields)'
+            if extended_style and f['kind']=='style':
+                lines += ['    content <- optionalField "style" fields :: Result (Maybe RichTextElementStyle)']
+                expression = 'case content >>= elementStyleUnderline of { Nothing -> optionalField "style" fields; Just _ -> pure Nothing }'
             lines += [f'    parsed{f["method"][:1].upper()+f["method"][1:]} <- {expression}']
         builder = 'constructor' if t['name'] == 'TaskCardBlock' else 'build'+n
-        lines += [f'    {builder} ({n}Fields '+' '.join('parsed'+f['method'][:1].upper()+f['method'][1:] for f in fs)+' (remaining '+hslist(string(f['wire']) for f in fs)+' fields))',
+        if extended_style:
+            lines += [f'    let applyStyle = case content >>= elementStyleUnderline of {{ Nothing -> id; Just _ -> with{n}ContentStyle content }}']
+            builder = builder + ' . applyStyle $'
+        lines += [f'    {builder} ({n}Fields ' +' '.join('parsed'+f['method'][:1].upper()+f['method'][1:] for f in fs)+' (remaining '+hslist(string(f['wire']) for f in fs)+' fields))',
                   f'instance FromJSON {n} where parseJSON = checkedParser','']
     exports += ['PlanTask', 'buildPlanTask', 'inspectPlanTask']
     task_fields = next(t['fields'] for t in model['types'] if t['name'] == 'TaskCardBlock')

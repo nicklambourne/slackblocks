@@ -572,6 +572,17 @@ CONSTRUCTIONS: dict[str, Callable[[], object]] = {
         sources=[URLSource("https://docs.slack.dev/", "Docs")],
         block_id="task",
     ),
+    "rich_text/text_content_style": lambda: RichText(
+        "Sample", underline=True, highlight=True, client_highlight=False, unlink=False, code=False
+    ),
+    "rich_text/link_content_style": lambda: RichTextLink(
+        "https://example.com",
+        underline=True,
+        highlight=True,
+        client_highlight=False,
+        unlink=False,
+        code=False,
+    ),
     "elements/button_basic": lambda: Button(text="Click Me", value="click_me", action_id="button"),
     "elements/button_link": lambda: Button(text="Link!", url="https://ndl.im/", action_id="button"),
     "elements/button_style": lambda: Button(

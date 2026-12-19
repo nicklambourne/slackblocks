@@ -96,7 +96,7 @@ main = do
     TypeMismatch
     [Field "mystery"]
     (fromValue (object ["mystery" .= False]) :: Result RichTextStyle)
-  reject "style false still unsupported" TypeMismatch [Field "style", Field "highlight"] $
+  _ <- accept $
     buildRichTextText ((richTextText "Text") {richTextTextStyle = Just (richTextStyle {styleHighlight = Just False})})
   forM_ ["NaN", "Infinity", " 1", "1 ", "1e", "--1", "١", "1.2.3"] $ \bound ->
     reject ("bad decimal " <> T.unpack bound) TypeMismatch [Field "min_value"] $

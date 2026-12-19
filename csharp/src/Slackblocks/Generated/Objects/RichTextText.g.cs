@@ -18,7 +18,7 @@ public sealed partial class RichTextText : global::Slackblocks.SlackObject, glob
 {
     /// <summary>Creates and validates a <see cref="RichTextText"/>.</summary>
     /// <param name="text">The text content. Required.</param>
-    /// <param name="style">The visual style. Supported flags: <c>bold</c>, <c>italic</c>, <c>strike</c>, <c>code</c>.</param>
+    /// <param name="style">Optional rich-text flags including underline and unlink. Explicit false is preserved. Supported flags: <c>bold</c>, <c>italic</c>, <c>strike</c>, <c>code</c>, <c>highlight</c>, <c>client_highlight</c>, <c>underline</c>, <c>unlink</c>.</param>
     /// <param name="additionalFields">Slack fields that have no named parameter yet, such as a field Slack introduced after this release. Values must be strings, numbers, booleans, lists, dictionaries, JSON nodes, or slackblocks values, and are validated with the rest of the object. Typed properties do not reflect them, and a field cannot be set both here and through its named parameter.</param>
     /// <exception cref="global::Slackblocks.ValidationException">The value breaks a Block Kit rule, such as a missing required field or an exceeded length limit.</exception>
     /// <exception cref="global::System.ArgumentException">A collection contains <see langword="null"/>, or an additional field cannot be written as JSON or repeats a named parameter.</exception>
@@ -36,7 +36,7 @@ public sealed partial class RichTextText : global::Slackblocks.SlackObject, glob
     /// <summary>Gets the text content.</summary>
     public string Text { get; }
 
-    /// <summary>Gets the visual style.</summary>
+    /// <summary>Gets optional rich-text flags including underline and unlink. Explicit false is preserved.</summary>
     /// <value>The value, or <see langword="null"/> when it was not set.</value>
     public global::Slackblocks.Objects.RichTextStyle? Style { get; }
 }
