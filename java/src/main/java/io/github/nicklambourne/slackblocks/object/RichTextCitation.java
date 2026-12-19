@@ -197,7 +197,7 @@ public final class RichTextCitation implements RichTextSectionElement {
     /**
      * Sets a finite citation number without an implicit default.
      *
-     * <p>Prefer {@link #value(long)} for whole numbers.
+     * <p>Prefer {@link #index(long)} for whole numbers.
      *
      * @param value decimal value
      * @return this builder
