@@ -112,6 +112,8 @@ module Slackblocks.Models
     inspectTableBlock,
     withTaskCardOptions,
     taskCardOptions,
+    taskCardBlockIcon,
+    taskCardBlockHideTitle,
     TaskCardBlock,
     TaskCardBlockFields (..),
     taskCardBlock,
@@ -2251,6 +2253,14 @@ taskCardOptions :: TaskCardBlockFields -> Result (Maybe SlackIcon, Maybe Bool)
 taskCardOptions fields = do
   obj <- wireObject "task_card" (wireTaskCardBlock fields)
   (,) <$> optionalField "icon" obj <*> optionalField "hide_title" obj
+
+-- | Sets a named Slack icon for this task. Optional; Nothing omits the field. Factory default: @Nothing@.
+taskCardBlockIcon :: TaskCardBlockFields -> Result (Maybe SlackIcon)
+taskCardBlockIcon = fmap fst . taskCardOptions
+
+-- | Hides the required title so the details appear first. Optional; Nothing omits the field. Factory default: @Nothing@.
+taskCardBlockHideTitle :: TaskCardBlockFields -> Result (Maybe Bool)
+taskCardBlockHideTitle = fmap snd . taskCardOptions
 
 instance FromSlackJSON TaskCardBlock where fromSlackJSON = decodeTaskCard buildTaskCardBlock
 

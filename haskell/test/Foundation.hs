@@ -37,6 +37,12 @@ main = do
                    ]
                ]
         ]
+  icon <- either (fail . show) pure (buildSlackIcon (slackIcon "book"))
+  let task = taskCardBlock "read" "Read" TaskStatusComplete
+  let visible = withTaskCardOptions (Just icon) (Just False) task
+  assert "task icon is accessible" $ taskCardBlockIcon visible == Right (Just icon)
+  assert "visible title keeps explicit false" $ taskCardBlockHideTitle visible == Right (Just False)
+  assert "absent task settings stay absent" $ taskCardOptions task == Right (Nothing, Nothing)
   let empty = buildPlainText (plainText "")
   assert "empty text rejected" $ either (all ((== LengthExceeded) . errorCategory)) (const False) empty
   boundary <- either (fail . show) pure $ buildPlainText (plainText (T.replicate 3000 "😀"))
