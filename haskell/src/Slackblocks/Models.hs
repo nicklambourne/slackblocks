@@ -5613,7 +5613,7 @@ newtype RichTextCodeBlock = CheckedRichTextCodeBlock RichTextCodeBlockFields der
 data RichTextCodeBlockFields = RichTextCodeBlockFields
   { -- | Adds inline rich text elements in display order. Required.
     richTextCodeBlockElements :: [RichTextSectionElement],
-    -- | Sets the width of the left border, in pixels. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text_preformatted.border@.
+    -- | Sets the integer border switch. Use 0 for no border or 1 to show a border. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text_preformatted.border@.
     richTextCodeBlockBorder :: Maybe (Integer),
     -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
     richTextCodeBlockExtensions :: Map Text Value
@@ -6021,11 +6021,11 @@ data RichTextListFields = RichTextListFields
     richTextListStyle :: RichTextListStyle,
     -- | Adds list items, one rich text section per item. Required.
     richTextListElements :: [RichTextSection],
-    -- | Sets the list's indentation level. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text_list.indent@.
+    -- | Sets the indentation level as an integer from 0 to 8. Slack defaults to 0. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text_list.indent@.
     richTextListIndent :: Maybe (Integer),
-    -- | Sets the number of items to skip when numbering an ordered list. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text_list.offset@.
+    -- | Skips this many items when numbering an ordered list. Use a nonnegative integer. Slack defaults to 0. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text_list.offset@.
     richTextListOffset :: Maybe (Integer),
-    -- | Sets the width of the left border, in pixels. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text_list.border@.
+    -- | Sets the integer border switch. Use 0 for no border or 1 to show a border. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text_list.border@.
     richTextListBorder :: Maybe (Integer),
     -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
     richTextListExtensions :: Map Text Value
@@ -6078,7 +6078,7 @@ newtype RichTextQuote = CheckedRichTextQuote RichTextQuoteFields deriving (Eq, S
 data RichTextQuoteFields = RichTextQuoteFields
   { -- | Adds inline rich text elements in display order. Required.
     richTextQuoteElements :: [RichTextSectionElement],
-    -- | Sets the width of the left border, in pixels. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text_quote.border@.
+    -- | Sets the integer border switch. Use 0 for no border or 1 to show a border. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text_quote.border@.
     richTextQuoteBorder :: Maybe (Integer),
     -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
     richTextQuoteExtensions :: Map Text Value

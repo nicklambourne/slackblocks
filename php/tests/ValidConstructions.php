@@ -13,6 +13,7 @@ final class ValidConstructions
     public static function all(): array
     {
         return [
+            'blocks/alert_plain_text_limit' => static fn(): S\Value => new S\AlertBlock(text: new S\PlainText(text: str_repeat("😀", 200)), level: S\AlertLevel::Info, blockId: str_repeat("a", 255)),
             'rich_text/citation_memory_full' => static fn(): S\Value => new S\RichTextCitation(url: "https://docs.slack.dev/", text: "Developer documentation", details: new S\MemoryCitationDetails(memoryId: "M12345678"), index: 2, fromLlm: false, isSlackUrl: false),
             'rich_text/citation_memory_minimal' => static fn(): S\Value => new S\RichTextCitation(url: "https://docs.slack.dev/", text: "Developer documentation", details: new S\MemoryCitationDetails(memoryId: "M12345678")),
             'rich_text/citation_message_full' => static fn(): S\Value => new S\RichTextCitation(url: "https://docs.slack.dev/", text: "Developer documentation", details: new S\MessageCitationDetails(channel: "C12345678", messageTs: "1701000042.010000"), index: -1, fromLlm: false, isSlackUrl: true),

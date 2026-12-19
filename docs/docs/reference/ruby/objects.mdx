@@ -9,7 +9,7 @@ This page documents the Ruby API for composition objects. Values use keyword-onl
 
 import ReferenceIndex from '@site/src/components/ReferenceIndex';
 
-<ReferenceIndex entries={[{"name":"AreaChart","href":"#areachart"},{"name":"AxisConfig","href":"#axisconfig"},{"name":"BarChart","href":"#barchart"},{"name":"Chart","href":"#chart"},{"name":"ChartSegment","href":"#chartsegment"},{"name":"ColumnAlign","href":"#columnalign"},{"name":"ColumnSettings","href":"#columnsettings"},{"name":"Confirmation","href":"#confirmation"},{"name":"ConversationFilter","href":"#conversationfilter"},{"name":"DataPoint","href":"#datapoint"},{"name":"DataSeries","href":"#dataseries"},{"name":"DispatchActionConfiguration","href":"#dispatchactionconfiguration"},{"name":"FeedbackButton","href":"#feedbackbutton"},{"name":"InputParameter","href":"#inputparameter"},{"name":"LayoutItem","href":"#layoutitem"},{"name":"LayoutRow","href":"#layoutrow"},{"name":"LineChart","href":"#linechart"},{"name":"MarkdownText","href":"#markdowntext"},{"name":"Option","href":"#option"},{"name":"OptionGroup","href":"#optiongroup"},{"name":"PieChart","href":"#piechart"},{"name":"PlainText","href":"#plaintext"},{"name":"RawNumber","href":"#rawnumber"},{"name":"RawText","href":"#rawtext"},{"name":"RichTextBlockElement","href":"#richtextblockelement"},{"name":"RichTextCanvasMessageUnfurl","href":"#richtextcanvasmessageunfurl"},{"name":"RichTextChannel","href":"#richtextchannel"},{"name":"RichTextCodeBlock","href":"#richtextcodeblock"},{"name":"RichTextColor","href":"#richtextcolor"},{"name":"RichTextDate","href":"#richtextdate"},{"name":"RichTextEmoji","href":"#richtextemoji"},{"name":"RichTextFile","href":"#richtextfile"},{"name":"RichTextLink","href":"#richtextlink"},{"name":"RichTextList","href":"#richtextlist"},{"name":"RichTextListStyle","href":"#richtextliststyle"},{"name":"RichTextQuote","href":"#richtextquote"},{"name":"RichTextSection","href":"#richtextsection"},{"name":"RichTextSectionElement","href":"#richtextsectionelement"},{"name":"RichTextStyle","href":"#richtextstyle"},{"name":"RichTextText","href":"#richtexttext"},{"name":"RichTextUser","href":"#richtextuser"},{"name":"RichTextUserGroup","href":"#richtextusergroup"},{"name":"SlackFile","href":"#slackfile"},{"name":"SlackIcon","href":"#slackicon"},{"name":"Text","href":"#text"},{"name":"Trigger","href":"#trigger"},{"name":"UrlSource","href":"#urlsource"},{"name":"Workflow","href":"#workflow"}]} />
+<ReferenceIndex entries={[{"name":"AreaChart","href":"#areachart"},{"name":"AxisConfig","href":"#axisconfig"},{"name":"BarChart","href":"#barchart"},{"name":"Chart","href":"#chart"},{"name":"ChartSegment","href":"#chartsegment"},{"name":"CitationDetails","href":"#citationdetails"},{"name":"ColumnAlign","href":"#columnalign"},{"name":"ColumnSettings","href":"#columnsettings"},{"name":"Confirmation","href":"#confirmation"},{"name":"ConversationFilter","href":"#conversationfilter"},{"name":"DataPoint","href":"#datapoint"},{"name":"DataSeries","href":"#dataseries"},{"name":"DispatchActionConfiguration","href":"#dispatchactionconfiguration"},{"name":"ExternalCitationDetails","href":"#externalcitationdetails"},{"name":"FeedbackButton","href":"#feedbackbutton"},{"name":"FileCitationDetails","href":"#filecitationdetails"},{"name":"InputParameter","href":"#inputparameter"},{"name":"LayoutItem","href":"#layoutitem"},{"name":"LayoutRow","href":"#layoutrow"},{"name":"LineChart","href":"#linechart"},{"name":"MarkdownText","href":"#markdowntext"},{"name":"MemoryCitationDetails","href":"#memorycitationdetails"},{"name":"MessageCitationDetails","href":"#messagecitationdetails"},{"name":"Option","href":"#option"},{"name":"OptionGroup","href":"#optiongroup"},{"name":"PieChart","href":"#piechart"},{"name":"PlainText","href":"#plaintext"},{"name":"RawNumber","href":"#rawnumber"},{"name":"RawText","href":"#rawtext"},{"name":"RichTextBlockElement","href":"#richtextblockelement"},{"name":"RichTextCanvasMessageUnfurl","href":"#richtextcanvasmessageunfurl"},{"name":"RichTextChannel","href":"#richtextchannel"},{"name":"RichTextCitation","href":"#richtextcitation"},{"name":"RichTextCodeBlock","href":"#richtextcodeblock"},{"name":"RichTextColor","href":"#richtextcolor"},{"name":"RichTextDate","href":"#richtextdate"},{"name":"RichTextEmoji","href":"#richtextemoji"},{"name":"RichTextFile","href":"#richtextfile"},{"name":"RichTextLink","href":"#richtextlink"},{"name":"RichTextList","href":"#richtextlist"},{"name":"RichTextListStyle","href":"#richtextliststyle"},{"name":"RichTextQuote","href":"#richtextquote"},{"name":"RichTextSection","href":"#richtextsection"},{"name":"RichTextSectionElement","href":"#richtextsectionelement"},{"name":"RichTextStyle","href":"#richtextstyle"},{"name":"RichTextText","href":"#richtexttext"},{"name":"RichTextUser","href":"#richtextuser"},{"name":"RichTextUserGroup","href":"#richtextusergroup"},{"name":"SlackFile","href":"#slackfile"},{"name":"SlackIcon","href":"#slackicon"},{"name":"Text","href":"#text"},{"name":"Trigger","href":"#trigger"},{"name":"UrlSource","href":"#urlsource"},{"name":"WebCitationDetails","href":"#webcitationdetails"},{"name":"Workflow","href":"#workflow"}]} />
 
 ## AreaChart
 
@@ -449,6 +449,10 @@ Encode the Slack wire payload as JSON.
 ```ruby
 def to_json: (?untyped options) -> String
 ```
+
+## CitationDetails
+
+A citation source identified by citation_type.
 
 ## ColumnAlign
 
@@ -1127,6 +1131,110 @@ Encode the Slack wire payload as JSON.
 def to_json: (?untyped options) -> String
 ```
 
+## ExternalCitationDetails
+
+Source metadata for a external citation.
+
+See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/).
+
+### .new
+
+Construct an immutable, validated value with keyword arguments. Required keywords: app_name, app_icon_url.
+
+```ruby
+def self.new: (app_name: String, app_icon_url: String, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalCitationDetails
+```
+
+| Parameter | Description |
+| --- | --- |
+| `app_name` | Names the source app. |
+| `app_icon_url` | Sets the source app icon URL. |
+| `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
+
+**Returns:** ExternalCitationDetails
+
+| Throws | When |
+| --- | --- |
+| [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
+
+**Related types:** [`ExternalCitationDetails`](/reference/ruby/objects#externalcitationdetails)
+
+### .[]
+
+Keyword-only alias for .new.
+
+```ruby
+def self.[]: (app_name: String, app_icon_url: String, ?additional_fields: Hash[String | Symbol, untyped]?) -> ExternalCitationDetails
+```
+
+**Returns:** ExternalCitationDetails
+
+**Related types:** [`ExternalCitationDetails`](/reference/ruby/objects#externalcitationdetails)
+
+### app_name
+
+Names the source app. Wire key: app_name.
+
+```ruby
+def app_name: () -> String
+```
+
+**Returns:** String
+
+### app_icon_url
+
+Sets the source app icon URL. Wire key: app_icon_url.
+
+```ruby
+def app_icon_url: () -> String
+```
+
+**Returns:** String
+
+### additional_fields
+
+Return frozen extension fields with normalized string keys.
+
+```ruby
+def additional_fields: () -> Hash[String, untyped]
+```
+
+### with
+
+Return a newly validated value with changed keywords.
+
+```ruby
+def with: (**untyped changes) -> ExternalCitationDetails
+```
+
+**Returns:** ExternalCitationDetails
+
+**Related types:** [`ExternalCitationDetails`](/reference/ruby/objects#externalcitationdetails)
+
+### to_h
+
+Return structural Ruby members, including additional_fields. Nested members remain frozen.
+
+```ruby
+def to_h: () -> Hash[Symbol, untyped]
+```
+
+### as_json
+
+Return a fresh, detached Slack wire Hash.
+
+```ruby
+def as_json: (?untyped options) -> Hash[String, untyped]
+```
+
+### to_json
+
+Encode the Slack wire payload as JSON.
+
+```ruby
+def to_json: (?untyped options) -> String
+```
+
 ## FeedbackButton
 
 One button of a feedback buttons element.
@@ -1219,6 +1327,110 @@ def with: (**untyped changes) -> FeedbackButton
 **Returns:** FeedbackButton
 
 **Related types:** [`FeedbackButton`](/reference/ruby/objects#feedbackbutton)
+
+### to_h
+
+Return structural Ruby members, including additional_fields. Nested members remain frozen.
+
+```ruby
+def to_h: () -> Hash[Symbol, untyped]
+```
+
+### as_json
+
+Return a fresh, detached Slack wire Hash.
+
+```ruby
+def as_json: (?untyped options) -> Hash[String, untyped]
+```
+
+### to_json
+
+Encode the Slack wire payload as JSON.
+
+```ruby
+def to_json: (?untyped options) -> String
+```
+
+## FileCitationDetails
+
+Source metadata for a file citation.
+
+See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/).
+
+### .new
+
+Construct an immutable, validated value with keyword arguments. Required keywords: file_id.
+
+```ruby
+def self.new: (file_id: String, ?descriptor: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FileCitationDetails
+```
+
+| Parameter | Description |
+| --- | --- |
+| `file_id` | Identifies the Slack file. |
+| `descriptor` | Describes the file. |
+| `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
+
+**Returns:** FileCitationDetails
+
+| Throws | When |
+| --- | --- |
+| [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
+
+**Related types:** [`FileCitationDetails`](/reference/ruby/objects#filecitationdetails)
+
+### .[]
+
+Keyword-only alias for .new.
+
+```ruby
+def self.[]: (file_id: String, ?descriptor: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> FileCitationDetails
+```
+
+**Returns:** FileCitationDetails
+
+**Related types:** [`FileCitationDetails`](/reference/ruby/objects#filecitationdetails)
+
+### file_id
+
+Identifies the Slack file. Wire key: file_id.
+
+```ruby
+def file_id: () -> String
+```
+
+**Returns:** String
+
+### descriptor
+
+Describes the file. Wire key: descriptor.
+
+```ruby
+def descriptor: () -> (String)?
+```
+
+**Returns:** (String)?
+
+### additional_fields
+
+Return frozen extension fields with normalized string keys.
+
+```ruby
+def additional_fields: () -> Hash[String, untyped]
+```
+
+### with
+
+Return a newly validated value with changed keywords.
+
+```ruby
+def with: (**untyped changes) -> FileCitationDetails
+```
+
+**Returns:** FileCitationDetails
+
+**Related types:** [`FileCitationDetails`](/reference/ruby/objects#filecitationdetails)
 
 ### to_h
 
@@ -1747,6 +1959,203 @@ def with: (**untyped changes) -> MarkdownText
 **Returns:** MarkdownText
 
 **Related types:** [`MarkdownText`](/reference/ruby/objects#markdowntext)
+
+### to_h
+
+Return structural Ruby members, including additional_fields. Nested members remain frozen.
+
+```ruby
+def to_h: () -> Hash[Symbol, untyped]
+```
+
+### as_json
+
+Return a fresh, detached Slack wire Hash.
+
+```ruby
+def as_json: (?untyped options) -> Hash[String, untyped]
+```
+
+### to_json
+
+Encode the Slack wire payload as JSON.
+
+```ruby
+def to_json: (?untyped options) -> String
+```
+
+## MemoryCitationDetails
+
+Source metadata for a memory citation.
+
+See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/).
+
+### .new
+
+Construct an immutable, validated value with keyword arguments. Required keywords: memory_id.
+
+```ruby
+def self.new: (memory_id: String, ?additional_fields: Hash[String | Symbol, untyped]?) -> MemoryCitationDetails
+```
+
+| Parameter | Description |
+| --- | --- |
+| `memory_id` | Identifies the cited memory. |
+| `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
+
+**Returns:** MemoryCitationDetails
+
+| Throws | When |
+| --- | --- |
+| [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
+
+**Related types:** [`MemoryCitationDetails`](/reference/ruby/objects#memorycitationdetails)
+
+### .[]
+
+Keyword-only alias for .new.
+
+```ruby
+def self.[]: (memory_id: String, ?additional_fields: Hash[String | Symbol, untyped]?) -> MemoryCitationDetails
+```
+
+**Returns:** MemoryCitationDetails
+
+**Related types:** [`MemoryCitationDetails`](/reference/ruby/objects#memorycitationdetails)
+
+### memory_id
+
+Identifies the cited memory. Wire key: memory_id.
+
+```ruby
+def memory_id: () -> String
+```
+
+**Returns:** String
+
+### additional_fields
+
+Return frozen extension fields with normalized string keys.
+
+```ruby
+def additional_fields: () -> Hash[String, untyped]
+```
+
+### with
+
+Return a newly validated value with changed keywords.
+
+```ruby
+def with: (**untyped changes) -> MemoryCitationDetails
+```
+
+**Returns:** MemoryCitationDetails
+
+**Related types:** [`MemoryCitationDetails`](/reference/ruby/objects#memorycitationdetails)
+
+### to_h
+
+Return structural Ruby members, including additional_fields. Nested members remain frozen.
+
+```ruby
+def to_h: () -> Hash[Symbol, untyped]
+```
+
+### as_json
+
+Return a fresh, detached Slack wire Hash.
+
+```ruby
+def as_json: (?untyped options) -> Hash[String, untyped]
+```
+
+### to_json
+
+Encode the Slack wire payload as JSON.
+
+```ruby
+def to_json: (?untyped options) -> String
+```
+
+## MessageCitationDetails
+
+Source metadata for a message citation.
+
+See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/).
+
+### .new
+
+Construct an immutable, validated value with keyword arguments. Required keywords: channel, message_ts.
+
+```ruby
+def self.new: (channel: String, message_ts: String, ?additional_fields: Hash[String | Symbol, untyped]?) -> MessageCitationDetails
+```
+
+| Parameter | Description |
+| --- | --- |
+| `channel` | Identifies the source channel. |
+| `message_ts` | Preserves the message timestamp as an exact string. |
+| `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
+
+**Returns:** MessageCitationDetails
+
+| Throws | When |
+| --- | --- |
+| [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
+
+**Related types:** [`MessageCitationDetails`](/reference/ruby/objects#messagecitationdetails)
+
+### .[]
+
+Keyword-only alias for .new.
+
+```ruby
+def self.[]: (channel: String, message_ts: String, ?additional_fields: Hash[String | Symbol, untyped]?) -> MessageCitationDetails
+```
+
+**Returns:** MessageCitationDetails
+
+**Related types:** [`MessageCitationDetails`](/reference/ruby/objects#messagecitationdetails)
+
+### channel
+
+Identifies the source channel. Wire key: channel.
+
+```ruby
+def channel: () -> String
+```
+
+**Returns:** String
+
+### message_ts
+
+Preserves the message timestamp as an exact string. Wire key: message_ts.
+
+```ruby
+def message_ts: () -> String
+```
+
+**Returns:** String
+
+### additional_fields
+
+Return frozen extension fields with normalized string keys.
+
+```ruby
+def additional_fields: () -> Hash[String, untyped]
+```
+
+### with
+
+Return a newly validated value with changed keywords.
+
+```ruby
+def with: (**untyped changes) -> MessageCitationDetails
+```
+
+**Returns:** MessageCitationDetails
+
+**Related types:** [`MessageCitationDetails`](/reference/ruby/objects#messagecitationdetails)
 
 ### to_h
 
@@ -2644,6 +3053,156 @@ Encode the Slack wire payload as JSON.
 def to_json: (?untyped options) -> String
 ```
 
+## RichTextCitation
+
+An inline source citation for rich-text sections and quotes.
+
+See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/).
+
+### .new
+
+Construct an immutable, validated value with keyword arguments. Required keywords: url, text, details.
+
+```ruby
+def self.new: (url: String, text: String, details: CitationDetails, ?index: (Integer | Float)?, ?from_llm: (bool)?, ?is_slack_url: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextCitation
+```
+
+| Parameter | Description |
+| --- | --- |
+| `url` | Links to the cited source. |
+| `text` | Sets the visible citation label. |
+| `details` | Identifies the source variant. |
+| `index` | Sets a finite citation number without an implicit default. |
+| `from_llm` | Indicates model-generated content. |
+| `is_slack_url` | Indicates a Slack URL. |
+| `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
+
+**Returns:** RichTextCitation
+
+| Throws | When |
+| --- | --- |
+| [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
+
+**Related types:** [`CitationDetails`](/reference/ruby/objects#citationdetails), [`RichTextCitation`](/reference/ruby/objects#richtextcitation)
+
+### .[]
+
+Keyword-only alias for .new.
+
+```ruby
+def self.[]: (url: String, text: String, details: CitationDetails, ?index: (Integer | Float)?, ?from_llm: (bool)?, ?is_slack_url: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> RichTextCitation
+```
+
+**Returns:** RichTextCitation
+
+**Related types:** [`CitationDetails`](/reference/ruby/objects#citationdetails), [`RichTextCitation`](/reference/ruby/objects#richtextcitation)
+
+### url
+
+Links to the cited source. Wire key: url.
+
+```ruby
+def url: () -> String
+```
+
+**Returns:** String
+
+### text
+
+Sets the visible citation label. Wire key: text.
+
+```ruby
+def text: () -> String
+```
+
+**Returns:** String
+
+### details
+
+Identifies the source variant. Wire key: details.
+
+```ruby
+def details: () -> CitationDetails
+```
+
+**Returns:** CitationDetails
+
+**Related types:** [`CitationDetails`](/reference/ruby/objects#citationdetails)
+
+### index
+
+Sets a finite citation number without an implicit default. Wire key: index.
+
+```ruby
+def index: () -> (Integer | Float)?
+```
+
+**Returns:** (Integer \| Float)?
+
+### from_llm
+
+Indicates model-generated content. Wire key: from_llm.
+
+```ruby
+def from_llm: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### is_slack_url
+
+Indicates a Slack URL. Wire key: is_slack_url.
+
+```ruby
+def is_slack_url: () -> (bool)?
+```
+
+**Returns:** (bool)?
+
+### additional_fields
+
+Return frozen extension fields with normalized string keys.
+
+```ruby
+def additional_fields: () -> Hash[String, untyped]
+```
+
+### with
+
+Return a newly validated value with changed keywords.
+
+```ruby
+def with: (**untyped changes) -> RichTextCitation
+```
+
+**Returns:** RichTextCitation
+
+**Related types:** [`RichTextCitation`](/reference/ruby/objects#richtextcitation)
+
+### to_h
+
+Return structural Ruby members, including additional_fields. Nested members remain frozen.
+
+```ruby
+def to_h: () -> Hash[Symbol, untyped]
+```
+
+### as_json
+
+Return a fresh, detached Slack wire Hash.
+
+```ruby
+def as_json: (?untyped options) -> Hash[String, untyped]
+```
+
+### to_json
+
+Encode the Slack wire payload as JSON.
+
+```ruby
+def to_json: (?untyped options) -> String
+```
+
 ## RichTextCodeBlock
 
 A preformatted code block inside rich text.
@@ -2661,7 +3220,7 @@ def self.new: (elements: Array[RichTextSectionElement], ?border: (Integer)?, ?ad
 | Parameter | Description |
 | --- | --- |
 | `elements` | Adds inline rich text elements in display order. |
-| `border` | Sets the width of the left border, in pixels. |
+| `border` | Sets the integer border switch. Use 0 for no border or 1 to show a border. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** RichTextCodeBlock
@@ -2698,7 +3257,7 @@ def elements: () -> Array[RichTextSectionElement]
 
 ### border
 
-Sets the width of the left border, in pixels. Wire key: border.
+Sets the integer border switch. Use 0 for no border or 1 to show a border. Wire key: border.
 
 ```ruby
 def border: () -> (Integer)?
@@ -3280,7 +3839,7 @@ def self.new: (url: String, ?text: (String)?, ?style: (RichTextStyle)?, ?unsafe:
 | --- | --- |
 | `url` | Sets the link target. |
 | `text` | Sets the visible link text. Slack shows the URL when omitted. |
-| `style` | Sets the visual style. |
+| `style` | Sets optional rich-text flags including underline and unlink. Explicit false is preserved. |
 | `unsafe` | Sets whether Slack treats the link as unsafe. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
@@ -3326,7 +3885,7 @@ def text: () -> (String)?
 
 ### style
 
-Sets the visual style. Wire key: style.
+Sets optional rich-text flags including underline and unlink. Explicit false is preserved. Wire key: style.
 
 ```ruby
 def style: () -> (RichTextStyle)?
@@ -3408,9 +3967,9 @@ def self.new: (style: :bullet | :ordered, elements: Array[RichTextSection], ?ind
 | --- | --- |
 | `style` | Sets whether the list is bulleted or numbered. |
 | `elements` | Adds list items, one rich text section per item. |
-| `indent` | Sets the list's indentation level. |
-| `offset` | Sets the number of items to skip when numbering an ordered list. |
-| `border` | Sets the width of the left border, in pixels. |
+| `indent` | Sets the indentation level as an integer from 0 to 8. Slack defaults to 0. |
+| `offset` | Skips this many items when numbering an ordered list. Use a nonnegative integer. Slack defaults to 0. |
+| `border` | Sets the integer border switch. Use 0 for no border or 1 to show a border. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** RichTextList
@@ -3457,7 +4016,7 @@ def elements: () -> Array[RichTextSection]
 
 ### indent
 
-Sets the list's indentation level. Wire key: indent.
+Sets the indentation level as an integer from 0 to 8. Slack defaults to 0. Wire key: indent.
 
 ```ruby
 def indent: () -> (Integer)?
@@ -3467,7 +4026,7 @@ def indent: () -> (Integer)?
 
 ### offset
 
-Sets the number of items to skip when numbering an ordered list. Wire key: offset.
+Skips this many items when numbering an ordered list. Use a nonnegative integer. Slack defaults to 0. Wire key: offset.
 
 ```ruby
 def offset: () -> (Integer)?
@@ -3477,7 +4036,7 @@ def offset: () -> (Integer)?
 
 ### border
 
-Sets the width of the left border, in pixels. Wire key: border.
+Sets the integer border switch. Use 0 for no border or 1 to show a border. Wire key: border.
 
 ```ruby
 def border: () -> (Integer)?
@@ -3555,7 +4114,7 @@ def self.new: (elements: Array[RichTextSectionElement], ?border: (Integer)?, ?ad
 | Parameter | Description |
 | --- | --- |
 | `elements` | Adds inline rich text elements in display order. |
-| `border` | Sets the width of the left border, in pixels. |
+| `border` | Sets the integer border switch. Use 0 for no border or 1 to show a border. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** RichTextQuote
@@ -3592,7 +4151,7 @@ def elements: () -> Array[RichTextSectionElement]
 
 ### border
 
-Sets the width of the left border, in pixels. Wire key: border.
+Sets the integer border switch. Use 0 for no border or 1 to show a border. Wire key: border.
 
 ```ruby
 def border: () -> (Integer)?
@@ -3921,7 +4480,7 @@ def self.new: (text: String, ?style: (RichTextStyle)?, ?additional_fields: Hash[
 | Parameter | Description |
 | --- | --- |
 | `text` | Sets the text content. |
-| `style` | Sets the visual style. |
+| `style` | Sets optional rich-text flags including underline and unlink. Explicit false is preserved. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** RichTextText
@@ -3956,7 +4515,7 @@ def text: () -> String
 
 ### style
 
-Sets the visual style. Wire key: style.
+Sets optional rich-text flags including underline and unlink. Explicit false is preserved. Wire key: style.
 
 ```ruby
 def style: () -> (RichTextStyle)?
@@ -4608,6 +5167,121 @@ def with: (**untyped changes) -> UrlSource
 **Returns:** UrlSource
 
 **Related types:** [`UrlSource`](/reference/ruby/objects#urlsource)
+
+### to_h
+
+Return structural Ruby members, including additional_fields. Nested members remain frozen.
+
+```ruby
+def to_h: () -> Hash[Symbol, untyped]
+```
+
+### as_json
+
+Return a fresh, detached Slack wire Hash.
+
+```ruby
+def as_json: (?untyped options) -> Hash[String, untyped]
+```
+
+### to_json
+
+Encode the Slack wire payload as JSON.
+
+```ruby
+def to_json: (?untyped options) -> String
+```
+
+## WebCitationDetails
+
+Source metadata for a web citation.
+
+See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/).
+
+### .new
+
+Construct an immutable, validated value with keyword arguments. Required keywords: display_name.
+
+```ruby
+def self.new: (display_name: String, ?title: (String)?, ?snippet: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> WebCitationDetails
+```
+
+| Parameter | Description |
+| --- | --- |
+| `display_name` | Names the source website. |
+| `title` | Sets the page title. |
+| `snippet` | Quotes a short excerpt. |
+| `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
+
+**Returns:** WebCitationDetails
+
+| Throws | When |
+| --- | --- |
+| [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
+
+**Related types:** [`WebCitationDetails`](/reference/ruby/objects#webcitationdetails)
+
+### .[]
+
+Keyword-only alias for .new.
+
+```ruby
+def self.[]: (display_name: String, ?title: (String)?, ?snippet: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> WebCitationDetails
+```
+
+**Returns:** WebCitationDetails
+
+**Related types:** [`WebCitationDetails`](/reference/ruby/objects#webcitationdetails)
+
+### display_name
+
+Names the source website. Wire key: display_name.
+
+```ruby
+def display_name: () -> String
+```
+
+**Returns:** String
+
+### title
+
+Sets the page title. Wire key: title.
+
+```ruby
+def title: () -> (String)?
+```
+
+**Returns:** (String)?
+
+### snippet
+
+Quotes a short excerpt. Wire key: snippet.
+
+```ruby
+def snippet: () -> (String)?
+```
+
+**Returns:** (String)?
+
+### additional_fields
+
+Return frozen extension fields with normalized string keys.
+
+```ruby
+def additional_fields: () -> Hash[String, untyped]
+```
+
+### with
+
+Return a newly validated value with changed keywords.
+
+```ruby
+def with: (**untyped changes) -> WebCitationDetails
+```
+
+**Returns:** WebCitationDetails
+
+**Related types:** [`WebCitationDetails`](/reference/ruby/objects#webcitationdetails)
 
 ### to_h
 

@@ -4,6 +4,14 @@ defmodule Slackblocks.Test.ValidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"blocks/alert_plain_text_limit",
+       fn ->
+         Blocks.Alert.new!(
+           text: Objects.PlainText.new!(text: String.duplicate("😀", 200)),
+           level: :info,
+           block_id: String.duplicate("a", 255)
+         )
+       end},
       {"rich_text/citation_memory_full",
        fn ->
          RichText.Citation.new!(

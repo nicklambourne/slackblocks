@@ -9,9 +9,9 @@ defmodule Slackblocks.RichText.List do
 
   * `style` — Sets whether the list is bulleted or numbered. Required.
   * `elements` — Adds list items, one rich text section per item. Required.
-  * `indent` — Sets the list's indentation level. Optional; `nil` omits the field.
-  * `offset` — Sets the number of items to skip when numbering an ordered list. Optional; `nil` omits the field.
-  * `border` — Sets the width of the left border, in pixels. Optional; `nil` omits the field.
+  * `indent` — Sets the indentation level as an integer from 0 to 8. Slack defaults to 0. Optional; `nil` omits the field.
+  * `offset` — Skips this many items when numbering an ordered list. Use a nonnegative integer. Slack defaults to 0. Optional; `nil` omits the field.
+  * `border` — Sets the integer border switch. Use 0 for no border or 1 to show a border. Optional; `nil` omits the field.
   """
   alias Slackblocks.Internal.Value
   @enforce_keys [:style, :elements]

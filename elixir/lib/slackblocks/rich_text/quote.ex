@@ -8,7 +8,7 @@ defmodule Slackblocks.RichText.Quote do
   ## Fields
 
   * `elements` — Adds inline rich text elements in display order. Required.
-  * `border` — Sets the width of the left border, in pixels. Optional; `nil` omits the field.
+  * `border` — Sets the integer border switch. Use 0 for no border or 1 to show a border. Optional; `nil` omits the field.
   """
   alias Slackblocks.Internal.Value
   @enforce_keys [:elements]

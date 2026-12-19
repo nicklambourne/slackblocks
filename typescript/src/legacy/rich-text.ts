@@ -193,7 +193,7 @@ export function richTextList(
     indent?: number;
     /** Starting number for an ordered list. */
     offset?: number;
-    /** Optional border thickness. */
+    /** Integer border switch. Use 0 to hide the border or 1 to show it. */
     border?: number;
   },
   settings: FactorySettings = {},
@@ -205,14 +205,14 @@ export function richTextList(
  * Creates a preformatted rich-text code block.
  *
  * @param elements - Inline rich-text elements displayed as code.
- * @param options - Optional border thickness.
+ * @param options - Integer border switch. Use 0 to hide the border or 1 to show it.
  * @param settings - Per-call validation settings.
  * @returns A validated Slack `rich_text_preformatted` object.
  */
 export function richTextCodeBlock(
   elements: JsonObject[],
   options: {
-    /** Optional border thickness. */
+    /** Integer border switch. Use 0 to hide the border or 1 to show it. */
     border?: number;
   } = {},
   settings: FactorySettings = {},
@@ -224,14 +224,14 @@ export function richTextCodeBlock(
  * Creates a rich-text block quote.
  *
  * @param elements - Inline rich-text elements displayed in the quote.
- * @param options - Optional border thickness.
+ * @param options - Integer border switch. Use 0 to hide the border or 1 to show it.
  * @param settings - Per-call validation settings.
  * @returns A validated Slack `rich_text_quote` object.
  */
 export function richTextQuote(
   elements: JsonObject[],
   options: {
-    /** Optional border thickness. */
+    /** Integer border switch. Use 0 to hide the border or 1 to show it. */
     border?: number;
   } = {},
   settings: FactorySettings = {},

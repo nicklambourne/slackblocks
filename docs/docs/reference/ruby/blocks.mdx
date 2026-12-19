@@ -2868,7 +2868,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/blocks/task
 Construct an immutable, validated value with keyword arguments. Required keywords: task_id, title, status.
 
 ```ruby
-def self.new: (task_id: String, title: String, ?details: (RichTextBlock)?, ?output: (RichTextBlock)?, ?sources: (Array[UrlSource])?, status: :pending | :in_progress | :complete | :error, ?block_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> TaskCardBlock
+def self.new: (task_id: String, title: String, ?details: (RichTextBlock)?, ?output: (RichTextBlock)?, ?sources: (Array[UrlSource])?, status: :pending | :in_progress | :complete | :error, ?block_id: (String)?, ?icon: (SlackIcon)?, ?hide_title: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> TaskCardBlock
 ```
 
 | Parameter | Description |
@@ -2880,6 +2880,8 @@ def self.new: (task_id: String, title: String, ?details: (RichTextBlock)?, ?outp
 | `sources` | Adds links to the sources the task used, in display order. |
 | `status` | Sets the task's current state. |
 | `block_id` | Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again. |
+| `icon` | Sets a named Slack icon for this task. |
+| `hide_title` | Hides the required title so the details appear first. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** TaskCardBlock
@@ -2888,19 +2890,19 @@ def self.new: (task_id: String, title: String, ?details: (RichTextBlock)?, ?outp
 | --- | --- |
 | [`ValidationError`](/reference/ruby/errors#validationerror) | A field or cross-field Slack rule fails. |
 
-**Related types:** [`RichTextBlock`](/reference/ruby/blocks#richtextblock), [`TaskCardBlock`](/reference/ruby/blocks#taskcardblock), [`UrlSource`](/reference/ruby/objects#urlsource)
+**Related types:** [`RichTextBlock`](/reference/ruby/blocks#richtextblock), [`SlackIcon`](/reference/ruby/objects#slackicon), [`TaskCardBlock`](/reference/ruby/blocks#taskcardblock), [`UrlSource`](/reference/ruby/objects#urlsource)
 
 ### .[]
 
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (task_id: String, title: String, ?details: (RichTextBlock)?, ?output: (RichTextBlock)?, ?sources: (Array[UrlSource])?, status: :pending | :in_progress | :complete | :error, ?block_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> TaskCardBlock
+def self.[]: (task_id: String, title: String, ?details: (RichTextBlock)?, ?output: (RichTextBlock)?, ?sources: (Array[UrlSource])?, status: :pending | :in_progress | :complete | :error, ?block_id: (String)?, ?icon: (SlackIcon)?, ?hide_title: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> TaskCardBlock
 ```
 
 **Returns:** TaskCardBlock
 
-**Related types:** [`RichTextBlock`](/reference/ruby/blocks#richtextblock), [`TaskCardBlock`](/reference/ruby/blocks#taskcardblock), [`UrlSource`](/reference/ruby/objects#urlsource)
+**Related types:** [`RichTextBlock`](/reference/ruby/blocks#richtextblock), [`SlackIcon`](/reference/ruby/objects#slackicon), [`TaskCardBlock`](/reference/ruby/blocks#taskcardblock), [`UrlSource`](/reference/ruby/objects#urlsource)
 
 ### task_id
 
@@ -2977,6 +2979,28 @@ def block_id: () -> (String)?
 ```
 
 **Returns:** (String)?
+
+### icon
+
+Sets a named Slack icon for this task. Wire key: icon.
+
+```ruby
+def icon: () -> (SlackIcon)?
+```
+
+**Returns:** (SlackIcon)?
+
+**Related types:** [`SlackIcon`](/reference/ruby/objects#slackicon)
+
+### hide_title
+
+Hides the required title so the details appear first. Wire key: hide_title.
+
+```ruby
+def hide_title: () -> (bool)?
+```
+
+**Returns:** (bool)?
 
 ### additional_fields
 
