@@ -572,7 +572,10 @@ export function RichTextCanvasMessageUnfurl(): FluentBuilder<FirstInput<typeof c
   return createFluentBuilder(createRichTextCanvasMessageUnfurl, {fields: ["rootMessageTs", "rootMessageChannel", "style"]});
 }
 
-/** A typed source citation for a rich-text section or quote. */
+/**
+ * Cite a source inside a rich-text section or quote. Supply the URL, display
+ * text and one typed source. Omit index to leave numbering unspecified.
+ */
 export function RichTextCitation(): FluentBuilder<FirstInput<typeof createRichTextCitation>, ReturnType<typeof createRichTextCitation>> {
   return createFluentBuilder(createRichTextCitation, {fields: ["url", "text", "details", "index", "fromLlm", "isSlackUrl"]});
 }

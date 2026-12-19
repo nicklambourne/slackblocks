@@ -407,7 +407,13 @@ export type RichTextCitationWire = SlackWire<{
   is_slack_url?: boolean;
 }>;
 
-/** Create a citation for a rich-text section or quote. */
+/**
+ * Cite a file, app, website, message or memory in a rich-text section or quote.
+ * Message timestamps are exact strings and optional flags preserve false.
+ * @param input - Source URL, label, details and optional index or flags.
+ * @param settings - Per-call validation settings.
+ * @returns A checked inline citation with snake_case wire keys.
+ */
 export function richTextCitation(input: RichTextCitationInput, settings: FactorySettings = {}): RichTextCitationWire {
   return createInline("citation", { ...input }, settings) as RichTextCitationWire;
 }
