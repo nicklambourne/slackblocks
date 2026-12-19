@@ -8393,6 +8393,14 @@
             "blockId": {
                 "type": "?string",
                 "readonly": true
+            },
+            "icon": {
+                "type": "?Slackblocks\\SlackIcon",
+                "readonly": true
+            },
+            "hideTitle": {
+                "type": "?bool",
+                "readonly": true
             }
         },
         "methods": {
@@ -8456,6 +8464,22 @@
                     },
                     "extensions": {
                         "type": "?Slackblocks\\JsonObject",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "icon": {
+                        "type": "?Slackblocks\\SlackIcon",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "hideTitle": {
+                        "type": "?bool",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -9264,7 +9288,7 @@
         "methods": [],
         "constants": {
             "PACKAGE": "4.0.2",
-            "SPEC": "1.13.0"
+            "SPEC": "1.14.0"
         }
     },
     "VideoBlock": {

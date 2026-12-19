@@ -1,6 +1,6 @@
 # slackblocks conformance specification
 
-Version 1.13.0 defines the language-neutral contract for slackblocks implementations.
+Version 1.14.0 defines the language-neutral contract for slackblocks implementations.
 
 For the end-to-end maintenance workflow, follow
 [Adding New Block Kit Features](../docs/docs/contributing/maintaining-block-kit.mdx),
@@ -77,6 +77,10 @@ The [official data visualization reference](https://docs.slack.dev/reference/blo
 ### Control search in single static menus (1.13.0)
 
 StaticSelectElement accepts an optional Boolean `show_search_input`. Omission delegates to Slack. Preserve explicit false and true on reads and updates. No date-dependent default is serialized. See [Slack's announcement](https://docs.slack.dev/changelog/2026/12/16/static-select-search-input/).
+
+### Add task icons and optional title hiding (1.14.0)
+
+Standalone and nested [task cards](https://docs.slack.dev/reference/block-kit/blocks/task-card-block/) may include a Slack icon and Boolean hide_title. The title remains required. Preserve both the icon and URL source discriminators when omitting the outer tag in plans.
 
 ### Disabled controls (1.12.0)
 

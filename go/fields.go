@@ -299,6 +299,9 @@ func (b *builder) Filter(value any) *builder { return b.set("filter", value) }
 // ShowSearchInput requests a search box or plain list on a single static menu.
 func (b *builder) ShowSearchInput(value bool) *builder { return b.set("show_search_input", value) }
 
+// HideTitle shows the task details first while retaining its required title.
+func (b *builder) HideTitle(value bool) *builder { return b.set("hide_title", value) }
+
 // Disabled sets whether this control accepts interactions.
 func (b *builder) Disabled(value bool) *builder { return b.set("disabled", value) }
 

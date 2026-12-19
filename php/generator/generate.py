@@ -167,6 +167,7 @@ def generate(model, limits, vocab, spec_version):
             # Preserve existing positional extensions arguments when adding fields.
             if (f["wire"] == "disabled" and name != "ButtonElement") or (name, f["wire"]) in {
                 ("ButtonElement", "agent_prompt"),
+                ("TaskCardBlock", "icon"),
                 ("RichTextChannel", "tab_id"),
                 ("RichTextEmoji", "style"),
             }:
@@ -190,7 +191,7 @@ def generate(model, limits, vocab, spec_version):
             elif not f.get("required"):
                 default = " = null"
             lines.append(f"        {signature(f, True)} ${f['method']}{default},")
-        if name not in {"RichTextChannel", "RichTextEmoji"} and not any(
+        if name not in {"RichTextChannel", "RichTextEmoji", "TaskCardBlock"} and not any(
             f["wire"] == "disabled" for f in fields
         ):
             lines.append("        ?JsonObject $extensions = null,")

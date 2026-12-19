@@ -78,5 +78,5 @@ main = do
   assert "canvas rejects unsupported code false" $ either (const True) (const False) $ buildRichTextCanvasMessageUnfurl ((richTextCanvasMessageUnfurl "1.000000000000000001" "C12345678") {richTextCanvasMessageUnfurlStyle = Just badStyle})
   assert "inline file cannot masquerade as a file block" $ either (const True) (const False) (fromValue (object ["type" .= ("file" :: T.Text), "file_id" .= ("F12345678" :: T.Text)]) :: Result FileBlock)
   assert "remote file block cannot masquerade as inline" $ either (const True) (const False) (fromValue (object ["type" .= ("file" :: T.Text), "external_id" .= ("legacy" :: T.Text), "source" .= ("remote" :: T.Text)]) :: Result RichTextFile)
-  assert "spec identity" $ specVersion == "1.13.0"
+  assert "spec identity" $ specVersion == "1.14.0"
   putStrLn "Foundation construction, wire, Unicode, editing and prompt controls passed."

@@ -178,6 +178,9 @@ def generate(model):
         # Preserve exported positional field records and patterns. The two new
         # keys travel through inspected extensions, checked at every rebuild.
         control = any(f['wire'] == 'disabled_reason' for f in fs)
+        if n == 'TaskCardBlock':
+            fs = [f for f in fs if f['wire'] not in {'icon', 'hide_title'}]
+            exports += ['withTaskCardOptions', 'taskCardOptions']
         if n == 'StaticSelectElement':
             fs = [f for f in fs if f['wire'] != 'show_search_input']
             exports += ['withStaticSelectElementShowSearchInput', 'staticSelectElementShowSearchInput']
@@ -215,6 +218,8 @@ def generate(model):
             lines += [f'  obj <- wireObject {string(t["wireType"])} (wire{n} fields)',
                       '  flag <- optionalField "disabled" obj',
                       '  reason <- optionalField "disabled_reason" obj']
+        if n == 'TaskCardBlock':
+            lines += ['  _ <- taskCardOptions fields']
         if n == 'StaticSelectElement':
             lines += ['  _ <- (optionalField "show_search_input" obj :: Result (Maybe Bool))']
         lines += [f'  validateFields {string(t["name"])} (wire{n} fields)',
@@ -259,6 +264,16 @@ def generate(model):
                       'staticSelectElementShowSearchInput menu = case Map.lookup "show_search_input" (staticSelectElementExtensions (inspectStaticSelectElement menu)) of',
                       '  Just (Bool value) -> Just value',
                       '  _ -> Nothing']
+        if n == 'TaskCardBlock':
+            lines += ['-- | Set the task icon and title visibility before building a standalone or plan task.',
+                      'withTaskCardOptions :: Maybe SlackIcon -> Maybe Bool -> TaskCardBlockFields -> TaskCardBlockFields',
+                      'withTaskCardOptions icon hidden fields = fields { taskCardBlockExtensions = updated }',
+                      '  where updated = Map.alter (const (toJSON <$> icon)) "icon" $ Map.alter (const (toJSON <$> hidden)) "hide_title" (taskCardBlockExtensions fields)',
+                      '-- | Check and read the task icon and title visibility.',
+                      'taskCardOptions :: TaskCardBlockFields -> Result (Maybe SlackIcon, Maybe Bool)',
+                      'taskCardOptions fields = do',
+                      '  obj <- wireObject "task_card" (wireTaskCardBlock fields)',
+                      '  (,) <$> optionalField "icon" obj <*> optionalField "hide_title" obj']
         if t['name'] == 'TaskCardBlock':
             lines += ['instance FromSlackJSON TaskCardBlock where fromSlackJSON = decodeTaskCard buildTaskCardBlock',
                       'decodeTaskCard :: (TaskCardBlockFields -> Result a) -> Value -> Result a',
@@ -285,7 +300,8 @@ def generate(model):
               'newtype PlanTask = CheckedPlanTask TaskCardBlock deriving (Eq, Show)',
               '-- | Check a task for a plan, where pending is allowed. This value cannot enter the Block role.', 'buildPlanTask :: TaskCardBlockFields -> Result PlanTask',
               'buildPlanTask fields = do',
-              '  checkExtensions '+hslist(string(f['wire']) for f in task_fields)+' (taskCardBlockExtensions fields)',
+              '  checkExtensions '+hslist(string(f['wire']) for f in task_fields if f["wire"] not in {"icon", "hide_title"})+' (taskCardBlockExtensions fields)',
+              '  _ <- taskCardOptions fields',
               '  validateFields "TaskCardBlock" (wireTaskCardBlock fields)',
               '  pure (CheckedPlanTask (CheckedTaskCardBlock fields))',
               '-- | Inspect a plan task; call buildPlanTask after editing its fields.', 'inspectPlanTask :: PlanTask -> TaskCardBlockFields',

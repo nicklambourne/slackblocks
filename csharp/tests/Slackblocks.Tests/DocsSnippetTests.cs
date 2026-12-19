@@ -139,6 +139,22 @@ public sealed partial class DocsSnippetTests
     }
 
     [Fact]
+    public async System.Threading.Tasks.Task TaskIconsGuideMatchesItsJson()
+    {
+        var output = new StringWriter();
+        var original = Console.Out;
+        Console.SetOut(output);
+        try
+        {
+            await (System.Threading.Tasks.Task)Snippets.Value.Assembly!.GetType("TaskIconsGuide")!.GetMethod("Run")!.Invoke(null, null)!;
+        }
+        finally { Console.SetOut(original); }
+        var source = ReadDocument(Repository.PathTo("docs", "docs", "usage", "task-icons.mdx"));
+        var expected = Regex.Match(source, "```json\\n([\\s\\S]*?)\\n```").Groups[1].Value;
+        Assert.Equal(FixtureDriver.Canonical(JsonNode.Parse(expected)), FixtureDriver.Canonical(JsonNode.Parse(output.ToString())));
+    }
+
+    [Fact]
     public async System.Threading.Tasks.Task DisabledControlsGuideMatchesItsJson()
     {
         var output = new StringWriter();
@@ -203,6 +219,8 @@ public sealed partial class DocsSnippetTests
         sources.Add(Wrap("RichTextReferencesGuide", CSharpFence().Match(referenceSource).Groups[1].Value, "rich-text-references.mdx"));
         var controlSource = ReadDocument(Repository.PathTo("docs", "docs", "usage", "disabled-controls.mdx"));
         sources.Add(Wrap("DisabledControlsGuide", CSharpFence().Match(controlSource).Groups[1].Value, "disabled-controls.mdx"));
+        var taskIconsSource = ReadDocument(Repository.PathTo("docs", "docs", "usage", "task-icons.mdx"));
+        sources.Add(Wrap("TaskIconsGuide", CSharpFence().Match(taskIconsSource).Groups[1].Value, "task-icons.mdx"));
         var staticSearchSource = ReadDocument(Repository.PathTo("docs", "docs", "usage", "static-search.mdx"));
         sources.Add(Wrap("StaticSearchGuide", CSharpFence().Match(staticSearchSource).Groups[1].Value, "static-search.mdx"));
 

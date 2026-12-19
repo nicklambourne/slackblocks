@@ -270,6 +270,10 @@ export function taskCardBlock(
     taskId: string;
     /** Human-readable task title. */
     title: string;
+    /** Named Slack icon for the task. */
+    icon?: JsonObject;
+    /** Show details first without removing the required title. */
+    hideTitle?: boolean;
     /** Optional rich-text task details. */
     details?: JsonObject;
     /** Optional rich-text task output. */

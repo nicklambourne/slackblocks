@@ -88,6 +88,8 @@ func TestRelaxedFixturesThroughFluentBuilders(t *testing.T) {
 		"elements/button_disabled_at_limit":     slackblocks.NewButton().Text("Approve").Disabled(true).DisabledReason(strings.Repeat("😀", 150)),
 		"elements/select_search_false":          slackblocks.NewStaticSelect().Options(slackblocks.NewOption().Text("A").Value("a")).ShowSearchInput(false),
 		"elements/select_search_true":           slackblocks.NewStaticSelect().Options(slackblocks.NewOption().Text("A").Value("a")).ShowSearchInput(true),
+		"blocks/plan_task_sources":              slackblocks.NewPlanBlock().Title("Plan").Tasks(slackblocks.NewTaskCardBlock().TaskID("read").Title("Read").Status("complete").Icon(slackblocks.NewSlackIcon().Name("book")).HideTitle(true).Sources(slackblocks.NewURLSource().URL("https://docs.slack.dev/").Text("Docs"))).BlockID("plan"),
+		"blocks/task_icon":                      slackblocks.NewTaskCardBlock().TaskID("read").Title("Read").Status("complete").Icon(slackblocks.NewSlackIcon().Name("book")).HideTitle(false).Sources(slackblocks.NewURLSource().URL("https://docs.slack.dev/").Text("Docs")).BlockID("task"),
 		"elements/button_agent_prompt":          slackblocks.NewButton().Text("Summarize").AgentPrompt("Summarize this incident."),
 		"elements/button_agent_prompt_display":  slackblocks.NewButton().Text("Summarize").ActionID("summarize").AgentPrompt("Summarize this incident.").AgentPromptDisplay(strings.Repeat("x", 80)),
 		"elements/button_agent_prompt_at_limit": slackblocks.NewButton().Text("Summarize").AgentPrompt(strings.Repeat("😀", 4000)),

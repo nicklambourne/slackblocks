@@ -13,6 +13,8 @@ final class ValidConstructions
     public static function all(): array
     {
         return [
+            'blocks/task_icon' => static fn(): S\Value => new S\TaskCardBlock(taskId: "read", title: "Read", status: S\TaskStatus::Complete, icon: new S\SlackIcon(name: "book"), hideTitle: false, sources: [new S\UrlSource(url: "https://docs.slack.dev/", text: "Docs")], blockId: "task"),
+            'blocks/plan_task_sources' => static fn(): S\Value => new S\PlanBlock(title: "Plan", tasks: [new S\TaskCardBlock(taskId: "read", title: "Read", status: S\TaskStatus::Complete, icon: new S\SlackIcon(name: "book"), hideTitle: true, sources: [new S\UrlSource(url: "https://docs.slack.dev/", text: "Docs")])], blockId: "plan"),
             'elements/select_search_true' => static fn(): S\Value => new S\StaticSelectElement(options: [new S\Option(text: new S\PlainText(text: "A"), value: "a")], showSearchInput: true),
             'elements/select_search_false' => static fn(): S\Value => new S\StaticSelectElement(options: [new S\Option(text: new S\PlainText(text: "A"), value: "a")], showSearchInput: false),
             'elements/button_disabled_at_limit' => static fn(): S\Value => new S\ButtonElement(text: "Approve", disabled: true, disabledReason: str_repeat("😀", 150)),

@@ -970,6 +970,9 @@ func validateObjectContext(object Object, path string, inline bool) error {
 			return err
 		}
 	case "task_card":
+		if err := validateTaskOptions(object, path); err != nil {
+			return err
+		}
 		if status, ok := object["status"].(string); ok && !taskStatuses[status] {
 			return validationError(TypeMismatch, child(path, "status"), "unknown task status")
 		}
@@ -1464,6 +1467,21 @@ func messageTotals(value any) (markdown, tableContent, plainTableContent int) {
 
 // validatePlanTasks checks a plan's task cards. Plan tasks are sent without a type and, unlike
 // standalone task cards, may be pending.
+func validateTaskOptions(task map[string]any, path string) error {
+	if raw, ok := task["icon"]; ok {
+		icon, err := objectAt(raw, child(path, "icon"))
+		if err != nil || icon["type"] != "icon" {
+			return validationError(TypeMismatch, child(path, "icon"), "expected a Slack icon")
+		}
+	}
+	if raw, ok := task["hide_title"]; ok {
+		if _, ok := raw.(bool); !ok {
+			return validationError(TypeMismatch, child(path, "hide_title"), "expected a boolean")
+		}
+	}
+	return nil
+}
+
 func validatePlanTasks(value any, path string) error {
 	tasks, err := sliceAt(value, path)
 	if err != nil {
@@ -1477,6 +1495,9 @@ func validatePlanTasks(value any, path string) error {
 		taskPath := fmt.Sprintf("%s[%d]", path, index)
 		task, err := objectAt(raw, taskPath)
 		if err != nil {
+			return err
+		}
+		if err := validateTaskOptions(task, taskPath); err != nil {
 			return err
 		}
 		for _, field := range requiredFields["task_card"] {

@@ -1544,6 +1544,8 @@ class TaskCardBlock(Block):
             `complete`, or `error`. Only tasks in a `PlanBlock` can be `pending`;
             a standalone task card with `pending` status is rejected when placed
             in a message or attachment.
+        icon: a Slack-provided icon for the task.
+        hide_title: hide the required title to display the details first.
         block_id: you can use this field to provide a deterministic identifier for the block.
 
     Throws:
@@ -1559,6 +1561,8 @@ class TaskCardBlock(Block):
         sources: list[URLSource] | None = None,
         status: TaskStatus | None = None,
         block_id: str | None = None,
+        icon: SlackIcon | None = None,
+        hide_title: bool | None = None,
     ) -> None:
         super().__init__(BlockType.TASK_CARD, block_id)
         if status is None:
@@ -1571,6 +1575,8 @@ class TaskCardBlock(Block):
         self.output = validate_type(output, RichTextBlock, "output", allow_none=True)
         self.sources: list[URLSource] | None = coerce_to_list(sources, URLSource, allow_none=True)
         self.status = status
+        self.icon = validate_type(icon, SlackIcon, "icon", allow_none=True)
+        self.hide_title = validate_type(hide_title, bool, "hide_title", allow_none=True)
 
     def _resolve(self) -> dict[str, Any]:
         return resolve(
@@ -1582,6 +1588,8 @@ class TaskCardBlock(Block):
                 "output": self.output,
                 "sources": self.sources,
                 "status": self.status,
+                "icon": validate_type(self.icon, SlackIcon, "icon", allow_none=True),
+                "hide_title": validate_type(self.hide_title, bool, "hide_title", allow_none=True),
             }
         )
 

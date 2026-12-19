@@ -4,6 +4,35 @@ defmodule Slackblocks.Test.ValidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"blocks/task_icon",
+       fn ->
+         Blocks.TaskCard.new!(
+           task_id: "read",
+           title: "Read",
+           status: :complete,
+           icon: Objects.SlackIcon.new!(name: "book"),
+           hide_title: false,
+           sources: [Objects.UrlSource.new!(url: "https://docs.slack.dev/", text: "Docs")],
+           block_id: "task"
+         )
+       end},
+      {"blocks/plan_task_sources",
+       fn ->
+         Blocks.Plan.new!(
+           title: "Plan",
+           tasks: [
+             Blocks.TaskCard.new!(
+               task_id: "read",
+               title: "Read",
+               status: :complete,
+               icon: Objects.SlackIcon.new!(name: "book"),
+               hide_title: true,
+               sources: [Objects.UrlSource.new!(url: "https://docs.slack.dev/", text: "Docs")]
+             )
+           ],
+           block_id: "plan"
+         )
+       end},
       {"elements/select_search_true",
        fn ->
          Elements.StaticSelect.new!(

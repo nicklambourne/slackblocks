@@ -1001,6 +1001,21 @@
           "kind": "string",
           "description": "Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.",
           "limits": "block_id"
+        },
+        {
+          "method": "icon",
+          "goMethod": "Icon",
+          "wire": "icon",
+          "kind": "object",
+          "type": "SlackIcon",
+          "description": "Sets a named Slack icon for this task."
+        },
+        {
+          "method": "hideTitle",
+          "goMethod": "HideTitle",
+          "wire": "hide_title",
+          "kind": "boolean",
+          "description": "Hides the required title so the details appear first."
         }
       ],
       "rules": [

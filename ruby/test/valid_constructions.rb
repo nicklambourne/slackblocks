@@ -761,6 +761,8 @@ module ValidConstructions
     "elements/button_disabled_at_limit" => -> { Slackblocks::ButtonElement.new(text: "Approve", disabled: true, disabled_reason: "😀" * 150) },
     "elements/select_search_false" => -> { Slackblocks::StaticSelectElement.new(options: [Slackblocks::Option.new(text: Slackblocks::PlainText.new(text: "A"), value: "a")], show_search_input: false) },
     "elements/select_search_true" => -> { Slackblocks::StaticSelectElement.new(options: [Slackblocks::Option.new(text: Slackblocks::PlainText.new(text: "A"), value: "a")], show_search_input: true) },
+    "blocks/plan_task_sources" => -> { Slackblocks::PlanBlock.new(title: "Plan", tasks: [Slackblocks::TaskCardBlock.new(task_id: "read", title: "Read", status: :complete, icon: Slackblocks::SlackIcon.new(name: "book"), hide_title: true, sources: [Slackblocks::UrlSource.new(url: "https://docs.slack.dev/", text: "Docs")])], block_id: "plan") },
+    "blocks/task_icon" => -> { Slackblocks::TaskCardBlock.new(task_id: "read", title: "Read", status: :complete, icon: Slackblocks::SlackIcon.new(name: "book"), hide_title: false, sources: [Slackblocks::UrlSource.new(url: "https://docs.slack.dev/", text: "Docs")], block_id: "task") },
     "elements/button_agent_prompt" => -> { Slackblocks::ButtonElement.new(text: "Summarize", agent_prompt: "Summarize this incident.") },
     "elements/button_agent_prompt_display" => -> { Slackblocks::ButtonElement.new(text: "Summarize", action_id: "summarize", agent_prompt: "Summarize this incident.", agent_prompt_display: "x" * 80) },
     "elements/button_agent_prompt_at_limit" => -> { Slackblocks::ButtonElement.new(text: "Summarize", agent_prompt: "😀" * 4000) },

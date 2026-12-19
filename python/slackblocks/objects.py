@@ -1074,7 +1074,7 @@ _SLACK_ICON_NAMES = {
 
 class SlackIcon(RenderableMixin):
     """
-    A named Slack-provided icon for a
+    A named Slack-provided icon for a task or a
     [`CardBlock`](/slackblocks/latest/reference/blocks/#blocks.CardBlock).
 
     See: <https://docs.slack.dev/reference/block-kit/blocks/card-block>.
