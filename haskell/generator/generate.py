@@ -259,7 +259,7 @@ def generate(model):
                       '  let fields = inspectStaticSelectElement menu',
                       '      updated = Map.alter (const (toJSON <$> value)) "show_search_input" (staticSelectElementExtensions fields)',
                       '   in buildStaticSelectElement (fields {staticSelectElementExtensions = updated})',
-                      '-- | Inspect the checked search setting.',
+                      '-- | ' + field_doc(t, fields['show_search_input'], enums),
                       'staticSelectElementShowSearchInput :: StaticSelectElement -> Maybe Bool',
                       'staticSelectElementShowSearchInput menu = case Map.lookup "show_search_input" (staticSelectElementExtensions (inspectStaticSelectElement menu)) of',
                       '  Just (Bool value) -> Just value',
