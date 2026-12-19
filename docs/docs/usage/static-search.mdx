@@ -1,0 +1,157 @@
+import LanguageContent, { Haskell, CSharp, Go, Java, Python, Ruby, Rust, PHP, Elixir, TypeScript } from '@site/src/components/LanguageContent';
+
+# Keep static menus searchable
+
+Unreleased. For a single static menu, set `show_search_input` to true for filtering or false for a plain list. Omit the field to follow Slack. During [13–20 January 2027](https://docs.slack.dev/changelog/2026/12/16/static-select-search-input/), the desktop and web default changes from filtering to a list with keyboard prefix navigation. Mobile and other select types are unaffected.
+
+Previously sent menus retain their behavior until updated. Preserve explicit true when reading a menu from Slack or rebuilding a message or view with `chat.update`, a `response_url`, `views.update` or `views.publish`. Use either options or option groups. For frequently changing lists or more than 100 choices, use an external menu.
+
+<LanguageContent>
+<Python>
+
+```python
+from slackblocks import Option, PlainText, StaticSelectMenu
+
+value = StaticSelectMenu(options=[Option(PlainText("A"), "a")], show_search_input=True)
+print(value)
+```
+
+</Python>
+<TypeScript>
+
+```typescript
+import { StaticSelect, option } from "@nicklambourne/slackblocks";
+
+const value = StaticSelect().options(option({text: "A", value: "a"})).showSearchInput(true).build();
+console.log(JSON.stringify(value));
+```
+
+</TypeScript>
+<Go>
+
+```go
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    slackblocks "github.com/nicklambourne/slackblocks/go/v4"
+)
+
+func main() {
+    value, err := slackblocks.NewStaticSelect().Options(slackblocks.NewOption().Text("A").Value("a")).ShowSearchInput(true).Build()
+    if err != nil { panic(err) }
+    wire, err := json.Marshal(value)
+    if err != nil { panic(err) }
+    fmt.Println(string(wire))
+}
+```
+
+</Go>
+<Java>
+
+```java
+import io.github.nicklambourne.slackblocks.element.StaticSelectElement;
+import io.github.nicklambourne.slackblocks.object.Option;
+
+public final class Example {
+  public static void main(String[] args) {
+    var value = StaticSelectElement.builder().options(Option.builder("A", "a").build()).showSearchInput(true).build();
+    System.out.println(value.toJson());
+  }
+}
+```
+
+</Java>
+<CSharp>
+
+```csharp
+using Slackblocks.Elements;
+using Slackblocks.Objects;
+
+var value = new StaticSelectElement(options: new[] { new Option(new PlainText("A"), "a") }, showSearchInput: true);
+System.Console.WriteLine(value.ToJson());
+```
+
+</CSharp>
+<Ruby>
+
+```ruby
+require "slackblocks"
+
+value = Slackblocks::StaticSelectElement.new(options: [Slackblocks::Option.new(text: Slackblocks::PlainText.new(text: "A"), value: "a")], show_search_input: true)
+puts value.to_json
+```
+
+</Ruby>
+<Rust>
+
+```rust
+use slackblocks::*;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let value = StaticSelectElement::builder().options(vec![SelectOption::builder().text(PlainText::builder().text("A").build()?).value("a").build()?]).show_search_input(true).build()?;
+    println!("{}", serde_json::to_string(&value)?);
+    Ok(())
+}
+```
+
+</Rust>
+<PHP>
+
+```php
+<?php
+require 'vendor/autoload.php';
+use Slackblocks as S;
+
+$value = new S\StaticSelectElement(options: [new S\Option(text: new S\PlainText(text: "A"), value: "a")], showSearchInput: true);
+echo $value->toJson();
+```
+
+</PHP>
+<Elixir>
+
+```elixir
+alias Slackblocks.{Elements, Objects}
+value = Elements.StaticSelect.new!(options: [Objects.Option.new!(text: Objects.PlainText.new!(text: "A"), value: "a")], show_search_input: true)
+Slackblocks.to_map!(value)
+```
+
+</Elixir>
+<Haskell>
+
+```haskell
+{-# LANGUAGE OverloadedStrings #-}
+import Slackblocks
+import Data.Aeson (encode)
+import qualified Data.ByteString.Lazy.Char8 as BL
+
+example :: Result StaticSelectElement
+example = do
+  label <- buildPlainText (plainText "A")
+  choice <- buildSelectOption (selectOption (plainTextAsText label) "a")
+  menu <- buildStaticSelectElement (staticSelectElement {staticSelectElementOptions = Just [choice]})
+  withStaticSelectElementShowSearchInput (Just True) menu
+
+main :: IO ()
+main = either (fail . show) (BL.putStrLn . encode) example
+```
+
+</Haskell>
+</LanguageContent>
+
+```json
+{
+  "type": "static_select",
+  "options": [
+    {
+      "text": {
+        "type": "plain_text",
+        "text": "A"
+      },
+      "value": "a"
+    }
+  ],
+  "show_search_input": true
+}
+```

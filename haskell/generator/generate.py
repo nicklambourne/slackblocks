@@ -178,6 +178,9 @@ def generate(model):
         # Preserve exported positional field records and patterns. The two new
         # keys travel through inspected extensions, checked at every rebuild.
         control = any(f['wire'] == 'disabled_reason' for f in fs)
+        if n == 'StaticSelectElement':
+            fs = [f for f in fs if f['wire'] != 'show_search_input']
+            exports += ['withStaticSelectElementShowSearchInput', 'staticSelectElementShowSearchInput']
         if control:
             fs = [f for f in fs if f['wire'] not in {'disabled', 'disabled_reason'}]
             exports += [factory+'Disabled', factory+'DisabledReason', 'with'+n+'Disabled']
@@ -212,6 +215,8 @@ def generate(model):
             lines += [f'  obj <- wireObject {string(t["wireType"])} (wire{n} fields)',
                       '  flag <- optionalField "disabled" obj',
                       '  reason <- optionalField "disabled_reason" obj']
+        if n == 'StaticSelectElement':
+            lines += ['  _ <- (optionalField "show_search_input" obj :: Result (Maybe Bool))']
         lines += [f'  validateFields {string(t["name"])} (wire{n} fields)',
                   '  pure (Checked' + n + ' fields' + (' flag reason' if control else '') + ')',
                   f'wire{n} :: {n}Fields -> Value',f'wire{n} fields = object $']
@@ -242,6 +247,18 @@ def generate(model):
                       f'  let ext = {factory}Extensions fields',
                       '      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext',
                       f'   in build{n} (fields {{ {factory}Extensions = updated }})']
+        if n == 'StaticSelectElement':
+            lines += ['-- | Set search explicitly or restore the default with Nothing.',
+                      'withStaticSelectElementShowSearchInput :: Maybe Bool -> StaticSelectElement -> Result StaticSelectElement',
+                      'withStaticSelectElementShowSearchInput value menu =',
+                      '  let fields = inspectStaticSelectElement menu',
+                      '      updated = Map.alter (const (toJSON <$> value)) "show_search_input" (staticSelectElementExtensions fields)',
+                      '   in buildStaticSelectElement (fields {staticSelectElementExtensions = updated})',
+                      '-- | Inspect the checked search setting.',
+                      'staticSelectElementShowSearchInput :: StaticSelectElement -> Maybe Bool',
+                      'staticSelectElementShowSearchInput menu = case Map.lookup "show_search_input" (staticSelectElementExtensions (inspectStaticSelectElement menu)) of',
+                      '  Just (Bool value) -> Just value',
+                      '  _ -> Nothing']
         if t['name'] == 'TaskCardBlock':
             lines += ['instance FromSlackJSON TaskCardBlock where fromSlackJSON = decodeTaskCard buildTaskCardBlock',
                       'decodeTaskCard :: (TaskCardBlockFields -> Result a) -> Value -> Result a',

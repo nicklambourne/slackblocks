@@ -7,6 +7,8 @@ import LanguageContent, { Haskell, Elixir, CSharp, Go, Java, Python, Ruby, Rust,
 
 ## Upcoming changes
 
+For long static menus, [set search explicitly](static-search) before Slack changes its default on 13 January 2027. Preserve this setting when updating existing messages and views.
+
 If you previously supplied `disabled` or `disabled_reason` as extra fields, switch to the [typed control settings](disabled-controls). Remove duplicate keys from extension data. Supply a reason only with explicit true. Existing calls without these fields keep their previous output.
 
 App Home now rejects a seventh chart during local validation, including charts nested in layout rows. Check your assembled view before publishing. To stay within six, group related series on one chart or offer a dataset selector. The separate two-chart message limit is unchanged.

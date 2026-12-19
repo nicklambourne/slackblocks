@@ -3408,6 +3408,18 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => "plain_text",
           :limits => "element.disabled_reason",
           :flags => []
+        },
+        %{
+          :key => :show_search_input,
+          :wire => "show_search_input",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
         }
       ],
       :roles => ["InputElement", "Element"]

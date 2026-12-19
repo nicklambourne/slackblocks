@@ -86,6 +86,8 @@ func TestRelaxedFixturesThroughFluentBuilders(t *testing.T) {
 		"elements/button_disabled":              slackblocks.NewButton().Text("Approve").Disabled(true),
 		"elements/button_disabled_reason":       slackblocks.NewButton().Text("Approve").Disabled(true).DisabledReason("Pending"),
 		"elements/button_disabled_at_limit":     slackblocks.NewButton().Text("Approve").Disabled(true).DisabledReason(strings.Repeat("😀", 150)),
+		"elements/select_search_false":          slackblocks.NewStaticSelect().Options(slackblocks.NewOption().Text("A").Value("a")).ShowSearchInput(false),
+		"elements/select_search_true":           slackblocks.NewStaticSelect().Options(slackblocks.NewOption().Text("A").Value("a")).ShowSearchInput(true),
 		"elements/button_agent_prompt":          slackblocks.NewButton().Text("Summarize").AgentPrompt("Summarize this incident."),
 		"elements/button_agent_prompt_display":  slackblocks.NewButton().Text("Summarize").ActionID("summarize").AgentPrompt("Summarize this incident.").AgentPromptDisplay(strings.Repeat("x", 80)),
 		"elements/button_agent_prompt_at_limit": slackblocks.NewButton().Text("Summarize").AgentPrompt(strings.Repeat("😀", 4000)),

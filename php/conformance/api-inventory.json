@@ -8164,6 +8164,10 @@
             "disabledReason": {
                 "type": "?Slackblocks\\PlainText",
                 "readonly": true
+            },
+            "showSearchInput": {
+                "type": "?bool",
+                "readonly": true
             }
         },
         "methods": {
@@ -8246,6 +8250,14 @@
                     },
                     "disabledReason": {
                         "type": "Slackblocks\\PlainText|string|null",
+                        "optional": true,
+                        "variadic": false,
+                        "byReference": false,
+                        "hasDefault": true,
+                        "default": null
+                    },
+                    "showSearchInput": {
+                        "type": "?bool",
                         "optional": true,
                         "variadic": false,
                         "byReference": false,
@@ -9252,7 +9264,7 @@
         "methods": [],
         "constants": {
             "PACKAGE": "4.0.2",
-            "SPEC": "1.12.0"
+            "SPEC": "1.13.0"
         }
     },
     "VideoBlock": {

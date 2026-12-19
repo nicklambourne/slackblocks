@@ -45,6 +45,7 @@ for file in files:
             "rich-text-dates.mdx",
             "rich-text-references.mdx",
             "disabled-controls.mdx",
+            "static-search.mdx",
         }:
             expected = json.loads(re.search(r"```json\n([\s\S]*?)\n```", source)[1])
         cases.append((f"snippet_{len(cases)}", str(file.relative_to(ROOT)), code, expected))
@@ -60,6 +61,7 @@ assert sum(
             "rich-text-dates.mdx",
             "rich-text-references.mdx",
             "disabled-controls.mdx",
+            "static-search.mdx",
         )
     )
     for _, label, _, expected in cases

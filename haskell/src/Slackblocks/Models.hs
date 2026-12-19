@@ -285,6 +285,8 @@ module Slackblocks.Models
     staticMultiSelectElement,
     buildStaticMultiSelectElement,
     inspectStaticMultiSelectElement,
+    withStaticSelectElementShowSearchInput,
+    staticSelectElementShowSearchInput,
     staticSelectElementDisabled,
     staticSelectElementDisabledReason,
     withStaticSelectElementDisabled,
@@ -887,7 +889,7 @@ specVersion :: Text
 
 packageVersion = "4.0.2"
 
-specVersion = "1.12.0"
+specVersion = "1.13.0"
 
 -- | Severity levels supported by alert blocks.
 data AlertLevel
@@ -4039,6 +4041,7 @@ buildStaticSelectElement input = do
   obj <- wireObject "static_select" (wireStaticSelectElement fields)
   flag <- optionalField "disabled" obj
   reason <- optionalField "disabled_reason" obj
+  _ <- (optionalField "show_search_input" obj :: Result (Maybe Bool))
   validateFields "StaticSelectElement" (wireStaticSelectElement fields)
   pure (CheckedStaticSelectElement fields flag reason)
 
@@ -4063,6 +4066,19 @@ withStaticSelectElementDisabled flag reason (CheckedStaticSelectElement fields _
   let ext = staticSelectElementExtensions fields
       updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
    in buildStaticSelectElement (fields {staticSelectElementExtensions = updated})
+
+-- | Set search explicitly or restore the default with Nothing.
+withStaticSelectElementShowSearchInput :: Maybe Bool -> StaticSelectElement -> Result StaticSelectElement
+withStaticSelectElementShowSearchInput value menu =
+  let fields = inspectStaticSelectElement menu
+      updated = Map.alter (const (toJSON <$> value)) "show_search_input" (staticSelectElementExtensions fields)
+   in buildStaticSelectElement (fields {staticSelectElementExtensions = updated})
+
+-- | Inspect the checked search setting.
+staticSelectElementShowSearchInput :: StaticSelectElement -> Maybe Bool
+staticSelectElementShowSearchInput menu = case Map.lookup "show_search_input" (staticSelectElementExtensions (inspectStaticSelectElement menu)) of
+  Just (Bool value) -> Just value
+  _ -> Nothing
 
 instance FromSlackJSON StaticSelectElement where
   fromSlackJSON value = do

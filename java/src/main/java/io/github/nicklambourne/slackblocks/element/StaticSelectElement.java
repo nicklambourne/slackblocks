@@ -155,6 +155,17 @@ public final class StaticSelectElement extends BlockElement implements InputElem
         fields, "StaticSelectElement", "disabled_reason", PlainText.class);
   }
 
+  /**
+   * Returns the {@code show_search_input} field.
+   *
+   * @return the value, or an empty optional when it was not set
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
+   */
+  public Optional<Boolean> getShowSearchInput() {
+    return TypedFields.optional(fields, "StaticSelectElement", "show_search_input", Boolean.class);
+  }
+
   @Override
   public Map<String, Object> toMap() {
     return values;
@@ -329,6 +340,18 @@ public final class StaticSelectElement extends BlockElement implements InputElem
      */
     public Builder disabledReason(PlainText value) {
       state.set("disabled_reason", value);
+      return this;
+    }
+
+    /**
+     * Shows a filtering search box when true or a plain list when false. Omit to follow Slack’s
+     * desktop default.
+     *
+     * @param value value for Slack's {@code show_search_input} field
+     * @return this builder
+     */
+    public Builder showSearchInput(boolean value) {
+      state.set("show_search_input", value);
       return this;
     }
 

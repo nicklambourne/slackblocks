@@ -164,6 +164,18 @@ final class DocsExamplesTest {
   }
 
   @Test
+  void staticSearchGuideMatchesItsJson() throws Exception {
+    Path document = Path.of("docs", "docs", "usage", "static-search.mdx");
+    String source = Files.readString(REPOSITORY.resolve(document));
+    Matcher json = Pattern.compile("```json\\n([\\s\\S]*?)\\n```").matcher(source);
+    assertTrue(json.find());
+    String output = runMain(loader.loadClass(className(document, 1)));
+    assertEquals(
+        FluentDriver.canonical(JsonParser.parseString(json.group(1))),
+        FluentDriver.canonical(JsonParser.parseString(output)));
+  }
+
+  @Test
   void disabledControlsGuideMatchesItsJson() throws Exception {
     Path document = Path.of("docs", "docs", "usage", "disabled-controls.mdx");
     String source = Files.readString(REPOSITORY.resolve(document));
