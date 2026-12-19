@@ -180,7 +180,7 @@ def generate(model):
         control = any(f['wire'] == 'disabled_reason' for f in fs)
         if n == 'TaskCardBlock':
             fs = [f for f in fs if f['wire'] not in {'icon', 'hide_title'}]
-            exports += ['withTaskCardOptions', 'taskCardOptions']
+            exports += ['withTaskCardOptions', 'taskCardOptions', 'taskCardBlockIcon', 'taskCardBlockHideTitle']
         extended_style = n in {'RichTextLink', 'RichTextText'}
         if extended_style:
             # Retain positional records and the existing RichTextStyle field.
@@ -276,12 +276,13 @@ def generate(model):
                       '  let fields = inspectStaticSelectElement menu',
                       '      updated = Map.alter (const (toJSON <$> value)) "show_search_input" (staticSelectElementExtensions fields)',
                       '   in buildStaticSelectElement (fields {staticSelectElementExtensions = updated})',
-                      '-- | Inspect the checked search setting.',
+                      '-- | ' + field_doc(t, fields['show_search_input'], enums),
                       'staticSelectElementShowSearchInput :: StaticSelectElement -> Maybe Bool',
                       'staticSelectElementShowSearchInput menu = case Map.lookup "show_search_input" (staticSelectElementExtensions (inspectStaticSelectElement menu)) of',
                       '  Just (Bool value) -> Just value',
                       '  _ -> Nothing']
         if n == 'TaskCardBlock':
+            fields = {f['wire']: f for f in t['fields']}
             lines += ['-- | Set the task icon and title visibility before building a standalone or plan task.',
                       'withTaskCardOptions :: Maybe SlackIcon -> Maybe Bool -> TaskCardBlockFields -> TaskCardBlockFields',
                       'withTaskCardOptions icon hidden fields = fields { taskCardBlockExtensions = updated }',
@@ -290,7 +291,13 @@ def generate(model):
                       'taskCardOptions :: TaskCardBlockFields -> Result (Maybe SlackIcon, Maybe Bool)',
                       'taskCardOptions fields = do',
                       '  obj <- wireObject "task_card" (wireTaskCardBlock fields)',
-                      '  (,) <$> optionalField "icon" obj <*> optionalField "hide_title" obj']
+                      '  (,) <$> optionalField "icon" obj <*> optionalField "hide_title" obj',
+                      '-- | ' + field_doc(t, fields['icon'], enums),
+                      'taskCardBlockIcon :: TaskCardBlockFields -> Result (Maybe SlackIcon)',
+                      'taskCardBlockIcon = fmap fst . taskCardOptions',
+                      '-- | ' + field_doc(t, fields['hide_title'], enums),
+                      'taskCardBlockHideTitle :: TaskCardBlockFields -> Result (Maybe Bool)',
+                      'taskCardBlockHideTitle = fmap snd . taskCardOptions']
         if t['name'] == 'TaskCardBlock':
             lines += ['instance FromSlackJSON TaskCardBlock where fromSlackJSON = decodeTaskCard buildTaskCardBlock',
                       'decodeTaskCard :: (TaskCardBlockFields -> Result a) -> Value -> Result a',

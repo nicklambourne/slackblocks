@@ -112,6 +112,8 @@ module Slackblocks.Models
     inspectTableBlock,
     withTaskCardOptions,
     taskCardOptions,
+    taskCardBlockIcon,
+    taskCardBlockHideTitle,
     TaskCardBlock,
     TaskCardBlockFields (..),
     taskCardBlock,
@@ -2256,6 +2258,14 @@ taskCardOptions fields = do
   obj <- wireObject "task_card" (wireTaskCardBlock fields)
   (,) <$> optionalField "icon" obj <*> optionalField "hide_title" obj
 
+-- | Sets a named Slack icon for this task. Optional; Nothing omits the field. Factory default: @Nothing@.
+taskCardBlockIcon :: TaskCardBlockFields -> Result (Maybe SlackIcon)
+taskCardBlockIcon = fmap fst . taskCardOptions
+
+-- | Hides the required title so the details appear first. Optional; Nothing omits the field. Factory default: @Nothing@.
+taskCardBlockHideTitle :: TaskCardBlockFields -> Result (Maybe Bool)
+taskCardBlockHideTitle = fmap snd . taskCardOptions
+
 instance FromSlackJSON TaskCardBlock where fromSlackJSON = decodeTaskCard buildTaskCardBlock
 
 decodeTaskCard :: (TaskCardBlockFields -> Result a) -> Value -> Result a
@@ -4093,7 +4103,7 @@ withStaticSelectElementShowSearchInput value menu =
       updated = Map.alter (const (toJSON <$> value)) "show_search_input" (staticSelectElementExtensions fields)
    in buildStaticSelectElement (fields {staticSelectElementExtensions = updated})
 
--- | Inspect the checked search setting.
+-- | Shows a filtering search box when true or a plain list when false. Omit to follow Slack’s desktop default. Optional; Nothing omits the field. Factory default: @Nothing@.
 staticSelectElementShowSearchInput :: StaticSelectElement -> Maybe Bool
 staticSelectElementShowSearchInput menu = case Map.lookup "show_search_input" (staticSelectElementExtensions (inspectStaticSelectElement menu)) of
   Just (Bool value) -> Just value
