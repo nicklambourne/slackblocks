@@ -1,0 +1,80 @@
+{
+  "reviewed_date": "2026-12-19",
+  "scope": "Synthetic examples in an isolated Slack test workspace. No credentials or workspace identifiers are included.",
+  "sources": [
+    "https://docs.slack.dev/changelog/2026/12/16/static-select-search-input/",
+    "https://docs.slack.dev/reference/block-kit/blocks/task-card-block/",
+    "https://docs.slack.dev/reference/block-kit/blocks/plan-block/",
+    "https://docs.slack.dev/reference/block-kit/block-elements/link-element/",
+    "https://docs.slack.dev/reference/block-kit/block-elements/text-element/",
+    "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/",
+    "https://docs.slack.dev/reference/block-kit/blocks/alert-block/",
+    "https://docs.slack.dev/reference/block-kit/blocks/video-block/",
+    "https://docs.slack.dev/reference/methods/blocks.validate/"
+  ],
+  "shared_fixture_replay": {
+    "method": "blocks.validate",
+    "accepted": [
+      "citation_external_full",
+      "citation_external_minimal",
+      "citation_file_full",
+      "citation_file_minimal",
+      "citation_memory_full",
+      "citation_memory_minimal",
+      "citation_message_full",
+      "citation_message_minimal",
+      "citation_web_full",
+      "citation_web_minimal",
+      "plan_task_sources",
+      "task_icon",
+      "select_search_true",
+      "select_search_false",
+      "text_content_style",
+      "link_content_style"
+    ],
+    "mapping": "Fixture basenames under spec/fixtures/valid. Wrap menus as section accessories and inline elements in rich text sections. Submit plans and task cards as blocks.",
+    "citation_contexts": [
+      "section",
+      "quote",
+      "section inside a list",
+      "table cell",
+      "data table cell"
+    ],
+    "rejected": {
+      "preformatted citation": "/blocks/0/elements/0/elements/0/type",
+      "numeric show_search_input": "expected a Boolean",
+      "index": "Boolean and string rejected",
+      "missing required source fields": [
+        "file_id",
+        "app_name",
+        "app_icon_url",
+        "display_name",
+        "channel",
+        "message_ts",
+        "memory_id"
+      ]
+    }
+  },
+  "receiving_apis": {
+    "messages": "chat.postMessage and chat.update accepted search, style, citation and task payloads. Search values returned in order were absent, true, false and true with disabled controls. Nested tasks retained icon and URL source tags. Slack returned all five fully populated citation elements unchanged. Omitted index, zero, negative one and 1.5 were accepted.",
+    "home": "views.publish accepted menus, citations, and true and false unlink on text and links. The previous Home view was restored and compared with its original content.",
+    "modal": "A fresh button click opened a test modal. Live updates for styles, citations and disabled controls succeeded, followed by the completion view.",
+    "cleanup": "Removed the temporary messages and modal launch button.",
+    "limits": "The API responses establish acceptance. Independent history reads, visual rendering, keyboard behavior, link clickability and the January search rollout were not verified."
+  },
+  "reference_controls": {
+    "alert": "blocks.validate accepted even a message alert and a 201-character view alert. chat.update rejected the alert with invalid_blocks at /blocks/0. Use modal and Home surfaces only and retain the documented 200-character limit.",
+    "block_id": "Card, carousel, container and layout each accepted 255 characters and rejected 256.",
+    "list": "Ordered list border, indent and offset each accepted 1 and rejected 1.5.",
+    "markdown": "The structural validator accepted both 12000 and 12001 characters on modal and Home. Retain the documented limit.",
+    "table_text": "Plain and data table checks accepted even over-budget controls, including aggregate probes. These results cannot establish a counting rule. Local citation counting uses the visible label only.",
+    "video": "Author lengths 49 and 50 passed validation and 51 failed. Title and description each passed at 199 and 200 and failed at 201. Use 49 and 199 for portability. No playback test.",
+    "adjacent": "chat.update accepted preformatted language and link flags from_llm, is_slack_url and truncated. It rejected an unstyled emoji inside preformatted text. Rendering and any change to legacy compatibility need separate review."
+  },
+  "local_compatibility": {
+    "Python": "Slack SDK 3.41.0 and 3.53.0 each sent nine loopback HTTP requests. chat.update, views.publish and views.update retained omitted, true and false show_search_input on dictionary payloads.",
+    "TypeScript": "The source and tests type-checked with @slack/types 3.3.1 and 3.6.0. This package supplies types only.",
+    "Java": "Slack Java SDK 1.59.0 and 1.61.0 passed the local HTTP interop suite on Java 17. The encoded chat.postMessage form retained both explicit search flags.",
+    "CSharp": "A .NET 8 client compiled against master 52a02b103c7a6c68dbd8351e51993e7edcc55898 emitted eight byte-identical JSON payloads after replacing the assembly and again after recompilation. Samples included positional extensions, a static menu, a standalone task and rich-text link styling."
+  }
+}

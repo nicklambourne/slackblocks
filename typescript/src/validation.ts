@@ -492,6 +492,9 @@ function validateKnownObject(
   inline: boolean,
 ): void {
   const type = inline && object.type === "file" ? "rich_text_file" : object.type;
+  if (type === "citation" && path && !inline) {
+    throw new TypeMismatchError(path, "citations require a rich text section or quote");
+  }
   if ((type === "rich_text_preformatted" || type === "rich_text" || type === "rich_text_list") && Array.isArray(object.elements)) {
     object.elements.forEach((element, index) => {
       if (!element || typeof element !== "object" || Array.isArray(element)) return;

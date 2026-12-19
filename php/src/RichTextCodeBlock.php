@@ -17,14 +17,14 @@ final readonly class RichTextCodeBlock extends Value implements RichTextBlockEle
      */
     public array $elements;
 
-    /** Sets the width of the left border, in pixels.
+    /** Sets the integer border switch. Use 0 for no border or 1 to show a border.
      * @var int|null
      */
     public int|null $border;
 
     /**
      * @param list<RichTextSectionElement> $elements Adds inline rich text elements in display order.
-     * @param int|null $border Sets the width of the left border, in pixels.
+     * @param int|null $border Sets the integer border switch. Use 0 for no border or 1 to show a border.
      * @param JsonObject|null $extensions Additional JSON fields; modeled names and type are reserved.
      */
     public function __construct(

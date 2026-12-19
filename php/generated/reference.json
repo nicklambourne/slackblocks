@@ -4026,7 +4026,7 @@
           "goMethod": "Border",
           "wire": "border",
           "kind": "int",
-          "description": "Sets the width of the left border, in pixels.",
+          "description": "Sets the integer border switch. Use 0 for no border or 1 to show a border.",
           "limits": "rich_text_preformatted.border"
         }
       ],
@@ -4392,7 +4392,7 @@
           "goMethod": "Indent",
           "wire": "indent",
           "kind": "int",
-          "description": "Sets the list's indentation level.",
+          "description": "Sets the indentation level as an integer from 0 to 8. Slack defaults to 0.",
           "limits": "rich_text_list.indent"
         },
         {
@@ -4400,7 +4400,7 @@
           "goMethod": "Offset",
           "wire": "offset",
           "kind": "int",
-          "description": "Sets the number of items to skip when numbering an ordered list.",
+          "description": "Skips this many items when numbering an ordered list. Use a nonnegative integer. Slack defaults to 0.",
           "limits": "rich_text_list.offset"
         },
         {
@@ -4408,7 +4408,7 @@
           "goMethod": "Border",
           "wire": "border",
           "kind": "int",
-          "description": "Sets the width of the left border, in pixels.",
+          "description": "Sets the integer border switch. Use 0 for no border or 1 to show a border.",
           "limits": "rich_text_list.border"
         }
       ],
@@ -4440,7 +4440,7 @@
           "goMethod": "Border",
           "wire": "border",
           "kind": "int",
-          "description": "Sets the width of the left border, in pixels.",
+          "description": "Sets the integer border switch. Use 0 for no border or 1 to show a border.",
           "limits": "rich_text_quote.border"
         }
       ],

@@ -6,7 +6,8 @@
     ],
     "blocks.alert": [
       "blocks/alert_block",
-      "views/home_surface_updates"
+      "views/home_surface_updates",
+      "blocks/alert_plain_text_limit"
     ],
     "blocks.card": [
       "blocks/card_block"

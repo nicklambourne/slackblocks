@@ -10,6 +10,20 @@ pub struct ValidCase {
 
 pub const VALID: &[ValidCase] = &[
     ValidCase {
+        id: "blocks/alert_plain_text_limit",
+        build: || {
+            Ok(serde_json::to_value(
+                AlertBlock::builder()
+                    .text(PlainText::builder().text("😀".repeat(200)).build()?)
+                    .level(AlertLevel::Info)
+                    .block_id("a".repeat(255))
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| AlertBlock::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
         id: "rich_text/citation_memory_full",
         build: || {
             Ok(serde_json::to_value(

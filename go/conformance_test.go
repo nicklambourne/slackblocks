@@ -102,6 +102,7 @@ func TestRelaxedFixturesThroughFluentBuilders(t *testing.T) {
 		"rich_text/citation_message_full":       slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewMessageCitationDetails().Channel("C12345678").MessageTS("1701000042.010000")).Index(-1).FromLLM(false).IsSlackURL(true),
 		"rich_text/citation_memory_minimal":     slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewMemoryCitationDetails().MemoryID("M12345678")),
 		"rich_text/citation_memory_full":        slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewMemoryCitationDetails().MemoryID("M12345678")).Index(2).FromLLM(false).IsSlackURL(false),
+		"blocks/alert_plain_text_limit":         slackblocks.NewAlertBlock().TextObject(slackblocks.NewPlainText().Text(strings.Repeat("😀", 200))).Level(slackblocks.AlertLevelInfo).BlockID(strings.Repeat("a", 255)),
 		"elements/button_agent_prompt":          slackblocks.NewButton().Text("Summarize").AgentPrompt("Summarize this incident."),
 		"elements/button_agent_prompt_display":  slackblocks.NewButton().Text("Summarize").ActionID("summarize").AgentPrompt("Summarize this incident.").AgentPromptDisplay(strings.Repeat("x", 80)),
 		"elements/button_agent_prompt_at_limit": slackblocks.NewButton().Text("Summarize").AgentPrompt(strings.Repeat("😀", 4000)),

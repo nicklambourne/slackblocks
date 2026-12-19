@@ -22,13 +22,25 @@ final class SlackSdkInteropTest {
   private static final Gson SDK = GsonFactory.createSnakeCase();
 
   @Test
-  void disabledControlsSurviveSdkRequest() throws Exception {
+  void disabledControlsAndSearchSurviveSdkRequest() throws Exception {
     var button =
         ButtonElement.builder("Approve", "approve")
             .disabled(true)
             .disabledReason("Pending")
             .build();
     var ready = ButtonElement.builder("Reject", "reject").disabled(false).build();
+    var searchable =
+        StaticSelectElement.builder()
+            .actionId("search")
+            .options(Option.builder("Choice", "a").build())
+            .showSearchInput(true)
+            .build();
+    var plain =
+        StaticSelectElement.builder()
+            .actionId("plain")
+            .options(Option.builder("Choice", "a").build())
+            .showSearchInput(false)
+            .build();
     assertEquals(true, button.getDisabled().orElseThrow());
     assertEquals("Pending", button.getDisabledReason().orElseThrow().getText());
     var received = new java.util.concurrent.atomic.AtomicReference<String>();
@@ -67,7 +79,8 @@ final class SlackSdkInteropTest {
               .toASCIIString());
       var slack = com.slack.api.Slack.getInstance(config);
       try {
-        var actions = ActionsBlock.builder().elements(List.of(button, ready)).build();
+        var actions =
+            ActionsBlock.builder().elements(List.of(button, ready, searchable, plain)).build();
         var response =
             slack
                 .methods("test-token")
@@ -96,6 +109,10 @@ final class SlackSdkInteropTest {
             .getAsJsonArray("elements");
     assertEquals(com.google.gson.JsonParser.parseString(button.toJson()), elements.get(0));
     assertEquals(com.google.gson.JsonParser.parseString(ready.toJson()), elements.get(1));
+    assertEquals(com.google.gson.JsonParser.parseString(searchable.toJson()), elements.get(2));
+    assertEquals(com.google.gson.JsonParser.parseString(plain.toJson()), elements.get(3));
+    assertEquals(true, elements.get(2).getAsJsonObject().get("show_search_input").getAsBoolean());
+    assertEquals(false, elements.get(3).getAsJsonObject().get("show_search_input").getAsBoolean());
   }
 
   @Test

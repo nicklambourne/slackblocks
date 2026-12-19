@@ -135,7 +135,7 @@ class RichTextList(RichTextObject):
             Each object in this list will be rendered as a list item.
         indent: indentation level of the list (0-8).
         offset: number of items to skip when numbering an ordered list (0 or more).
-        border: thickness (in pixels) of the (optional) border around the list (0-1).
+        border: integer switch. Use 0 to hide the border or 1 to show it.
 
     Throws:
         InvalidUsageError: if style is not a valid `ListType` or any of the
@@ -200,7 +200,7 @@ class RichTextCodeBlock(RichTextObject):
     Args:
         elements: one or more rich text primitive objexts
             (e.g. [`RichText`](/slackblocks/latest/reference/rich_text/#rich_text.RichText)).
-        border: the thickness (in pixels) of the border around the code block (0-1).
+        border: integer switch. Use 0 to hide the border or 1 to show it.
 
     Throws:
         InvalidUsageError: if any of the items in `elements` aren't valid rich
@@ -263,7 +263,7 @@ class RichTextQuote(RichTextObject):
     Args:
         elements: one or more rich text primitive objexts
             (e.g. [`RichText`](/slackblocks/latest/reference/rich_text/#rich_text.RichText)).
-        border: the thickness (in pixels) of the border around the quote (0-1).
+        border: integer switch. Use 0 to hide the border or 1 to show it.
     """
 
     def __init__(

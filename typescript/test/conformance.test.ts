@@ -377,6 +377,7 @@ function constructFixture(id: string, expected: FixtureInput): unknown {
   if (id === "rich_text/citation_message_full") return api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "message", channel: "C12345678", messageTs: "1701000042.010000"}).index(-1).fromLlm(false).isSlackUrl(true).build();
   if (id === "rich_text/citation_memory_minimal") return api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "memory", memoryId: "M12345678"}).build();
   if (id === "rich_text/citation_memory_full") return api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "memory", memoryId: "M12345678"}).index(2).fromLlm(false).isSlackUrl(false).build();
+  if (id === "blocks/alert_plain_text_limit") return api.alertBlock({text: api.plainText("😀".repeat(200)), level: "info", blockId: "a".repeat(255)});
   if (id === "elements/button_agent_prompt") return api.Button().text("Summarize").agentPrompt("Summarize this incident.").build();
   if (id === "elements/button_agent_prompt_display") return api.Button().text("Summarize").actionId("summarize").agentPrompt("Summarize this incident.").agentPromptDisplay("x".repeat(80)).build();
   if (id === "elements/button_agent_prompt_at_limit") return api.Button().text("Summarize").agentPrompt("😀".repeat(4000)).build();

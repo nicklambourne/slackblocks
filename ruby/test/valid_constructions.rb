@@ -775,6 +775,7 @@ module ValidConstructions
     "rich_text/citation_message_full" => -> { Slackblocks::RichTextCitation.new(url: "https://docs.slack.dev/", text: "Developer documentation", details: Slackblocks::MessageCitationDetails.new(channel: "C12345678", message_ts: "1701000042.010000"), index: -1, from_llm: false, is_slack_url: true) },
     "rich_text/citation_memory_minimal" => -> { Slackblocks::RichTextCitation.new(url: "https://docs.slack.dev/", text: "Developer documentation", details: Slackblocks::MemoryCitationDetails.new(memory_id: "M12345678")) },
     "rich_text/citation_memory_full" => -> { Slackblocks::RichTextCitation.new(url: "https://docs.slack.dev/", text: "Developer documentation", details: Slackblocks::MemoryCitationDetails.new(memory_id: "M12345678"), index: 2, from_llm: false, is_slack_url: false) },
+    "blocks/alert_plain_text_limit" => -> { Slackblocks::AlertBlock.new(text: Slackblocks::PlainText.new(text: "😀" * 200), level: :info, block_id: "a" * 255) },
     "elements/button_agent_prompt" => -> { Slackblocks::ButtonElement.new(text: "Summarize", agent_prompt: "Summarize this incident.") },
     "elements/button_agent_prompt_display" => -> { Slackblocks::ButtonElement.new(text: "Summarize", action_id: "summarize", agent_prompt: "Summarize this incident.", agent_prompt_display: "x" * 80) },
     "elements/button_agent_prompt_at_limit" => -> { Slackblocks::ButtonElement.new(text: "Summarize", agent_prompt: "😀" * 4000) },
