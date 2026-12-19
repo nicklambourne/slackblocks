@@ -1,6 +1,6 @@
 // Generated from the shared limits, vocabulary and manifest.
 /// Shared specification implemented by this crate.
-pub(crate) const SPEC_VERSION: &str = "1.15.0";
+pub(crate) const SPEC_VERSION: &str = "1.16.0";
 pub(crate) const LIMITS: &[(&str, i64)] = &[
     ("action_id.max_length", 255),
     ("actions.elements.max_items", 25),
@@ -137,6 +137,18 @@ pub(crate) const LIMITS: &[(&str, i64)] = &[
         1,
     ),
     ("rich_text.channel.tab_id.min_length", 1),
+    ("rich_text.citation.app_icon_url.min_length", 1),
+    ("rich_text.citation.app_name.min_length", 1),
+    ("rich_text.citation.channel.min_length", 1),
+    ("rich_text.citation.descriptor.min_length", 1),
+    ("rich_text.citation.display_name.min_length", 1),
+    ("rich_text.citation.file_id.min_length", 1),
+    ("rich_text.citation.memory_id.min_length", 1),
+    ("rich_text.citation.message_ts.min_length", 1),
+    ("rich_text.citation.snippet.min_length", 1),
+    ("rich_text.citation.text.min_length", 1),
+    ("rich_text.citation.title.min_length", 1),
+    ("rich_text.citation.url.min_length", 1),
     ("rich_text.color.value.min_length", 1),
     ("rich_text.date.fallback.min_length", 1),
     ("rich_text.date.format.min_length", 1),

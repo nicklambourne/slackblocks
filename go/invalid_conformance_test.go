@@ -114,6 +114,30 @@ func invalidConstruction(id string) error {
 		return buildError(slackblocks.NewRichTextCodeBlock().Elements([]slackblocks.RichTextSectionElement{slackblocks.NewRichTextCanvasMessageUnfurl().RootMessageTS("1797026400.123456").RootMessageChannel("C12345678")}...))
 	case "rich-text-file-text-empty":
 		return buildError(slackblocks.NewRichTextFile().FileID("F12345678").Text(""))
+	case "rich-text-citation-file-id-empty":
+		return buildError(slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewFileCitationDetails().FileID("").Descriptor("Brief")))
+	case "rich-text-citation-descriptor-empty":
+		return buildError(slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewFileCitationDetails().FileID("F12345678").Descriptor("")))
+	case "rich-text-citation-app-name-empty":
+		return buildError(slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewExternalCitationDetails().AppName("").AppIconURL("https://example.com/icon.png")))
+	case "rich-text-citation-app-icon-url-empty":
+		return buildError(slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewExternalCitationDetails().AppName("Docs").AppIconURL("")))
+	case "rich-text-citation-display-name-empty":
+		return buildError(slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewWebCitationDetails().DisplayName("").Title("Guide").Snippet("Read the guide")))
+	case "rich-text-citation-title-empty":
+		return buildError(slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewWebCitationDetails().DisplayName("Slack").Title("").Snippet("Read the guide")))
+	case "rich-text-citation-snippet-empty":
+		return buildError(slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewWebCitationDetails().DisplayName("Slack").Title("Guide").Snippet("")))
+	case "rich-text-citation-url-empty":
+		return buildError(slackblocks.NewRichTextCitation().URL("").Text("Developer documentation").Details(slackblocks.NewWebCitationDetails().DisplayName("Slack").Title("Guide").Snippet("Read the guide")))
+	case "rich-text-citation-text-empty":
+		return buildError(slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("").Details(slackblocks.NewWebCitationDetails().DisplayName("Slack").Title("Guide").Snippet("Read the guide")))
+	case "rich-text-citation-channel-empty":
+		return buildError(slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewMessageCitationDetails().Channel("").MessageTS("1701000042.010000")))
+	case "rich-text-citation-message-ts-empty":
+		return buildError(slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewMessageCitationDetails().Channel("C12345678").MessageTS("")))
+	case "rich-text-citation-memory-id-empty":
+		return buildError(slackblocks.NewRichTextCitation().URL("https://docs.slack.dev/").Text("Developer documentation").Details(slackblocks.NewMemoryCitationDetails().MemoryID("")))
 	case "rich-text-file-url-empty":
 		return buildError(slackblocks.NewRichTextFile().FileID("F12345678").URL(""))
 

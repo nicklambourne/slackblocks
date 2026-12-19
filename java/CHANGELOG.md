@@ -5,6 +5,8 @@ in lockstep with the Python, TypeScript, and Go packages.
 
 ## [Unreleased]
 
+- Add rich-text citations and five typed sources.
+
 - Support underline, highlight, client highlight and unlink on rich text and links.
 
 - Add task icons and optional title hiding.

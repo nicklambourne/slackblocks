@@ -200,6 +200,24 @@ final class CapabilityRegistryTest {
           Map.entry(RichTextCodeBlock.class, "rich_text.code_block"),
           Map.entry(RichTextEmoji.class, "rich_text.emoji"),
           Map.entry(
+              io.github.nicklambourne.slackblocks.object.FileCitationDetails.class,
+              "rich_text.citation"),
+          Map.entry(
+              io.github.nicklambourne.slackblocks.object.ExternalCitationDetails.class,
+              "rich_text.citation"),
+          Map.entry(
+              io.github.nicklambourne.slackblocks.object.WebCitationDetails.class,
+              "rich_text.citation"),
+          Map.entry(
+              io.github.nicklambourne.slackblocks.object.MessageCitationDetails.class,
+              "rich_text.citation"),
+          Map.entry(
+              io.github.nicklambourne.slackblocks.object.MemoryCitationDetails.class,
+              "rich_text.citation"),
+          Map.entry(
+              io.github.nicklambourne.slackblocks.object.RichTextCitation.class,
+              "rich_text.citation"),
+          Map.entry(
               io.github.nicklambourne.slackblocks.object.RichTextDate.class, "rich_text.date"),
           Map.entry(
               io.github.nicklambourne.slackblocks.object.RichTextColor.class, "rich_text.color"),
@@ -254,6 +272,7 @@ final class CapabilityRegistryTest {
           Chart.class,
           Text.class,
           RichTextBlockElement.class,
+          io.github.nicklambourne.slackblocks.object.CitationDetails.class,
           RichTextSectionElement.class,
           // Style flags nested inside rich text elements; covered through the rich_text.*
           // capabilities that carry them, as in the other implementations.

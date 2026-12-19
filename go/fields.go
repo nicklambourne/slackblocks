@@ -665,3 +665,33 @@ func (b *builder) IsSkillInvocation(value bool) *builder { return b.set("is_skil
 
 // FileID sets the inline Slack file identifier.
 func (b *builder) FileID(value string) *builder { return b.set("file_id", value) }
+
+// Descriptor sets the citation descriptor field.
+func (b *builder) Descriptor(value string) *builder { return b.set("descriptor", value) }
+
+// AppName sets the citation app_name field.
+func (b *builder) AppName(value string) *builder { return b.set("app_name", value) }
+
+// AppIconURL sets the citation app_icon_url field.
+func (b *builder) AppIconURL(value string) *builder { return b.set("app_icon_url", value) }
+
+// DisplayName sets the citation display_name field.
+func (b *builder) DisplayName(value string) *builder { return b.set("display_name", value) }
+
+// Snippet sets the citation snippet field.
+func (b *builder) Snippet(value string) *builder { return b.set("snippet", value) }
+
+// MessageTS sets the citation message_ts field.
+func (b *builder) MessageTS(value string) *builder { return b.set("message_ts", value) }
+
+// MemoryID sets the citation memory_id field.
+func (b *builder) MemoryID(value string) *builder { return b.set("memory_id", value) }
+
+// Index sets the citation index field.
+func (b *builder) Index(value float64) *builder { return b.set("index", value) }
+
+// FromLLM sets the citation from_llm field.
+func (b *builder) FromLLM(value bool) *builder { return b.set("from_llm", value) }
+
+// IsSlackURL sets the citation is_slack_url field.
+func (b *builder) IsSlackURL(value bool) *builder { return b.set("is_slack_url", value) }

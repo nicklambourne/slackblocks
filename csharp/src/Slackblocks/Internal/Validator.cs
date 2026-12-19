@@ -171,6 +171,40 @@ internal static partial class Validator
     {
         switch (name)
         {
+            case "FileCitationDetails":
+                Require(value, "file_id", name);
+                if (value.ContainsKey("file_id")) StringLength(value["file_id"]!.GetValue<string>(), Child(name, "file_id"), 1, int.MaxValue);
+                if (value.ContainsKey("descriptor")) StringLength(value["descriptor"]!.GetValue<string>(), Child(name, "descriptor"), 1, int.MaxValue);
+                break;
+            case "ExternalCitationDetails":
+                Require(value, "app_name", name);
+                if (value.ContainsKey("app_name")) StringLength(value["app_name"]!.GetValue<string>(), Child(name, "app_name"), 1, int.MaxValue);
+                Require(value, "app_icon_url", name);
+                if (value.ContainsKey("app_icon_url")) StringLength(value["app_icon_url"]!.GetValue<string>(), Child(name, "app_icon_url"), 1, int.MaxValue);
+                break;
+            case "WebCitationDetails":
+                Require(value, "display_name", name);
+                if (value.ContainsKey("display_name")) StringLength(value["display_name"]!.GetValue<string>(), Child(name, "display_name"), 1, int.MaxValue);
+                if (value.ContainsKey("title")) StringLength(value["title"]!.GetValue<string>(), Child(name, "title"), 1, int.MaxValue);
+                if (value.ContainsKey("snippet")) StringLength(value["snippet"]!.GetValue<string>(), Child(name, "snippet"), 1, int.MaxValue);
+                break;
+            case "MessageCitationDetails":
+                Require(value, "channel", name);
+                if (value.ContainsKey("channel")) StringLength(value["channel"]!.GetValue<string>(), Child(name, "channel"), 1, int.MaxValue);
+                Require(value, "message_ts", name);
+                if (value.ContainsKey("message_ts")) StringLength(value["message_ts"]!.GetValue<string>(), Child(name, "message_ts"), 1, int.MaxValue);
+                break;
+            case "MemoryCitationDetails":
+                Require(value, "memory_id", name);
+                if (value.ContainsKey("memory_id")) StringLength(value["memory_id"]!.GetValue<string>(), Child(name, "memory_id"), 1, int.MaxValue);
+                break;
+            case "RichTextCitation":
+                Require(value, "url", name);
+                if (value.ContainsKey("url")) StringLength(value["url"]!.GetValue<string>(), Child(name, "url"), 1, int.MaxValue);
+                Require(value, "text", name);
+                if (value.ContainsKey("text")) StringLength(value["text"]!.GetValue<string>(), Child(name, "text"), 1, int.MaxValue);
+                Require(value, "details", name);
+                break;
             case "LayoutRow": ValidateLayoutRow(value, name); break;
             case "LayoutItem": ValidateLayoutItem(value, name); break;
             case "Confirmation":
@@ -325,7 +359,7 @@ internal static partial class Validator
             for (var i = 0; i < inlineElements.Count; i++)
             {
                 if (inlineElements[i] is JsonObject element && JsonValues.IsString(element["type"], out var kind)
-                    && (kind is "date" or "color" or "file" or "canvas_message_unfurl" || (kind == "emoji" && element.ContainsKey("style"))))
+                    && (kind is "date" or "color" or "file" or "citation" or "canvas_message_unfurl" || (kind == "emoji" && element.ContainsKey("style"))))
                 {
                     Fail(ErrorCategory.TypeMismatch, Child(path, $"elements[{i}]"), "inline elements require a rich text section or quote");
                 }
@@ -1444,7 +1478,7 @@ internal static partial class Validator
         {
             return ObjectType(obj) switch
             {
-                "raw_text" or "raw_number" or "text" or "link" or "file" => JsonValues.IsString(obj["text"], out var text) ? JsonValues.CodePoints(text) : 0,
+                "raw_text" or "raw_number" or "text" or "link" or "file" or "citation" => JsonValues.IsString(obj["text"], out var text) ? JsonValues.CodePoints(text) : 0,
                 "rich_text" or "rich_text_section" or "rich_text_list" or "rich_text_quote" or "rich_text_preformatted" => TextCharacterCount(obj["elements"]),
                 _ => 0,
             };

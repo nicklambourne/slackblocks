@@ -6,7 +6,9 @@ Rich text elements are the primitive elements used to populate the rich
 
 from __future__ import annotations
 
+import math
 from abc import ABC, abstractmethod
+from dataclasses import dataclass
 from enum import Enum
 from typing import Any
 
@@ -24,6 +26,7 @@ class RichTextElementType(Enum):
     CHANNEL = "channel"
     EMOJI = "emoji"
     DATE = "date"
+    CITATION = "citation"
     COLOR = "color"
     FILE = "file"
     CANVAS_MESSAGE_UNFURL = "canvas_message_unfurl"
@@ -755,3 +758,174 @@ class RichTextCanvasMessageUnfurl(RichTextElement):
             )
         }
         return omit_none({**super()._resolve(), **values, "style": _style_dict(**flags)})
+
+
+def _citation_string(value: str, field: str) -> str:
+    return validate_string(
+        validate_type(value, str, field, allow_none=False),
+        field_name=field,
+        min_length=1,
+        allow_none=False,
+    )
+
+
+@dataclass(frozen=True)
+class FileCitationDetails(RenderableMixin):
+    """Source metadata for a file citation."""
+
+    file_id: str
+    descriptor: str | None = None
+
+    def __post_init__(self) -> None:
+        self._resolve()
+
+    def _resolve(self) -> dict[str, Any]:
+        return omit_none(
+            {
+                "citation_type": "file",
+                "file_id": _citation_string(self.file_id, "file_id"),
+                "descriptor": _citation_string(self.descriptor, "descriptor")
+                if self.descriptor is not None
+                else None,
+            }
+        )
+
+
+@dataclass(frozen=True)
+class ExternalCitationDetails(RenderableMixin):
+    """Source metadata for a external citation."""
+
+    app_name: str
+    app_icon_url: str
+
+    def __post_init__(self) -> None:
+        self._resolve()
+
+    def _resolve(self) -> dict[str, Any]:
+        return omit_none(
+            {
+                "citation_type": "external",
+                "app_name": _citation_string(self.app_name, "app_name"),
+                "app_icon_url": _citation_string(self.app_icon_url, "app_icon_url"),
+            }
+        )
+
+
+@dataclass(frozen=True)
+class WebCitationDetails(RenderableMixin):
+    """Source metadata for a web citation."""
+
+    display_name: str
+    title: str | None = None
+    snippet: str | None = None
+
+    def __post_init__(self) -> None:
+        self._resolve()
+
+    def _resolve(self) -> dict[str, Any]:
+        return omit_none(
+            {
+                "citation_type": "web",
+                "display_name": _citation_string(self.display_name, "display_name"),
+                "title": _citation_string(self.title, "title") if self.title is not None else None,
+                "snippet": _citation_string(self.snippet, "snippet")
+                if self.snippet is not None
+                else None,
+            }
+        )
+
+
+@dataclass(frozen=True)
+class MessageCitationDetails(RenderableMixin):
+    """Source metadata for a message citation."""
+
+    channel: str
+    message_ts: str
+
+    def __post_init__(self) -> None:
+        self._resolve()
+
+    def _resolve(self) -> dict[str, Any]:
+        return omit_none(
+            {
+                "citation_type": "message",
+                "channel": _citation_string(self.channel, "channel"),
+                "message_ts": _citation_string(self.message_ts, "message_ts"),
+            }
+        )
+
+
+@dataclass(frozen=True)
+class MemoryCitationDetails(RenderableMixin):
+    """Source metadata for a memory citation."""
+
+    memory_id: str
+
+    def __post_init__(self) -> None:
+        self._resolve()
+
+    def _resolve(self) -> dict[str, Any]:
+        return omit_none(
+            {
+                "citation_type": "memory",
+                "memory_id": _citation_string(self.memory_id, "memory_id"),
+            }
+        )
+
+
+CitationDetails = (
+    FileCitationDetails
+    | ExternalCitationDetails
+    | WebCitationDetails
+    | MessageCitationDetails
+    | MemoryCitationDetails
+)
+
+
+class RichTextCitation(RichTextElement):
+    """A citation inside a rich-text section or quote.
+
+    Supply the source URL, visible text and typed source details. Leave index
+    unset to omit numbering. Optional Boolean flags preserve explicit false.
+    """
+
+    def __init__(
+        self,
+        url: str,
+        text: str,
+        details: CitationDetails,
+        index: int | float | None = None,
+        from_llm: bool | None = None,
+        is_slack_url: bool | None = None,
+    ) -> None:
+        super().__init__(RichTextElementType.CITATION)
+        self.url = url
+        self.text = text
+        self.details = details
+        self.index = index
+        self.from_llm = from_llm
+        self.is_slack_url = is_slack_url
+        self._resolve()
+
+    def _resolve(self) -> dict[str, Any]:
+        if not isinstance(self.details, CitationDetails):
+            raise TypeMismatchError("details must identify a citation source")
+        if self.index is not None and (
+            isinstance(self.index, bool)
+            or not isinstance(self.index, (int, float))
+            or (isinstance(self.index, float) and not math.isfinite(self.index))
+        ):
+            raise TypeMismatchError("index must be a finite number")
+        return omit_none(
+            {
+                **super()._resolve(),
+                "url": _citation_string(self.url, "url"),
+                "text": _citation_string(self.text, "text"),
+                "details": self.details._resolve(),
+                "index": self.index,
+                "from_llm": validate_type(self.from_llm, bool, "from_llm", allow_none=True),
+                "is_slack_url": validate_type(
+                    self.is_slack_url, bool, "is_slack_url", allow_none=True
+                ),
+            }
+        )

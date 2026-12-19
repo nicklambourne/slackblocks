@@ -2229,6 +2229,132 @@
       ],
       "reason": "Jason dispatch delegates to checked output; direct protocol tests and native consumers cover it.",
       "kind": "protocol"
+    },
+    "Slackblocks.RichText.FileCitationDetails": {
+      "functions": [
+        "__struct__/0",
+        "__struct__/1",
+        "change!/2",
+        "change/2",
+        "new!/1",
+        "new/1"
+      ],
+      "reason": "Shared model; constructors and immutable edits checked by native conformance and API contract tests.",
+      "kind": "model",
+      "capability": "rich_text.citation"
+    },
+    "Jason.Encoder.Slackblocks.RichText.FileCitationDetails": {
+      "functions": [
+        "__impl__/1",
+        "encode/2"
+      ],
+      "reason": "Jason dispatch delegates to checked output; direct protocol tests and native consumers cover it.",
+      "kind": "protocol"
+    },
+    "Slackblocks.RichText.ExternalCitationDetails": {
+      "functions": [
+        "__struct__/0",
+        "__struct__/1",
+        "change!/2",
+        "change/2",
+        "new!/1",
+        "new/1"
+      ],
+      "reason": "Shared model; constructors and immutable edits checked by native conformance and API contract tests.",
+      "kind": "model",
+      "capability": "rich_text.citation"
+    },
+    "Jason.Encoder.Slackblocks.RichText.ExternalCitationDetails": {
+      "functions": [
+        "__impl__/1",
+        "encode/2"
+      ],
+      "reason": "Jason dispatch delegates to checked output; direct protocol tests and native consumers cover it.",
+      "kind": "protocol"
+    },
+    "Slackblocks.RichText.WebCitationDetails": {
+      "functions": [
+        "__struct__/0",
+        "__struct__/1",
+        "change!/2",
+        "change/2",
+        "new!/1",
+        "new/1"
+      ],
+      "reason": "Shared model; constructors and immutable edits checked by native conformance and API contract tests.",
+      "kind": "model",
+      "capability": "rich_text.citation"
+    },
+    "Jason.Encoder.Slackblocks.RichText.WebCitationDetails": {
+      "functions": [
+        "__impl__/1",
+        "encode/2"
+      ],
+      "reason": "Jason dispatch delegates to checked output; direct protocol tests and native consumers cover it.",
+      "kind": "protocol"
+    },
+    "Slackblocks.RichText.MessageCitationDetails": {
+      "functions": [
+        "__struct__/0",
+        "__struct__/1",
+        "change!/2",
+        "change/2",
+        "new!/1",
+        "new/1"
+      ],
+      "reason": "Shared model; constructors and immutable edits checked by native conformance and API contract tests.",
+      "kind": "model",
+      "capability": "rich_text.citation"
+    },
+    "Jason.Encoder.Slackblocks.RichText.MessageCitationDetails": {
+      "functions": [
+        "__impl__/1",
+        "encode/2"
+      ],
+      "reason": "Jason dispatch delegates to checked output; direct protocol tests and native consumers cover it.",
+      "kind": "protocol"
+    },
+    "Slackblocks.RichText.MemoryCitationDetails": {
+      "functions": [
+        "__struct__/0",
+        "__struct__/1",
+        "change!/2",
+        "change/2",
+        "new!/1",
+        "new/1"
+      ],
+      "reason": "Shared model; constructors and immutable edits checked by native conformance and API contract tests.",
+      "kind": "model",
+      "capability": "rich_text.citation"
+    },
+    "Jason.Encoder.Slackblocks.RichText.MemoryCitationDetails": {
+      "functions": [
+        "__impl__/1",
+        "encode/2"
+      ],
+      "reason": "Jason dispatch delegates to checked output; direct protocol tests and native consumers cover it.",
+      "kind": "protocol"
+    },
+    "Slackblocks.RichText.Citation": {
+      "functions": [
+        "__struct__/0",
+        "__struct__/1",
+        "change!/2",
+        "change/2",
+        "new!/1",
+        "new/1"
+      ],
+      "reason": "Shared model; constructors and immutable edits checked by native conformance and API contract tests.",
+      "kind": "model",
+      "capability": "rich_text.citation"
+    },
+    "Jason.Encoder.Slackblocks.RichText.Citation": {
+      "functions": [
+        "__impl__/1",
+        "encode/2"
+      ],
+      "reason": "Jason dispatch delegates to checked output; direct protocol tests and native consumers cover it.",
+      "kind": "protocol"
     }
   },
   "schema_version": 1

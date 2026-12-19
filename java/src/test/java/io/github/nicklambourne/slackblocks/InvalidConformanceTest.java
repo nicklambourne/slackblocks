@@ -130,6 +130,202 @@ final class InvalidConformanceTest {
                           "C12345678"))));
       case "rich-text-file-text-empty" ->
           invalid("RichTextFile", map("type", "file", "file_id", "F12345678", "text", ""));
+      case "rich-text-citation-file-id-empty" ->
+          invalid(
+              "RichTextCitation",
+              map(
+                  "type",
+                  "citation",
+                  "url",
+                  "https://docs.slack.dev/",
+                  "text",
+                  "Developer documentation",
+                  "details",
+                  map("citation_type", "file", "file_id", "", "descriptor", "Brief")));
+      case "rich-text-citation-descriptor-empty" ->
+          invalid(
+              "RichTextCitation",
+              map(
+                  "type",
+                  "citation",
+                  "url",
+                  "https://docs.slack.dev/",
+                  "text",
+                  "Developer documentation",
+                  "details",
+                  map("citation_type", "file", "file_id", "F12345678", "descriptor", "")));
+      case "rich-text-citation-app-name-empty" ->
+          invalid(
+              "RichTextCitation",
+              map(
+                  "type",
+                  "citation",
+                  "url",
+                  "https://docs.slack.dev/",
+                  "text",
+                  "Developer documentation",
+                  "details",
+                  map(
+                      "citation_type",
+                      "external",
+                      "app_name",
+                      "",
+                      "app_icon_url",
+                      "https://example.com/icon.png")));
+      case "rich-text-citation-app-icon-url-empty" ->
+          invalid(
+              "RichTextCitation",
+              map(
+                  "type",
+                  "citation",
+                  "url",
+                  "https://docs.slack.dev/",
+                  "text",
+                  "Developer documentation",
+                  "details",
+                  map("citation_type", "external", "app_name", "Docs", "app_icon_url", "")));
+      case "rich-text-citation-display-name-empty" ->
+          invalid(
+              "RichTextCitation",
+              map(
+                  "type",
+                  "citation",
+                  "url",
+                  "https://docs.slack.dev/",
+                  "text",
+                  "Developer documentation",
+                  "details",
+                  map(
+                      "citation_type",
+                      "web",
+                      "display_name",
+                      "",
+                      "title",
+                      "Guide",
+                      "snippet",
+                      "Read the guide")));
+      case "rich-text-citation-title-empty" ->
+          invalid(
+              "RichTextCitation",
+              map(
+                  "type",
+                  "citation",
+                  "url",
+                  "https://docs.slack.dev/",
+                  "text",
+                  "Developer documentation",
+                  "details",
+                  map(
+                      "citation_type",
+                      "web",
+                      "display_name",
+                      "Slack",
+                      "title",
+                      "",
+                      "snippet",
+                      "Read the guide")));
+      case "rich-text-citation-snippet-empty" ->
+          invalid(
+              "RichTextCitation",
+              map(
+                  "type",
+                  "citation",
+                  "url",
+                  "https://docs.slack.dev/",
+                  "text",
+                  "Developer documentation",
+                  "details",
+                  map(
+                      "citation_type",
+                      "web",
+                      "display_name",
+                      "Slack",
+                      "title",
+                      "Guide",
+                      "snippet",
+                      "")));
+      case "rich-text-citation-url-empty" ->
+          invalid(
+              "RichTextCitation",
+              map(
+                  "type",
+                  "citation",
+                  "url",
+                  "",
+                  "text",
+                  "Developer documentation",
+                  "details",
+                  map(
+                      "citation_type",
+                      "web",
+                      "display_name",
+                      "Slack",
+                      "title",
+                      "Guide",
+                      "snippet",
+                      "Read the guide")));
+      case "rich-text-citation-text-empty" ->
+          invalid(
+              "RichTextCitation",
+              map(
+                  "type",
+                  "citation",
+                  "url",
+                  "https://docs.slack.dev/",
+                  "text",
+                  "",
+                  "details",
+                  map(
+                      "citation_type",
+                      "web",
+                      "display_name",
+                      "Slack",
+                      "title",
+                      "Guide",
+                      "snippet",
+                      "Read the guide")));
+      case "rich-text-citation-channel-empty" ->
+          invalid(
+              "RichTextCitation",
+              map(
+                  "type",
+                  "citation",
+                  "url",
+                  "https://docs.slack.dev/",
+                  "text",
+                  "Developer documentation",
+                  "details",
+                  map(
+                      "citation_type",
+                      "message",
+                      "channel",
+                      "",
+                      "message_ts",
+                      "1701000042.010000")));
+      case "rich-text-citation-message-ts-empty" ->
+          invalid(
+              "RichTextCitation",
+              map(
+                  "type",
+                  "citation",
+                  "url",
+                  "https://docs.slack.dev/",
+                  "text",
+                  "Developer documentation",
+                  "details",
+                  map("citation_type", "message", "channel", "C12345678", "message_ts", "")));
+      case "rich-text-citation-memory-id-empty" ->
+          invalid(
+              "RichTextCitation",
+              map(
+                  "type",
+                  "citation",
+                  "url",
+                  "https://docs.slack.dev/",
+                  "text",
+                  "Developer documentation",
+                  "details",
+                  map("citation_type", "memory", "memory_id", "")));
       case "rich-text-file-url-empty" ->
           invalid("RichTextFile", map("type", "file", "file_id", "F12345678", "url", ""));
 

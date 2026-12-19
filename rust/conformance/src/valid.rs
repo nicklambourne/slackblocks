@@ -10,6 +10,208 @@ pub struct ValidCase {
 
 pub const VALID: &[ValidCase] = &[
     ValidCase {
+        id: "rich_text/citation_memory_full",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextCitation::builder()
+                    .url("https://docs.slack.dev/")
+                    .text("Developer documentation")
+                    .details(
+                        MemoryCitationDetails::builder()
+                            .memory_id("M12345678")
+                            .build()?,
+                    )
+                    .index(2)
+                    .from_llm(false)
+                    .is_slack_url(false)
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextCitation::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/citation_memory_minimal",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextCitation::builder()
+                    .url("https://docs.slack.dev/")
+                    .text("Developer documentation")
+                    .details(
+                        MemoryCitationDetails::builder()
+                            .memory_id("M12345678")
+                            .build()?,
+                    )
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextCitation::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/citation_message_full",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextCitation::builder()
+                    .url("https://docs.slack.dev/")
+                    .text("Developer documentation")
+                    .details(
+                        MessageCitationDetails::builder()
+                            .channel("C12345678")
+                            .message_ts("1701000042.010000")
+                            .build()?,
+                    )
+                    .index(-1)
+                    .from_llm(false)
+                    .is_slack_url(true)
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextCitation::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/citation_message_minimal",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextCitation::builder()
+                    .url("https://docs.slack.dev/")
+                    .text("Developer documentation")
+                    .details(
+                        MessageCitationDetails::builder()
+                            .channel("C12345678")
+                            .message_ts("1701000042.010000")
+                            .build()?,
+                    )
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextCitation::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/citation_web_full",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextCitation::builder()
+                    .url("https://docs.slack.dev/")
+                    .text("Developer documentation")
+                    .details(
+                        WebCitationDetails::builder()
+                            .display_name("Slack")
+                            .title("Guide")
+                            .snippet("Read the guide")
+                            .build()?,
+                    )
+                    .index(JsonNumber::try_from(1.5_f64)?)
+                    .from_llm(false)
+                    .is_slack_url(false)
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextCitation::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/citation_web_minimal",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextCitation::builder()
+                    .url("https://docs.slack.dev/")
+                    .text("Developer documentation")
+                    .details(
+                        WebCitationDetails::builder()
+                            .display_name("Slack")
+                            .build()?,
+                    )
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextCitation::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/citation_external_full",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextCitation::builder()
+                    .url("https://docs.slack.dev/")
+                    .text("Developer documentation")
+                    .details(
+                        ExternalCitationDetails::builder()
+                            .app_name("Docs")
+                            .app_icon_url("https://example.com/icon.png")
+                            .build()?,
+                    )
+                    .index(1)
+                    .from_llm(false)
+                    .is_slack_url(false)
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextCitation::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/citation_external_minimal",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextCitation::builder()
+                    .url("https://docs.slack.dev/")
+                    .text("Developer documentation")
+                    .details(
+                        ExternalCitationDetails::builder()
+                            .app_name("Docs")
+                            .app_icon_url("https://example.com/icon.png")
+                            .build()?,
+                    )
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextCitation::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/citation_file_full",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextCitation::builder()
+                    .url("https://docs.slack.dev/")
+                    .text("Developer documentation")
+                    .details(
+                        FileCitationDetails::builder()
+                            .file_id("F12345678")
+                            .descriptor("Brief")
+                            .build()?,
+                    )
+                    .index(0)
+                    .from_llm(false)
+                    .is_slack_url(false)
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextCitation::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "rich_text/citation_file_minimal",
+        build: || {
+            Ok(serde_json::to_value(
+                RichTextCitation::builder()
+                    .url("https://docs.slack.dev/")
+                    .text("Developer documentation")
+                    .details(
+                        FileCitationDetails::builder()
+                            .file_id("F12345678")
+                            .build()?,
+                    )
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| RichTextCitation::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
         id: "rich_text/link_content_style",
         build: || {
             Ok(serde_json::to_value(

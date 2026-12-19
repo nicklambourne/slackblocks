@@ -372,6 +372,42 @@ public final class SlackLimits {
   /** {@code rich_text.channel.tab_id.min_length} */
   public static final int RICH_TEXT_CHANNEL_TAB_ID_MIN_LENGTH = 1;
 
+  /** {@code rich_text.citation.app_icon_url.min_length} */
+  public static final int RICH_TEXT_CITATION_APP_ICON_URL_MIN_LENGTH = 1;
+
+  /** {@code rich_text.citation.app_name.min_length} */
+  public static final int RICH_TEXT_CITATION_APP_NAME_MIN_LENGTH = 1;
+
+  /** {@code rich_text.citation.channel.min_length} */
+  public static final int RICH_TEXT_CITATION_CHANNEL_MIN_LENGTH = 1;
+
+  /** {@code rich_text.citation.descriptor.min_length} */
+  public static final int RICH_TEXT_CITATION_DESCRIPTOR_MIN_LENGTH = 1;
+
+  /** {@code rich_text.citation.display_name.min_length} */
+  public static final int RICH_TEXT_CITATION_DISPLAY_NAME_MIN_LENGTH = 1;
+
+  /** {@code rich_text.citation.file_id.min_length} */
+  public static final int RICH_TEXT_CITATION_FILE_ID_MIN_LENGTH = 1;
+
+  /** {@code rich_text.citation.memory_id.min_length} */
+  public static final int RICH_TEXT_CITATION_MEMORY_ID_MIN_LENGTH = 1;
+
+  /** {@code rich_text.citation.message_ts.min_length} */
+  public static final int RICH_TEXT_CITATION_MESSAGE_TS_MIN_LENGTH = 1;
+
+  /** {@code rich_text.citation.snippet.min_length} */
+  public static final int RICH_TEXT_CITATION_SNIPPET_MIN_LENGTH = 1;
+
+  /** {@code rich_text.citation.text.min_length} */
+  public static final int RICH_TEXT_CITATION_TEXT_MIN_LENGTH = 1;
+
+  /** {@code rich_text.citation.title.min_length} */
+  public static final int RICH_TEXT_CITATION_TITLE_MIN_LENGTH = 1;
+
+  /** {@code rich_text.citation.url.min_length} */
+  public static final int RICH_TEXT_CITATION_URL_MIN_LENGTH = 1;
+
   /** {@code rich_text.color.value.min_length} */
   public static final int RICH_TEXT_COLOR_VALUE_MIN_LENGTH = 1;
 

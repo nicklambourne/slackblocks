@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.15.0",
+  "spec_version": "1.16.0",
   "cases": [
     {
       "id": "text-empty",
@@ -1620,6 +1620,78 @@
       "category": "length-exceeded",
       "constraint": "element.disabled_reason.max_length",
       "description": "The explanation exceeds 150 Unicode code points."
+    },
+    {
+      "id": "rich-text-citation-file-id-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.citation.file_id.min_length",
+      "description": "Reject an empty citation file_id field."
+    },
+    {
+      "id": "rich-text-citation-descriptor-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.citation.descriptor.min_length",
+      "description": "Reject an empty citation descriptor field."
+    },
+    {
+      "id": "rich-text-citation-app-name-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.citation.app_name.min_length",
+      "description": "Reject an empty citation app_name field."
+    },
+    {
+      "id": "rich-text-citation-app-icon-url-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.citation.app_icon_url.min_length",
+      "description": "Reject an empty citation app_icon_url field."
+    },
+    {
+      "id": "rich-text-citation-display-name-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.citation.display_name.min_length",
+      "description": "Reject an empty citation display_name field."
+    },
+    {
+      "id": "rich-text-citation-title-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.citation.title.min_length",
+      "description": "Reject an empty citation title field."
+    },
+    {
+      "id": "rich-text-citation-snippet-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.citation.snippet.min_length",
+      "description": "Reject an empty citation snippet field."
+    },
+    {
+      "id": "rich-text-citation-url-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.citation.url.min_length",
+      "description": "Reject an empty citation url field."
+    },
+    {
+      "id": "rich-text-citation-text-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.citation.text.min_length",
+      "description": "Reject an empty citation text field."
+    },
+    {
+      "id": "rich-text-citation-channel-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.citation.channel.min_length",
+      "description": "Reject an empty citation channel field."
+    },
+    {
+      "id": "rich-text-citation-message-ts-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.citation.message_ts.min_length",
+      "description": "Reject an empty citation message_ts field."
+    },
+    {
+      "id": "rich-text-citation-memory-id-empty",
+      "category": "length-exceeded",
+      "constraint": "rich_text.citation.memory_id.min_length",
+      "description": "Reject an empty citation memory_id field."
     }
   ]
 }

@@ -163,7 +163,7 @@ def generate():
                 + (" Required." if f.get("required") else " Optional; `nil` omits the field.")
             )
         schema[Expr(module)] = meta(
-            name=t["name"], wire=t["wireType"], fields=fields, roles=memberships
+            name=t["name"], wire=t["wireType"], fields=fields, roles=memberships, **({"discriminator": t["discriminator"]} if "discriminator" in t else {})
         )
         noargs = not required and t["name"] not in {
             "SectionBlock",

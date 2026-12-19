@@ -1,0 +1,13 @@
+{
+  "type": "citation",
+  "url": "https://docs.slack.dev/",
+  "text": "Developer documentation",
+  "details": {
+    "citation_type": "external",
+    "app_name": "Docs",
+    "app_icon_url": "https://example.com/icon.png"
+  },
+  "index": 1,
+  "from_llm": false,
+  "is_slack_url": false
+}

@@ -160,6 +160,100 @@ public final class Validator {
 
   private static void validateBuilder(String name, Map<String, Object> value) {
     switch (name) {
+      case "FileCitationDetails" -> {
+        require(value, "file_id", name);
+        if (value.containsKey("file_id"))
+          stringLength(
+              java.util.Objects.requireNonNull((String) value.get("file_id")),
+              child(name, "file_id"),
+              1,
+              Integer.MAX_VALUE);
+        if (value.containsKey("descriptor"))
+          stringLength(
+              java.util.Objects.requireNonNull((String) value.get("descriptor")),
+              child(name, "descriptor"),
+              1,
+              Integer.MAX_VALUE);
+      }
+      case "ExternalCitationDetails" -> {
+        require(value, "app_name", name);
+        if (value.containsKey("app_name"))
+          stringLength(
+              java.util.Objects.requireNonNull((String) value.get("app_name")),
+              child(name, "app_name"),
+              1,
+              Integer.MAX_VALUE);
+        require(value, "app_icon_url", name);
+        if (value.containsKey("app_icon_url"))
+          stringLength(
+              java.util.Objects.requireNonNull((String) value.get("app_icon_url")),
+              child(name, "app_icon_url"),
+              1,
+              Integer.MAX_VALUE);
+      }
+      case "WebCitationDetails" -> {
+        require(value, "display_name", name);
+        if (value.containsKey("display_name"))
+          stringLength(
+              java.util.Objects.requireNonNull((String) value.get("display_name")),
+              child(name, "display_name"),
+              1,
+              Integer.MAX_VALUE);
+        if (value.containsKey("title"))
+          stringLength(
+              java.util.Objects.requireNonNull((String) value.get("title")),
+              child(name, "title"),
+              1,
+              Integer.MAX_VALUE);
+        if (value.containsKey("snippet"))
+          stringLength(
+              java.util.Objects.requireNonNull((String) value.get("snippet")),
+              child(name, "snippet"),
+              1,
+              Integer.MAX_VALUE);
+      }
+      case "MessageCitationDetails" -> {
+        require(value, "channel", name);
+        if (value.containsKey("channel"))
+          stringLength(
+              java.util.Objects.requireNonNull((String) value.get("channel")),
+              child(name, "channel"),
+              1,
+              Integer.MAX_VALUE);
+        require(value, "message_ts", name);
+        if (value.containsKey("message_ts"))
+          stringLength(
+              java.util.Objects.requireNonNull((String) value.get("message_ts")),
+              child(name, "message_ts"),
+              1,
+              Integer.MAX_VALUE);
+      }
+      case "MemoryCitationDetails" -> {
+        require(value, "memory_id", name);
+        if (value.containsKey("memory_id"))
+          stringLength(
+              java.util.Objects.requireNonNull((String) value.get("memory_id")),
+              child(name, "memory_id"),
+              1,
+              Integer.MAX_VALUE);
+      }
+      case "RichTextCitation" -> {
+        require(value, "url", name);
+        if (value.containsKey("url"))
+          stringLength(
+              java.util.Objects.requireNonNull((String) value.get("url")),
+              child(name, "url"),
+              1,
+              Integer.MAX_VALUE);
+        require(value, "text", name);
+        if (value.containsKey("text"))
+          stringLength(
+              java.util.Objects.requireNonNull((String) value.get("text")),
+              child(name, "text"),
+              1,
+              Integer.MAX_VALUE);
+        require(value, "details", name);
+      }
       case "LayoutRow" -> validateLayoutRow(value, name);
       case "LayoutItem" -> validateLayoutItem(value, name);
       case "Confirmation" -> validateConfirmation(value, name);
@@ -314,7 +408,7 @@ public final class Validator {
       for (int i = 0; i < elements.size(); i++) {
         if (elements.get(i) instanceof Map<?, ?> element
             && element.get("type") instanceof String kind
-            && (Set.of("date", "color", "file", "canvas_message_unfurl").contains(kind)
+            && (Set.of("date", "color", "file", "citation", "canvas_message_unfurl").contains(kind)
                 || (kind.equals("emoji") && element.containsKey("style")))) {
           fail(
               ErrorCategory.TYPE_MISMATCH,
@@ -1507,7 +1601,7 @@ public final class Validator {
     if (value instanceof Map<?, ?>) {
       Map<String, Object> object = objectAt(value, "");
       return switch (objectType(object)) {
-        case "raw_text", "raw_number", "text", "link", "file" ->
+        case "raw_text", "raw_number", "text", "link", "file", "citation" ->
             object.get("text") instanceof String text ? text.codePointCount(0, text.length()) : 0;
         case "rich_text",
             "rich_text_section",

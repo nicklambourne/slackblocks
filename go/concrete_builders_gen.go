@@ -70,6 +70,20 @@ func (*BarChartBuilder) slackblocksChart()  {}
 func (*LineChartBuilder) slackblocksChart() {}
 func (*PieChartBuilder) slackblocksChart()  {}
 
+// CitationDetails identifies one of the five supported citation sources.
+// Implemented by *ExternalCitationDetailsBuilder, *FileCitationDetailsBuilder,
+// *MemoryCitationDetailsBuilder, *MessageCitationDetailsBuilder, and
+// *WebCitationDetailsBuilder.
+type CitationDetails interface {
+	slackblocksCitationDetails()
+}
+
+func (*ExternalCitationDetailsBuilder) slackblocksCitationDetails() {}
+func (*FileCitationDetailsBuilder) slackblocksCitationDetails()     {}
+func (*MemoryCitationDetailsBuilder) slackblocksCitationDetails()   {}
+func (*MessageCitationDetailsBuilder) slackblocksCitationDetails()  {}
+func (*WebCitationDetailsBuilder) slackblocksCitationDetails()      {}
+
 // ContextActionsElement is feedback buttons or an icon button that can appear in a context
 // actions block.
 // Implemented by *FeedbackButtonsBuilder and *IconButtonBuilder.
@@ -240,9 +254,9 @@ func (*RichTextSectionBuilder) slackblocksRichTextBlockElement()   {}
 // RichTextSectionElement is an inline element for a rich text section or quote. Preformatted
 // text accepts a narrower set.
 // Implemented by *RichTextBuilder, *RichTextCanvasMessageUnfurlBuilder,
-// *RichTextChannelBuilder, *RichTextColorBuilder, *RichTextDateBuilder, *RichTextEmojiBuilder,
-// *RichTextFileBuilder, *RichTextLinkBuilder, *RichTextUserBuilder, and
-// *RichTextUserGroupBuilder.
+// *RichTextChannelBuilder, *RichTextCitationBuilder, *RichTextColorBuilder,
+// *RichTextDateBuilder, *RichTextEmojiBuilder, *RichTextFileBuilder, *RichTextLinkBuilder,
+// *RichTextUserBuilder, and *RichTextUserGroupBuilder.
 type RichTextSectionElement interface {
 	slackblocksRichTextSectionElement()
 }
@@ -250,6 +264,7 @@ type RichTextSectionElement interface {
 func (*RichTextBuilder) slackblocksRichTextSectionElement()                    {}
 func (*RichTextCanvasMessageUnfurlBuilder) slackblocksRichTextSectionElement() {}
 func (*RichTextChannelBuilder) slackblocksRichTextSectionElement()             {}
+func (*RichTextCitationBuilder) slackblocksRichTextSectionElement()            {}
 func (*RichTextColorBuilder) slackblocksRichTextSectionElement()               {}
 func (*RichTextDateBuilder) slackblocksRichTextSectionElement()                {}
 func (*RichTextEmojiBuilder) slackblocksRichTextSectionElement()               {}
@@ -2216,6 +2231,31 @@ func (b *EmailInputBuilder) DisabledReasonObject(value *PlainTextBuilder) *Email
 	return b
 }
 
+// ExternalCitationDetailsBuilder is the concrete fluent builder returned by NewExternalCitationDetails.
+//
+// Source metadata for a external citation.
+//
+//   - Required: AppName and AppIconURL.
+//
+// See https://docs.slack.dev/reference/block-kit/block-elements/citation-element/ for Slack's reference.
+type ExternalCitationDetailsBuilder struct{ *concreteBuilder }
+
+func newExternalCitationDetailsBuilder(core *builder) *ExternalCitationDetailsBuilder {
+	return &ExternalCitationDetailsBuilder{concreteBuilder: newConcreteBuilder(core)}
+}
+
+// AppName Names the source app. Required. Must not be empty.
+func (b *ExternalCitationDetailsBuilder) AppName(value string) *ExternalCitationDetailsBuilder {
+	b.core.AppName(value)
+	return b
+}
+
+// AppIconURL sets the source app icon URL. Required. Must not be empty.
+func (b *ExternalCitationDetailsBuilder) AppIconURL(value string) *ExternalCitationDetailsBuilder {
+	b.core.AppIconURL(value)
+	return b
+}
+
 // ExternalMultiSelectBuilder is the concrete fluent builder returned by NewExternalMultiSelect.
 //
 // A menu for selecting multiple options loaded from your app.
@@ -2517,6 +2557,31 @@ func (b *FileBlockBuilder) Source(value string) *FileBlockBuilder {
 // characters.
 func (b *FileBlockBuilder) BlockID(value string) *FileBlockBuilder {
 	b.core.BlockID(value)
+	return b
+}
+
+// FileCitationDetailsBuilder is the concrete fluent builder returned by NewFileCitationDetails.
+//
+// Source metadata for a file citation.
+//
+//   - Required: FileID.
+//
+// See https://docs.slack.dev/reference/block-kit/block-elements/citation-element/ for Slack's reference.
+type FileCitationDetailsBuilder struct{ *concreteBuilder }
+
+func newFileCitationDetailsBuilder(core *builder) *FileCitationDetailsBuilder {
+	return &FileCitationDetailsBuilder{concreteBuilder: newConcreteBuilder(core)}
+}
+
+// FileID Identifies the Slack file. Required. Must not be empty.
+func (b *FileCitationDetailsBuilder) FileID(value string) *FileCitationDetailsBuilder {
+	b.core.FileID(value)
+	return b
+}
+
+// Descriptor Describes the file. Must not be empty.
+func (b *FileCitationDetailsBuilder) Descriptor(value string) *FileCitationDetailsBuilder {
+	b.core.Descriptor(value)
 	return b
 }
 
@@ -3138,6 +3203,25 @@ func (b *MarkdownBlockBuilder) BlockID(value string) *MarkdownBlockBuilder {
 	return b
 }
 
+// MemoryCitationDetailsBuilder is the concrete fluent builder returned by NewMemoryCitationDetails.
+//
+// Source metadata for a memory citation.
+//
+//   - Required: MemoryID.
+//
+// See https://docs.slack.dev/reference/block-kit/block-elements/citation-element/ for Slack's reference.
+type MemoryCitationDetailsBuilder struct{ *concreteBuilder }
+
+func newMemoryCitationDetailsBuilder(core *builder) *MemoryCitationDetailsBuilder {
+	return &MemoryCitationDetailsBuilder{concreteBuilder: newConcreteBuilder(core)}
+}
+
+// MemoryID Identifies the cited memory. Required. Must not be empty.
+func (b *MemoryCitationDetailsBuilder) MemoryID(value string) *MemoryCitationDetailsBuilder {
+	b.core.MemoryID(value)
+	return b
+}
+
 // MessageBuilder is the concrete fluent builder returned by NewMessage.
 //
 // A complete payload for chat.postMessage and related Web API methods.
@@ -3211,6 +3295,31 @@ func (b *MessageBuilder) UnfurlMedia(value bool) *MessageBuilder {
 // event_payload. Pass an Object or map of JSON-compatible values.
 func (b *MessageBuilder) Metadata(value Object) *MessageBuilder {
 	b.core.Metadata(value)
+	return b
+}
+
+// MessageCitationDetailsBuilder is the concrete fluent builder returned by NewMessageCitationDetails.
+//
+// Source metadata for a message citation.
+//
+//   - Required: Channel and MessageTS.
+//
+// See https://docs.slack.dev/reference/block-kit/block-elements/citation-element/ for Slack's reference.
+type MessageCitationDetailsBuilder struct{ *concreteBuilder }
+
+func newMessageCitationDetailsBuilder(core *builder) *MessageCitationDetailsBuilder {
+	return &MessageCitationDetailsBuilder{concreteBuilder: newConcreteBuilder(core)}
+}
+
+// Channel Identifies the source channel. Required. Must not be empty.
+func (b *MessageCitationDetailsBuilder) Channel(value string) *MessageCitationDetailsBuilder {
+	b.core.Channel(value)
+	return b
+}
+
+// MessageTS Preserves the message timestamp as an exact string. Required. Must not be empty.
+func (b *MessageCitationDetailsBuilder) MessageTS(value string) *MessageCitationDetailsBuilder {
+	b.core.MessageTS(value)
 	return b
 }
 
@@ -4060,6 +4169,55 @@ func (b *RichTextChannelBuilder) Style(value RichTextStyle) *RichTextChannelBuil
 // access are checked by Slack. Must not be empty.
 func (b *RichTextChannelBuilder) TabID(value string) *RichTextChannelBuilder {
 	b.core.TabID(value)
+	return b
+}
+
+// RichTextCitationBuilder is the concrete fluent builder returned by NewRichTextCitation.
+//
+// An inline source citation for rich-text sections and quotes.
+//
+//   - Required: URL, Text, and Details.
+//
+// See https://docs.slack.dev/reference/block-kit/block-elements/citation-element/ for Slack's reference.
+type RichTextCitationBuilder struct{ *concreteBuilder }
+
+func newRichTextCitationBuilder(core *builder) *RichTextCitationBuilder {
+	return &RichTextCitationBuilder{concreteBuilder: newConcreteBuilder(core)}
+}
+
+// URL Links to the cited source. Required. Must not be empty.
+func (b *RichTextCitationBuilder) URL(value string) *RichTextCitationBuilder {
+	b.core.URL(value)
+	return b
+}
+
+// Text sets the visible citation label. Required. Must not be empty.
+func (b *RichTextCitationBuilder) Text(value string) *RichTextCitationBuilder {
+	b.core.Text(value)
+	return b
+}
+
+// Details Identifies the source variant. Required.
+func (b *RichTextCitationBuilder) Details(value CitationDetails) *RichTextCitationBuilder {
+	b.core.Details(value)
+	return b
+}
+
+// Index sets a finite citation number without an implicit default.
+func (b *RichTextCitationBuilder) Index(value float64) *RichTextCitationBuilder {
+	b.core.Index(value)
+	return b
+}
+
+// FromLLM Indicates model-generated content.
+func (b *RichTextCitationBuilder) FromLLM(value bool) *RichTextCitationBuilder {
+	b.core.FromLLM(value)
+	return b
+}
+
+// IsSlackURL Indicates a Slack URL.
+func (b *RichTextCitationBuilder) IsSlackURL(value bool) *RichTextCitationBuilder {
+	b.core.IsSlackURL(value)
 	return b
 }
 
@@ -5443,6 +5601,37 @@ func (b *VideoBlockBuilder) ProviderName(value string) *VideoBlockBuilder {
 // characters.
 func (b *VideoBlockBuilder) TitleURL(value string) *VideoBlockBuilder {
 	b.core.TitleURL(value)
+	return b
+}
+
+// WebCitationDetailsBuilder is the concrete fluent builder returned by NewWebCitationDetails.
+//
+// Source metadata for a web citation.
+//
+//   - Required: DisplayName.
+//
+// See https://docs.slack.dev/reference/block-kit/block-elements/citation-element/ for Slack's reference.
+type WebCitationDetailsBuilder struct{ *concreteBuilder }
+
+func newWebCitationDetailsBuilder(core *builder) *WebCitationDetailsBuilder {
+	return &WebCitationDetailsBuilder{concreteBuilder: newConcreteBuilder(core)}
+}
+
+// DisplayName Names the source website. Required. Must not be empty.
+func (b *WebCitationDetailsBuilder) DisplayName(value string) *WebCitationDetailsBuilder {
+	b.core.DisplayName(value)
+	return b
+}
+
+// Title sets the page title. Must not be empty.
+func (b *WebCitationDetailsBuilder) Title(value string) *WebCitationDetailsBuilder {
+	b.core.Title(value)
+	return b
+}
+
+// Snippet Quotes a short excerpt. Must not be empty.
+func (b *WebCitationDetailsBuilder) Snippet(value string) *WebCitationDetailsBuilder {
+	b.core.Snippet(value)
 	return b
 }
 

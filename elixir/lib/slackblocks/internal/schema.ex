@@ -6224,6 +6224,245 @@ defmodule Slackblocks.Internal.Schema do
         }
       ],
       :roles => ["Block"]
+    },
+    Slackblocks.RichText.FileCitationDetails => %{
+      :name => "FileCitationDetails",
+      :wire => "file",
+      :fields => [
+        %{
+          :key => :file_id,
+          :wire => "file_id",
+          :kind => :string,
+          :type => nil,
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.citation.file_id",
+          :flags => []
+        },
+        %{
+          :key => :descriptor,
+          :wire => "descriptor",
+          :kind => :string,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.citation.descriptor",
+          :flags => []
+        }
+      ],
+      :roles => ["CitationDetails"],
+      :discriminator => "citation_type"
+    },
+    Slackblocks.RichText.ExternalCitationDetails => %{
+      :name => "ExternalCitationDetails",
+      :wire => "external",
+      :fields => [
+        %{
+          :key => :app_name,
+          :wire => "app_name",
+          :kind => :string,
+          :type => nil,
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.citation.app_name",
+          :flags => []
+        },
+        %{
+          :key => :app_icon_url,
+          :wire => "app_icon_url",
+          :kind => :string,
+          :type => nil,
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.citation.app_icon_url",
+          :flags => []
+        }
+      ],
+      :roles => ["CitationDetails"],
+      :discriminator => "citation_type"
+    },
+    Slackblocks.RichText.WebCitationDetails => %{
+      :name => "WebCitationDetails",
+      :wire => "web",
+      :fields => [
+        %{
+          :key => :display_name,
+          :wire => "display_name",
+          :kind => :string,
+          :type => nil,
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.citation.display_name",
+          :flags => []
+        },
+        %{
+          :key => :title,
+          :wire => "title",
+          :kind => :string,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.citation.title",
+          :flags => []
+        },
+        %{
+          :key => :snippet,
+          :wire => "snippet",
+          :kind => :string,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.citation.snippet",
+          :flags => []
+        }
+      ],
+      :roles => ["CitationDetails"],
+      :discriminator => "citation_type"
+    },
+    Slackblocks.RichText.MessageCitationDetails => %{
+      :name => "MessageCitationDetails",
+      :wire => "message",
+      :fields => [
+        %{
+          :key => :channel,
+          :wire => "channel",
+          :kind => :string,
+          :type => nil,
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.citation.channel",
+          :flags => []
+        },
+        %{
+          :key => :message_ts,
+          :wire => "message_ts",
+          :kind => :string,
+          :type => nil,
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.citation.message_ts",
+          :flags => []
+        }
+      ],
+      :roles => ["CitationDetails"],
+      :discriminator => "citation_type"
+    },
+    Slackblocks.RichText.MemoryCitationDetails => %{
+      :name => "MemoryCitationDetails",
+      :wire => "memory",
+      :fields => [
+        %{
+          :key => :memory_id,
+          :wire => "memory_id",
+          :kind => :string,
+          :type => nil,
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.citation.memory_id",
+          :flags => []
+        }
+      ],
+      :roles => ["CitationDetails"],
+      :discriminator => "citation_type"
+    },
+    Slackblocks.RichText.Citation => %{
+      :name => "RichTextCitation",
+      :wire => "citation",
+      :fields => [
+        %{
+          :key => :url,
+          :wire => "url",
+          :kind => :string,
+          :type => nil,
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.citation.url",
+          :flags => []
+        },
+        %{
+          :key => :text,
+          :wire => "text",
+          :kind => :string,
+          :type => nil,
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => "rich_text.citation.text",
+          :flags => []
+        },
+        %{
+          :key => :details,
+          :wire => "details",
+          :kind => :object,
+          :type => "CitationDetails",
+          :required => true,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :index,
+          :wire => "index",
+          :kind => :number,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :from_llm,
+          :wire => "from_llm",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :is_slack_url,
+          :wire => "is_slack_url",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        }
+      ],
+      :roles => ["RichTextSectionElement"]
     }
   }
   @roles %{
@@ -6346,7 +6585,8 @@ defmodule Slackblocks.Internal.Schema do
       Slackblocks.RichText.Link,
       Slackblocks.RichText.Text,
       Slackblocks.RichText.User,
-      Slackblocks.RichText.UserGroup
+      Slackblocks.RichText.UserGroup,
+      Slackblocks.RichText.Citation
     ],
     "LayoutChild" => [
       Slackblocks.Blocks.Actions,
@@ -6385,6 +6625,13 @@ defmodule Slackblocks.Internal.Schema do
       Slackblocks.Blocks.Section,
       Slackblocks.Blocks.Table,
       Slackblocks.Blocks.Video
+    ],
+    "CitationDetails" => [
+      Slackblocks.RichText.FileCitationDetails,
+      Slackblocks.RichText.ExternalCitationDetails,
+      Slackblocks.RichText.WebCitationDetails,
+      Slackblocks.RichText.MessageCitationDetails,
+      Slackblocks.RichText.MemoryCitationDetails
     ]
   }
   @enums %{
@@ -6429,6 +6676,18 @@ defmodule Slackblocks.Internal.Schema do
     "rich_text.file.file_id.min_length" => 1,
     "rich_text.file.text.min_length" => 1,
     "rich_text.file.url.min_length" => 1,
+    "rich_text.citation.file_id.min_length" => 1,
+    "rich_text.citation.descriptor.min_length" => 1,
+    "rich_text.citation.app_name.min_length" => 1,
+    "rich_text.citation.app_icon_url.min_length" => 1,
+    "rich_text.citation.display_name.min_length" => 1,
+    "rich_text.citation.title.min_length" => 1,
+    "rich_text.citation.snippet.min_length" => 1,
+    "rich_text.citation.channel.min_length" => 1,
+    "rich_text.citation.message_ts.min_length" => 1,
+    "rich_text.citation.memory_id.min_length" => 1,
+    "rich_text.citation.url.min_length" => 1,
+    "rich_text.citation.text.min_length" => 1,
     "auth_provider.value.min_length" => 1,
     "auth_provider.value.max_length" => 150,
     "auth_provider.name.min_length" => 1,

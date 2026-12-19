@@ -4,6 +4,7 @@ module Slackblocks.Internal.Wire
     checkExtensions,
     checkedParser,
     wireObject,
+    taggedObject,
     wireTag,
     required,
     optionalField,
@@ -44,11 +45,14 @@ checkedParser :: (FromSlackJSON a) => Value -> Parser a
 checkedParser = either (fail . show) pure . fromSlackJSON
 
 wireObject :: Text -> Value -> Result (KM.KeyMap Value)
-wireObject tag (Object fields)
+wireObject = taggedObject "type"
+
+taggedObject :: Text -> Text -> Value -> Result (KM.KeyMap Value)
+taggedObject key tag (Object fields)
   | tag == "" = Right fields
-  | KM.lookup "type" fields == Just (String tag) = Right (KM.delete "type" fields)
-  | otherwise = failure TypeMismatch [Field "type"] "type" "unexpected wire discriminator"
-wireObject _ _ = failure TypeMismatch [] "type" "expected an object"
+  | KM.lookup (Key.fromText key) fields == Just (String tag) = Right (KM.delete (Key.fromText key) fields)
+  | otherwise = failure TypeMismatch [Field key] "type" "unexpected wire discriminator"
+taggedObject _ _ _ = failure TypeMismatch [] "type" "expected an object"
 
 wireTag :: Value -> Result Text
 wireTag (Object fields) = required "type" fields

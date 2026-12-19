@@ -23,7 +23,7 @@ final class Codec
         }
         $wire = [];
         if ($schema['wireType'] !== '' && !$planTask) {
-            $wire['type'] = $schema['wireType'];
+            $wire[$schema['discriminator'] ?? 'type'] = $schema['wireType'];
         }
         $properties = get_object_vars($value);
         foreach ($schema['fields'] as $field) {
@@ -71,11 +71,12 @@ final class Codec
         }
         $schema = Schema::TYPES[$name];
         $data = (array) $input;
-        if ($schema['wireType'] !== '' && ($data['type'] ?? null) !== $schema['wireType']) {
-            throw new ValidationError(C::TypeMismatch, $path . '.type', 'unexpected or missing type');
+        $tag = $schema['discriminator'] ?? 'type';
+        if ($schema['wireType'] !== '' && ($data[$tag] ?? null) !== $schema['wireType']) {
+            throw new ValidationError(C::TypeMismatch, $path . '.' . $tag, 'unexpected or missing discriminator');
         }
         if ($schema['wireType'] !== '') {
-            unset($data['type']);
+            unset($data[$tag]);
         }
         $args = [];
         foreach ($schema['fields'] as $field) {
@@ -220,7 +221,7 @@ final class Codec
         if (is_array($wire)) {
             foreach (Schema::TYPES as $name => $model) {
                 $candidate = 'Slackblocks\\' . $name;
-                if (($wire['type'] ?? null) === $model['wireType'] && is_a($candidate, $class, true)) {
+                if (($wire[$model['discriminator'] ?? 'type'] ?? null) === $model['wireType'] && is_a($candidate, $class, true)) {
                     return self::decode($candidate, $value, $path);
                 }
             }

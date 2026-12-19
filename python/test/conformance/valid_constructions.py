@@ -104,10 +104,15 @@ from slackblocks import (
 )
 from slackblocks.elements import ButtonStyle
 from slackblocks.rich_text import (
+    ExternalCitationDetails,
+    FileCitationDetails,
     ListType,
+    MemoryCitationDetails,
+    MessageCitationDetails,
     RichText,
     RichTextCanvasMessageUnfurl,
     RichTextChannel,
+    RichTextCitation,
     RichTextCodeBlock,
     RichTextColor,
     RichTextDate,
@@ -119,6 +124,7 @@ from slackblocks.rich_text import (
     RichTextSection,
     RichTextUser,
     RichTextUserGroup,
+    WebCitationDetails,
 )
 
 if TYPE_CHECKING:
@@ -582,6 +588,75 @@ CONSTRUCTIONS: dict[str, Callable[[], object]] = {
         client_highlight=False,
         unlink=False,
         code=False,
+    ),
+    "rich_text/citation_file_minimal": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=FileCitationDetails(file_id="F12345678"),
+    ),
+    "rich_text/citation_file_full": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=FileCitationDetails(file_id="F12345678", descriptor="Brief"),
+        index=0,
+        from_llm=False,
+        is_slack_url=False,
+    ),
+    "rich_text/citation_external_minimal": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=ExternalCitationDetails(
+            app_name="Docs", app_icon_url="https://example.com/icon.png"
+        ),
+    ),
+    "rich_text/citation_external_full": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=ExternalCitationDetails(
+            app_name="Docs", app_icon_url="https://example.com/icon.png"
+        ),
+        index=1,
+        from_llm=False,
+        is_slack_url=False,
+    ),
+    "rich_text/citation_web_minimal": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=WebCitationDetails(display_name="Slack"),
+    ),
+    "rich_text/citation_web_full": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=WebCitationDetails(display_name="Slack", title="Guide", snippet="Read the guide"),
+        index=1.5,
+        from_llm=False,
+        is_slack_url=False,
+    ),
+    "rich_text/citation_message_minimal": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=MessageCitationDetails(channel="C12345678", message_ts="1701000042.010000"),
+    ),
+    "rich_text/citation_message_full": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=MessageCitationDetails(channel="C12345678", message_ts="1701000042.010000"),
+        index=-1,
+        from_llm=False,
+        is_slack_url=True,
+    ),
+    "rich_text/citation_memory_minimal": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=MemoryCitationDetails(memory_id="M12345678"),
+    ),
+    "rich_text/citation_memory_full": lambda: RichTextCitation(
+        url="https://docs.slack.dev/",
+        text="Developer documentation",
+        details=MemoryCitationDetails(memory_id="M12345678"),
+        index=2,
+        from_llm=False,
+        is_slack_url=False,
     ),
     "elements/button_basic": lambda: Button(text="Click Me", value="click_me", action_id="button"),
     "elements/button_link": lambda: Button(text="Link!", url="https://ndl.im/", action_id="button"),

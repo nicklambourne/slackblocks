@@ -1,0 +1,9 @@
+{
+  "type": "citation",
+  "url": "https://docs.slack.dev/",
+  "text": "Developer documentation",
+  "details": {
+    "citation_type": "memory",
+    "memory_id": "M12345678"
+  }
+}

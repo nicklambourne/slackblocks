@@ -25,6 +25,30 @@ RICH_TEXT_FILE_FILE_ID_MIN_LENGTH = 1
 RICH_TEXT_FILE_TEXT_MIN_LENGTH = 1
 # rich_text.file.url.min_length
 RICH_TEXT_FILE_URL_MIN_LENGTH = 1
+# rich_text.citation.file_id.min_length
+RICH_TEXT_CITATION_FILE_ID_MIN_LENGTH = 1
+# rich_text.citation.descriptor.min_length
+RICH_TEXT_CITATION_DESCRIPTOR_MIN_LENGTH = 1
+# rich_text.citation.app_name.min_length
+RICH_TEXT_CITATION_APP_NAME_MIN_LENGTH = 1
+# rich_text.citation.app_icon_url.min_length
+RICH_TEXT_CITATION_APP_ICON_URL_MIN_LENGTH = 1
+# rich_text.citation.display_name.min_length
+RICH_TEXT_CITATION_DISPLAY_NAME_MIN_LENGTH = 1
+# rich_text.citation.title.min_length
+RICH_TEXT_CITATION_TITLE_MIN_LENGTH = 1
+# rich_text.citation.snippet.min_length
+RICH_TEXT_CITATION_SNIPPET_MIN_LENGTH = 1
+# rich_text.citation.channel.min_length
+RICH_TEXT_CITATION_CHANNEL_MIN_LENGTH = 1
+# rich_text.citation.message_ts.min_length
+RICH_TEXT_CITATION_MESSAGE_TS_MIN_LENGTH = 1
+# rich_text.citation.memory_id.min_length
+RICH_TEXT_CITATION_MEMORY_ID_MIN_LENGTH = 1
+# rich_text.citation.url.min_length
+RICH_TEXT_CITATION_URL_MIN_LENGTH = 1
+# rich_text.citation.text.min_length
+RICH_TEXT_CITATION_TEXT_MIN_LENGTH = 1
 # auth_provider.value.min_length
 AUTH_PROVIDER_VALUE_MIN_LENGTH = 1
 # auth_provider.value.max_length

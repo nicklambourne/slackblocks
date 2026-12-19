@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.15.0",
+  "spec_version": "1.16.0",
   "fixtures": [
     {
       "id": "attachments/attachment_multi_block",
@@ -984,6 +984,66 @@
       "description": "Mixed style flags and explicit false on link.",
       "since": "1.15.0",
       "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/link-element/"
+    },
+    {
+      "id": "rich_text/citation_file_minimal",
+      "description": "Minimal file citation.",
+      "since": "1.16.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/"
+    },
+    {
+      "id": "rich_text/citation_file_full",
+      "description": "Full file citation.",
+      "since": "1.16.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/"
+    },
+    {
+      "id": "rich_text/citation_external_minimal",
+      "description": "Minimal external citation.",
+      "since": "1.16.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/"
+    },
+    {
+      "id": "rich_text/citation_external_full",
+      "description": "Full external citation.",
+      "since": "1.16.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/"
+    },
+    {
+      "id": "rich_text/citation_web_minimal",
+      "description": "Minimal web citation.",
+      "since": "1.16.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/"
+    },
+    {
+      "id": "rich_text/citation_web_full",
+      "description": "Full web citation.",
+      "since": "1.16.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/"
+    },
+    {
+      "id": "rich_text/citation_message_minimal",
+      "description": "Minimal message citation.",
+      "since": "1.16.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/"
+    },
+    {
+      "id": "rich_text/citation_message_full",
+      "description": "Full message citation.",
+      "since": "1.16.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/"
+    },
+    {
+      "id": "rich_text/citation_memory_minimal",
+      "description": "Minimal memory citation.",
+      "since": "1.16.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/"
+    },
+    {
+      "id": "rich_text/citation_memory_full",
+      "description": "Full memory citation.",
+      "since": "1.16.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/"
     }
   ]
 }
