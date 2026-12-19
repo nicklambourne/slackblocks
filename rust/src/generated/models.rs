@@ -7008,6 +7008,8 @@ pub struct ButtonElement {
     accessibility_label: Option<String>,
     agent_prompt: Option<String>,
     agent_prompt_display: Option<String>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`ButtonElement`]. Validation runs in [`Self::build`].
@@ -7022,6 +7024,8 @@ pub struct ButtonElementBuilder {
     accessibility_label: Option<String>,
     agent_prompt: Option<String>,
     agent_prompt_display: Option<String>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for ButtonElementBuilder {
@@ -7036,6 +7040,8 @@ impl Default for ButtonElementBuilder {
             accessibility_label: None,
             agent_prompt: None,
             agent_prompt_display: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -7057,6 +7063,8 @@ impl ButtonElement {
             accessibility_label: self.accessibility_label,
             agent_prompt: self.agent_prompt,
             agent_prompt_display: self.agent_prompt_display,
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -7096,6 +7104,14 @@ impl ButtonElement {
     pub fn agent_prompt_display(&self) -> Option<&str> {
         self.agent_prompt_display.as_deref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -7127,6 +7143,12 @@ impl ButtonElement {
         }
         if let Some(value) = &self.agent_prompt_display {
             map.serialize_entry("agent_prompt_display", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -7220,6 +7242,26 @@ impl ButtonElementBuilder {
         self.agent_prompt_display = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -7245,6 +7287,14 @@ impl ButtonElementBuilder {
         let accessibility_label = self.accessibility_label;
         let agent_prompt = self.agent_prompt;
         let agent_prompt_display = self.agent_prompt_display;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("ButtonElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -7257,6 +7307,8 @@ impl ButtonElementBuilder {
                 "accessibility_label",
                 "agent_prompt",
                 "agent_prompt_display",
+                "disabled",
+                "disabled_reason",
             ],
             "ButtonElement",
         )?;
@@ -7270,6 +7322,8 @@ impl ButtonElementBuilder {
             accessibility_label,
             agent_prompt,
             agent_prompt_display,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         {
@@ -7311,6 +7365,19 @@ impl ButtonElementBuilder {
                 "ButtonElement.agent_prompt",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "ButtonElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "ButtonElement.disabled",
+        )?;
         let wire = serde_json::to_value(&value).map_err(|e| {
             ValidationError::new(ErrorCategory::TypeMismatch, "ButtonElement", e.to_string())
         })?;
@@ -7336,6 +7403,8 @@ impl FromWire for ButtonElement {
         let accessibility_label = wire::field::<String>(&mut map, "accessibility_label", path)?;
         let agent_prompt = wire::field::<String>(&mut map, "agent_prompt", path)?;
         let agent_prompt_display = wire::field::<String>(&mut map, "agent_prompt_display", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         ButtonElementBuilder {
             text: text.map(Into::into),
             action_id,
@@ -7346,6 +7415,8 @@ impl FromWire for ButtonElement {
             accessibility_label,
             agent_prompt,
             agent_prompt_display,
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -7376,6 +7447,8 @@ pub struct ChannelMultiSelectElement {
     max_selected_items: Option<i64>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainText>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`ChannelMultiSelectElement`]. Validation runs in [`Self::build`].
@@ -7387,6 +7460,8 @@ pub struct ChannelMultiSelectElementBuilder {
     max_selected_items: Option<i64>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainTextInput>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for ChannelMultiSelectElementBuilder {
@@ -7398,6 +7473,8 @@ impl Default for ChannelMultiSelectElementBuilder {
             max_selected_items: None,
             focus_on_load: None,
             placeholder: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -7416,6 +7493,8 @@ impl ChannelMultiSelectElement {
             max_selected_items: self.max_selected_items,
             focus_on_load: self.focus_on_load,
             placeholder: self.placeholder.map(Into::into),
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -7443,6 +7522,14 @@ impl ChannelMultiSelectElement {
     pub fn placeholder(&self) -> Option<&PlainText> {
         self.placeholder.as_ref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -7467,6 +7554,12 @@ impl ChannelMultiSelectElement {
         }
         if let Some(value) = &self.placeholder {
             map.serialize_entry("placeholder", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -7547,6 +7640,26 @@ impl ChannelMultiSelectElementBuilder {
         self.placeholder = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -7570,6 +7683,14 @@ impl ChannelMultiSelectElementBuilder {
                     .map_err(|e| e.at("ChannelMultiSelectElement.placeholder"))
             })
             .transpose()?;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("ChannelMultiSelectElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -7579,6 +7700,8 @@ impl ChannelMultiSelectElementBuilder {
                 "max_selected_items",
                 "focus_on_load",
                 "placeholder",
+                "disabled",
+                "disabled_reason",
             ],
             "ChannelMultiSelectElement",
         )?;
@@ -7589,6 +7712,8 @@ impl ChannelMultiSelectElementBuilder {
             max_selected_items,
             focus_on_load,
             placeholder,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -7616,6 +7741,19 @@ impl ChannelMultiSelectElementBuilder {
                 "ChannelMultiSelectElement.placeholder",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "ChannelMultiSelectElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "ChannelMultiSelectElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -7634,6 +7772,8 @@ impl FromWire for ChannelMultiSelectElement {
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
         crate::rules::coerce_text(map.get_mut("placeholder"), "plain_text");
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         ChannelMultiSelectElementBuilder {
             action_id,
             initial_channels,
@@ -7641,6 +7781,8 @@ impl FromWire for ChannelMultiSelectElement {
             max_selected_items,
             focus_on_load,
             placeholder: placeholder.map(Into::into),
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -7671,6 +7813,8 @@ pub struct ChannelSelectElement {
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainText>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`ChannelSelectElement`]. Validation runs in [`Self::build`].
@@ -7682,6 +7826,8 @@ pub struct ChannelSelectElementBuilder {
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainTextInput>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for ChannelSelectElementBuilder {
@@ -7693,6 +7839,8 @@ impl Default for ChannelSelectElementBuilder {
             confirm: None,
             focus_on_load: None,
             placeholder: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -7711,6 +7859,8 @@ impl ChannelSelectElement {
             confirm: self.confirm,
             focus_on_load: self.focus_on_load,
             placeholder: self.placeholder.map(Into::into),
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -7738,6 +7888,14 @@ impl ChannelSelectElement {
     pub fn placeholder(&self) -> Option<&PlainText> {
         self.placeholder.as_ref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -7762,6 +7920,12 @@ impl ChannelSelectElement {
         }
         if let Some(value) = &self.placeholder {
             map.serialize_entry("placeholder", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -7830,6 +7994,26 @@ impl ChannelSelectElementBuilder {
         self.placeholder = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -7853,6 +8037,14 @@ impl ChannelSelectElementBuilder {
                     .map_err(|e| e.at("ChannelSelectElement.placeholder"))
             })
             .transpose()?;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("ChannelSelectElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -7862,6 +8054,8 @@ impl ChannelSelectElementBuilder {
                 "confirm",
                 "focus_on_load",
                 "placeholder",
+                "disabled",
+                "disabled_reason",
             ],
             "ChannelSelectElement",
         )?;
@@ -7872,6 +8066,8 @@ impl ChannelSelectElementBuilder {
             confirm,
             focus_on_load,
             placeholder,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -7890,6 +8086,19 @@ impl ChannelSelectElementBuilder {
                 "ChannelSelectElement.placeholder",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "ChannelSelectElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "ChannelSelectElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -7908,6 +8117,8 @@ impl FromWire for ChannelSelectElement {
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
         crate::rules::coerce_text(map.get_mut("placeholder"), "plain_text");
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         ChannelSelectElementBuilder {
             action_id,
             initial_channel,
@@ -7915,6 +8126,8 @@ impl FromWire for ChannelSelectElement {
             confirm,
             focus_on_load,
             placeholder: placeholder.map(Into::into),
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -7944,6 +8157,8 @@ pub struct CheckboxesElement {
     initial_options: Option<Vec<SelectOption>>,
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`CheckboxesElement`]. Validation runs in [`Self::build`].
@@ -7954,6 +8169,8 @@ pub struct CheckboxesElementBuilder {
     initial_options: Option<Vec<SelectOption>>,
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for CheckboxesElementBuilder {
@@ -7964,6 +8181,8 @@ impl Default for CheckboxesElementBuilder {
             initial_options: None,
             confirm: None,
             focus_on_load: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -7981,6 +8200,8 @@ impl CheckboxesElement {
             initial_options: self.initial_options,
             confirm: self.confirm,
             focus_on_load: self.focus_on_load,
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -8004,6 +8225,14 @@ impl CheckboxesElement {
     pub fn focus_on_load(&self) -> Option<bool> {
         self.focus_on_load
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -8023,6 +8252,12 @@ impl CheckboxesElement {
         }
         if let Some(value) = &self.focus_on_load {
             map.serialize_entry("focus_on_load", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -8098,6 +8333,26 @@ impl CheckboxesElementBuilder {
         self.focus_on_load = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -8114,6 +8369,14 @@ impl CheckboxesElementBuilder {
         let initial_options = self.initial_options;
         let confirm = self.confirm;
         let focus_on_load = self.focus_on_load;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("CheckboxesElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -8122,6 +8385,8 @@ impl CheckboxesElementBuilder {
                 "initial_options",
                 "confirm",
                 "focus_on_load",
+                "disabled",
+                "disabled_reason",
             ],
             "CheckboxesElement",
         )?;
@@ -8131,6 +8396,8 @@ impl CheckboxesElementBuilder {
             initial_options,
             confirm,
             focus_on_load,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -8145,6 +8412,19 @@ impl CheckboxesElementBuilder {
             let v = &value.options;
             crate::rules::length(v.len(), Some(1), Some(10), "CheckboxesElement.options")?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "CheckboxesElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "CheckboxesElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -8161,12 +8441,16 @@ impl FromWire for CheckboxesElement {
         let initial_options = wire::field::<Vec<SelectOption>>(&mut map, "initial_options", path)?;
         let confirm = wire::field::<ConfirmationDialogue>(&mut map, "confirm", path)?;
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         CheckboxesElementBuilder {
             action_id,
             options,
             initial_options,
             confirm,
             focus_on_load,
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -8199,6 +8483,8 @@ pub struct ConversationMultiSelectElement {
     max_selected_items: Option<i64>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainText>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`ConversationMultiSelectElement`]. Validation runs in [`Self::build`].
@@ -8212,6 +8498,8 @@ pub struct ConversationMultiSelectElementBuilder {
     max_selected_items: Option<i64>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainTextInput>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for ConversationMultiSelectElementBuilder {
@@ -8225,6 +8513,8 @@ impl Default for ConversationMultiSelectElementBuilder {
             max_selected_items: None,
             focus_on_load: None,
             placeholder: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -8245,6 +8535,8 @@ impl ConversationMultiSelectElement {
             max_selected_items: self.max_selected_items,
             focus_on_load: self.focus_on_load,
             placeholder: self.placeholder.map(Into::into),
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -8280,6 +8572,14 @@ impl ConversationMultiSelectElement {
     pub fn placeholder(&self) -> Option<&PlainText> {
         self.placeholder.as_ref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -8310,6 +8610,12 @@ impl ConversationMultiSelectElement {
         }
         if let Some(value) = &self.placeholder {
             map.serialize_entry("placeholder", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -8410,6 +8716,26 @@ impl ConversationMultiSelectElementBuilder {
         self.placeholder = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -8435,6 +8761,14 @@ impl ConversationMultiSelectElementBuilder {
                     .map_err(|e| e.at("ConversationMultiSelectElement.placeholder"))
             })
             .transpose()?;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("ConversationMultiSelectElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -8446,6 +8780,8 @@ impl ConversationMultiSelectElementBuilder {
                 "max_selected_items",
                 "focus_on_load",
                 "placeholder",
+                "disabled",
+                "disabled_reason",
             ],
             "ConversationMultiSelectElement",
         )?;
@@ -8458,6 +8794,8 @@ impl ConversationMultiSelectElementBuilder {
             max_selected_items,
             focus_on_load,
             placeholder,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -8485,6 +8823,19 @@ impl ConversationMultiSelectElementBuilder {
                 "ConversationMultiSelectElement.placeholder",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "ConversationMultiSelectElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "ConversationMultiSelectElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -8507,6 +8858,8 @@ impl FromWire for ConversationMultiSelectElement {
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
         crate::rules::coerce_text(map.get_mut("placeholder"), "plain_text");
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         ConversationMultiSelectElementBuilder {
             action_id,
             initial_conversations,
@@ -8516,6 +8869,8 @@ impl FromWire for ConversationMultiSelectElement {
             max_selected_items,
             focus_on_load,
             placeholder: placeholder.map(Into::into),
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -8548,6 +8903,8 @@ pub struct ConversationSelectElement {
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainText>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`ConversationSelectElement`]. Validation runs in [`Self::build`].
@@ -8561,6 +8918,8 @@ pub struct ConversationSelectElementBuilder {
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainTextInput>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for ConversationSelectElementBuilder {
@@ -8574,6 +8933,8 @@ impl Default for ConversationSelectElementBuilder {
             confirm: None,
             focus_on_load: None,
             placeholder: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -8594,6 +8955,8 @@ impl ConversationSelectElement {
             confirm: self.confirm,
             focus_on_load: self.focus_on_load,
             placeholder: self.placeholder.map(Into::into),
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -8629,6 +8992,14 @@ impl ConversationSelectElement {
     pub fn placeholder(&self) -> Option<&PlainText> {
         self.placeholder.as_ref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -8659,6 +9030,12 @@ impl ConversationSelectElement {
         }
         if let Some(value) = &self.placeholder {
             map.serialize_entry("placeholder", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -8747,6 +9124,26 @@ impl ConversationSelectElementBuilder {
         self.placeholder = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -8772,6 +9169,14 @@ impl ConversationSelectElementBuilder {
                     .map_err(|e| e.at("ConversationSelectElement.placeholder"))
             })
             .transpose()?;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("ConversationSelectElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -8783,6 +9188,8 @@ impl ConversationSelectElementBuilder {
                 "confirm",
                 "focus_on_load",
                 "placeholder",
+                "disabled",
+                "disabled_reason",
             ],
             "ConversationSelectElement",
         )?;
@@ -8795,6 +9202,8 @@ impl ConversationSelectElementBuilder {
             confirm,
             focus_on_load,
             placeholder,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -8813,6 +9222,19 @@ impl ConversationSelectElementBuilder {
                 "ConversationSelectElement.placeholder",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "ConversationSelectElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "ConversationSelectElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -8834,6 +9256,8 @@ impl FromWire for ConversationSelectElement {
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
         crate::rules::coerce_text(map.get_mut("placeholder"), "plain_text");
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         ConversationSelectElementBuilder {
             action_id,
             initial_conversation,
@@ -8843,6 +9267,8 @@ impl FromWire for ConversationSelectElement {
             confirm,
             focus_on_load,
             placeholder: placeholder.map(Into::into),
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -8872,6 +9298,8 @@ pub struct DatePickerElement {
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainText>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`DatePickerElement`]. Validation runs in [`Self::build`].
@@ -8882,6 +9310,8 @@ pub struct DatePickerElementBuilder {
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainTextInput>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for DatePickerElementBuilder {
@@ -8892,6 +9322,8 @@ impl Default for DatePickerElementBuilder {
             confirm: None,
             focus_on_load: None,
             placeholder: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -8909,6 +9341,8 @@ impl DatePickerElement {
             confirm: self.confirm,
             focus_on_load: self.focus_on_load,
             placeholder: self.placeholder.map(Into::into),
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -8932,6 +9366,14 @@ impl DatePickerElement {
     pub fn placeholder(&self) -> Option<&PlainText> {
         self.placeholder.as_ref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -8953,6 +9395,12 @@ impl DatePickerElement {
         }
         if let Some(value) = &self.placeholder {
             map.serialize_entry("placeholder", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -9011,6 +9459,26 @@ impl DatePickerElementBuilder {
         self.placeholder = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -9033,6 +9501,14 @@ impl DatePickerElementBuilder {
                     .map_err(|e| e.at("DatePickerElement.placeholder"))
             })
             .transpose()?;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("DatePickerElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -9041,6 +9517,8 @@ impl DatePickerElementBuilder {
                 "confirm",
                 "focus_on_load",
                 "placeholder",
+                "disabled",
+                "disabled_reason",
             ],
             "DatePickerElement",
         )?;
@@ -9050,6 +9528,8 @@ impl DatePickerElementBuilder {
             confirm,
             focus_on_load,
             placeholder,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -9068,6 +9548,19 @@ impl DatePickerElementBuilder {
                 "DatePickerElement.placeholder",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "DatePickerElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "DatePickerElement.disabled",
+        )?;
         let wire = serde_json::to_value(&value).map_err(|e| {
             ValidationError::new(
                 ErrorCategory::TypeMismatch,
@@ -9093,12 +9586,16 @@ impl FromWire for DatePickerElement {
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
         crate::rules::coerce_text(map.get_mut("placeholder"), "plain_text");
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         DatePickerElementBuilder {
             action_id,
             initial_date,
             confirm,
             focus_on_load,
             placeholder: placeholder.map(Into::into),
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -9127,6 +9624,8 @@ pub struct DateTimePickerElement {
     initial_date_time: Option<i64>,
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`DateTimePickerElement`]. Validation runs in [`Self::build`].
@@ -9136,6 +9635,8 @@ pub struct DateTimePickerElementBuilder {
     initial_date_time: Option<i64>,
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for DateTimePickerElementBuilder {
@@ -9145,6 +9646,8 @@ impl Default for DateTimePickerElementBuilder {
             initial_date_time: None,
             confirm: None,
             focus_on_load: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -9161,6 +9664,8 @@ impl DateTimePickerElement {
             initial_date_time: self.initial_date_time,
             confirm: self.confirm,
             focus_on_load: self.focus_on_load,
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -9180,6 +9685,14 @@ impl DateTimePickerElement {
     pub fn focus_on_load(&self) -> Option<bool> {
         self.focus_on_load
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -9198,6 +9711,12 @@ impl DateTimePickerElement {
         }
         if let Some(value) = &self.focus_on_load {
             map.serialize_entry("focus_on_load", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -9246,6 +9765,26 @@ impl DateTimePickerElementBuilder {
         self.focus_on_load = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -9261,9 +9800,24 @@ impl DateTimePickerElementBuilder {
         let initial_date_time = self.initial_date_time;
         let confirm = self.confirm;
         let focus_on_load = self.focus_on_load;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("DateTimePickerElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
-            &["action_id", "initial_date_time", "confirm", "focus_on_load"],
+            &[
+                "action_id",
+                "initial_date_time",
+                "confirm",
+                "focus_on_load",
+                "disabled",
+                "disabled_reason",
+            ],
             "DateTimePickerElement",
         )?;
         let value = DateTimePickerElement {
@@ -9271,6 +9825,8 @@ impl DateTimePickerElementBuilder {
             initial_date_time,
             confirm,
             focus_on_load,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -9281,6 +9837,19 @@ impl DateTimePickerElementBuilder {
                 "DateTimePickerElement.action_id",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "DateTimePickerElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "DateTimePickerElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -9296,11 +9865,15 @@ impl FromWire for DateTimePickerElement {
         let initial_date_time = wire::field::<i64>(&mut map, "initial_date_time", path)?;
         let confirm = wire::field::<ConfirmationDialogue>(&mut map, "confirm", path)?;
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         DateTimePickerElementBuilder {
             action_id,
             initial_date_time,
             confirm,
             focus_on_load,
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -9330,6 +9903,8 @@ pub struct EmailInputElement {
     dispatch_action_config: Option<DispatchActionConfiguration>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainText>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`EmailInputElement`]. Validation runs in [`Self::build`].
@@ -9340,6 +9915,8 @@ pub struct EmailInputElementBuilder {
     dispatch_action_config: Option<DispatchActionConfiguration>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainTextInput>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for EmailInputElementBuilder {
@@ -9350,6 +9927,8 @@ impl Default for EmailInputElementBuilder {
             dispatch_action_config: None,
             focus_on_load: None,
             placeholder: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -9367,6 +9946,8 @@ impl EmailInputElement {
             dispatch_action_config: self.dispatch_action_config,
             focus_on_load: self.focus_on_load,
             placeholder: self.placeholder.map(Into::into),
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -9390,6 +9971,14 @@ impl EmailInputElement {
     pub fn placeholder(&self) -> Option<&PlainText> {
         self.placeholder.as_ref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -9411,6 +10000,12 @@ impl EmailInputElement {
         }
         if let Some(value) = &self.placeholder {
             map.serialize_entry("placeholder", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -9469,6 +10064,26 @@ impl EmailInputElementBuilder {
         self.placeholder = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -9491,6 +10106,14 @@ impl EmailInputElementBuilder {
                     .map_err(|e| e.at("EmailInputElement.placeholder"))
             })
             .transpose()?;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("EmailInputElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -9499,6 +10122,8 @@ impl EmailInputElementBuilder {
                 "dispatch_action_config",
                 "focus_on_load",
                 "placeholder",
+                "disabled",
+                "disabled_reason",
             ],
             "EmailInputElement",
         )?;
@@ -9508,6 +10133,8 @@ impl EmailInputElementBuilder {
             dispatch_action_config,
             focus_on_load,
             placeholder,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -9526,6 +10153,19 @@ impl EmailInputElementBuilder {
                 "EmailInputElement.placeholder",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "EmailInputElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "EmailInputElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -9544,12 +10184,16 @@ impl FromWire for EmailInputElement {
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
         crate::rules::coerce_text(map.get_mut("placeholder"), "plain_text");
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         EmailInputElementBuilder {
             action_id,
             initial_value,
             dispatch_action_config,
             focus_on_load,
             placeholder: placeholder.map(Into::into),
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -9581,6 +10225,8 @@ pub struct ExternalMultiSelectElement {
     max_selected_items: Option<i64>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainText>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`ExternalMultiSelectElement`]. Validation runs in [`Self::build`].
@@ -9593,6 +10239,8 @@ pub struct ExternalMultiSelectElementBuilder {
     max_selected_items: Option<i64>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainTextInput>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for ExternalMultiSelectElementBuilder {
@@ -9605,6 +10253,8 @@ impl Default for ExternalMultiSelectElementBuilder {
             max_selected_items: None,
             focus_on_load: None,
             placeholder: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -9624,6 +10274,8 @@ impl ExternalMultiSelectElement {
             max_selected_items: self.max_selected_items,
             focus_on_load: self.focus_on_load,
             placeholder: self.placeholder.map(Into::into),
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -9655,6 +10307,14 @@ impl ExternalMultiSelectElement {
     pub fn placeholder(&self) -> Option<&PlainText> {
         self.placeholder.as_ref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -9682,6 +10342,12 @@ impl ExternalMultiSelectElement {
         }
         if let Some(value) = &self.placeholder {
             map.serialize_entry("placeholder", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -9772,6 +10438,26 @@ impl ExternalMultiSelectElementBuilder {
         self.placeholder = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -9796,6 +10482,14 @@ impl ExternalMultiSelectElementBuilder {
                     .map_err(|e| e.at("ExternalMultiSelectElement.placeholder"))
             })
             .transpose()?;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("ExternalMultiSelectElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -9806,6 +10500,8 @@ impl ExternalMultiSelectElementBuilder {
                 "max_selected_items",
                 "focus_on_load",
                 "placeholder",
+                "disabled",
+                "disabled_reason",
             ],
             "ExternalMultiSelectElement",
         )?;
@@ -9817,6 +10513,8 @@ impl ExternalMultiSelectElementBuilder {
             max_selected_items,
             focus_on_load,
             placeholder,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -9853,6 +10551,19 @@ impl ExternalMultiSelectElementBuilder {
                 "ExternalMultiSelectElement.placeholder",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "ExternalMultiSelectElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "ExternalMultiSelectElement.disabled",
+        )?;
         let wire = serde_json::to_value(&value).map_err(|e| {
             ValidationError::new(
                 ErrorCategory::TypeMismatch,
@@ -9884,6 +10595,8 @@ impl FromWire for ExternalMultiSelectElement {
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
         crate::rules::coerce_text(map.get_mut("placeholder"), "plain_text");
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         ExternalMultiSelectElementBuilder {
             action_id,
             min_query_length,
@@ -9892,6 +10605,8 @@ impl FromWire for ExternalMultiSelectElement {
             max_selected_items,
             focus_on_load,
             placeholder: placeholder.map(Into::into),
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -9922,6 +10637,8 @@ pub struct ExternalSelectElement {
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainText>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`ExternalSelectElement`]. Validation runs in [`Self::build`].
@@ -9933,6 +10650,8 @@ pub struct ExternalSelectElementBuilder {
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainTextInput>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for ExternalSelectElementBuilder {
@@ -9944,6 +10663,8 @@ impl Default for ExternalSelectElementBuilder {
             confirm: None,
             focus_on_load: None,
             placeholder: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -9962,6 +10683,8 @@ impl ExternalSelectElement {
             confirm: self.confirm,
             focus_on_load: self.focus_on_load,
             placeholder: self.placeholder.map(Into::into),
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -9989,6 +10712,14 @@ impl ExternalSelectElement {
     pub fn placeholder(&self) -> Option<&PlainText> {
         self.placeholder.as_ref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -10013,6 +10744,12 @@ impl ExternalSelectElement {
         }
         if let Some(value) = &self.placeholder {
             map.serialize_entry("placeholder", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -10081,6 +10818,26 @@ impl ExternalSelectElementBuilder {
         self.placeholder = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -10104,6 +10861,14 @@ impl ExternalSelectElementBuilder {
                     .map_err(|e| e.at("ExternalSelectElement.placeholder"))
             })
             .transpose()?;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("ExternalSelectElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -10113,6 +10878,8 @@ impl ExternalSelectElementBuilder {
                 "confirm",
                 "focus_on_load",
                 "placeholder",
+                "disabled",
+                "disabled_reason",
             ],
             "ExternalSelectElement",
         )?;
@@ -10123,6 +10890,8 @@ impl ExternalSelectElementBuilder {
             confirm,
             focus_on_load,
             placeholder,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -10150,6 +10919,19 @@ impl ExternalSelectElementBuilder {
                 "ExternalSelectElement.placeholder",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "ExternalSelectElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "ExternalSelectElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -10168,6 +10950,8 @@ impl FromWire for ExternalSelectElement {
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
         crate::rules::coerce_text(map.get_mut("placeholder"), "plain_text");
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         ExternalSelectElementBuilder {
             action_id,
             min_query_length,
@@ -10175,6 +10959,8 @@ impl FromWire for ExternalSelectElement {
             confirm,
             focus_on_load,
             placeholder: placeholder.map(Into::into),
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -10202,6 +10988,8 @@ pub struct FeedbackButtonsElement {
     positive_button: FeedbackButton,
     negative_button: FeedbackButton,
     action_id: Option<String>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`FeedbackButtonsElement`]. Validation runs in [`Self::build`].
@@ -10210,6 +10998,8 @@ pub struct FeedbackButtonsElementBuilder {
     positive_button: Option<FeedbackButton>,
     negative_button: Option<FeedbackButton>,
     action_id: Option<String>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for FeedbackButtonsElementBuilder {
@@ -10218,6 +11008,8 @@ impl Default for FeedbackButtonsElementBuilder {
             positive_button: None,
             negative_button: None,
             action_id: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -10233,6 +11025,8 @@ impl FeedbackButtonsElement {
             positive_button: Some(self.positive_button),
             negative_button: Some(self.negative_button),
             action_id: self.action_id,
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -10248,6 +11042,14 @@ impl FeedbackButtonsElement {
     pub fn action_id(&self) -> Option<&str> {
         self.action_id.as_deref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -10259,6 +11061,12 @@ impl FeedbackButtonsElement {
         map.serialize_entry("negative_button", &self.negative_button)?;
         if let Some(value) = &self.action_id {
             map.serialize_entry("action_id", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -10287,6 +11095,26 @@ impl FeedbackButtonsElementBuilder {
         self.action_id = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -10307,15 +11135,31 @@ impl FeedbackButtonsElementBuilder {
             "FeedbackButtonsElement.negative_button",
         )?;
         let action_id = self.action_id;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("FeedbackButtonsElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
-            &["positive_button", "negative_button", "action_id"],
+            &[
+                "positive_button",
+                "negative_button",
+                "action_id",
+                "disabled",
+                "disabled_reason",
+            ],
             "FeedbackButtonsElement",
         )?;
         let value = FeedbackButtonsElement {
             positive_button,
             negative_button,
             action_id,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -10326,6 +11170,19 @@ impl FeedbackButtonsElementBuilder {
                 "FeedbackButtonsElement.action_id",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "FeedbackButtonsElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "FeedbackButtonsElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -10340,10 +11197,14 @@ impl FromWire for FeedbackButtonsElement {
         let positive_button = wire::field::<FeedbackButton>(&mut map, "positive_button", path)?;
         let negative_button = wire::field::<FeedbackButton>(&mut map, "negative_button", path)?;
         let action_id = wire::field::<String>(&mut map, "action_id", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         FeedbackButtonsElementBuilder {
             positive_button,
             negative_button,
             action_id,
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -10371,6 +11232,8 @@ pub struct FileInputElement {
     action_id: Option<String>,
     filetypes: Option<Vec<String>>,
     max_files: Option<i64>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`FileInputElement`]. Validation runs in [`Self::build`].
@@ -10379,6 +11242,8 @@ pub struct FileInputElementBuilder {
     action_id: Option<String>,
     filetypes: Option<Vec<String>>,
     max_files: Option<i64>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for FileInputElementBuilder {
@@ -10387,6 +11252,8 @@ impl Default for FileInputElementBuilder {
             action_id: None,
             filetypes: None,
             max_files: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -10402,6 +11269,8 @@ impl FileInputElement {
             action_id: self.action_id,
             filetypes: self.filetypes,
             max_files: self.max_files,
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -10416,6 +11285,14 @@ impl FileInputElement {
     /// Borrows or copies `max_files`. Sets the maximum number of files a user can upload.
     pub fn max_files(&self) -> Option<i64> {
         self.max_files
+    }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
     }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
@@ -10432,6 +11309,12 @@ impl FileInputElement {
         }
         if let Some(value) = &self.max_files {
             map.serialize_entry("max_files", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -10482,6 +11365,26 @@ impl FileInputElementBuilder {
         self.max_files = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -10496,15 +11399,31 @@ impl FileInputElementBuilder {
         let action_id = self.action_id;
         let filetypes = self.filetypes;
         let max_files = self.max_files;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("FileInputElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
-            &["action_id", "filetypes", "max_files"],
+            &[
+                "action_id",
+                "filetypes",
+                "max_files",
+                "disabled",
+                "disabled_reason",
+            ],
             "FileInputElement",
         )?;
         let value = FileInputElement {
             action_id,
             filetypes,
             max_files,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -10531,6 +11450,19 @@ impl FileInputElementBuilder {
                 ));
             }
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "FileInputElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "FileInputElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -10545,10 +11477,14 @@ impl FromWire for FileInputElement {
         let action_id = wire::field::<String>(&mut map, "action_id", path)?;
         let filetypes = wire::field::<Vec<String>>(&mut map, "filetypes", path)?;
         let max_files = wire::field::<i64>(&mut map, "max_files", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         FileInputElementBuilder {
             action_id,
             filetypes,
             max_files,
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -10580,6 +11516,8 @@ pub struct IconButtonElement {
     confirm: Option<ConfirmationDialogue>,
     accessibility_label: Option<String>,
     visible_to_user_ids: Option<Vec<String>>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`IconButtonElement`]. Validation runs in [`Self::build`].
@@ -10592,6 +11530,8 @@ pub struct IconButtonElementBuilder {
     confirm: Option<ConfirmationDialogue>,
     accessibility_label: Option<String>,
     visible_to_user_ids: Option<Vec<String>>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for IconButtonElementBuilder {
@@ -10604,6 +11544,8 @@ impl Default for IconButtonElementBuilder {
             confirm: None,
             accessibility_label: None,
             visible_to_user_ids: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -10623,6 +11565,8 @@ impl IconButtonElement {
             confirm: self.confirm,
             accessibility_label: self.accessibility_label,
             visible_to_user_ids: self.visible_to_user_ids,
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -10654,6 +11598,14 @@ impl IconButtonElement {
     pub fn visible_to_user_ids(&self) -> Option<&[String]> {
         self.visible_to_user_ids.as_deref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -10677,6 +11629,12 @@ impl IconButtonElement {
         }
         if let Some(value) = &self.visible_to_user_ids {
             map.serialize_entry("visible_to_user_ids", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -10757,6 +11715,26 @@ impl IconButtonElementBuilder {
         self.visible_to_user_ids = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -10780,6 +11758,14 @@ impl IconButtonElementBuilder {
         let confirm = self.confirm;
         let accessibility_label = self.accessibility_label;
         let visible_to_user_ids = self.visible_to_user_ids;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("IconButtonElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -10790,6 +11776,8 @@ impl IconButtonElementBuilder {
                 "confirm",
                 "accessibility_label",
                 "visible_to_user_ids",
+                "disabled",
+                "disabled_reason",
             ],
             "IconButtonElement",
         )?;
@@ -10801,6 +11789,8 @@ impl IconButtonElementBuilder {
             confirm,
             accessibility_label,
             visible_to_user_ids,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -10835,6 +11825,19 @@ impl IconButtonElementBuilder {
                 "IconButtonElement.visible_to_user_ids",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "IconButtonElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "IconButtonElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -10858,6 +11861,8 @@ impl FromWire for IconButtonElement {
         let accessibility_label = wire::field::<String>(&mut map, "accessibility_label", path)?;
         let visible_to_user_ids =
             wire::field::<Vec<String>>(&mut map, "visible_to_user_ids", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         IconButtonElementBuilder {
             text: text.map(Into::into),
             icon,
@@ -10866,6 +11871,8 @@ impl FromWire for IconButtonElement {
             confirm,
             accessibility_label,
             visible_to_user_ids,
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -11076,6 +12083,8 @@ pub struct NumberInputElement {
     dispatch_action_config: Option<DispatchActionConfiguration>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainText>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`NumberInputElement`]. Validation runs in [`Self::build`].
@@ -11089,6 +12098,8 @@ pub struct NumberInputElementBuilder {
     dispatch_action_config: Option<DispatchActionConfiguration>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainTextInput>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for NumberInputElementBuilder {
@@ -11102,6 +12113,8 @@ impl Default for NumberInputElementBuilder {
             dispatch_action_config: None,
             focus_on_load: None,
             placeholder: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -11122,6 +12135,8 @@ impl NumberInputElement {
             dispatch_action_config: self.dispatch_action_config,
             focus_on_load: self.focus_on_load,
             placeholder: self.placeholder.map(Into::into),
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -11157,6 +12172,14 @@ impl NumberInputElement {
     pub fn placeholder(&self) -> Option<&PlainText> {
         self.placeholder.as_ref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -11185,6 +12208,12 @@ impl NumberInputElement {
         }
         if let Some(value) = &self.placeholder {
             map.serialize_entry("placeholder", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -11268,6 +12297,26 @@ impl NumberInputElementBuilder {
         self.placeholder = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -11296,6 +12345,14 @@ impl NumberInputElementBuilder {
                     .map_err(|e| e.at("NumberInputElement.placeholder"))
             })
             .transpose()?;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("NumberInputElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -11307,6 +12364,8 @@ impl NumberInputElementBuilder {
                 "dispatch_action_config",
                 "focus_on_load",
                 "placeholder",
+                "disabled",
+                "disabled_reason",
             ],
             "NumberInputElement",
         )?;
@@ -11319,6 +12378,8 @@ impl NumberInputElementBuilder {
             dispatch_action_config,
             focus_on_load,
             placeholder,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -11337,6 +12398,19 @@ impl NumberInputElementBuilder {
                 "NumberInputElement.placeholder",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "NumberInputElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "NumberInputElement.disabled",
+        )?;
         let wire = serde_json::to_value(&value).map_err(|e| {
             ValidationError::new(
                 ErrorCategory::TypeMismatch,
@@ -11366,6 +12440,8 @@ impl FromWire for NumberInputElement {
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
         crate::rules::coerce_text(map.get_mut("placeholder"), "plain_text");
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         NumberInputElementBuilder {
             action_id,
             is_decimal_allowed,
@@ -11375,6 +12451,8 @@ impl FromWire for NumberInputElement {
             dispatch_action_config,
             focus_on_load,
             placeholder: placeholder.map(Into::into),
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -11402,6 +12480,8 @@ pub struct OverflowElement {
     action_id: Option<String>,
     options: Vec<SelectOption>,
     confirm: Option<ConfirmationDialogue>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`OverflowElement`]. Validation runs in [`Self::build`].
@@ -11410,6 +12490,8 @@ pub struct OverflowElementBuilder {
     action_id: Option<String>,
     options: Option<Vec<SelectOption>>,
     confirm: Option<ConfirmationDialogue>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for OverflowElementBuilder {
@@ -11418,6 +12500,8 @@ impl Default for OverflowElementBuilder {
             action_id: None,
             options: None,
             confirm: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -11433,6 +12517,8 @@ impl OverflowElement {
             action_id: self.action_id,
             options: Some(self.options),
             confirm: self.confirm,
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -11448,6 +12534,14 @@ impl OverflowElement {
     pub fn confirm(&self) -> Option<&ConfirmationDialogue> {
         self.confirm.as_ref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -11461,6 +12555,12 @@ impl OverflowElement {
         map.serialize_entry("options", &self.options)?;
         if let Some(value) = &self.confirm {
             map.serialize_entry("confirm", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -11504,6 +12604,26 @@ impl OverflowElementBuilder {
         self.confirm = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -11518,15 +12638,31 @@ impl OverflowElementBuilder {
         let action_id = self.action_id;
         let options = wire::required(self.options, "OverflowElement.options")?;
         let confirm = self.confirm;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("OverflowElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
-            &["action_id", "options", "confirm"],
+            &[
+                "action_id",
+                "options",
+                "confirm",
+                "disabled",
+                "disabled_reason",
+            ],
             "OverflowElement",
         )?;
         let value = OverflowElement {
             action_id,
             options,
             confirm,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -11541,6 +12677,19 @@ impl OverflowElementBuilder {
             let v = &value.options;
             crate::rules::length(v.len(), Some(1), Some(5), "OverflowElement.options")?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "OverflowElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "OverflowElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -11555,10 +12704,14 @@ impl FromWire for OverflowElement {
         let action_id = wire::field::<String>(&mut map, "action_id", path)?;
         let options = wire::field::<Vec<SelectOption>>(&mut map, "options", path)?;
         let confirm = wire::field::<ConfirmationDialogue>(&mut map, "confirm", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         OverflowElementBuilder {
             action_id,
             options,
             confirm,
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -11591,6 +12744,8 @@ pub struct PlainTextInputElement {
     dispatch_action_config: Option<DispatchActionConfiguration>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainText>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`PlainTextInputElement`]. Validation runs in [`Self::build`].
@@ -11604,6 +12759,8 @@ pub struct PlainTextInputElementBuilder {
     dispatch_action_config: Option<DispatchActionConfiguration>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainTextInput>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for PlainTextInputElementBuilder {
@@ -11617,6 +12774,8 @@ impl Default for PlainTextInputElementBuilder {
             dispatch_action_config: None,
             focus_on_load: None,
             placeholder: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -11637,6 +12796,8 @@ impl PlainTextInputElement {
             dispatch_action_config: self.dispatch_action_config,
             focus_on_load: self.focus_on_load,
             placeholder: self.placeholder.map(Into::into),
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -11672,6 +12833,14 @@ impl PlainTextInputElement {
     pub fn placeholder(&self) -> Option<&PlainText> {
         self.placeholder.as_ref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -11702,6 +12871,12 @@ impl PlainTextInputElement {
         }
         if let Some(value) = &self.placeholder {
             map.serialize_entry("placeholder", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -11790,6 +12965,26 @@ impl PlainTextInputElementBuilder {
         self.placeholder = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -11815,6 +13010,14 @@ impl PlainTextInputElementBuilder {
                     .map_err(|e| e.at("PlainTextInputElement.placeholder"))
             })
             .transpose()?;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("PlainTextInputElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -11826,6 +13029,8 @@ impl PlainTextInputElementBuilder {
                 "dispatch_action_config",
                 "focus_on_load",
                 "placeholder",
+                "disabled",
+                "disabled_reason",
             ],
             "PlainTextInputElement",
         )?;
@@ -11838,6 +13043,8 @@ impl PlainTextInputElementBuilder {
             dispatch_action_config,
             focus_on_load,
             placeholder,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -11888,6 +13095,19 @@ impl PlainTextInputElementBuilder {
                 "PlainTextInputElement.placeholder",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "PlainTextInputElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "PlainTextInputElement.disabled",
+        )?;
         let wire = serde_json::to_value(&value).map_err(|e| {
             ValidationError::new(
                 ErrorCategory::TypeMismatch,
@@ -11917,6 +13137,8 @@ impl FromWire for PlainTextInputElement {
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
         crate::rules::coerce_text(map.get_mut("placeholder"), "plain_text");
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         PlainTextInputElementBuilder {
             action_id,
             initial_value,
@@ -11926,6 +13148,8 @@ impl FromWire for PlainTextInputElement {
             dispatch_action_config,
             focus_on_load,
             placeholder: placeholder.map(Into::into),
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -11955,6 +13179,8 @@ pub struct RadioButtonsElement {
     initial_option: Option<SelectOption>,
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`RadioButtonsElement`]. Validation runs in [`Self::build`].
@@ -11965,6 +13191,8 @@ pub struct RadioButtonsElementBuilder {
     initial_option: Option<SelectOption>,
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for RadioButtonsElementBuilder {
@@ -11975,6 +13203,8 @@ impl Default for RadioButtonsElementBuilder {
             initial_option: None,
             confirm: None,
             focus_on_load: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -11992,6 +13222,8 @@ impl RadioButtonsElement {
             initial_option: self.initial_option,
             confirm: self.confirm,
             focus_on_load: self.focus_on_load,
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -12015,6 +13247,14 @@ impl RadioButtonsElement {
     pub fn focus_on_load(&self) -> Option<bool> {
         self.focus_on_load
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -12034,6 +13274,12 @@ impl RadioButtonsElement {
         }
         if let Some(value) = &self.focus_on_load {
             map.serialize_entry("focus_on_load", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -12097,6 +13343,26 @@ impl RadioButtonsElementBuilder {
         self.focus_on_load = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -12113,6 +13379,14 @@ impl RadioButtonsElementBuilder {
         let initial_option = self.initial_option;
         let confirm = self.confirm;
         let focus_on_load = self.focus_on_load;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("RadioButtonsElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -12121,6 +13395,8 @@ impl RadioButtonsElementBuilder {
                 "initial_option",
                 "confirm",
                 "focus_on_load",
+                "disabled",
+                "disabled_reason",
             ],
             "RadioButtonsElement",
         )?;
@@ -12130,6 +13406,8 @@ impl RadioButtonsElementBuilder {
             initial_option,
             confirm,
             focus_on_load,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -12144,6 +13422,19 @@ impl RadioButtonsElementBuilder {
             let v = &value.options;
             crate::rules::length(v.len(), Some(1), Some(10), "RadioButtonsElement.options")?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "RadioButtonsElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "RadioButtonsElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -12160,12 +13451,16 @@ impl FromWire for RadioButtonsElement {
         let initial_option = wire::field::<SelectOption>(&mut map, "initial_option", path)?;
         let confirm = wire::field::<ConfirmationDialogue>(&mut map, "confirm", path)?;
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         RadioButtonsElementBuilder {
             action_id,
             options,
             initial_option,
             confirm,
             focus_on_load,
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -12197,6 +13492,8 @@ pub struct RichTextInputElement {
     placeholder: Option<PlainText>,
     min_lines: Option<i64>,
     max_lines: Option<i64>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`RichTextInputElement`]. Validation runs in [`Self::build`].
@@ -12209,6 +13506,8 @@ pub struct RichTextInputElementBuilder {
     placeholder: Option<PlainTextInput>,
     min_lines: Option<i64>,
     max_lines: Option<i64>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for RichTextInputElementBuilder {
@@ -12221,6 +13520,8 @@ impl Default for RichTextInputElementBuilder {
             placeholder: None,
             min_lines: None,
             max_lines: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -12240,6 +13541,8 @@ impl RichTextInputElement {
             placeholder: self.placeholder.map(Into::into),
             min_lines: self.min_lines,
             max_lines: self.max_lines,
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -12271,6 +13574,14 @@ impl RichTextInputElement {
     pub fn max_lines(&self) -> Option<i64> {
         self.max_lines
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -12296,6 +13607,12 @@ impl RichTextInputElement {
         }
         if let Some(value) = &self.max_lines {
             map.serialize_entry("max_lines", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -12369,6 +13686,26 @@ impl RichTextInputElementBuilder {
         self.max_lines = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -12393,6 +13730,14 @@ impl RichTextInputElementBuilder {
             .transpose()?;
         let min_lines = self.min_lines;
         let max_lines = self.max_lines;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("RichTextInputElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -12403,6 +13748,8 @@ impl RichTextInputElementBuilder {
                 "placeholder",
                 "min_lines",
                 "max_lines",
+                "disabled",
+                "disabled_reason",
             ],
             "RichTextInputElement",
         )?;
@@ -12414,6 +13761,8 @@ impl RichTextInputElementBuilder {
             placeholder,
             min_lines,
             max_lines,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         {
@@ -12465,6 +13814,19 @@ impl RichTextInputElementBuilder {
                 ));
             }
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "RichTextInputElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "RichTextInputElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -12485,6 +13847,8 @@ impl FromWire for RichTextInputElement {
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
         let min_lines = wire::field::<i64>(&mut map, "min_lines", path)?;
         let max_lines = wire::field::<i64>(&mut map, "max_lines", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         RichTextInputElementBuilder {
             action_id,
             initial_value,
@@ -12493,6 +13857,8 @@ impl FromWire for RichTextInputElement {
             placeholder: placeholder.map(Into::into),
             min_lines,
             max_lines,
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -12525,6 +13891,8 @@ pub struct StaticMultiSelectElement {
     max_selected_items: Option<i64>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainText>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`StaticMultiSelectElement`]. Validation runs in [`Self::build`].
@@ -12538,6 +13906,8 @@ pub struct StaticMultiSelectElementBuilder {
     max_selected_items: Option<i64>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainTextInput>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for StaticMultiSelectElementBuilder {
@@ -12551,6 +13921,8 @@ impl Default for StaticMultiSelectElementBuilder {
             max_selected_items: None,
             focus_on_load: None,
             placeholder: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -12571,6 +13943,8 @@ impl StaticMultiSelectElement {
             max_selected_items: self.max_selected_items,
             focus_on_load: self.focus_on_load,
             placeholder: self.placeholder.map(Into::into),
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -12606,6 +13980,14 @@ impl StaticMultiSelectElement {
     pub fn placeholder(&self) -> Option<&PlainText> {
         self.placeholder.as_ref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -12636,6 +14018,12 @@ impl StaticMultiSelectElement {
         }
         if let Some(value) = &self.placeholder {
             map.serialize_entry("placeholder", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -12758,6 +14146,26 @@ impl StaticMultiSelectElementBuilder {
         self.placeholder = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -12783,6 +14191,14 @@ impl StaticMultiSelectElementBuilder {
                     .map_err(|e| e.at("StaticMultiSelectElement.placeholder"))
             })
             .transpose()?;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("StaticMultiSelectElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -12794,6 +14210,8 @@ impl StaticMultiSelectElementBuilder {
                 "max_selected_items",
                 "focus_on_load",
                 "placeholder",
+                "disabled",
+                "disabled_reason",
             ],
             "StaticMultiSelectElement",
         )?;
@@ -12806,6 +14224,8 @@ impl StaticMultiSelectElementBuilder {
             max_selected_items,
             focus_on_load,
             placeholder,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -12849,6 +14269,19 @@ impl StaticMultiSelectElementBuilder {
                 "StaticMultiSelectElement.placeholder",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "StaticMultiSelectElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "StaticMultiSelectElement.disabled",
+        )?;
         let wire = serde_json::to_value(&value).map_err(|e| {
             ValidationError::new(
                 ErrorCategory::TypeMismatch,
@@ -12881,6 +14314,8 @@ impl FromWire for StaticMultiSelectElement {
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
         crate::rules::coerce_text(map.get_mut("placeholder"), "plain_text");
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         StaticMultiSelectElementBuilder {
             action_id,
             options,
@@ -12890,6 +14325,8 @@ impl FromWire for StaticMultiSelectElement {
             max_selected_items,
             focus_on_load,
             placeholder: placeholder.map(Into::into),
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -12921,6 +14358,8 @@ pub struct StaticSelectElement {
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainText>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`StaticSelectElement`]. Validation runs in [`Self::build`].
@@ -12933,6 +14372,8 @@ pub struct StaticSelectElementBuilder {
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainTextInput>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for StaticSelectElementBuilder {
@@ -12945,6 +14386,8 @@ impl Default for StaticSelectElementBuilder {
             confirm: None,
             focus_on_load: None,
             placeholder: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -12964,6 +14407,8 @@ impl StaticSelectElement {
             confirm: self.confirm,
             focus_on_load: self.focus_on_load,
             placeholder: self.placeholder.map(Into::into),
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -12995,6 +14440,14 @@ impl StaticSelectElement {
     pub fn placeholder(&self) -> Option<&PlainText> {
         self.placeholder.as_ref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -13022,6 +14475,12 @@ impl StaticSelectElement {
         }
         if let Some(value) = &self.placeholder {
             map.serialize_entry("placeholder", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -13122,6 +14581,26 @@ impl StaticSelectElementBuilder {
         self.placeholder = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -13146,6 +14625,14 @@ impl StaticSelectElementBuilder {
                     .map_err(|e| e.at("StaticSelectElement.placeholder"))
             })
             .transpose()?;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("StaticSelectElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -13156,6 +14643,8 @@ impl StaticSelectElementBuilder {
                 "confirm",
                 "focus_on_load",
                 "placeholder",
+                "disabled",
+                "disabled_reason",
             ],
             "StaticSelectElement",
         )?;
@@ -13167,6 +14656,8 @@ impl StaticSelectElementBuilder {
             confirm,
             focus_on_load,
             placeholder,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -13196,6 +14687,19 @@ impl StaticSelectElementBuilder {
                 "StaticSelectElement.placeholder",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "StaticSelectElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "StaticSelectElement.disabled",
+        )?;
         let wire = serde_json::to_value(&value).map_err(|e| {
             ValidationError::new(
                 ErrorCategory::TypeMismatch,
@@ -13223,6 +14727,8 @@ impl FromWire for StaticSelectElement {
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
         crate::rules::coerce_text(map.get_mut("placeholder"), "plain_text");
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         StaticSelectElementBuilder {
             action_id,
             options,
@@ -13231,6 +14737,8 @@ impl FromWire for StaticSelectElement {
             confirm,
             focus_on_load,
             placeholder: placeholder.map(Into::into),
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -13261,6 +14769,8 @@ pub struct TimePickerElement {
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainText>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`TimePickerElement`]. Validation runs in [`Self::build`].
@@ -13272,6 +14782,8 @@ pub struct TimePickerElementBuilder {
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainTextInput>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for TimePickerElementBuilder {
@@ -13283,6 +14795,8 @@ impl Default for TimePickerElementBuilder {
             confirm: None,
             focus_on_load: None,
             placeholder: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -13301,6 +14815,8 @@ impl TimePickerElement {
             confirm: self.confirm,
             focus_on_load: self.focus_on_load,
             placeholder: self.placeholder.map(Into::into),
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -13328,6 +14844,14 @@ impl TimePickerElement {
     pub fn placeholder(&self) -> Option<&PlainText> {
         self.placeholder.as_ref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -13352,6 +14876,12 @@ impl TimePickerElement {
         }
         if let Some(value) = &self.placeholder {
             map.serialize_entry("placeholder", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -13420,6 +14950,26 @@ impl TimePickerElementBuilder {
         self.placeholder = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -13443,6 +14993,14 @@ impl TimePickerElementBuilder {
                     .map_err(|e| e.at("TimePickerElement.placeholder"))
             })
             .transpose()?;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("TimePickerElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -13452,6 +15010,8 @@ impl TimePickerElementBuilder {
                 "confirm",
                 "focus_on_load",
                 "placeholder",
+                "disabled",
+                "disabled_reason",
             ],
             "TimePickerElement",
         )?;
@@ -13462,6 +15022,8 @@ impl TimePickerElementBuilder {
             confirm,
             focus_on_load,
             placeholder,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -13480,6 +15042,19 @@ impl TimePickerElementBuilder {
                 "TimePickerElement.placeholder",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "TimePickerElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "TimePickerElement.disabled",
+        )?;
         let wire = serde_json::to_value(&value).map_err(|e| {
             ValidationError::new(
                 ErrorCategory::TypeMismatch,
@@ -13506,6 +15081,8 @@ impl FromWire for TimePickerElement {
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
         crate::rules::coerce_text(map.get_mut("placeholder"), "plain_text");
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         TimePickerElementBuilder {
             action_id,
             initial_time,
@@ -13513,6 +15090,8 @@ impl FromWire for TimePickerElement {
             confirm,
             focus_on_load,
             placeholder: placeholder.map(Into::into),
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -13542,6 +15121,8 @@ pub struct UrlInputElement {
     dispatch_action_config: Option<DispatchActionConfiguration>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainText>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`UrlInputElement`]. Validation runs in [`Self::build`].
@@ -13552,6 +15133,8 @@ pub struct UrlInputElementBuilder {
     dispatch_action_config: Option<DispatchActionConfiguration>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainTextInput>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for UrlInputElementBuilder {
@@ -13562,6 +15145,8 @@ impl Default for UrlInputElementBuilder {
             dispatch_action_config: None,
             focus_on_load: None,
             placeholder: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -13579,6 +15164,8 @@ impl UrlInputElement {
             dispatch_action_config: self.dispatch_action_config,
             focus_on_load: self.focus_on_load,
             placeholder: self.placeholder.map(Into::into),
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -13602,6 +15189,14 @@ impl UrlInputElement {
     pub fn placeholder(&self) -> Option<&PlainText> {
         self.placeholder.as_ref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -13623,6 +15218,12 @@ impl UrlInputElement {
         }
         if let Some(value) = &self.placeholder {
             map.serialize_entry("placeholder", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -13681,6 +15282,26 @@ impl UrlInputElementBuilder {
         self.placeholder = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -13700,6 +15321,14 @@ impl UrlInputElementBuilder {
             .placeholder
             .map(|v| v.resolve().map_err(|e| e.at("UrlInputElement.placeholder")))
             .transpose()?;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("UrlInputElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -13708,6 +15337,8 @@ impl UrlInputElementBuilder {
                 "dispatch_action_config",
                 "focus_on_load",
                 "placeholder",
+                "disabled",
+                "disabled_reason",
             ],
             "UrlInputElement",
         )?;
@@ -13717,6 +15348,8 @@ impl UrlInputElementBuilder {
             dispatch_action_config,
             focus_on_load,
             placeholder,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -13735,6 +15368,19 @@ impl UrlInputElementBuilder {
                 "UrlInputElement.placeholder",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "UrlInputElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "UrlInputElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -13753,12 +15399,16 @@ impl FromWire for UrlInputElement {
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
         crate::rules::coerce_text(map.get_mut("placeholder"), "plain_text");
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         UrlInputElementBuilder {
             action_id,
             initial_value,
             dispatch_action_config,
             focus_on_load,
             placeholder: placeholder.map(Into::into),
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -13789,6 +15439,8 @@ pub struct UserMultiSelectElement {
     max_selected_items: Option<i64>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainText>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`UserMultiSelectElement`]. Validation runs in [`Self::build`].
@@ -13800,6 +15452,8 @@ pub struct UserMultiSelectElementBuilder {
     max_selected_items: Option<i64>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainTextInput>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for UserMultiSelectElementBuilder {
@@ -13811,6 +15465,8 @@ impl Default for UserMultiSelectElementBuilder {
             max_selected_items: None,
             focus_on_load: None,
             placeholder: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -13829,6 +15485,8 @@ impl UserMultiSelectElement {
             max_selected_items: self.max_selected_items,
             focus_on_load: self.focus_on_load,
             placeholder: self.placeholder.map(Into::into),
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -13856,6 +15514,14 @@ impl UserMultiSelectElement {
     pub fn placeholder(&self) -> Option<&PlainText> {
         self.placeholder.as_ref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -13880,6 +15546,12 @@ impl UserMultiSelectElement {
         }
         if let Some(value) = &self.placeholder {
             map.serialize_entry("placeholder", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -13960,6 +15632,26 @@ impl UserMultiSelectElementBuilder {
         self.placeholder = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -13983,6 +15675,14 @@ impl UserMultiSelectElementBuilder {
                     .map_err(|e| e.at("UserMultiSelectElement.placeholder"))
             })
             .transpose()?;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("UserMultiSelectElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -13992,6 +15692,8 @@ impl UserMultiSelectElementBuilder {
                 "max_selected_items",
                 "focus_on_load",
                 "placeholder",
+                "disabled",
+                "disabled_reason",
             ],
             "UserMultiSelectElement",
         )?;
@@ -14002,6 +15704,8 @@ impl UserMultiSelectElementBuilder {
             max_selected_items,
             focus_on_load,
             placeholder,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -14029,6 +15733,19 @@ impl UserMultiSelectElementBuilder {
                 "UserMultiSelectElement.placeholder",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "UserMultiSelectElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "UserMultiSelectElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -14047,6 +15764,8 @@ impl FromWire for UserMultiSelectElement {
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
         crate::rules::coerce_text(map.get_mut("placeholder"), "plain_text");
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         UserMultiSelectElementBuilder {
             action_id,
             initial_users,
@@ -14054,6 +15773,8 @@ impl FromWire for UserMultiSelectElement {
             max_selected_items,
             focus_on_load,
             placeholder: placeholder.map(Into::into),
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -14083,6 +15804,8 @@ pub struct UserSelectElement {
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainText>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`UserSelectElement`]. Validation runs in [`Self::build`].
@@ -14093,6 +15816,8 @@ pub struct UserSelectElementBuilder {
     confirm: Option<ConfirmationDialogue>,
     focus_on_load: Option<bool>,
     placeholder: Option<PlainTextInput>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for UserSelectElementBuilder {
@@ -14103,6 +15828,8 @@ impl Default for UserSelectElementBuilder {
             confirm: None,
             focus_on_load: None,
             placeholder: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -14120,6 +15847,8 @@ impl UserSelectElement {
             confirm: self.confirm,
             focus_on_load: self.focus_on_load,
             placeholder: self.placeholder.map(Into::into),
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -14143,6 +15872,14 @@ impl UserSelectElement {
     pub fn placeholder(&self) -> Option<&PlainText> {
         self.placeholder.as_ref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -14164,6 +15901,12 @@ impl UserSelectElement {
         }
         if let Some(value) = &self.placeholder {
             map.serialize_entry("placeholder", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -14222,6 +15965,26 @@ impl UserSelectElementBuilder {
         self.placeholder = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -14244,6 +16007,14 @@ impl UserSelectElementBuilder {
                     .map_err(|e| e.at("UserSelectElement.placeholder"))
             })
             .transpose()?;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("UserSelectElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -14252,6 +16023,8 @@ impl UserSelectElementBuilder {
                 "confirm",
                 "focus_on_load",
                 "placeholder",
+                "disabled",
+                "disabled_reason",
             ],
             "UserSelectElement",
         )?;
@@ -14261,6 +16034,8 @@ impl UserSelectElementBuilder {
             confirm,
             focus_on_load,
             placeholder,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -14279,6 +16054,19 @@ impl UserSelectElementBuilder {
                 "UserSelectElement.placeholder",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "UserSelectElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "UserSelectElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -14296,12 +16084,16 @@ impl FromWire for UserSelectElement {
         let focus_on_load = wire::field::<bool>(&mut map, "focus_on_load", path)?;
         crate::rules::coerce_text(map.get_mut("placeholder"), "plain_text");
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         UserSelectElementBuilder {
             action_id,
             initial_user,
             confirm,
             focus_on_load,
             placeholder: placeholder.map(Into::into),
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()
@@ -14332,6 +16124,8 @@ pub struct WorkflowButtonElement {
     confirm: Option<ConfirmationDialogue>,
     style: Option<ButtonStyle>,
     accessibility_label: Option<String>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainText>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`WorkflowButtonElement`]. Validation runs in [`Self::build`].
@@ -14343,6 +16137,8 @@ pub struct WorkflowButtonElementBuilder {
     confirm: Option<ConfirmationDialogue>,
     style: Option<ButtonStyle>,
     accessibility_label: Option<String>,
+    disabled: Option<bool>,
+    disabled_reason: Option<PlainTextInput>,
     extensions: Map<String, Value>,
 }
 impl Default for WorkflowButtonElementBuilder {
@@ -14354,6 +16150,8 @@ impl Default for WorkflowButtonElementBuilder {
             confirm: None,
             style: None,
             accessibility_label: None,
+            disabled: None,
+            disabled_reason: None,
             extensions: Map::new(),
         }
     }
@@ -14372,6 +16170,8 @@ impl WorkflowButtonElement {
             confirm: self.confirm,
             style: self.style,
             accessibility_label: self.accessibility_label,
+            disabled: self.disabled,
+            disabled_reason: self.disabled_reason.map(Into::into),
             extensions: self.extensions,
         }
     }
@@ -14399,6 +16199,14 @@ impl WorkflowButtonElement {
     pub fn accessibility_label(&self) -> Option<&str> {
         self.accessibility_label.as_deref()
     }
+    /// Borrows or copies `disabled`. Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(&self) -> Option<bool> {
+        self.disabled
+    }
+    /// Borrows or copies `disabled_reason`. Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(&self) -> Option<&PlainText> {
+        self.disabled_reason.as_ref()
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -14417,6 +16225,12 @@ impl WorkflowButtonElement {
         }
         if let Some(value) = &self.accessibility_label {
             map.serialize_entry("accessibility_label", value)?;
+        }
+        if let Some(value) = &self.disabled {
+            map.serialize_entry("disabled", value)?;
+        }
+        if let Some(value) = &self.disabled_reason {
+            map.serialize_entry("disabled_reason", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -14470,6 +16284,26 @@ impl WorkflowButtonElementBuilder {
         self.accessibility_label = None;
         self
     }
+    /// Sets whether interaction is disabled. Omit for Slack's enabled default.
+    pub fn disabled(mut self, value: bool) -> Self {
+        self.disabled = Some(value);
+        self
+    }
+    /// Omits `disabled`, including any model default.
+    pub fn clear_disabled(mut self) -> Self {
+        self.disabled = None;
+        self
+    }
+    /// Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+    pub fn disabled_reason(mut self, value: impl Into<PlainTextInput>) -> Self {
+        self.disabled_reason = Some(value.into());
+        self
+    }
+    /// Omits `disabled_reason`, including any model default.
+    pub fn clear_disabled_reason(mut self) -> Self {
+        self.disabled_reason = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -14492,6 +16326,14 @@ impl WorkflowButtonElementBuilder {
         let confirm = self.confirm;
         let style = self.style;
         let accessibility_label = self.accessibility_label;
+        let disabled = self.disabled;
+        let disabled_reason = self
+            .disabled_reason
+            .map(|v| {
+                v.resolve()
+                    .map_err(|e| e.at("WorkflowButtonElement.disabled_reason"))
+            })
+            .transpose()?;
         wire::extensions(
             &self.extensions,
             &[
@@ -14501,6 +16343,8 @@ impl WorkflowButtonElementBuilder {
                 "confirm",
                 "style",
                 "accessibility_label",
+                "disabled",
+                "disabled_reason",
             ],
             "WorkflowButtonElement",
         )?;
@@ -14511,6 +16355,8 @@ impl WorkflowButtonElementBuilder {
             confirm,
             style,
             accessibility_label,
+            disabled,
+            disabled_reason,
             extensions: self.extensions,
         };
         {
@@ -14539,6 +16385,19 @@ impl WorkflowButtonElementBuilder {
                 "WorkflowButtonElement.accessibility_label",
             )?;
         }
+        if let Some(v) = &value.disabled_reason {
+            crate::rules::length(
+                v.text().chars().count(),
+                None,
+                Some(150),
+                "WorkflowButtonElement.disabled_reason",
+            )?;
+        }
+        crate::rules::control_state(
+            value.disabled(),
+            value.disabled_reason().is_some(),
+            "WorkflowButtonElement.disabled",
+        )?;
         Ok(value)
     }
 }
@@ -14557,6 +16416,8 @@ impl FromWire for WorkflowButtonElement {
         let confirm = wire::field::<ConfirmationDialogue>(&mut map, "confirm", path)?;
         let style = wire::field::<ButtonStyle>(&mut map, "style", path)?;
         let accessibility_label = wire::field::<String>(&mut map, "accessibility_label", path)?;
+        let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
+        let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
         WorkflowButtonElementBuilder {
             text: text.map(Into::into),
             workflow,
@@ -14564,6 +16425,8 @@ impl FromWire for WorkflowButtonElement {
             confirm,
             style,
             accessibility_label,
+            disabled,
+            disabled_reason: disabled_reason.map(Into::into),
             extensions: map,
         }
         .build()

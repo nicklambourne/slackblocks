@@ -58,6 +58,16 @@ final readonly class ButtonElement extends Value implements Element
      */
     public string|null $agentPromptDisplay;
 
+    /** Sets whether interaction is disabled. Omit for Slack's enabled default.
+     * @var bool|null
+     */
+    public bool|null $disabled;
+
+    /** Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+     * @var PlainText|null
+     */
+    public PlainText|null $disabledReason;
+
     /**
      * @param PlainText|string $text Sets the button label.
      * @param string|null $actionId Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
@@ -68,6 +78,8 @@ final readonly class ButtonElement extends Value implements Element
      * @param string|null $accessibilityLabel Sets the label read by screen readers in place of the visible text.
      * @param string|null $agentPrompt Sets a prompt sent to Slackbot when AI is available to the clicking user. The app receives a block_actions payload in either case and must acknowledge it within three seconds.
      * @param string|null $agentPromptDisplay Sets the collapsed Slackbot message text in place of the full prompt. Requires agent_prompt. Omit this field to let Slack use the button text; the full prompt remains expandable.
+     * @param bool|null $disabled Sets whether interaction is disabled. Omit for Slack's enabled default.
+     * @param PlainText|string|null $disabledReason Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
      * @param JsonObject|null $extensions Additional JSON fields; modeled names and type are reserved.
      */
     public function __construct(
@@ -81,6 +93,8 @@ final readonly class ButtonElement extends Value implements Element
         ?JsonObject $extensions = null,
         string|null $agentPrompt = null,
         string|null $agentPromptDisplay = null,
+        bool|null $disabled = null,
+        PlainText|string|null $disabledReason = null,
     ) {
         $this->text = is_string($text) ? new PlainText($text) : $text;
         $this->actionId = $actionId;
@@ -91,6 +105,8 @@ final readonly class ButtonElement extends Value implements Element
         $this->accessibilityLabel = $accessibilityLabel;
         $this->agentPrompt = $agentPrompt;
         $this->agentPromptDisplay = $agentPromptDisplay;
+        $this->disabled = $disabled;
+        $this->disabledReason = is_string($disabledReason) ? new PlainText($disabledReason) : $disabledReason;
         parent::__construct($extensions);
     }
 }

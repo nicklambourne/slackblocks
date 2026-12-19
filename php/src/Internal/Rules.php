@@ -49,6 +49,14 @@ final class Rules
     public static function validate(S\Value $value, \stdClass $wire): void
     {
         $path = Codec::name($value);
+        if (isset($wire->disabled_reason) && property_exists($value, 'disabledReason')) {
+            if (!isset($wire->disabled)) {
+                Validator::fail(C::MissingRequired, $path . '.disabled', 'required with disabled_reason');
+            }
+            if ($wire->disabled !== true) {
+                Validator::fail(C::InvalidUsage, $path . '.disabled', 'disabled_reason requires disabled to be true');
+            }
+        }
         if ($value instanceof S\RichTextCodeBlock) {
             foreach ($wire->elements as $index => $element) {
                 $styledEmoji = $element->type === 'emoji' && isset($element->style);

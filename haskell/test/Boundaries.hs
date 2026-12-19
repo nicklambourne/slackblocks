@@ -5,6 +5,7 @@ import Control.Monad (forM_, unless)
 import Data.Aeson (ToJSON (..), Value (..), object, (.=))
 import Data.List.NonEmpty qualified as NE
 import Data.Map.Strict qualified as Map
+import Data.Maybe (isNothing)
 import Data.Text qualified as T
 import Slackblocks
 
@@ -25,6 +26,21 @@ reject label category path value = case value of
 
 main :: IO ()
 main = do
+  controlLabel <- accept (buildPlainText (plainText "Approve"))
+  let legacyButton = ButtonElementFields controlLabel Nothing Nothing Nothing Nothing Nothing Nothing Nothing Nothing (Map.singleton "future" (Bool False))
+      ButtonElementFields label _ _ _ _ _ _ _ _ extra = legacyButton
+  assert "button constructor and pattern" (label == controlLabel && Map.member "future" extra)
+  originalButton <- accept (buildButtonElement legacyButton)
+  explanation <- accept (buildPlainText (plainText "Pending"))
+  locked <- accept (withButtonElementDisabled (Just True) (Just explanation) originalButton)
+  edited <- accept (buildButtonElement ((inspectButtonElement locked) {buttonElementValue = Just "changed"}))
+  assert "edits preserve state" (buttonElementDisabled edited == Just True && buttonElementDisabledReason edited == Just explanation)
+  unlocked <- accept (withButtonElementDisabled (Just False) Nothing edited)
+  assert "explicit false" (buttonElementDisabled unlocked == Just False && isNothing (buttonElementDisabledReason unlocked))
+  nullControl <- accept (buildButtonElement (legacyButton {buttonElementExtensions = Map.insert "disabled" Null extra}))
+  assert "optional null is absent" (nullControl == originalButton)
+  restored <- accept (withButtonElementDisabled Nothing Nothing locked)
+  assert "state removal preserves extensions" (restored == originalButton)
   let legacyStyle = RichTextStyle (Just False) Nothing Nothing Nothing Nothing Nothing Nothing
       legacyFields = RichTextEmojiFields "wave" (Just 2) Map.empty
       RichTextStyle b _ _ _ _ _ _ = legacyStyle

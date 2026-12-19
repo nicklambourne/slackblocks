@@ -4,6 +4,7 @@ defmodule Slackblocks.Internal.Rules do
   import Slackblocks.Internal.Value, only: [fail: 3]
 
   def validate(name, wire, path, context) do
+    control_state(wire, path)
     local(name, wire, path)
 
     if name == "TaskCardBlock" and context not in [:local, :plan] and wire["status"] == "pending",
@@ -11,6 +12,16 @@ defmodule Slackblocks.Internal.Rules do
 
     :ok
   end
+
+  defp control_state(%{"disabled_reason" => _, "disabled" => true}, _path), do: :ok
+
+  defp control_state(%{"disabled_reason" => _, "disabled" => false}, path),
+    do: fail(:invalid_usage, path ++ ["disabled"], "disabled_reason requires disabled to be true")
+
+  defp control_state(%{"disabled_reason" => _}, path),
+    do: fail(:missing_required, path ++ ["disabled"], "required with disabled_reason")
+
+  defp control_state(_, _), do: :ok
 
   defp local("RichTextCodeBlock", w, p) do
     for {element, index} <- Enum.with_index(w["elements"]),

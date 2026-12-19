@@ -67,7 +67,7 @@ func TestBlockBuilderSendsDirectlyThroughSlackGo(t *testing.T) {
 	section := slackblocks.NewSectionBlock().
 		Text("Hello, world!").
 		BlockID("greeting").
-		Accessory(slackblocks.NewButton().Text("Ask").AgentPrompt("Ask Slackbot").AgentPromptDisplay("Summary"))
+		Accessory(slackblocks.NewButton().Text("Ask").AgentPrompt("Ask Slackbot").AgentPromptDisplay("Summary").Disabled(true).DisabledReason("Pending"))
 	table := slackblocks.NewTableBlock().Rows(
 		[]slackblocks.TableCell{slackblocks.NewRawText().Text("Name")},
 		[]slackblocks.TableCell{slackblocks.NewRawText().Text("Ada")},
@@ -94,7 +94,7 @@ func TestBlockBuilderSendsDirectlyThroughSlackGo(t *testing.T) {
 		slackapi.MsgOptionText("Hello from slackblocks!", false),
 		slackapi.MsgOptionBlocks(section, table, slackblocks.NewRichTextBlock().Elements(
 			slackblocks.NewRichTextSection().Elements(slackblocks.NewRichTextDate().Timestamp(0).Format("{date_long}").Timezone("Australia/Sydney").Style(slackblocks.RichTextStyle{"code": false, "underline": false})),
-		)),
+		), slackblocks.NewActionsBlock().Elements(slackblocks.NewButton().Text("Ready").Disabled(false))),
 	)
 	if err != nil {
 		t.Fatal(err)
@@ -107,7 +107,7 @@ func TestBlockBuilderSendsDirectlyThroughSlackGo(t *testing.T) {
 	if err := json.Unmarshal([]byte(received.Get("blocks")), &blocks); err != nil {
 		t.Fatal(err)
 	}
-	if len(blocks) != 3 || blocks[0]["block_id"] != "greeting" {
+	if len(blocks) != 4 || blocks[0]["block_id"] != "greeting" {
 		t.Fatalf("blocks were not preserved: %#v", blocks)
 	}
 	if blocks[1]["type"] != "table" || blocks[1]["rows"] == nil {
@@ -118,6 +118,11 @@ func TestBlockBuilderSendsDirectlyThroughSlackGo(t *testing.T) {
 		t.Fatalf("SDK dropped date fields: %#v", inline)
 	}
 	prompt := blocks[0]["accessory"].(map[string]any)
+	reason := prompt["disabled_reason"].(map[string]any)
+	enabled := blocks[3]["elements"].([]any)[0].(map[string]any)
+	if prompt["disabled"] != true || reason["type"] != "plain_text" || reason["text"] != "Pending" || enabled["disabled"] != false {
+		t.Fatalf("SDK dropped control fields: %#v %#v", prompt, enabled)
+	}
 	if prompt["agent_prompt"] != "Ask Slackbot" || prompt["agent_prompt_display"] != "Summary" {
 		t.Fatalf("SDK dropped prompt fields: %#v", prompt)
 	}

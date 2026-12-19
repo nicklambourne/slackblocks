@@ -56,7 +56,9 @@
 		"Confirm",
 		"AccessibilityLabel",
 		"AgentPrompt",
-		"AgentPromptDisplay"
+		"AgentPromptDisplay",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewCardBlock": [
 		"HeroImage",
@@ -79,7 +81,9 @@
 		"Confirm",
 		"MaxSelectedItems",
 		"FocusOnLoad",
-		"Placeholder"
+		"Placeholder",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewChannelSelect": [
 		"ActionID",
@@ -87,7 +91,9 @@
 		"ResponseURLEnabled",
 		"Confirm",
 		"FocusOnLoad",
-		"Placeholder"
+		"Placeholder",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewChartSegment": [
 		"Label",
@@ -98,7 +104,9 @@
 		"Options",
 		"InitialOptions",
 		"Confirm",
-		"FocusOnLoad"
+		"FocusOnLoad",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewColumnSettings": [
 		"Align",
@@ -144,7 +152,9 @@
 		"Confirm",
 		"MaxSelectedItems",
 		"FocusOnLoad",
-		"Placeholder"
+		"Placeholder",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewConversationSelect": [
 		"ActionID",
@@ -154,7 +164,9 @@
 		"ResponseURLEnabled",
 		"Confirm",
 		"FocusOnLoad",
-		"Placeholder"
+		"Placeholder",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewDataPoint": [
 		"Label",
@@ -181,13 +193,17 @@
 		"InitialDate",
 		"Confirm",
 		"FocusOnLoad",
-		"Placeholder"
+		"Placeholder",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewDateTimePicker": [
 		"ActionID",
 		"InitialDateTime",
 		"Confirm",
-		"FocusOnLoad"
+		"FocusOnLoad",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewDispatchActionConfiguration": [
 		"TriggerActionsOn"
@@ -200,7 +216,9 @@
 		"InitialValue",
 		"DispatchActionConfig",
 		"FocusOnLoad",
-		"Placeholder"
+		"Placeholder",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewExternalMultiSelect": [
 		"ActionID",
@@ -209,7 +227,9 @@
 		"Confirm",
 		"MaxSelectedItems",
 		"FocusOnLoad",
-		"Placeholder"
+		"Placeholder",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewExternalSelect": [
 		"ActionID",
@@ -217,7 +237,9 @@
 		"InitialOption",
 		"Confirm",
 		"FocusOnLoad",
-		"Placeholder"
+		"Placeholder",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewFeedbackButton": [
 		"Text",
@@ -227,7 +249,9 @@
 	"NewFeedbackButtons": [
 		"PositiveButton",
 		"NegativeButton",
-		"ActionID"
+		"ActionID",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewFileBlock": [
 		"ExternalID",
@@ -237,7 +261,9 @@
 	"NewFileInput": [
 		"ActionID",
 		"Filetypes",
-		"MaxFiles"
+		"MaxFiles",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewHeaderBlock": [
 		"Text",
@@ -256,7 +282,9 @@
 		"Value",
 		"Confirm",
 		"AccessibilityLabel",
-		"VisibleToUserIDs"
+		"VisibleToUserIDs",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewImageBlock": [
 		"ImageURL",
@@ -348,7 +376,9 @@
 		"MaxValue",
 		"DispatchActionConfig",
 		"FocusOnLoad",
-		"Placeholder"
+		"Placeholder",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewOption": [
 		"Text",
@@ -363,7 +393,9 @@
 	"NewOverflow": [
 		"ActionID",
 		"Options",
-		"Confirm"
+		"Confirm",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewPieChart": [
 		"Segments"
@@ -380,7 +412,9 @@
 		"MaxLength",
 		"DispatchActionConfig",
 		"FocusOnLoad",
-		"Placeholder"
+		"Placeholder",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewPlanBlock": [
 		"Title",
@@ -392,7 +426,9 @@
 		"Options",
 		"InitialOption",
 		"Confirm",
-		"FocusOnLoad"
+		"FocusOnLoad",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewRawNumber": [
 		"Value",
@@ -454,7 +490,9 @@
 		"FocusOnLoad",
 		"Placeholder",
 		"MinLines",
-		"MaxLines"
+		"MaxLines",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewRichTextLink": [
 		"URL",
@@ -505,7 +543,9 @@
 		"Confirm",
 		"MaxSelectedItems",
 		"FocusOnLoad",
-		"Placeholder"
+		"Placeholder",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewStaticSelect": [
 		"ActionID",
@@ -514,7 +554,9 @@
 		"InitialOption",
 		"Confirm",
 		"FocusOnLoad",
-		"Placeholder"
+		"Placeholder",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewTableBlock": [
 		"Rows",
@@ -536,7 +578,9 @@
 		"Timezone",
 		"Confirm",
 		"FocusOnLoad",
-		"Placeholder"
+		"Placeholder",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewTrigger": [
 		"URL",
@@ -547,7 +591,9 @@
 		"InitialValue",
 		"DispatchActionConfig",
 		"FocusOnLoad",
-		"Placeholder"
+		"Placeholder",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewURLSource": [
 		"URL",
@@ -559,14 +605,18 @@
 		"Confirm",
 		"MaxSelectedItems",
 		"FocusOnLoad",
-		"Placeholder"
+		"Placeholder",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewUserSelect": [
 		"ActionID",
 		"InitialUser",
 		"Confirm",
 		"FocusOnLoad",
-		"Placeholder"
+		"Placeholder",
+		"Disabled",
+		"DisabledReason"
 	],
 	"NewVideoBlock": [
 		"AltText",
@@ -600,6 +650,8 @@
 		"ActionID",
 		"Confirm",
 		"Style",
-		"AccessibilityLabel"
+		"AccessibilityLabel",
+		"Disabled",
+		"DisabledReason"
 	]
 }

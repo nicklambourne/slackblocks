@@ -74,6 +74,7 @@ const (
 	limitDatePickerPlaceholderMaxLength                         = 150   // date_picker.placeholder.max_length
 	limitDispatchActionConfigurationTriggerActionsOnMaxItems    = 2     // dispatch_action_configuration.trigger_actions_on.max_items
 	limitDispatchActionConfigurationTriggerActionsOnMinItems    = 1     // dispatch_action_configuration.trigger_actions_on.min_items
+	limitElementDisabledReasonMaxLength                         = 150   // element.disabled_reason.max_length
 	limitEmailInputPlaceholderMaxLength                         = 150   // email_input.placeholder.max_length
 	limitFeedbackButtonAccessibilityLabelMaxLength              = 75    // feedback_button.accessibility_label.max_length
 	limitFeedbackButtonTextMaxLength                            = 75    // feedback_button.text.max_length

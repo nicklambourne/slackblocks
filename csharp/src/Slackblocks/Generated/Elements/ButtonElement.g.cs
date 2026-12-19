@@ -35,7 +35,33 @@ public sealed partial class ButtonElement : global::Slackblocks.SlackObject, glo
         global::Slackblocks.Objects.Confirmation? confirm,
         string? accessibilityLabel,
         global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields)
-        : this(text, actionId, url, value, style, confirm, accessibilityLabel, additionalFields, null, null)
+        : this(text, actionId, url, value, style, confirm, accessibilityLabel, additionalFields, null, null, null, null)
+    {
+    }
+
+    /// <summary>Preserves the original constructor for compiled consumers.</summary>
+    /// <param name="text">The button label. Required. Slack allows at most 75 characters. A string is sent as a <c>plain_text</c> text object.</param>
+    /// <param name="actionId">The identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block. Slack allows at most 255 characters.</param>
+    /// <param name="url">A URL opened in the user's browser when the button is clicked. Slack still sends an interaction payload. Slack allows at most 3000 characters.</param>
+    /// <param name="value">The application-defined value sent in interaction payloads. Slack allows at most 2000 characters.</param>
+    /// <param name="style">The button's emphasis. Omit it for the default neutral style.</param>
+    /// <param name="confirm">A confirmation dialog shown before the action is sent.</param>
+    /// <param name="accessibilityLabel">The label read by screen readers in place of the visible text. Slack allows at most 75 characters.</param>
+    /// <param name="agentPrompt">A prompt sent to Slackbot when AI is available to the clicking user. The app receives a block_actions payload in either case and must acknowledge it within three seconds. Slack allows at most 4000 characters.</param>
+    /// <param name="agentPromptDisplay">The collapsed Slackbot message text in place of the full prompt. Requires agent_prompt. Omit this field to let Slack use the button text; the full prompt remains expandable.</param>
+    /// <param name="additionalFields">Slack fields that have no named parameter yet, such as a field Slack introduced after this release. Values must be strings, numbers, booleans, lists, dictionaries, JSON nodes, or slackblocks values, and are validated with the rest of the object. Typed properties do not reflect them, and a field cannot be set both here and through its named parameter.</param>
+    public ButtonElement(
+        global::Slackblocks.Objects.PlainText text,
+        string? actionId,
+        string? url,
+        string? value,
+        global::Slackblocks.Elements.ButtonStyle? style,
+        global::Slackblocks.Objects.Confirmation? confirm,
+        string? accessibilityLabel,
+        global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields,
+        string? agentPrompt,
+        string? agentPromptDisplay)
+        : this(text, actionId, url, value, style, confirm, accessibilityLabel, additionalFields, agentPrompt, agentPromptDisplay, null, null)
     {
     }
 
@@ -49,6 +75,8 @@ public sealed partial class ButtonElement : global::Slackblocks.SlackObject, glo
     /// <param name="accessibilityLabel">The label read by screen readers in place of the visible text. Slack allows at most 75 characters.</param>
     /// <param name="agentPrompt">A prompt sent to Slackbot when AI is available to the clicking user. The app receives a block_actions payload in either case and must acknowledge it within three seconds. Slack allows at most 4000 characters.</param>
     /// <param name="agentPromptDisplay">The collapsed Slackbot message text in place of the full prompt. Requires agent_prompt. Omit this field to let Slack use the button text; the full prompt remains expandable.</param>
+    /// <param name="disabled">Whether interaction is disabled. Omit for Slack's enabled default.</param>
+    /// <param name="disabledReason">Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Slack allows at most 150 characters. A string is sent as a <c>plain_text</c> text object.</param>
     /// <param name="additionalFields">Slack fields that have no named parameter yet, such as a field Slack introduced after this release. Values must be strings, numbers, booleans, lists, dictionaries, JSON nodes, or slackblocks values, and are validated with the rest of the object. Typed properties do not reflect them, and a field cannot be set both here and through its named parameter.</param>
     /// <exception cref="global::Slackblocks.ValidationException">The value breaks a Block Kit rule, such as a missing required field or an exceeded length limit.</exception>
     /// <exception cref="global::System.ArgumentException">A collection contains <see langword="null"/>, or an additional field cannot be written as JSON or repeats a named parameter.</exception>
@@ -62,7 +90,9 @@ public sealed partial class ButtonElement : global::Slackblocks.SlackObject, glo
         string? accessibilityLabel = null,
         global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields = null,
         string? agentPrompt = null,
-        string? agentPromptDisplay = null)
+        string? agentPromptDisplay = null,
+        bool? disabled = null,
+        global::Slackblocks.Objects.PlainText? disabledReason = null)
     {
         var wire = new global::Slackblocks.Internal.WireBuilder("ButtonElement", "button");
         Text = wire.Text("text", text, "plain_text")!;
@@ -74,6 +104,8 @@ public sealed partial class ButtonElement : global::Slackblocks.SlackObject, glo
         AccessibilityLabel = wire.String("accessibility_label", accessibilityLabel);
         AgentPrompt = wire.String("agent_prompt", agentPrompt);
         AgentPromptDisplay = wire.String("agent_prompt_display", agentPromptDisplay);
+        Disabled = wire.Boolean("disabled", disabled);
+        DisabledReason = wire.Text("disabled_reason", disabledReason, "plain_text");
         Initialize(wire.Build(additionalFields));
     }
 
@@ -111,4 +143,12 @@ public sealed partial class ButtonElement : global::Slackblocks.SlackObject, glo
     /// <summary>Gets the collapsed Slackbot message text in place of the full prompt. Requires agent_prompt. Omit this field to let Slack use the button text; the full prompt remains expandable.</summary>
     /// <value>The value, or <see langword="null"/> when it was not set.</value>
     public string? AgentPromptDisplay { get; }
+
+    /// <summary>Gets whether interaction is disabled. Omit for Slack's enabled default.</summary>
+    /// <value>The value, or <see langword="null"/> when it was not set.</value>
+    public bool? Disabled { get; }
+
+    /// <summary>Gets the <c>disabled_reason</c> field.</summary>
+    /// <value>The value, or <see langword="null"/> when it was not set.</value>
+    public global::Slackblocks.Objects.PlainText? DisabledReason { get; }
 }

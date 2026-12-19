@@ -65,6 +65,21 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 
+def test_control_state_revalidates_edits_and_preserves_false() -> None:
+    button = Button("Approve", disabled=True, disabled_reason="Pending")
+    assert button._resolve()["disabled_reason"] == {"type": "plain_text", "text": "Pending"}
+    button.disabled = False
+    with pytest.raises(InvalidUsageError):
+        button._resolve()
+    button.disabled_reason = None
+    assert button._resolve()["disabled"] is False
+    assert "disabled_reason" not in button._resolve()
+    with pytest.raises(TypeMismatchError):
+        Button("Approve", disabled=True, disabled_reason=Text("*Pending*", type_=TextType.MARKDOWN))
+    with pytest.raises(TypeMismatchError):
+        Button("Approve", **{"disabled": 1})  # type: ignore[arg-type]
+
+
 def test_button_basic() -> None:
     button = Button(text="Click Me", value="click_me", action_id="button")
     assert fetch_sample(path="elements/button_basic.json") == repr(button)

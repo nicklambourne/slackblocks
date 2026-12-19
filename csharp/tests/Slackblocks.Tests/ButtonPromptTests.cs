@@ -6,6 +6,24 @@ namespace Slackblocks.Tests;
 public sealed class ButtonPromptTests
 {
     [Fact]
+    public void DisabledControlsKeepThePromptSignatureAndExtensionSlot()
+    {
+        var signature = typeof(ButtonElement).GetConstructor([
+            typeof(Slackblocks.Objects.PlainText), typeof(string), typeof(string), typeof(string),
+            typeof(ButtonStyle?), typeof(Slackblocks.Objects.Confirmation), typeof(string),
+            typeof(IReadOnlyDictionary<string, object?>), typeof(string), typeof(string)
+        ]);
+        Assert.NotNull(signature);
+        var extra = new Dictionary<string, object?> { ["future"] = false };
+        var button = new ButtonElement("Ask", "ask", null, null, null, null, null, extra, "Ask", "Summary", true, "Pending");
+        Assert.True(button.Disabled);
+        Assert.Equal("Pending", button.DisabledReason!.Text);
+        Assert.False(button.ToJsonNode()["future"]!.GetValue<bool>());
+        Assert.False(new UserMultiSelectElement("users", null, null, null, null, null, extra, false).Disabled);
+        Assert.Throws<System.ArgumentException>(() => new ButtonElement("Ask", additionalFields: new Dictionary<string, object?> { ["disabled"] = false }, disabled: true));
+    }
+
+    [Fact]
     public void NativeFieldsAndLegacyPositionalExtensionsArePreserved()
     {
         var oldSignature = typeof(ButtonElement).GetConstructor([

@@ -14,6 +14,8 @@ defmodule Slackblocks.Elements.IconButton do
   * `confirm` — Sets a confirmation dialog shown before the action is sent. Optional; `nil` omits the field.
   * `accessibility_label` — Sets the label read by screen readers in place of the visible text. Optional; `nil` omits the field.
   * `visible_to_user_ids` — Adds the IDs of users who can see this button. Optional; `nil` omits the field.
+  * `disabled` — Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; `nil` omits the field.
+  * `disabled_reason` — Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; `nil` omits the field.
   """
   alias Slackblocks.Internal.Value
   @enforce_keys [:text]
@@ -23,7 +25,9 @@ defmodule Slackblocks.Elements.IconButton do
             value: nil,
             confirm: nil,
             accessibility_label: nil,
-            visible_to_user_ids: nil
+            visible_to_user_ids: nil,
+            disabled: nil,
+            disabled_reason: nil
 
   @type t :: %__MODULE__{
           text: Slackblocks.Objects.PlainText.t(),
@@ -32,7 +36,9 @@ defmodule Slackblocks.Elements.IconButton do
           value: binary() | nil,
           confirm: Slackblocks.Objects.Confirmation.t() | nil,
           accessibility_label: binary() | nil,
-          visible_to_user_ids: [binary()] | nil
+          visible_to_user_ids: [binary()] | nil,
+          disabled: boolean() | nil,
+          disabled_reason: Slackblocks.Objects.PlainText.t() | nil
         }
 
   @doc "Constructs and validates a value. Text conveniences apply to keyword input."

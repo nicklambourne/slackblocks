@@ -11,8 +11,10 @@ import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import io.github.nicklambourne.slackblocks.object.Confirmation;
 import io.github.nicklambourne.slackblocks.object.Option;
+import io.github.nicklambourne.slackblocks.object.PlainText;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -107,6 +109,29 @@ public final class RadioButtonsElement extends BlockElement implements InputElem
     return TypedFields.optional(fields, "RadioButtonsElement", "focus_on_load", Boolean.class);
   }
 
+  /**
+   * Returns whether interaction is disabled. Omit for Slack's enabled default.
+   *
+   * @return the value, or an empty optional when it was not set
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
+   */
+  public Optional<Boolean> getDisabled() {
+    return TypedFields.optional(fields, "RadioButtonsElement", "disabled", Boolean.class);
+  }
+
+  /**
+   * Returns the {@code disabled_reason} field.
+   *
+   * @return the value, or an empty optional when it was not set
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
+   */
+  public Optional<PlainText> getDisabledReason() {
+    return TypedFields.optionalText(
+        fields, "RadioButtonsElement", "disabled_reason", PlainText.class);
+  }
+
   @Override
   public Map<String, Object> toMap() {
     return values;
@@ -198,6 +223,48 @@ public final class RadioButtonsElement extends BlockElement implements InputElem
      */
     public Builder focusOnLoad(boolean value) {
       state.set("focus_on_load", value);
+      return this;
+    }
+
+    /**
+     * Sets whether interaction is disabled. Omit for Slack's enabled default.
+     *
+     * @param value value for Slack's {@code disabled} field
+     * @return this builder
+     */
+    public Builder disabled(boolean value) {
+      state.set("disabled", value);
+      return this;
+    }
+
+    /**
+     * Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be
+     * true.
+     *
+     * <p>Slack allows at most 150 characters. The string is sent as a {@code plain_text} text
+     * object.
+     *
+     * @param value text content
+     * @return this builder
+     */
+    public Builder disabledReason(String value) {
+      state.set(
+          "disabled_reason",
+          WireObjects.text("plain_text", Objects.requireNonNull(value, "disabledReason")));
+      return this;
+    }
+
+    /**
+     * Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be
+     * true.
+     *
+     * <p>Slack allows at most 150 characters.
+     *
+     * @param value a {@link PlainText} object
+     * @return this builder
+     */
+    public Builder disabledReason(PlainText value) {
+      state.set("disabled_reason", value);
       return this;
     }
 

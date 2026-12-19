@@ -40,7 +40,12 @@ for file in files:
             payload = re.search(r"```json\n([\s\S]*?)\n```", section)
             assert payload, f"{heading[1]}: missing independently documented JSON"
             expected = json.loads(payload[1])
-        if file.name in {"rich-text-styles.mdx", "rich-text-dates.mdx", "rich-text-references.mdx"}:
+        if file.name in {
+            "rich-text-styles.mdx",
+            "rich-text-dates.mdx",
+            "rich-text-references.mdx",
+            "disabled-controls.mdx",
+        }:
             expected = json.loads(re.search(r"```json\n([\s\S]*?)\n```", source)[1])
         cases.append((f"snippet_{len(cases)}", str(file.relative_to(ROOT)), code, expected))
 assert seen_integrations == integration_examples, "Missing tested sending examples"
@@ -50,7 +55,12 @@ blocks = (ROOT / "docs/docs/usage/using_blocks.mdx").read_text()
 assert sum(
     expected is not None
     and not label.endswith(
-        ("rich-text-styles.mdx", "rich-text-dates.mdx", "rich-text-references.mdx")
+        (
+            "rich-text-styles.mdx",
+            "rich-text-dates.mdx",
+            "rich-text-references.mdx",
+            "disabled-controls.mdx",
+        )
     )
     for _, label, _, expected in cases
 ) == len(re.findall(r"^## .+ Block$", blocks, re.M))

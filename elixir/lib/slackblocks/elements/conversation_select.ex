@@ -15,6 +15,8 @@ defmodule Slackblocks.Elements.ConversationSelect do
   * `confirm` — Sets a confirmation dialog shown before the action is sent. Optional; `nil` omits the field.
   * `focus_on_load` — Sets whether the element receives focus when the view opens. Only one element per view may do so. Optional; `nil` omits the field.
   * `placeholder` — Sets the placeholder text shown before a value is chosen. Optional; `nil` omits the field.
+  * `disabled` — Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; `nil` omits the field.
+  * `disabled_reason` — Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; `nil` omits the field.
   """
   alias Slackblocks.Internal.Value
   @enforce_keys []
@@ -25,7 +27,9 @@ defmodule Slackblocks.Elements.ConversationSelect do
             response_url_enabled: nil,
             confirm: nil,
             focus_on_load: nil,
-            placeholder: nil
+            placeholder: nil,
+            disabled: nil,
+            disabled_reason: nil
 
   @type t :: %__MODULE__{
           action_id: binary() | nil,
@@ -35,7 +39,9 @@ defmodule Slackblocks.Elements.ConversationSelect do
           response_url_enabled: boolean() | nil,
           confirm: Slackblocks.Objects.Confirmation.t() | nil,
           focus_on_load: boolean() | nil,
-          placeholder: Slackblocks.Objects.PlainText.t() | nil
+          placeholder: Slackblocks.Objects.PlainText.t() | nil,
+          disabled: boolean() | nil,
+          disabled_reason: Slackblocks.Objects.PlainText.t() | nil
         }
 
   @doc "Constructs and validates a value. Text conveniences apply to keyword input."

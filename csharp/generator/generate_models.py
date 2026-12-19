@@ -380,20 +380,30 @@ def class_source(model, names: Names, spec: dict) -> str:
         "    /// <exception cref=\"global::System.ArgumentException\">A collection contains <see langword=\"null\"/>, or "
         "an additional field cannot be written as JSON or repeats a named parameter.</exception>",
     ]
+    control = any(field.name == "disabledReason" for field in fields)
     # Keep ButtonElement's existing positional additionalFields argument before new prompt fields.
-    signature.insert({"ButtonElement": 7, "RichTextChannel": 2, "RichTextEmoji": 2}.get(name, len(signature)),
+    signature.insert({"ButtonElement": 7, "RichTextChannel": 2, "RichTextEmoji": 2}.get(name, len(signature) - (2 if control else 0)),
                      "global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields = null")
     if name == "ButtonElement":
         # Keep the original CLR signature for already-compiled consumers. Defaults
         # live on the extended constructor to avoid ambiguous source overloads.
         lines.append('    /// <summary>Preserves the original button constructor for compiled consumers.</summary>')
-        lines += [line for line in constructor_doc if '<param ' in line and 'name="agentPrompt' not in line]
+        lines += [line for line in constructor_doc if '<param ' in line and 'name="agentPrompt' not in line and 'name="disabled' not in line]
         lines.append(f"    public {simple}(")
         legacy = [item.removesuffix(" = null") for item in signature[:8]]
         lines += [f"        {item}," for item in legacy[:-1]]
         lines.append(f"        {legacy[-1]})")
-        lines.append("        : this(text, actionId, url, value, style, confirm, accessibilityLabel, additionalFields, null, null)")
+        lines.append("        : this(text, actionId, url, value, style, confirm, accessibilityLabel, additionalFields, null, null, null, null)")
         lines += ["    {", "    }", ""]
+    if control:
+        # Preserve the pre-disabled CLR signature without introducing optional overload ambiguity.
+        legacy = [item.removesuffix(" = null") for item in signature[:-2]]
+        forwarding = [item.rsplit(" ", 1)[1] for item in legacy] + ["null", "null"]
+        lines.append('    /// <summary>Preserves the original constructor for compiled consumers.</summary>')
+        lines += [line for line in constructor_doc if '<param ' in line and 'name="disabled' not in line]
+        lines.append(f"    public {simple}(")
+        lines += [f"        {item}," for item in legacy[:-1]]
+        lines += [f"        {legacy[-1]})", f"        : this({', '.join(forwarding)})", "    {", "    }", ""]
     if name == "RichTextChannel":
         lines.append('    /// <summary>Preserves the original channel constructor for compiled consumers.</summary>')
         lines += [line for line in constructor_doc if '<param ' in line and 'name="tabId"' not in line]

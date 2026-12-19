@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.11.0",
+  "spec_version": "1.12.0",
   "capabilities": {
     "blocks.actions": [
       "blocks/actions_block_checkboxes"
@@ -93,7 +93,11 @@
       "elements/button_agent_prompt",
       "elements/button_agent_prompt_display",
       "elements/button_agent_prompt_at_limit",
-      "elements/button_agent_prompt_empty"
+      "elements/button_agent_prompt_empty",
+      "elements/button_enabled",
+      "elements/button_disabled",
+      "elements/button_disabled_reason",
+      "elements/button_disabled_at_limit"
     ],
     "elements.checkboxes": [
       "elements/checkbox_basic"

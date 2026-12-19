@@ -120,71 +120,113 @@ module Slackblocks.Models
     videoBlock,
     buildVideoBlock,
     inspectVideoBlock,
+    buttonElementDisabled,
+    buttonElementDisabledReason,
+    withButtonElementDisabled,
     ButtonElement,
     ButtonElementFields (..),
     buttonElement,
     buildButtonElement,
     inspectButtonElement,
+    channelMultiSelectElementDisabled,
+    channelMultiSelectElementDisabledReason,
+    withChannelMultiSelectElementDisabled,
     ChannelMultiSelectElement,
     ChannelMultiSelectElementFields (..),
     channelMultiSelectElement,
     buildChannelMultiSelectElement,
     inspectChannelMultiSelectElement,
+    channelSelectElementDisabled,
+    channelSelectElementDisabledReason,
+    withChannelSelectElementDisabled,
     ChannelSelectElement,
     ChannelSelectElementFields (..),
     channelSelectElement,
     buildChannelSelectElement,
     inspectChannelSelectElement,
+    checkboxesElementDisabled,
+    checkboxesElementDisabledReason,
+    withCheckboxesElementDisabled,
     CheckboxesElement,
     CheckboxesElementFields (..),
     checkboxesElement,
     buildCheckboxesElement,
     inspectCheckboxesElement,
+    conversationMultiSelectElementDisabled,
+    conversationMultiSelectElementDisabledReason,
+    withConversationMultiSelectElementDisabled,
     ConversationMultiSelectElement,
     ConversationMultiSelectElementFields (..),
     conversationMultiSelectElement,
     buildConversationMultiSelectElement,
     inspectConversationMultiSelectElement,
+    conversationSelectElementDisabled,
+    conversationSelectElementDisabledReason,
+    withConversationSelectElementDisabled,
     ConversationSelectElement,
     ConversationSelectElementFields (..),
     conversationSelectElement,
     buildConversationSelectElement,
     inspectConversationSelectElement,
+    datePickerElementDisabled,
+    datePickerElementDisabledReason,
+    withDatePickerElementDisabled,
     DatePickerElement,
     DatePickerElementFields (..),
     datePickerElement,
     buildDatePickerElement,
     inspectDatePickerElement,
+    dateTimePickerElementDisabled,
+    dateTimePickerElementDisabledReason,
+    withDateTimePickerElementDisabled,
     DateTimePickerElement,
     DateTimePickerElementFields (..),
     dateTimePickerElement,
     buildDateTimePickerElement,
     inspectDateTimePickerElement,
+    emailInputElementDisabled,
+    emailInputElementDisabledReason,
+    withEmailInputElementDisabled,
     EmailInputElement,
     EmailInputElementFields (..),
     emailInputElement,
     buildEmailInputElement,
     inspectEmailInputElement,
+    externalMultiSelectElementDisabled,
+    externalMultiSelectElementDisabledReason,
+    withExternalMultiSelectElementDisabled,
     ExternalMultiSelectElement,
     ExternalMultiSelectElementFields (..),
     externalMultiSelectElement,
     buildExternalMultiSelectElement,
     inspectExternalMultiSelectElement,
+    externalSelectElementDisabled,
+    externalSelectElementDisabledReason,
+    withExternalSelectElementDisabled,
     ExternalSelectElement,
     ExternalSelectElementFields (..),
     externalSelectElement,
     buildExternalSelectElement,
     inspectExternalSelectElement,
+    feedbackButtonsElementDisabled,
+    feedbackButtonsElementDisabledReason,
+    withFeedbackButtonsElementDisabled,
     FeedbackButtonsElement,
     FeedbackButtonsElementFields (..),
     feedbackButtonsElement,
     buildFeedbackButtonsElement,
     inspectFeedbackButtonsElement,
+    fileInputElementDisabled,
+    fileInputElementDisabledReason,
+    withFileInputElementDisabled,
     FileInputElement,
     FileInputElementFields (..),
     fileInputElement,
     buildFileInputElement,
     inspectFileInputElement,
+    iconButtonElementDisabled,
+    iconButtonElementDisabledReason,
+    withIconButtonElementDisabled,
     IconButtonElement,
     IconButtonElementFields (..),
     iconButtonElement,
@@ -195,61 +237,97 @@ module Slackblocks.Models
     imageElement,
     buildImageElement,
     inspectImageElement,
+    numberInputElementDisabled,
+    numberInputElementDisabledReason,
+    withNumberInputElementDisabled,
     NumberInputElement,
     NumberInputElementFields (..),
     numberInputElement,
     buildNumberInputElement,
     inspectNumberInputElement,
+    overflowElementDisabled,
+    overflowElementDisabledReason,
+    withOverflowElementDisabled,
     OverflowElement,
     OverflowElementFields (..),
     overflowElement,
     buildOverflowElement,
     inspectOverflowElement,
+    plainTextInputElementDisabled,
+    plainTextInputElementDisabledReason,
+    withPlainTextInputElementDisabled,
     PlainTextInputElement,
     PlainTextInputElementFields (..),
     plainTextInputElement,
     buildPlainTextInputElement,
     inspectPlainTextInputElement,
+    radioButtonsElementDisabled,
+    radioButtonsElementDisabledReason,
+    withRadioButtonsElementDisabled,
     RadioButtonsElement,
     RadioButtonsElementFields (..),
     radioButtonsElement,
     buildRadioButtonsElement,
     inspectRadioButtonsElement,
+    richTextInputElementDisabled,
+    richTextInputElementDisabledReason,
+    withRichTextInputElementDisabled,
     RichTextInputElement,
     RichTextInputElementFields (..),
     richTextInputElement,
     buildRichTextInputElement,
     inspectRichTextInputElement,
+    staticMultiSelectElementDisabled,
+    staticMultiSelectElementDisabledReason,
+    withStaticMultiSelectElementDisabled,
     StaticMultiSelectElement,
     StaticMultiSelectElementFields (..),
     staticMultiSelectElement,
     buildStaticMultiSelectElement,
     inspectStaticMultiSelectElement,
+    staticSelectElementDisabled,
+    staticSelectElementDisabledReason,
+    withStaticSelectElementDisabled,
     StaticSelectElement,
     StaticSelectElementFields (..),
     staticSelectElement,
     buildStaticSelectElement,
     inspectStaticSelectElement,
+    timePickerElementDisabled,
+    timePickerElementDisabledReason,
+    withTimePickerElementDisabled,
     TimePickerElement,
     TimePickerElementFields (..),
     timePickerElement,
     buildTimePickerElement,
     inspectTimePickerElement,
+    urlInputElementDisabled,
+    urlInputElementDisabledReason,
+    withUrlInputElementDisabled,
     UrlInputElement,
     UrlInputElementFields (..),
     urlInputElement,
     buildUrlInputElement,
     inspectUrlInputElement,
+    userMultiSelectElementDisabled,
+    userMultiSelectElementDisabledReason,
+    withUserMultiSelectElementDisabled,
     UserMultiSelectElement,
     UserMultiSelectElementFields (..),
     userMultiSelectElement,
     buildUserMultiSelectElement,
     inspectUserMultiSelectElement,
+    userSelectElementDisabled,
+    userSelectElementDisabledReason,
+    withUserSelectElementDisabled,
     UserSelectElement,
     UserSelectElementFields (..),
     userSelectElement,
     buildUserSelectElement,
     inspectUserSelectElement,
+    workflowButtonElementDisabled,
+    workflowButtonElementDisabledReason,
+    withWorkflowButtonElementDisabled,
     WorkflowButtonElement,
     WorkflowButtonElementFields (..),
     workflowButtonElement,
@@ -809,7 +887,7 @@ specVersion :: Text
 
 packageVersion = "4.0.2"
 
-specVersion = "1.11.0"
+specVersion = "1.12.0"
 
 -- | Severity levels supported by alert blocks.
 data AlertLevel
@@ -2250,7 +2328,7 @@ instance FromJSON VideoBlock where parseJSON = checkedParser
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/button-element>
 -- A prompt display requires an agent prompt.
-newtype ButtonElement = CheckedButtonElement ButtonElementFields deriving (Eq, Show)
+data ButtonElement = CheckedButtonElement ButtonElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildButtonElement' before encoding.
 data ButtonElementFields = ButtonElementFields
@@ -2272,7 +2350,7 @@ data ButtonElementFields = ButtonElementFields
     buttonElementAgentPrompt :: Maybe (Text),
     -- | Sets the collapsed Slackbot message text in place of the full prompt. Requires agent_prompt. Omit this field to let Slack use the button text; the full prompt remains expandable. Optional; Nothing omits the field. Factory default: @Nothing@.
     buttonElementAgentPromptDisplay :: Maybe (Text),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withButtonElementDisabled' to change it. Other modeled and reserved keys are rejected.
     buttonElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2285,21 +2363,40 @@ buttonElement arg0 = ButtonElementFields (arg0) (Nothing) (Nothing) (Nothing) (N
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildButtonElement' to revalidate.
 inspectButtonElement :: ButtonElement -> ButtonElementFields
-inspectButtonElement (CheckedButtonElement fields) = fields
+inspectButtonElement (CheckedButtonElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked ButtonElement.
 buildButtonElement :: ButtonElementFields -> Result ButtonElement
-buildButtonElement fields = do
+buildButtonElement input = do
+  let fields = input {buttonElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (buttonElementExtensions input)}
   checkExtensions ["text", "action_id", "url", "value", "style", "confirm", "accessibility_label", "agent_prompt", "agent_prompt_display"] (buttonElementExtensions fields)
+  obj <- wireObject "button" (wireButtonElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "ButtonElement" (wireButtonElement fields)
-  pure (CheckedButtonElement fields)
+  pure (CheckedButtonElement fields flag reason)
 
 wireButtonElement :: ButtonElementFields -> Value
 wireButtonElement fields =
   object $
     ["type" .= ("button" :: Text)] <> ["text" .= (buttonElementText fields)] <> optional "action_id" (buttonElementActionId fields) <> optional "url" (buttonElementUrl fields) <> optional "value" (buttonElementValue fields) <> optional "style" (buttonElementStyle fields) <> optional "confirm" (buttonElementConfirm fields) <> optional "accessibility_label" (buttonElementAccessibilityLabel fields) <> optional "agent_prompt" (buttonElementAgentPrompt fields) <> optional "agent_prompt_display" (buttonElementAgentPromptDisplay fields) <> extensionPairs (buttonElementExtensions fields)
 
-instance ToJSON ButtonElement where toJSON (CheckedButtonElement fields) = wireButtonElement fields
+instance ToJSON ButtonElement where toJSON (CheckedButtonElement fields _ _) = wireButtonElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+buttonElementDisabled :: ButtonElement -> Maybe Bool
+buttonElementDisabled (CheckedButtonElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+buttonElementDisabledReason :: ButtonElement -> Maybe PlainText
+buttonElementDisabledReason (CheckedButtonElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withButtonElementDisabled :: Maybe Bool -> Maybe PlainText -> ButtonElement -> Result ButtonElement
+withButtonElementDisabled flag reason (CheckedButtonElement fields _ _) =
+  let ext = buttonElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildButtonElement (fields {buttonElementExtensions = updated})
 
 instance FromSlackJSON ButtonElement where
   fromSlackJSON value = do
@@ -2320,7 +2417,7 @@ instance FromJSON ButtonElement where parseJSON = checkedParser
 -- | A menu for selecting multiple public channels.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element>
-newtype ChannelMultiSelectElement = CheckedChannelMultiSelectElement ChannelMultiSelectElementFields deriving (Eq, Show)
+data ChannelMultiSelectElement = CheckedChannelMultiSelectElement ChannelMultiSelectElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildChannelMultiSelectElement' before encoding.
 data ChannelMultiSelectElementFields = ChannelMultiSelectElementFields
@@ -2336,7 +2433,7 @@ data ChannelMultiSelectElementFields = ChannelMultiSelectElementFields
     channelMultiSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     channelMultiSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withChannelMultiSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     channelMultiSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2349,21 +2446,40 @@ channelMultiSelectElement = ChannelMultiSelectElementFields (Nothing) (Nothing) 
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildChannelMultiSelectElement' to revalidate.
 inspectChannelMultiSelectElement :: ChannelMultiSelectElement -> ChannelMultiSelectElementFields
-inspectChannelMultiSelectElement (CheckedChannelMultiSelectElement fields) = fields
+inspectChannelMultiSelectElement (CheckedChannelMultiSelectElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked ChannelMultiSelectElement.
 buildChannelMultiSelectElement :: ChannelMultiSelectElementFields -> Result ChannelMultiSelectElement
-buildChannelMultiSelectElement fields = do
+buildChannelMultiSelectElement input = do
+  let fields = input {channelMultiSelectElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (channelMultiSelectElementExtensions input)}
   checkExtensions ["action_id", "initial_channels", "confirm", "max_selected_items", "focus_on_load", "placeholder"] (channelMultiSelectElementExtensions fields)
+  obj <- wireObject "multi_channels_select" (wireChannelMultiSelectElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "ChannelMultiSelectElement" (wireChannelMultiSelectElement fields)
-  pure (CheckedChannelMultiSelectElement fields)
+  pure (CheckedChannelMultiSelectElement fields flag reason)
 
 wireChannelMultiSelectElement :: ChannelMultiSelectElementFields -> Value
 wireChannelMultiSelectElement fields =
   object $
     ["type" .= ("multi_channels_select" :: Text)] <> optional "action_id" (channelMultiSelectElementActionId fields) <> optional "initial_channels" (channelMultiSelectElementInitialChannels fields) <> optional "confirm" (channelMultiSelectElementConfirm fields) <> optional "max_selected_items" (channelMultiSelectElementMaxSelectedItems fields) <> optional "focus_on_load" (channelMultiSelectElementFocusOnLoad fields) <> optional "placeholder" (channelMultiSelectElementPlaceholder fields) <> extensionPairs (channelMultiSelectElementExtensions fields)
 
-instance ToJSON ChannelMultiSelectElement where toJSON (CheckedChannelMultiSelectElement fields) = wireChannelMultiSelectElement fields
+instance ToJSON ChannelMultiSelectElement where toJSON (CheckedChannelMultiSelectElement fields _ _) = wireChannelMultiSelectElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+channelMultiSelectElementDisabled :: ChannelMultiSelectElement -> Maybe Bool
+channelMultiSelectElementDisabled (CheckedChannelMultiSelectElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+channelMultiSelectElementDisabledReason :: ChannelMultiSelectElement -> Maybe PlainText
+channelMultiSelectElementDisabledReason (CheckedChannelMultiSelectElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withChannelMultiSelectElementDisabled :: Maybe Bool -> Maybe PlainText -> ChannelMultiSelectElement -> Result ChannelMultiSelectElement
+withChannelMultiSelectElementDisabled flag reason (CheckedChannelMultiSelectElement fields _ _) =
+  let ext = channelMultiSelectElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildChannelMultiSelectElement (fields {channelMultiSelectElementExtensions = updated})
 
 instance FromSlackJSON ChannelMultiSelectElement where
   fromSlackJSON value = do
@@ -2382,7 +2498,7 @@ instance FromJSON ChannelMultiSelectElement where parseJSON = checkedParser
 -- | A menu for selecting one public channel.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element>
-newtype ChannelSelectElement = CheckedChannelSelectElement ChannelSelectElementFields deriving (Eq, Show)
+data ChannelSelectElement = CheckedChannelSelectElement ChannelSelectElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildChannelSelectElement' before encoding.
 data ChannelSelectElementFields = ChannelSelectElementFields
@@ -2398,7 +2514,7 @@ data ChannelSelectElementFields = ChannelSelectElementFields
     channelSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     channelSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withChannelSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     channelSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2411,21 +2527,40 @@ channelSelectElement = ChannelSelectElementFields (Nothing) (Nothing) (Nothing) 
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildChannelSelectElement' to revalidate.
 inspectChannelSelectElement :: ChannelSelectElement -> ChannelSelectElementFields
-inspectChannelSelectElement (CheckedChannelSelectElement fields) = fields
+inspectChannelSelectElement (CheckedChannelSelectElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked ChannelSelectElement.
 buildChannelSelectElement :: ChannelSelectElementFields -> Result ChannelSelectElement
-buildChannelSelectElement fields = do
+buildChannelSelectElement input = do
+  let fields = input {channelSelectElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (channelSelectElementExtensions input)}
   checkExtensions ["action_id", "initial_channel", "response_url_enabled", "confirm", "focus_on_load", "placeholder"] (channelSelectElementExtensions fields)
+  obj <- wireObject "channels_select" (wireChannelSelectElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "ChannelSelectElement" (wireChannelSelectElement fields)
-  pure (CheckedChannelSelectElement fields)
+  pure (CheckedChannelSelectElement fields flag reason)
 
 wireChannelSelectElement :: ChannelSelectElementFields -> Value
 wireChannelSelectElement fields =
   object $
     ["type" .= ("channels_select" :: Text)] <> optional "action_id" (channelSelectElementActionId fields) <> optional "initial_channel" (channelSelectElementInitialChannel fields) <> optional "response_url_enabled" (channelSelectElementResponseUrlEnabled fields) <> optional "confirm" (channelSelectElementConfirm fields) <> optional "focus_on_load" (channelSelectElementFocusOnLoad fields) <> optional "placeholder" (channelSelectElementPlaceholder fields) <> extensionPairs (channelSelectElementExtensions fields)
 
-instance ToJSON ChannelSelectElement where toJSON (CheckedChannelSelectElement fields) = wireChannelSelectElement fields
+instance ToJSON ChannelSelectElement where toJSON (CheckedChannelSelectElement fields _ _) = wireChannelSelectElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+channelSelectElementDisabled :: ChannelSelectElement -> Maybe Bool
+channelSelectElementDisabled (CheckedChannelSelectElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+channelSelectElementDisabledReason :: ChannelSelectElement -> Maybe PlainText
+channelSelectElementDisabledReason (CheckedChannelSelectElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withChannelSelectElementDisabled :: Maybe Bool -> Maybe PlainText -> ChannelSelectElement -> Result ChannelSelectElement
+withChannelSelectElementDisabled flag reason (CheckedChannelSelectElement fields _ _) =
+  let ext = channelSelectElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildChannelSelectElement (fields {channelSelectElementExtensions = updated})
 
 instance FromSlackJSON ChannelSelectElement where
   fromSlackJSON value = do
@@ -2443,7 +2578,7 @@ instance FromJSON ChannelSelectElement where parseJSON = checkedParser
 -- | A group of checkboxes.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/checkboxes-element>
-newtype CheckboxesElement = CheckedCheckboxesElement CheckboxesElementFields deriving (Eq, Show)
+data CheckboxesElement = CheckedCheckboxesElement CheckboxesElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildCheckboxesElement' before encoding.
 data CheckboxesElementFields = CheckboxesElementFields
@@ -2457,7 +2592,7 @@ data CheckboxesElementFields = CheckboxesElementFields
     checkboxesElementConfirm :: Maybe (ConfirmationDialogue),
     -- | Sets whether the element receives focus when the view opens. Only one element per view may do so. Optional; Nothing omits the field. Factory default: @Nothing@.
     checkboxesElementFocusOnLoad :: Maybe (Bool),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withCheckboxesElementDisabled' to change it. Other modeled and reserved keys are rejected.
     checkboxesElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2470,21 +2605,40 @@ checkboxesElement arg0 = CheckboxesElementFields (Nothing) (arg0) (Nothing) (Not
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildCheckboxesElement' to revalidate.
 inspectCheckboxesElement :: CheckboxesElement -> CheckboxesElementFields
-inspectCheckboxesElement (CheckedCheckboxesElement fields) = fields
+inspectCheckboxesElement (CheckedCheckboxesElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked CheckboxesElement.
 buildCheckboxesElement :: CheckboxesElementFields -> Result CheckboxesElement
-buildCheckboxesElement fields = do
+buildCheckboxesElement input = do
+  let fields = input {checkboxesElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (checkboxesElementExtensions input)}
   checkExtensions ["action_id", "options", "initial_options", "confirm", "focus_on_load"] (checkboxesElementExtensions fields)
+  obj <- wireObject "checkboxes" (wireCheckboxesElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "CheckboxesElement" (wireCheckboxesElement fields)
-  pure (CheckedCheckboxesElement fields)
+  pure (CheckedCheckboxesElement fields flag reason)
 
 wireCheckboxesElement :: CheckboxesElementFields -> Value
 wireCheckboxesElement fields =
   object $
     ["type" .= ("checkboxes" :: Text)] <> optional "action_id" (checkboxesElementActionId fields) <> ["options" .= (checkboxesElementOptions fields)] <> optional "initial_options" (checkboxesElementInitialOptions fields) <> optional "confirm" (checkboxesElementConfirm fields) <> optional "focus_on_load" (checkboxesElementFocusOnLoad fields) <> extensionPairs (checkboxesElementExtensions fields)
 
-instance ToJSON CheckboxesElement where toJSON (CheckedCheckboxesElement fields) = wireCheckboxesElement fields
+instance ToJSON CheckboxesElement where toJSON (CheckedCheckboxesElement fields _ _) = wireCheckboxesElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+checkboxesElementDisabled :: CheckboxesElement -> Maybe Bool
+checkboxesElementDisabled (CheckedCheckboxesElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+checkboxesElementDisabledReason :: CheckboxesElement -> Maybe PlainText
+checkboxesElementDisabledReason (CheckedCheckboxesElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withCheckboxesElementDisabled :: Maybe Bool -> Maybe PlainText -> CheckboxesElement -> Result CheckboxesElement
+withCheckboxesElementDisabled flag reason (CheckedCheckboxesElement fields _ _) =
+  let ext = checkboxesElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildCheckboxesElement (fields {checkboxesElementExtensions = updated})
 
 instance FromSlackJSON CheckboxesElement where
   fromSlackJSON value = do
@@ -2501,7 +2655,7 @@ instance FromJSON CheckboxesElement where parseJSON = checkedParser
 -- | A menu for selecting multiple conversations.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element>
-newtype ConversationMultiSelectElement = CheckedConversationMultiSelectElement ConversationMultiSelectElementFields deriving (Eq, Show)
+data ConversationMultiSelectElement = CheckedConversationMultiSelectElement ConversationMultiSelectElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildConversationMultiSelectElement' before encoding.
 data ConversationMultiSelectElementFields = ConversationMultiSelectElementFields
@@ -2521,7 +2675,7 @@ data ConversationMultiSelectElementFields = ConversationMultiSelectElementFields
     conversationMultiSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     conversationMultiSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withConversationMultiSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     conversationMultiSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2534,21 +2688,40 @@ conversationMultiSelectElement = ConversationMultiSelectElementFields (Nothing) 
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildConversationMultiSelectElement' to revalidate.
 inspectConversationMultiSelectElement :: ConversationMultiSelectElement -> ConversationMultiSelectElementFields
-inspectConversationMultiSelectElement (CheckedConversationMultiSelectElement fields) = fields
+inspectConversationMultiSelectElement (CheckedConversationMultiSelectElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked ConversationMultiSelectElement.
 buildConversationMultiSelectElement :: ConversationMultiSelectElementFields -> Result ConversationMultiSelectElement
-buildConversationMultiSelectElement fields = do
+buildConversationMultiSelectElement input = do
+  let fields = input {conversationMultiSelectElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (conversationMultiSelectElementExtensions input)}
   checkExtensions ["action_id", "initial_conversations", "default_to_current_conversation", "filter", "confirm", "max_selected_items", "focus_on_load", "placeholder"] (conversationMultiSelectElementExtensions fields)
+  obj <- wireObject "multi_conversations_select" (wireConversationMultiSelectElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "ConversationMultiSelectElement" (wireConversationMultiSelectElement fields)
-  pure (CheckedConversationMultiSelectElement fields)
+  pure (CheckedConversationMultiSelectElement fields flag reason)
 
 wireConversationMultiSelectElement :: ConversationMultiSelectElementFields -> Value
 wireConversationMultiSelectElement fields =
   object $
     ["type" .= ("multi_conversations_select" :: Text)] <> optional "action_id" (conversationMultiSelectElementActionId fields) <> optional "initial_conversations" (conversationMultiSelectElementInitialConversations fields) <> optional "default_to_current_conversation" (conversationMultiSelectElementDefaultToCurrentConversation fields) <> optional "filter" (conversationMultiSelectElementFilter fields) <> optional "confirm" (conversationMultiSelectElementConfirm fields) <> optional "max_selected_items" (conversationMultiSelectElementMaxSelectedItems fields) <> optional "focus_on_load" (conversationMultiSelectElementFocusOnLoad fields) <> optional "placeholder" (conversationMultiSelectElementPlaceholder fields) <> extensionPairs (conversationMultiSelectElementExtensions fields)
 
-instance ToJSON ConversationMultiSelectElement where toJSON (CheckedConversationMultiSelectElement fields) = wireConversationMultiSelectElement fields
+instance ToJSON ConversationMultiSelectElement where toJSON (CheckedConversationMultiSelectElement fields _ _) = wireConversationMultiSelectElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+conversationMultiSelectElementDisabled :: ConversationMultiSelectElement -> Maybe Bool
+conversationMultiSelectElementDisabled (CheckedConversationMultiSelectElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+conversationMultiSelectElementDisabledReason :: ConversationMultiSelectElement -> Maybe PlainText
+conversationMultiSelectElementDisabledReason (CheckedConversationMultiSelectElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withConversationMultiSelectElementDisabled :: Maybe Bool -> Maybe PlainText -> ConversationMultiSelectElement -> Result ConversationMultiSelectElement
+withConversationMultiSelectElementDisabled flag reason (CheckedConversationMultiSelectElement fields _ _) =
+  let ext = conversationMultiSelectElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildConversationMultiSelectElement (fields {conversationMultiSelectElementExtensions = updated})
 
 instance FromSlackJSON ConversationMultiSelectElement where
   fromSlackJSON value = do
@@ -2569,7 +2742,7 @@ instance FromJSON ConversationMultiSelectElement where parseJSON = checkedParser
 -- | A menu for selecting one conversation.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element>
-newtype ConversationSelectElement = CheckedConversationSelectElement ConversationSelectElementFields deriving (Eq, Show)
+data ConversationSelectElement = CheckedConversationSelectElement ConversationSelectElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildConversationSelectElement' before encoding.
 data ConversationSelectElementFields = ConversationSelectElementFields
@@ -2589,7 +2762,7 @@ data ConversationSelectElementFields = ConversationSelectElementFields
     conversationSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     conversationSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withConversationSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     conversationSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2602,21 +2775,40 @@ conversationSelectElement = ConversationSelectElementFields (Nothing) (Nothing) 
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildConversationSelectElement' to revalidate.
 inspectConversationSelectElement :: ConversationSelectElement -> ConversationSelectElementFields
-inspectConversationSelectElement (CheckedConversationSelectElement fields) = fields
+inspectConversationSelectElement (CheckedConversationSelectElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked ConversationSelectElement.
 buildConversationSelectElement :: ConversationSelectElementFields -> Result ConversationSelectElement
-buildConversationSelectElement fields = do
+buildConversationSelectElement input = do
+  let fields = input {conversationSelectElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (conversationSelectElementExtensions input)}
   checkExtensions ["action_id", "initial_conversation", "default_to_current_conversation", "filter", "response_url_enabled", "confirm", "focus_on_load", "placeholder"] (conversationSelectElementExtensions fields)
+  obj <- wireObject "conversations_select" (wireConversationSelectElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "ConversationSelectElement" (wireConversationSelectElement fields)
-  pure (CheckedConversationSelectElement fields)
+  pure (CheckedConversationSelectElement fields flag reason)
 
 wireConversationSelectElement :: ConversationSelectElementFields -> Value
 wireConversationSelectElement fields =
   object $
     ["type" .= ("conversations_select" :: Text)] <> optional "action_id" (conversationSelectElementActionId fields) <> optional "initial_conversation" (conversationSelectElementInitialConversation fields) <> optional "default_to_current_conversation" (conversationSelectElementDefaultToCurrentConversation fields) <> optional "filter" (conversationSelectElementFilter fields) <> optional "response_url_enabled" (conversationSelectElementResponseUrlEnabled fields) <> optional "confirm" (conversationSelectElementConfirm fields) <> optional "focus_on_load" (conversationSelectElementFocusOnLoad fields) <> optional "placeholder" (conversationSelectElementPlaceholder fields) <> extensionPairs (conversationSelectElementExtensions fields)
 
-instance ToJSON ConversationSelectElement where toJSON (CheckedConversationSelectElement fields) = wireConversationSelectElement fields
+instance ToJSON ConversationSelectElement where toJSON (CheckedConversationSelectElement fields _ _) = wireConversationSelectElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+conversationSelectElementDisabled :: ConversationSelectElement -> Maybe Bool
+conversationSelectElementDisabled (CheckedConversationSelectElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+conversationSelectElementDisabledReason :: ConversationSelectElement -> Maybe PlainText
+conversationSelectElementDisabledReason (CheckedConversationSelectElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withConversationSelectElementDisabled :: Maybe Bool -> Maybe PlainText -> ConversationSelectElement -> Result ConversationSelectElement
+withConversationSelectElementDisabled flag reason (CheckedConversationSelectElement fields _ _) =
+  let ext = conversationSelectElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildConversationSelectElement (fields {conversationSelectElementExtensions = updated})
 
 instance FromSlackJSON ConversationSelectElement where
   fromSlackJSON value = do
@@ -2637,7 +2829,7 @@ instance FromJSON ConversationSelectElement where parseJSON = checkedParser
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/date-picker-element>
 -- initial_date must have the YYYY-MM-DD shape. Calendar validity is application-owned; some language date parsers additionally reject impossible calendar dates.
-newtype DatePickerElement = CheckedDatePickerElement DatePickerElementFields deriving (Eq, Show)
+data DatePickerElement = CheckedDatePickerElement DatePickerElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildDatePickerElement' before encoding.
 data DatePickerElementFields = DatePickerElementFields
@@ -2651,7 +2843,7 @@ data DatePickerElementFields = DatePickerElementFields
     datePickerElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @date_picker.placeholder@.
     datePickerElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withDatePickerElementDisabled' to change it. Other modeled and reserved keys are rejected.
     datePickerElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2664,21 +2856,40 @@ datePickerElement = DatePickerElementFields (Nothing) (Nothing) (Nothing) (Nothi
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildDatePickerElement' to revalidate.
 inspectDatePickerElement :: DatePickerElement -> DatePickerElementFields
-inspectDatePickerElement (CheckedDatePickerElement fields) = fields
+inspectDatePickerElement (CheckedDatePickerElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked DatePickerElement.
 buildDatePickerElement :: DatePickerElementFields -> Result DatePickerElement
-buildDatePickerElement fields = do
+buildDatePickerElement input = do
+  let fields = input {datePickerElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (datePickerElementExtensions input)}
   checkExtensions ["action_id", "initial_date", "confirm", "focus_on_load", "placeholder"] (datePickerElementExtensions fields)
+  obj <- wireObject "datepicker" (wireDatePickerElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "DatePickerElement" (wireDatePickerElement fields)
-  pure (CheckedDatePickerElement fields)
+  pure (CheckedDatePickerElement fields flag reason)
 
 wireDatePickerElement :: DatePickerElementFields -> Value
 wireDatePickerElement fields =
   object $
     ["type" .= ("datepicker" :: Text)] <> optional "action_id" (datePickerElementActionId fields) <> optional "initial_date" (datePickerElementInitialDate fields) <> optional "confirm" (datePickerElementConfirm fields) <> optional "focus_on_load" (datePickerElementFocusOnLoad fields) <> optional "placeholder" (datePickerElementPlaceholder fields) <> extensionPairs (datePickerElementExtensions fields)
 
-instance ToJSON DatePickerElement where toJSON (CheckedDatePickerElement fields) = wireDatePickerElement fields
+instance ToJSON DatePickerElement where toJSON (CheckedDatePickerElement fields _ _) = wireDatePickerElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+datePickerElementDisabled :: DatePickerElement -> Maybe Bool
+datePickerElementDisabled (CheckedDatePickerElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+datePickerElementDisabledReason :: DatePickerElement -> Maybe PlainText
+datePickerElementDisabledReason (CheckedDatePickerElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withDatePickerElementDisabled :: Maybe Bool -> Maybe PlainText -> DatePickerElement -> Result DatePickerElement
+withDatePickerElementDisabled flag reason (CheckedDatePickerElement fields _ _) =
+  let ext = datePickerElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildDatePickerElement (fields {datePickerElementExtensions = updated})
 
 instance FromSlackJSON DatePickerElement where
   fromSlackJSON value = do
@@ -2695,7 +2906,7 @@ instance FromJSON DatePickerElement where parseJSON = checkedParser
 -- | A combined date and time picker.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/datetime-picker-element>
-newtype DateTimePickerElement = CheckedDateTimePickerElement DateTimePickerElementFields deriving (Eq, Show)
+data DateTimePickerElement = CheckedDateTimePickerElement DateTimePickerElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildDateTimePickerElement' before encoding.
 data DateTimePickerElementFields = DateTimePickerElementFields
@@ -2707,7 +2918,7 @@ data DateTimePickerElementFields = DateTimePickerElementFields
     dateTimePickerElementConfirm :: Maybe (ConfirmationDialogue),
     -- | Sets whether the element receives focus when the view opens. Only one element per view may do so. Optional; Nothing omits the field. Factory default: @Nothing@.
     dateTimePickerElementFocusOnLoad :: Maybe (Bool),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withDateTimePickerElementDisabled' to change it. Other modeled and reserved keys are rejected.
     dateTimePickerElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2720,21 +2931,40 @@ dateTimePickerElement = DateTimePickerElementFields (Nothing) (Nothing) (Nothing
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildDateTimePickerElement' to revalidate.
 inspectDateTimePickerElement :: DateTimePickerElement -> DateTimePickerElementFields
-inspectDateTimePickerElement (CheckedDateTimePickerElement fields) = fields
+inspectDateTimePickerElement (CheckedDateTimePickerElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked DateTimePickerElement.
 buildDateTimePickerElement :: DateTimePickerElementFields -> Result DateTimePickerElement
-buildDateTimePickerElement fields = do
+buildDateTimePickerElement input = do
+  let fields = input {dateTimePickerElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (dateTimePickerElementExtensions input)}
   checkExtensions ["action_id", "initial_date_time", "confirm", "focus_on_load"] (dateTimePickerElementExtensions fields)
+  obj <- wireObject "datetimepicker" (wireDateTimePickerElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "DateTimePickerElement" (wireDateTimePickerElement fields)
-  pure (CheckedDateTimePickerElement fields)
+  pure (CheckedDateTimePickerElement fields flag reason)
 
 wireDateTimePickerElement :: DateTimePickerElementFields -> Value
 wireDateTimePickerElement fields =
   object $
     ["type" .= ("datetimepicker" :: Text)] <> optional "action_id" (dateTimePickerElementActionId fields) <> optional "initial_date_time" (dateTimePickerElementInitialDateTime fields) <> optional "confirm" (dateTimePickerElementConfirm fields) <> optional "focus_on_load" (dateTimePickerElementFocusOnLoad fields) <> extensionPairs (dateTimePickerElementExtensions fields)
 
-instance ToJSON DateTimePickerElement where toJSON (CheckedDateTimePickerElement fields) = wireDateTimePickerElement fields
+instance ToJSON DateTimePickerElement where toJSON (CheckedDateTimePickerElement fields _ _) = wireDateTimePickerElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+dateTimePickerElementDisabled :: DateTimePickerElement -> Maybe Bool
+dateTimePickerElementDisabled (CheckedDateTimePickerElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+dateTimePickerElementDisabledReason :: DateTimePickerElement -> Maybe PlainText
+dateTimePickerElementDisabledReason (CheckedDateTimePickerElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withDateTimePickerElementDisabled :: Maybe Bool -> Maybe PlainText -> DateTimePickerElement -> Result DateTimePickerElement
+withDateTimePickerElementDisabled flag reason (CheckedDateTimePickerElement fields _ _) =
+  let ext = dateTimePickerElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildDateTimePickerElement (fields {dateTimePickerElementExtensions = updated})
 
 instance FromSlackJSON DateTimePickerElement where
   fromSlackJSON value = do
@@ -2750,7 +2980,7 @@ instance FromJSON DateTimePickerElement where parseJSON = checkedParser
 -- | A single-line input that accepts an email address.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/email-input-element>
-newtype EmailInputElement = CheckedEmailInputElement EmailInputElementFields deriving (Eq, Show)
+data EmailInputElement = CheckedEmailInputElement EmailInputElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildEmailInputElement' before encoding.
 data EmailInputElementFields = EmailInputElementFields
@@ -2764,7 +2994,7 @@ data EmailInputElementFields = EmailInputElementFields
     emailInputElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @email_input.placeholder@.
     emailInputElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withEmailInputElementDisabled' to change it. Other modeled and reserved keys are rejected.
     emailInputElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2777,21 +3007,40 @@ emailInputElement = EmailInputElementFields (Nothing) (Nothing) (Nothing) (Nothi
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildEmailInputElement' to revalidate.
 inspectEmailInputElement :: EmailInputElement -> EmailInputElementFields
-inspectEmailInputElement (CheckedEmailInputElement fields) = fields
+inspectEmailInputElement (CheckedEmailInputElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked EmailInputElement.
 buildEmailInputElement :: EmailInputElementFields -> Result EmailInputElement
-buildEmailInputElement fields = do
+buildEmailInputElement input = do
+  let fields = input {emailInputElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (emailInputElementExtensions input)}
   checkExtensions ["action_id", "initial_value", "dispatch_action_config", "focus_on_load", "placeholder"] (emailInputElementExtensions fields)
+  obj <- wireObject "email_text_input" (wireEmailInputElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "EmailInputElement" (wireEmailInputElement fields)
-  pure (CheckedEmailInputElement fields)
+  pure (CheckedEmailInputElement fields flag reason)
 
 wireEmailInputElement :: EmailInputElementFields -> Value
 wireEmailInputElement fields =
   object $
     ["type" .= ("email_text_input" :: Text)] <> optional "action_id" (emailInputElementActionId fields) <> optional "initial_value" (emailInputElementInitialValue fields) <> optional "dispatch_action_config" (emailInputElementDispatchActionConfig fields) <> optional "focus_on_load" (emailInputElementFocusOnLoad fields) <> optional "placeholder" (emailInputElementPlaceholder fields) <> extensionPairs (emailInputElementExtensions fields)
 
-instance ToJSON EmailInputElement where toJSON (CheckedEmailInputElement fields) = wireEmailInputElement fields
+instance ToJSON EmailInputElement where toJSON (CheckedEmailInputElement fields _ _) = wireEmailInputElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+emailInputElementDisabled :: EmailInputElement -> Maybe Bool
+emailInputElementDisabled (CheckedEmailInputElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+emailInputElementDisabledReason :: EmailInputElement -> Maybe PlainText
+emailInputElementDisabledReason (CheckedEmailInputElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withEmailInputElementDisabled :: Maybe Bool -> Maybe PlainText -> EmailInputElement -> Result EmailInputElement
+withEmailInputElementDisabled flag reason (CheckedEmailInputElement fields _ _) =
+  let ext = emailInputElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildEmailInputElement (fields {emailInputElementExtensions = updated})
 
 instance FromSlackJSON EmailInputElement where
   fromSlackJSON value = do
@@ -2809,7 +3058,7 @@ instance FromJSON EmailInputElement where parseJSON = checkedParser
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element>
 -- focus_on_load is unsupported and must be omitted, including explicit false.
-newtype ExternalMultiSelectElement = CheckedExternalMultiSelectElement ExternalMultiSelectElementFields deriving (Eq, Show)
+data ExternalMultiSelectElement = CheckedExternalMultiSelectElement ExternalMultiSelectElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildExternalMultiSelectElement' before encoding.
 data ExternalMultiSelectElementFields = ExternalMultiSelectElementFields
@@ -2827,7 +3076,7 @@ data ExternalMultiSelectElementFields = ExternalMultiSelectElementFields
     externalMultiSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     externalMultiSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withExternalMultiSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     externalMultiSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2840,21 +3089,40 @@ externalMultiSelectElement = ExternalMultiSelectElementFields (Nothing) (Nothing
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildExternalMultiSelectElement' to revalidate.
 inspectExternalMultiSelectElement :: ExternalMultiSelectElement -> ExternalMultiSelectElementFields
-inspectExternalMultiSelectElement (CheckedExternalMultiSelectElement fields) = fields
+inspectExternalMultiSelectElement (CheckedExternalMultiSelectElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked ExternalMultiSelectElement.
 buildExternalMultiSelectElement :: ExternalMultiSelectElementFields -> Result ExternalMultiSelectElement
-buildExternalMultiSelectElement fields = do
+buildExternalMultiSelectElement input = do
+  let fields = input {externalMultiSelectElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (externalMultiSelectElementExtensions input)}
   checkExtensions ["action_id", "min_query_length", "initial_options", "confirm", "max_selected_items", "focus_on_load", "placeholder"] (externalMultiSelectElementExtensions fields)
+  obj <- wireObject "multi_external_select" (wireExternalMultiSelectElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "ExternalMultiSelectElement" (wireExternalMultiSelectElement fields)
-  pure (CheckedExternalMultiSelectElement fields)
+  pure (CheckedExternalMultiSelectElement fields flag reason)
 
 wireExternalMultiSelectElement :: ExternalMultiSelectElementFields -> Value
 wireExternalMultiSelectElement fields =
   object $
     ["type" .= ("multi_external_select" :: Text)] <> optional "action_id" (externalMultiSelectElementActionId fields) <> optional "min_query_length" (externalMultiSelectElementMinQueryLength fields) <> optional "initial_options" (externalMultiSelectElementInitialOptions fields) <> optional "confirm" (externalMultiSelectElementConfirm fields) <> optional "max_selected_items" (externalMultiSelectElementMaxSelectedItems fields) <> optional "focus_on_load" (externalMultiSelectElementFocusOnLoad fields) <> optional "placeholder" (externalMultiSelectElementPlaceholder fields) <> extensionPairs (externalMultiSelectElementExtensions fields)
 
-instance ToJSON ExternalMultiSelectElement where toJSON (CheckedExternalMultiSelectElement fields) = wireExternalMultiSelectElement fields
+instance ToJSON ExternalMultiSelectElement where toJSON (CheckedExternalMultiSelectElement fields _ _) = wireExternalMultiSelectElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+externalMultiSelectElementDisabled :: ExternalMultiSelectElement -> Maybe Bool
+externalMultiSelectElementDisabled (CheckedExternalMultiSelectElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+externalMultiSelectElementDisabledReason :: ExternalMultiSelectElement -> Maybe PlainText
+externalMultiSelectElementDisabledReason (CheckedExternalMultiSelectElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withExternalMultiSelectElementDisabled :: Maybe Bool -> Maybe PlainText -> ExternalMultiSelectElement -> Result ExternalMultiSelectElement
+withExternalMultiSelectElementDisabled flag reason (CheckedExternalMultiSelectElement fields _ _) =
+  let ext = externalMultiSelectElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildExternalMultiSelectElement (fields {externalMultiSelectElementExtensions = updated})
 
 instance FromSlackJSON ExternalMultiSelectElement where
   fromSlackJSON value = do
@@ -2874,7 +3142,7 @@ instance FromJSON ExternalMultiSelectElement where parseJSON = checkedParser
 -- | A menu for selecting one option loaded from your app.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element>
-newtype ExternalSelectElement = CheckedExternalSelectElement ExternalSelectElementFields deriving (Eq, Show)
+data ExternalSelectElement = CheckedExternalSelectElement ExternalSelectElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildExternalSelectElement' before encoding.
 data ExternalSelectElementFields = ExternalSelectElementFields
@@ -2890,7 +3158,7 @@ data ExternalSelectElementFields = ExternalSelectElementFields
     externalSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     externalSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withExternalSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     externalSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2903,21 +3171,40 @@ externalSelectElement = ExternalSelectElementFields (Nothing) (Nothing) (Nothing
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildExternalSelectElement' to revalidate.
 inspectExternalSelectElement :: ExternalSelectElement -> ExternalSelectElementFields
-inspectExternalSelectElement (CheckedExternalSelectElement fields) = fields
+inspectExternalSelectElement (CheckedExternalSelectElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked ExternalSelectElement.
 buildExternalSelectElement :: ExternalSelectElementFields -> Result ExternalSelectElement
-buildExternalSelectElement fields = do
+buildExternalSelectElement input = do
+  let fields = input {externalSelectElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (externalSelectElementExtensions input)}
   checkExtensions ["action_id", "min_query_length", "initial_option", "confirm", "focus_on_load", "placeholder"] (externalSelectElementExtensions fields)
+  obj <- wireObject "external_select" (wireExternalSelectElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "ExternalSelectElement" (wireExternalSelectElement fields)
-  pure (CheckedExternalSelectElement fields)
+  pure (CheckedExternalSelectElement fields flag reason)
 
 wireExternalSelectElement :: ExternalSelectElementFields -> Value
 wireExternalSelectElement fields =
   object $
     ["type" .= ("external_select" :: Text)] <> optional "action_id" (externalSelectElementActionId fields) <> optional "min_query_length" (externalSelectElementMinQueryLength fields) <> optional "initial_option" (externalSelectElementInitialOption fields) <> optional "confirm" (externalSelectElementConfirm fields) <> optional "focus_on_load" (externalSelectElementFocusOnLoad fields) <> optional "placeholder" (externalSelectElementPlaceholder fields) <> extensionPairs (externalSelectElementExtensions fields)
 
-instance ToJSON ExternalSelectElement where toJSON (CheckedExternalSelectElement fields) = wireExternalSelectElement fields
+instance ToJSON ExternalSelectElement where toJSON (CheckedExternalSelectElement fields _ _) = wireExternalSelectElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+externalSelectElementDisabled :: ExternalSelectElement -> Maybe Bool
+externalSelectElementDisabled (CheckedExternalSelectElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+externalSelectElementDisabledReason :: ExternalSelectElement -> Maybe PlainText
+externalSelectElementDisabledReason (CheckedExternalSelectElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withExternalSelectElementDisabled :: Maybe Bool -> Maybe PlainText -> ExternalSelectElement -> Result ExternalSelectElement
+withExternalSelectElementDisabled flag reason (CheckedExternalSelectElement fields _ _) =
+  let ext = externalSelectElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildExternalSelectElement (fields {externalSelectElementExtensions = updated})
 
 instance FromSlackJSON ExternalSelectElement where
   fromSlackJSON value = do
@@ -2936,7 +3223,7 @@ instance FromJSON ExternalSelectElement where parseJSON = checkedParser
 -- | A pair of thumbs-up and thumbs-down feedback buttons.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/feedback-buttons-element>
-newtype FeedbackButtonsElement = CheckedFeedbackButtonsElement FeedbackButtonsElementFields deriving (Eq, Show)
+data FeedbackButtonsElement = CheckedFeedbackButtonsElement FeedbackButtonsElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildFeedbackButtonsElement' before encoding.
 data FeedbackButtonsElementFields = FeedbackButtonsElementFields
@@ -2946,7 +3233,7 @@ data FeedbackButtonsElementFields = FeedbackButtonsElementFields
     feedbackButtonsElementNegativeButton :: FeedbackButton,
     -- | Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @action_id@.
     feedbackButtonsElementActionId :: Maybe (Text),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withFeedbackButtonsElementDisabled' to change it. Other modeled and reserved keys are rejected.
     feedbackButtonsElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -2959,21 +3246,40 @@ feedbackButtonsElement arg0 arg1 = FeedbackButtonsElementFields (arg0) (arg1) (N
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildFeedbackButtonsElement' to revalidate.
 inspectFeedbackButtonsElement :: FeedbackButtonsElement -> FeedbackButtonsElementFields
-inspectFeedbackButtonsElement (CheckedFeedbackButtonsElement fields) = fields
+inspectFeedbackButtonsElement (CheckedFeedbackButtonsElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked FeedbackButtonsElement.
 buildFeedbackButtonsElement :: FeedbackButtonsElementFields -> Result FeedbackButtonsElement
-buildFeedbackButtonsElement fields = do
+buildFeedbackButtonsElement input = do
+  let fields = input {feedbackButtonsElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (feedbackButtonsElementExtensions input)}
   checkExtensions ["positive_button", "negative_button", "action_id"] (feedbackButtonsElementExtensions fields)
+  obj <- wireObject "feedback_buttons" (wireFeedbackButtonsElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "FeedbackButtonsElement" (wireFeedbackButtonsElement fields)
-  pure (CheckedFeedbackButtonsElement fields)
+  pure (CheckedFeedbackButtonsElement fields flag reason)
 
 wireFeedbackButtonsElement :: FeedbackButtonsElementFields -> Value
 wireFeedbackButtonsElement fields =
   object $
     ["type" .= ("feedback_buttons" :: Text)] <> ["positive_button" .= (feedbackButtonsElementPositiveButton fields)] <> ["negative_button" .= (feedbackButtonsElementNegativeButton fields)] <> optional "action_id" (feedbackButtonsElementActionId fields) <> extensionPairs (feedbackButtonsElementExtensions fields)
 
-instance ToJSON FeedbackButtonsElement where toJSON (CheckedFeedbackButtonsElement fields) = wireFeedbackButtonsElement fields
+instance ToJSON FeedbackButtonsElement where toJSON (CheckedFeedbackButtonsElement fields _ _) = wireFeedbackButtonsElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+feedbackButtonsElementDisabled :: FeedbackButtonsElement -> Maybe Bool
+feedbackButtonsElementDisabled (CheckedFeedbackButtonsElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+feedbackButtonsElementDisabledReason :: FeedbackButtonsElement -> Maybe PlainText
+feedbackButtonsElementDisabledReason (CheckedFeedbackButtonsElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withFeedbackButtonsElementDisabled :: Maybe Bool -> Maybe PlainText -> FeedbackButtonsElement -> Result FeedbackButtonsElement
+withFeedbackButtonsElementDisabled flag reason (CheckedFeedbackButtonsElement fields _ _) =
+  let ext = feedbackButtonsElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildFeedbackButtonsElement (fields {feedbackButtonsElementExtensions = updated})
 
 instance FromSlackJSON FeedbackButtonsElement where
   fromSlackJSON value = do
@@ -2988,7 +3294,7 @@ instance FromJSON FeedbackButtonsElement where parseJSON = checkedParser
 -- | An input that lets users upload files.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/file-input-element>
-newtype FileInputElement = CheckedFileInputElement FileInputElementFields deriving (Eq, Show)
+data FileInputElement = CheckedFileInputElement FileInputElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildFileInputElement' before encoding.
 data FileInputElementFields = FileInputElementFields
@@ -2998,7 +3304,7 @@ data FileInputElementFields = FileInputElementFields
     fileInputElementFiletypes :: Maybe ([Text]),
     -- | Sets the maximum number of files a user can upload. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @file_input.max_files@.
     fileInputElementMaxFiles :: Maybe (Integer),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withFileInputElementDisabled' to change it. Other modeled and reserved keys are rejected.
     fileInputElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3011,21 +3317,40 @@ fileInputElement = FileInputElementFields (Nothing) (Nothing) (Nothing) (Map.emp
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildFileInputElement' to revalidate.
 inspectFileInputElement :: FileInputElement -> FileInputElementFields
-inspectFileInputElement (CheckedFileInputElement fields) = fields
+inspectFileInputElement (CheckedFileInputElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked FileInputElement.
 buildFileInputElement :: FileInputElementFields -> Result FileInputElement
-buildFileInputElement fields = do
+buildFileInputElement input = do
+  let fields = input {fileInputElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (fileInputElementExtensions input)}
   checkExtensions ["action_id", "filetypes", "max_files"] (fileInputElementExtensions fields)
+  obj <- wireObject "file_input" (wireFileInputElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "FileInputElement" (wireFileInputElement fields)
-  pure (CheckedFileInputElement fields)
+  pure (CheckedFileInputElement fields flag reason)
 
 wireFileInputElement :: FileInputElementFields -> Value
 wireFileInputElement fields =
   object $
     ["type" .= ("file_input" :: Text)] <> optional "action_id" (fileInputElementActionId fields) <> optional "filetypes" (fileInputElementFiletypes fields) <> optional "max_files" (fileInputElementMaxFiles fields) <> extensionPairs (fileInputElementExtensions fields)
 
-instance ToJSON FileInputElement where toJSON (CheckedFileInputElement fields) = wireFileInputElement fields
+instance ToJSON FileInputElement where toJSON (CheckedFileInputElement fields _ _) = wireFileInputElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+fileInputElementDisabled :: FileInputElement -> Maybe Bool
+fileInputElementDisabled (CheckedFileInputElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+fileInputElementDisabledReason :: FileInputElement -> Maybe PlainText
+fileInputElementDisabledReason (CheckedFileInputElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withFileInputElementDisabled :: Maybe Bool -> Maybe PlainText -> FileInputElement -> Result FileInputElement
+withFileInputElementDisabled flag reason (CheckedFileInputElement fields _ _) =
+  let ext = fileInputElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildFileInputElement (fields {fileInputElementExtensions = updated})
 
 instance FromSlackJSON FileInputElement where
   fromSlackJSON value = do
@@ -3041,7 +3366,7 @@ instance FromJSON FileInputElement where parseJSON = checkedParser
 -- | A button that shows an icon instead of text.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/icon-button-element>
-newtype IconButtonElement = CheckedIconButtonElement IconButtonElementFields deriving (Eq, Show)
+data IconButtonElement = CheckedIconButtonElement IconButtonElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildIconButtonElement' before encoding.
 data IconButtonElementFields = IconButtonElementFields
@@ -3059,7 +3384,7 @@ data IconButtonElementFields = IconButtonElementFields
     iconButtonElementAccessibilityLabel :: Maybe (Text),
     -- | Adds the IDs of users who can see this button. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @icon_button.visible_to_user_ids@.
     iconButtonElementVisibleToUserIds :: Maybe ([Text]),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withIconButtonElementDisabled' to change it. Other modeled and reserved keys are rejected.
     iconButtonElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3072,21 +3397,40 @@ iconButtonElement arg0 arg1 = IconButtonElementFields (arg0) (arg1) (Nothing) (N
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildIconButtonElement' to revalidate.
 inspectIconButtonElement :: IconButtonElement -> IconButtonElementFields
-inspectIconButtonElement (CheckedIconButtonElement fields) = fields
+inspectIconButtonElement (CheckedIconButtonElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked IconButtonElement.
 buildIconButtonElement :: IconButtonElementFields -> Result IconButtonElement
-buildIconButtonElement fields = do
+buildIconButtonElement input = do
+  let fields = input {iconButtonElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (iconButtonElementExtensions input)}
   checkExtensions ["text", "icon", "action_id", "value", "confirm", "accessibility_label", "visible_to_user_ids"] (iconButtonElementExtensions fields)
+  obj <- wireObject "icon_button" (wireIconButtonElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "IconButtonElement" (wireIconButtonElement fields)
-  pure (CheckedIconButtonElement fields)
+  pure (CheckedIconButtonElement fields flag reason)
 
 wireIconButtonElement :: IconButtonElementFields -> Value
 wireIconButtonElement fields =
   object $
     ["type" .= ("icon_button" :: Text)] <> ["text" .= (iconButtonElementText fields)] <> ["icon" .= (iconButtonElementIcon fields)] <> optional "action_id" (iconButtonElementActionId fields) <> optional "value" (iconButtonElementValue fields) <> optional "confirm" (iconButtonElementConfirm fields) <> optional "accessibility_label" (iconButtonElementAccessibilityLabel fields) <> optional "visible_to_user_ids" (iconButtonElementVisibleToUserIds fields) <> extensionPairs (iconButtonElementExtensions fields)
 
-instance ToJSON IconButtonElement where toJSON (CheckedIconButtonElement fields) = wireIconButtonElement fields
+instance ToJSON IconButtonElement where toJSON (CheckedIconButtonElement fields _ _) = wireIconButtonElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+iconButtonElementDisabled :: IconButtonElement -> Maybe Bool
+iconButtonElementDisabled (CheckedIconButtonElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+iconButtonElementDisabledReason :: IconButtonElement -> Maybe PlainText
+iconButtonElementDisabledReason (CheckedIconButtonElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withIconButtonElementDisabled :: Maybe Bool -> Maybe PlainText -> IconButtonElement -> Result IconButtonElement
+withIconButtonElementDisabled flag reason (CheckedIconButtonElement fields _ _) =
+  let ext = iconButtonElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildIconButtonElement (fields {iconButtonElementExtensions = updated})
 
 instance FromSlackJSON IconButtonElement where
   fromSlackJSON value = do
@@ -3159,7 +3503,7 @@ instance FromJSON ImageElement where parseJSON = checkedParser
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/number-input-element>
 -- The minimum value cannot exceed the maximum value.
-newtype NumberInputElement = CheckedNumberInputElement NumberInputElementFields deriving (Eq, Show)
+data NumberInputElement = CheckedNumberInputElement NumberInputElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildNumberInputElement' before encoding.
 data NumberInputElementFields = NumberInputElementFields
@@ -3179,7 +3523,7 @@ data NumberInputElementFields = NumberInputElementFields
     numberInputElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @number_input.placeholder@.
     numberInputElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withNumberInputElementDisabled' to change it. Other modeled and reserved keys are rejected.
     numberInputElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3192,21 +3536,40 @@ numberInputElement arg0 = NumberInputElementFields (Nothing) (arg0) (Nothing) (N
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildNumberInputElement' to revalidate.
 inspectNumberInputElement :: NumberInputElement -> NumberInputElementFields
-inspectNumberInputElement (CheckedNumberInputElement fields) = fields
+inspectNumberInputElement (CheckedNumberInputElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked NumberInputElement.
 buildNumberInputElement :: NumberInputElementFields -> Result NumberInputElement
-buildNumberInputElement fields = do
+buildNumberInputElement input = do
+  let fields = input {numberInputElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (numberInputElementExtensions input)}
   checkExtensions ["action_id", "is_decimal_allowed", "initial_value", "min_value", "max_value", "dispatch_action_config", "focus_on_load", "placeholder"] (numberInputElementExtensions fields)
+  obj <- wireObject "number_input" (wireNumberInputElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "NumberInputElement" (wireNumberInputElement fields)
-  pure (CheckedNumberInputElement fields)
+  pure (CheckedNumberInputElement fields flag reason)
 
 wireNumberInputElement :: NumberInputElementFields -> Value
 wireNumberInputElement fields =
   object $
     ["type" .= ("number_input" :: Text)] <> optional "action_id" (numberInputElementActionId fields) <> ["is_decimal_allowed" .= (numberInputElementIsDecimalAllowed fields)] <> optional "initial_value" (numberInputElementInitialValue fields) <> optional "min_value" (numberInputElementMinValue fields) <> optional "max_value" (numberInputElementMaxValue fields) <> optional "dispatch_action_config" (numberInputElementDispatchActionConfig fields) <> optional "focus_on_load" (numberInputElementFocusOnLoad fields) <> optional "placeholder" (numberInputElementPlaceholder fields) <> extensionPairs (numberInputElementExtensions fields)
 
-instance ToJSON NumberInputElement where toJSON (CheckedNumberInputElement fields) = wireNumberInputElement fields
+instance ToJSON NumberInputElement where toJSON (CheckedNumberInputElement fields _ _) = wireNumberInputElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+numberInputElementDisabled :: NumberInputElement -> Maybe Bool
+numberInputElementDisabled (CheckedNumberInputElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+numberInputElementDisabledReason :: NumberInputElement -> Maybe PlainText
+numberInputElementDisabledReason (CheckedNumberInputElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withNumberInputElementDisabled :: Maybe Bool -> Maybe PlainText -> NumberInputElement -> Result NumberInputElement
+withNumberInputElementDisabled flag reason (CheckedNumberInputElement fields _ _) =
+  let ext = numberInputElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildNumberInputElement (fields {numberInputElementExtensions = updated})
 
 instance FromSlackJSON NumberInputElement where
   fromSlackJSON value = do
@@ -3226,7 +3589,7 @@ instance FromJSON NumberInputElement where parseJSON = checkedParser
 -- | A compact menu of up to five options.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/overflow-menu-element>
-newtype OverflowElement = CheckedOverflowElement OverflowElementFields deriving (Eq, Show)
+data OverflowElement = CheckedOverflowElement OverflowElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildOverflowElement' before encoding.
 data OverflowElementFields = OverflowElementFields
@@ -3236,7 +3599,7 @@ data OverflowElementFields = OverflowElementFields
     overflowElementOptions :: [SelectOption],
     -- | Sets a confirmation dialog shown before the action is sent. Optional; Nothing omits the field. Factory default: @Nothing@.
     overflowElementConfirm :: Maybe (ConfirmationDialogue),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withOverflowElementDisabled' to change it. Other modeled and reserved keys are rejected.
     overflowElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3249,21 +3612,40 @@ overflowElement arg0 = OverflowElementFields (Nothing) (arg0) (Nothing) (Map.emp
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildOverflowElement' to revalidate.
 inspectOverflowElement :: OverflowElement -> OverflowElementFields
-inspectOverflowElement (CheckedOverflowElement fields) = fields
+inspectOverflowElement (CheckedOverflowElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked OverflowElement.
 buildOverflowElement :: OverflowElementFields -> Result OverflowElement
-buildOverflowElement fields = do
+buildOverflowElement input = do
+  let fields = input {overflowElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (overflowElementExtensions input)}
   checkExtensions ["action_id", "options", "confirm"] (overflowElementExtensions fields)
+  obj <- wireObject "overflow" (wireOverflowElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "OverflowElement" (wireOverflowElement fields)
-  pure (CheckedOverflowElement fields)
+  pure (CheckedOverflowElement fields flag reason)
 
 wireOverflowElement :: OverflowElementFields -> Value
 wireOverflowElement fields =
   object $
     ["type" .= ("overflow" :: Text)] <> optional "action_id" (overflowElementActionId fields) <> ["options" .= (overflowElementOptions fields)] <> optional "confirm" (overflowElementConfirm fields) <> extensionPairs (overflowElementExtensions fields)
 
-instance ToJSON OverflowElement where toJSON (CheckedOverflowElement fields) = wireOverflowElement fields
+instance ToJSON OverflowElement where toJSON (CheckedOverflowElement fields _ _) = wireOverflowElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+overflowElementDisabled :: OverflowElement -> Maybe Bool
+overflowElementDisabled (CheckedOverflowElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+overflowElementDisabledReason :: OverflowElement -> Maybe PlainText
+overflowElementDisabledReason (CheckedOverflowElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withOverflowElementDisabled :: Maybe Bool -> Maybe PlainText -> OverflowElement -> Result OverflowElement
+withOverflowElementDisabled flag reason (CheckedOverflowElement fields _ _) =
+  let ext = overflowElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildOverflowElement (fields {overflowElementExtensions = updated})
 
 instance FromSlackJSON OverflowElement where
   fromSlackJSON value = do
@@ -3279,7 +3661,7 @@ instance FromJSON OverflowElement where parseJSON = checkedParser
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/plain-text-input-element>
 -- When both min_length and max_length are supplied, min_length must not exceed max_length; otherwise the input cannot be satisfied.
-newtype PlainTextInputElement = CheckedPlainTextInputElement PlainTextInputElementFields deriving (Eq, Show)
+data PlainTextInputElement = CheckedPlainTextInputElement PlainTextInputElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildPlainTextInputElement' before encoding.
 data PlainTextInputElementFields = PlainTextInputElementFields
@@ -3299,7 +3681,7 @@ data PlainTextInputElementFields = PlainTextInputElementFields
     plainTextInputElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @plain_text_input.placeholder@.
     plainTextInputElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withPlainTextInputElementDisabled' to change it. Other modeled and reserved keys are rejected.
     plainTextInputElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3312,21 +3694,40 @@ plainTextInputElement = PlainTextInputElementFields (Nothing) (Nothing) (Nothing
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildPlainTextInputElement' to revalidate.
 inspectPlainTextInputElement :: PlainTextInputElement -> PlainTextInputElementFields
-inspectPlainTextInputElement (CheckedPlainTextInputElement fields) = fields
+inspectPlainTextInputElement (CheckedPlainTextInputElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked PlainTextInputElement.
 buildPlainTextInputElement :: PlainTextInputElementFields -> Result PlainTextInputElement
-buildPlainTextInputElement fields = do
+buildPlainTextInputElement input = do
+  let fields = input {plainTextInputElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (plainTextInputElementExtensions input)}
   checkExtensions ["action_id", "initial_value", "multiline", "min_length", "max_length", "dispatch_action_config", "focus_on_load", "placeholder"] (plainTextInputElementExtensions fields)
+  obj <- wireObject "plain_text_input" (wirePlainTextInputElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "PlainTextInputElement" (wirePlainTextInputElement fields)
-  pure (CheckedPlainTextInputElement fields)
+  pure (CheckedPlainTextInputElement fields flag reason)
 
 wirePlainTextInputElement :: PlainTextInputElementFields -> Value
 wirePlainTextInputElement fields =
   object $
     ["type" .= ("plain_text_input" :: Text)] <> optional "action_id" (plainTextInputElementActionId fields) <> optional "initial_value" (plainTextInputElementInitialValue fields) <> optional "multiline" (plainTextInputElementMultiline fields) <> optional "min_length" (plainTextInputElementMinLength fields) <> optional "max_length" (plainTextInputElementMaxLength fields) <> optional "dispatch_action_config" (plainTextInputElementDispatchActionConfig fields) <> optional "focus_on_load" (plainTextInputElementFocusOnLoad fields) <> optional "placeholder" (plainTextInputElementPlaceholder fields) <> extensionPairs (plainTextInputElementExtensions fields)
 
-instance ToJSON PlainTextInputElement where toJSON (CheckedPlainTextInputElement fields) = wirePlainTextInputElement fields
+instance ToJSON PlainTextInputElement where toJSON (CheckedPlainTextInputElement fields _ _) = wirePlainTextInputElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+plainTextInputElementDisabled :: PlainTextInputElement -> Maybe Bool
+plainTextInputElementDisabled (CheckedPlainTextInputElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+plainTextInputElementDisabledReason :: PlainTextInputElement -> Maybe PlainText
+plainTextInputElementDisabledReason (CheckedPlainTextInputElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withPlainTextInputElementDisabled :: Maybe Bool -> Maybe PlainText -> PlainTextInputElement -> Result PlainTextInputElement
+withPlainTextInputElementDisabled flag reason (CheckedPlainTextInputElement fields _ _) =
+  let ext = plainTextInputElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildPlainTextInputElement (fields {plainTextInputElementExtensions = updated})
 
 instance FromSlackJSON PlainTextInputElement where
   fromSlackJSON value = do
@@ -3347,7 +3748,7 @@ instance FromJSON PlainTextInputElement where parseJSON = checkedParser
 -- | A group of radio buttons.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/radio-button-group-element>
-newtype RadioButtonsElement = CheckedRadioButtonsElement RadioButtonsElementFields deriving (Eq, Show)
+data RadioButtonsElement = CheckedRadioButtonsElement RadioButtonsElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildRadioButtonsElement' before encoding.
 data RadioButtonsElementFields = RadioButtonsElementFields
@@ -3361,7 +3762,7 @@ data RadioButtonsElementFields = RadioButtonsElementFields
     radioButtonsElementConfirm :: Maybe (ConfirmationDialogue),
     -- | Sets whether the element receives focus when the view opens. Only one element per view may do so. Optional; Nothing omits the field. Factory default: @Nothing@.
     radioButtonsElementFocusOnLoad :: Maybe (Bool),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withRadioButtonsElementDisabled' to change it. Other modeled and reserved keys are rejected.
     radioButtonsElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3374,21 +3775,40 @@ radioButtonsElement arg0 = RadioButtonsElementFields (Nothing) (arg0) (Nothing) 
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildRadioButtonsElement' to revalidate.
 inspectRadioButtonsElement :: RadioButtonsElement -> RadioButtonsElementFields
-inspectRadioButtonsElement (CheckedRadioButtonsElement fields) = fields
+inspectRadioButtonsElement (CheckedRadioButtonsElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked RadioButtonsElement.
 buildRadioButtonsElement :: RadioButtonsElementFields -> Result RadioButtonsElement
-buildRadioButtonsElement fields = do
+buildRadioButtonsElement input = do
+  let fields = input {radioButtonsElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (radioButtonsElementExtensions input)}
   checkExtensions ["action_id", "options", "initial_option", "confirm", "focus_on_load"] (radioButtonsElementExtensions fields)
+  obj <- wireObject "radio_buttons" (wireRadioButtonsElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "RadioButtonsElement" (wireRadioButtonsElement fields)
-  pure (CheckedRadioButtonsElement fields)
+  pure (CheckedRadioButtonsElement fields flag reason)
 
 wireRadioButtonsElement :: RadioButtonsElementFields -> Value
 wireRadioButtonsElement fields =
   object $
     ["type" .= ("radio_buttons" :: Text)] <> optional "action_id" (radioButtonsElementActionId fields) <> ["options" .= (radioButtonsElementOptions fields)] <> optional "initial_option" (radioButtonsElementInitialOption fields) <> optional "confirm" (radioButtonsElementConfirm fields) <> optional "focus_on_load" (radioButtonsElementFocusOnLoad fields) <> extensionPairs (radioButtonsElementExtensions fields)
 
-instance ToJSON RadioButtonsElement where toJSON (CheckedRadioButtonsElement fields) = wireRadioButtonsElement fields
+instance ToJSON RadioButtonsElement where toJSON (CheckedRadioButtonsElement fields _ _) = wireRadioButtonsElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+radioButtonsElementDisabled :: RadioButtonsElement -> Maybe Bool
+radioButtonsElementDisabled (CheckedRadioButtonsElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+radioButtonsElementDisabledReason :: RadioButtonsElement -> Maybe PlainText
+radioButtonsElementDisabledReason (CheckedRadioButtonsElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withRadioButtonsElementDisabled :: Maybe Bool -> Maybe PlainText -> RadioButtonsElement -> Result RadioButtonsElement
+withRadioButtonsElementDisabled flag reason (CheckedRadioButtonsElement fields _ _) =
+  let ext = radioButtonsElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildRadioButtonsElement (fields {radioButtonsElementExtensions = updated})
 
 instance FromSlackJSON RadioButtonsElement where
   fromSlackJSON value = do
@@ -3405,7 +3825,7 @@ instance FromJSON RadioButtonsElement where parseJSON = checkedParser
 -- | An input that accepts formatted rich text.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/rich-text-input-element>
-newtype RichTextInputElement = CheckedRichTextInputElement RichTextInputElementFields deriving (Eq, Show)
+data RichTextInputElement = CheckedRichTextInputElement RichTextInputElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildRichTextInputElement' before encoding.
 data RichTextInputElementFields = RichTextInputElementFields
@@ -3423,7 +3843,7 @@ data RichTextInputElementFields = RichTextInputElementFields
     richTextInputElementMinLines :: Maybe (Integer),
     -- | Sets the maximum visible height of the input, in lines. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @rich_text_input.max_lines@.
     richTextInputElementMaxLines :: Maybe (Integer),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withRichTextInputElementDisabled' to change it. Other modeled and reserved keys are rejected.
     richTextInputElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3436,21 +3856,40 @@ richTextInputElement arg0 = RichTextInputElementFields (arg0) (Nothing) (Nothing
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildRichTextInputElement' to revalidate.
 inspectRichTextInputElement :: RichTextInputElement -> RichTextInputElementFields
-inspectRichTextInputElement (CheckedRichTextInputElement fields) = fields
+inspectRichTextInputElement (CheckedRichTextInputElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked RichTextInputElement.
 buildRichTextInputElement :: RichTextInputElementFields -> Result RichTextInputElement
-buildRichTextInputElement fields = do
+buildRichTextInputElement input = do
+  let fields = input {richTextInputElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (richTextInputElementExtensions input)}
   checkExtensions ["action_id", "initial_value", "dispatch_action_config", "focus_on_load", "placeholder", "min_lines", "max_lines"] (richTextInputElementExtensions fields)
+  obj <- wireObject "rich_text_input" (wireRichTextInputElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "RichTextInputElement" (wireRichTextInputElement fields)
-  pure (CheckedRichTextInputElement fields)
+  pure (CheckedRichTextInputElement fields flag reason)
 
 wireRichTextInputElement :: RichTextInputElementFields -> Value
 wireRichTextInputElement fields =
   object $
     ["type" .= ("rich_text_input" :: Text)] <> ["action_id" .= (richTextInputElementActionId fields)] <> optional "initial_value" (richTextInputElementInitialValue fields) <> optional "dispatch_action_config" (richTextInputElementDispatchActionConfig fields) <> optional "focus_on_load" (richTextInputElementFocusOnLoad fields) <> optional "placeholder" (richTextInputElementPlaceholder fields) <> optional "min_lines" (richTextInputElementMinLines fields) <> optional "max_lines" (richTextInputElementMaxLines fields) <> extensionPairs (richTextInputElementExtensions fields)
 
-instance ToJSON RichTextInputElement where toJSON (CheckedRichTextInputElement fields) = wireRichTextInputElement fields
+instance ToJSON RichTextInputElement where toJSON (CheckedRichTextInputElement fields _ _) = wireRichTextInputElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+richTextInputElementDisabled :: RichTextInputElement -> Maybe Bool
+richTextInputElementDisabled (CheckedRichTextInputElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+richTextInputElementDisabledReason :: RichTextInputElement -> Maybe PlainText
+richTextInputElementDisabledReason (CheckedRichTextInputElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withRichTextInputElementDisabled :: Maybe Bool -> Maybe PlainText -> RichTextInputElement -> Result RichTextInputElement
+withRichTextInputElementDisabled flag reason (CheckedRichTextInputElement fields _ _) =
+  let ext = richTextInputElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildRichTextInputElement (fields {richTextInputElementExtensions = updated})
 
 instance FromSlackJSON RichTextInputElement where
   fromSlackJSON value = do
@@ -3471,7 +3910,7 @@ instance FromJSON RichTextInputElement where parseJSON = checkedParser
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element>
 -- Use options or option groups, not both.
-newtype StaticMultiSelectElement = CheckedStaticMultiSelectElement StaticMultiSelectElementFields deriving (Eq, Show)
+data StaticMultiSelectElement = CheckedStaticMultiSelectElement StaticMultiSelectElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildStaticMultiSelectElement' before encoding.
 data StaticMultiSelectElementFields = StaticMultiSelectElementFields
@@ -3491,7 +3930,7 @@ data StaticMultiSelectElementFields = StaticMultiSelectElementFields
     staticMultiSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     staticMultiSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withStaticMultiSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     staticMultiSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3504,21 +3943,40 @@ staticMultiSelectElement = StaticMultiSelectElementFields (Nothing) (Nothing) (N
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildStaticMultiSelectElement' to revalidate.
 inspectStaticMultiSelectElement :: StaticMultiSelectElement -> StaticMultiSelectElementFields
-inspectStaticMultiSelectElement (CheckedStaticMultiSelectElement fields) = fields
+inspectStaticMultiSelectElement (CheckedStaticMultiSelectElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked StaticMultiSelectElement.
 buildStaticMultiSelectElement :: StaticMultiSelectElementFields -> Result StaticMultiSelectElement
-buildStaticMultiSelectElement fields = do
+buildStaticMultiSelectElement input = do
+  let fields = input {staticMultiSelectElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (staticMultiSelectElementExtensions input)}
   checkExtensions ["action_id", "options", "option_groups", "initial_options", "confirm", "max_selected_items", "focus_on_load", "placeholder"] (staticMultiSelectElementExtensions fields)
+  obj <- wireObject "multi_static_select" (wireStaticMultiSelectElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "StaticMultiSelectElement" (wireStaticMultiSelectElement fields)
-  pure (CheckedStaticMultiSelectElement fields)
+  pure (CheckedStaticMultiSelectElement fields flag reason)
 
 wireStaticMultiSelectElement :: StaticMultiSelectElementFields -> Value
 wireStaticMultiSelectElement fields =
   object $
     ["type" .= ("multi_static_select" :: Text)] <> optional "action_id" (staticMultiSelectElementActionId fields) <> optional "options" (staticMultiSelectElementOptions fields) <> optional "option_groups" (staticMultiSelectElementOptionGroups fields) <> optional "initial_options" (staticMultiSelectElementInitialOptions fields) <> optional "confirm" (staticMultiSelectElementConfirm fields) <> optional "max_selected_items" (staticMultiSelectElementMaxSelectedItems fields) <> optional "focus_on_load" (staticMultiSelectElementFocusOnLoad fields) <> optional "placeholder" (staticMultiSelectElementPlaceholder fields) <> extensionPairs (staticMultiSelectElementExtensions fields)
 
-instance ToJSON StaticMultiSelectElement where toJSON (CheckedStaticMultiSelectElement fields) = wireStaticMultiSelectElement fields
+instance ToJSON StaticMultiSelectElement where toJSON (CheckedStaticMultiSelectElement fields _ _) = wireStaticMultiSelectElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+staticMultiSelectElementDisabled :: StaticMultiSelectElement -> Maybe Bool
+staticMultiSelectElementDisabled (CheckedStaticMultiSelectElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+staticMultiSelectElementDisabledReason :: StaticMultiSelectElement -> Maybe PlainText
+staticMultiSelectElementDisabledReason (CheckedStaticMultiSelectElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withStaticMultiSelectElementDisabled :: Maybe Bool -> Maybe PlainText -> StaticMultiSelectElement -> Result StaticMultiSelectElement
+withStaticMultiSelectElementDisabled flag reason (CheckedStaticMultiSelectElement fields _ _) =
+  let ext = staticMultiSelectElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildStaticMultiSelectElement (fields {staticMultiSelectElementExtensions = updated})
 
 instance FromSlackJSON StaticMultiSelectElement where
   fromSlackJSON value = do
@@ -3540,7 +3998,7 @@ instance FromJSON StaticMultiSelectElement where parseJSON = checkedParser
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element>
 -- Use options or option groups, not both.
-newtype StaticSelectElement = CheckedStaticSelectElement StaticSelectElementFields deriving (Eq, Show)
+data StaticSelectElement = CheckedStaticSelectElement StaticSelectElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildStaticSelectElement' before encoding.
 data StaticSelectElementFields = StaticSelectElementFields
@@ -3558,7 +4016,7 @@ data StaticSelectElementFields = StaticSelectElementFields
     staticSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     staticSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withStaticSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     staticSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3571,21 +4029,40 @@ staticSelectElement = StaticSelectElementFields (Nothing) (Nothing) (Nothing) (N
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildStaticSelectElement' to revalidate.
 inspectStaticSelectElement :: StaticSelectElement -> StaticSelectElementFields
-inspectStaticSelectElement (CheckedStaticSelectElement fields) = fields
+inspectStaticSelectElement (CheckedStaticSelectElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked StaticSelectElement.
 buildStaticSelectElement :: StaticSelectElementFields -> Result StaticSelectElement
-buildStaticSelectElement fields = do
+buildStaticSelectElement input = do
+  let fields = input {staticSelectElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (staticSelectElementExtensions input)}
   checkExtensions ["action_id", "options", "option_groups", "initial_option", "confirm", "focus_on_load", "placeholder"] (staticSelectElementExtensions fields)
+  obj <- wireObject "static_select" (wireStaticSelectElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "StaticSelectElement" (wireStaticSelectElement fields)
-  pure (CheckedStaticSelectElement fields)
+  pure (CheckedStaticSelectElement fields flag reason)
 
 wireStaticSelectElement :: StaticSelectElementFields -> Value
 wireStaticSelectElement fields =
   object $
     ["type" .= ("static_select" :: Text)] <> optional "action_id" (staticSelectElementActionId fields) <> optional "options" (staticSelectElementOptions fields) <> optional "option_groups" (staticSelectElementOptionGroups fields) <> optional "initial_option" (staticSelectElementInitialOption fields) <> optional "confirm" (staticSelectElementConfirm fields) <> optional "focus_on_load" (staticSelectElementFocusOnLoad fields) <> optional "placeholder" (staticSelectElementPlaceholder fields) <> extensionPairs (staticSelectElementExtensions fields)
 
-instance ToJSON StaticSelectElement where toJSON (CheckedStaticSelectElement fields) = wireStaticSelectElement fields
+instance ToJSON StaticSelectElement where toJSON (CheckedStaticSelectElement fields _ _) = wireStaticSelectElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+staticSelectElementDisabled :: StaticSelectElement -> Maybe Bool
+staticSelectElementDisabled (CheckedStaticSelectElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+staticSelectElementDisabledReason :: StaticSelectElement -> Maybe PlainText
+staticSelectElementDisabledReason (CheckedStaticSelectElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withStaticSelectElementDisabled :: Maybe Bool -> Maybe PlainText -> StaticSelectElement -> Result StaticSelectElement
+withStaticSelectElementDisabled flag reason (CheckedStaticSelectElement fields _ _) =
+  let ext = staticSelectElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildStaticSelectElement (fields {staticSelectElementExtensions = updated})
 
 instance FromSlackJSON StaticSelectElement where
   fromSlackJSON value = do
@@ -3605,7 +4082,7 @@ instance FromJSON StaticSelectElement where parseJSON = checkedParser
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/time-picker-element>
 -- initial_time must be HH:mm in 24-hour time, from 00:00 through 23:59.
-newtype TimePickerElement = CheckedTimePickerElement TimePickerElementFields deriving (Eq, Show)
+data TimePickerElement = CheckedTimePickerElement TimePickerElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildTimePickerElement' before encoding.
 data TimePickerElementFields = TimePickerElementFields
@@ -3621,7 +4098,7 @@ data TimePickerElementFields = TimePickerElementFields
     timePickerElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @time_picker.placeholder@.
     timePickerElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withTimePickerElementDisabled' to change it. Other modeled and reserved keys are rejected.
     timePickerElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3634,21 +4111,40 @@ timePickerElement = TimePickerElementFields (Nothing) (Nothing) (Nothing) (Nothi
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildTimePickerElement' to revalidate.
 inspectTimePickerElement :: TimePickerElement -> TimePickerElementFields
-inspectTimePickerElement (CheckedTimePickerElement fields) = fields
+inspectTimePickerElement (CheckedTimePickerElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked TimePickerElement.
 buildTimePickerElement :: TimePickerElementFields -> Result TimePickerElement
-buildTimePickerElement fields = do
+buildTimePickerElement input = do
+  let fields = input {timePickerElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (timePickerElementExtensions input)}
   checkExtensions ["action_id", "initial_time", "timezone", "confirm", "focus_on_load", "placeholder"] (timePickerElementExtensions fields)
+  obj <- wireObject "timepicker" (wireTimePickerElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "TimePickerElement" (wireTimePickerElement fields)
-  pure (CheckedTimePickerElement fields)
+  pure (CheckedTimePickerElement fields flag reason)
 
 wireTimePickerElement :: TimePickerElementFields -> Value
 wireTimePickerElement fields =
   object $
     ["type" .= ("timepicker" :: Text)] <> optional "action_id" (timePickerElementActionId fields) <> optional "initial_time" (timePickerElementInitialTime fields) <> optional "timezone" (timePickerElementTimezone fields) <> optional "confirm" (timePickerElementConfirm fields) <> optional "focus_on_load" (timePickerElementFocusOnLoad fields) <> optional "placeholder" (timePickerElementPlaceholder fields) <> extensionPairs (timePickerElementExtensions fields)
 
-instance ToJSON TimePickerElement where toJSON (CheckedTimePickerElement fields) = wireTimePickerElement fields
+instance ToJSON TimePickerElement where toJSON (CheckedTimePickerElement fields _ _) = wireTimePickerElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+timePickerElementDisabled :: TimePickerElement -> Maybe Bool
+timePickerElementDisabled (CheckedTimePickerElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+timePickerElementDisabledReason :: TimePickerElement -> Maybe PlainText
+timePickerElementDisabledReason (CheckedTimePickerElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withTimePickerElementDisabled :: Maybe Bool -> Maybe PlainText -> TimePickerElement -> Result TimePickerElement
+withTimePickerElementDisabled flag reason (CheckedTimePickerElement fields _ _) =
+  let ext = timePickerElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildTimePickerElement (fields {timePickerElementExtensions = updated})
 
 instance FromSlackJSON TimePickerElement where
   fromSlackJSON value = do
@@ -3666,7 +4162,7 @@ instance FromJSON TimePickerElement where parseJSON = checkedParser
 -- | A single-line input that accepts a URL.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/url-input-element>
-newtype UrlInputElement = CheckedUrlInputElement UrlInputElementFields deriving (Eq, Show)
+data UrlInputElement = CheckedUrlInputElement UrlInputElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildUrlInputElement' before encoding.
 data UrlInputElementFields = UrlInputElementFields
@@ -3680,7 +4176,7 @@ data UrlInputElementFields = UrlInputElementFields
     urlInputElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @url_input.placeholder@.
     urlInputElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withUrlInputElementDisabled' to change it. Other modeled and reserved keys are rejected.
     urlInputElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3693,21 +4189,40 @@ urlInputElement = UrlInputElementFields (Nothing) (Nothing) (Nothing) (Nothing) 
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildUrlInputElement' to revalidate.
 inspectUrlInputElement :: UrlInputElement -> UrlInputElementFields
-inspectUrlInputElement (CheckedUrlInputElement fields) = fields
+inspectUrlInputElement (CheckedUrlInputElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked UrlInputElement.
 buildUrlInputElement :: UrlInputElementFields -> Result UrlInputElement
-buildUrlInputElement fields = do
+buildUrlInputElement input = do
+  let fields = input {urlInputElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (urlInputElementExtensions input)}
   checkExtensions ["action_id", "initial_value", "dispatch_action_config", "focus_on_load", "placeholder"] (urlInputElementExtensions fields)
+  obj <- wireObject "url_text_input" (wireUrlInputElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "UrlInputElement" (wireUrlInputElement fields)
-  pure (CheckedUrlInputElement fields)
+  pure (CheckedUrlInputElement fields flag reason)
 
 wireUrlInputElement :: UrlInputElementFields -> Value
 wireUrlInputElement fields =
   object $
     ["type" .= ("url_text_input" :: Text)] <> optional "action_id" (urlInputElementActionId fields) <> optional "initial_value" (urlInputElementInitialValue fields) <> optional "dispatch_action_config" (urlInputElementDispatchActionConfig fields) <> optional "focus_on_load" (urlInputElementFocusOnLoad fields) <> optional "placeholder" (urlInputElementPlaceholder fields) <> extensionPairs (urlInputElementExtensions fields)
 
-instance ToJSON UrlInputElement where toJSON (CheckedUrlInputElement fields) = wireUrlInputElement fields
+instance ToJSON UrlInputElement where toJSON (CheckedUrlInputElement fields _ _) = wireUrlInputElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+urlInputElementDisabled :: UrlInputElement -> Maybe Bool
+urlInputElementDisabled (CheckedUrlInputElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+urlInputElementDisabledReason :: UrlInputElement -> Maybe PlainText
+urlInputElementDisabledReason (CheckedUrlInputElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withUrlInputElementDisabled :: Maybe Bool -> Maybe PlainText -> UrlInputElement -> Result UrlInputElement
+withUrlInputElementDisabled flag reason (CheckedUrlInputElement fields _ _) =
+  let ext = urlInputElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildUrlInputElement (fields {urlInputElementExtensions = updated})
 
 instance FromSlackJSON UrlInputElement where
   fromSlackJSON value = do
@@ -3724,7 +4239,7 @@ instance FromJSON UrlInputElement where parseJSON = checkedParser
 -- | A menu for selecting multiple workspace users.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element>
-newtype UserMultiSelectElement = CheckedUserMultiSelectElement UserMultiSelectElementFields deriving (Eq, Show)
+data UserMultiSelectElement = CheckedUserMultiSelectElement UserMultiSelectElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildUserMultiSelectElement' before encoding.
 data UserMultiSelectElementFields = UserMultiSelectElementFields
@@ -3740,7 +4255,7 @@ data UserMultiSelectElementFields = UserMultiSelectElementFields
     userMultiSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     userMultiSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withUserMultiSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     userMultiSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3753,21 +4268,40 @@ userMultiSelectElement = UserMultiSelectElementFields (Nothing) (Nothing) (Nothi
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildUserMultiSelectElement' to revalidate.
 inspectUserMultiSelectElement :: UserMultiSelectElement -> UserMultiSelectElementFields
-inspectUserMultiSelectElement (CheckedUserMultiSelectElement fields) = fields
+inspectUserMultiSelectElement (CheckedUserMultiSelectElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked UserMultiSelectElement.
 buildUserMultiSelectElement :: UserMultiSelectElementFields -> Result UserMultiSelectElement
-buildUserMultiSelectElement fields = do
+buildUserMultiSelectElement input = do
+  let fields = input {userMultiSelectElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (userMultiSelectElementExtensions input)}
   checkExtensions ["action_id", "initial_users", "confirm", "max_selected_items", "focus_on_load", "placeholder"] (userMultiSelectElementExtensions fields)
+  obj <- wireObject "multi_users_select" (wireUserMultiSelectElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "UserMultiSelectElement" (wireUserMultiSelectElement fields)
-  pure (CheckedUserMultiSelectElement fields)
+  pure (CheckedUserMultiSelectElement fields flag reason)
 
 wireUserMultiSelectElement :: UserMultiSelectElementFields -> Value
 wireUserMultiSelectElement fields =
   object $
     ["type" .= ("multi_users_select" :: Text)] <> optional "action_id" (userMultiSelectElementActionId fields) <> optional "initial_users" (userMultiSelectElementInitialUsers fields) <> optional "confirm" (userMultiSelectElementConfirm fields) <> optional "max_selected_items" (userMultiSelectElementMaxSelectedItems fields) <> optional "focus_on_load" (userMultiSelectElementFocusOnLoad fields) <> optional "placeholder" (userMultiSelectElementPlaceholder fields) <> extensionPairs (userMultiSelectElementExtensions fields)
 
-instance ToJSON UserMultiSelectElement where toJSON (CheckedUserMultiSelectElement fields) = wireUserMultiSelectElement fields
+instance ToJSON UserMultiSelectElement where toJSON (CheckedUserMultiSelectElement fields _ _) = wireUserMultiSelectElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+userMultiSelectElementDisabled :: UserMultiSelectElement -> Maybe Bool
+userMultiSelectElementDisabled (CheckedUserMultiSelectElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+userMultiSelectElementDisabledReason :: UserMultiSelectElement -> Maybe PlainText
+userMultiSelectElementDisabledReason (CheckedUserMultiSelectElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withUserMultiSelectElementDisabled :: Maybe Bool -> Maybe PlainText -> UserMultiSelectElement -> Result UserMultiSelectElement
+withUserMultiSelectElementDisabled flag reason (CheckedUserMultiSelectElement fields _ _) =
+  let ext = userMultiSelectElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildUserMultiSelectElement (fields {userMultiSelectElementExtensions = updated})
 
 instance FromSlackJSON UserMultiSelectElement where
   fromSlackJSON value = do
@@ -3786,7 +4320,7 @@ instance FromJSON UserMultiSelectElement where parseJSON = checkedParser
 -- | A menu for selecting one workspace user.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element>
-newtype UserSelectElement = CheckedUserSelectElement UserSelectElementFields deriving (Eq, Show)
+data UserSelectElement = CheckedUserSelectElement UserSelectElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildUserSelectElement' before encoding.
 data UserSelectElementFields = UserSelectElementFields
@@ -3800,7 +4334,7 @@ data UserSelectElementFields = UserSelectElementFields
     userSelectElementFocusOnLoad :: Maybe (Bool),
     -- | Sets the placeholder text shown before a value is chosen. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @select.placeholder@.
     userSelectElementPlaceholder :: Maybe (PlainText),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withUserSelectElementDisabled' to change it. Other modeled and reserved keys are rejected.
     userSelectElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3813,21 +4347,40 @@ userSelectElement = UserSelectElementFields (Nothing) (Nothing) (Nothing) (Nothi
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildUserSelectElement' to revalidate.
 inspectUserSelectElement :: UserSelectElement -> UserSelectElementFields
-inspectUserSelectElement (CheckedUserSelectElement fields) = fields
+inspectUserSelectElement (CheckedUserSelectElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked UserSelectElement.
 buildUserSelectElement :: UserSelectElementFields -> Result UserSelectElement
-buildUserSelectElement fields = do
+buildUserSelectElement input = do
+  let fields = input {userSelectElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (userSelectElementExtensions input)}
   checkExtensions ["action_id", "initial_user", "confirm", "focus_on_load", "placeholder"] (userSelectElementExtensions fields)
+  obj <- wireObject "users_select" (wireUserSelectElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "UserSelectElement" (wireUserSelectElement fields)
-  pure (CheckedUserSelectElement fields)
+  pure (CheckedUserSelectElement fields flag reason)
 
 wireUserSelectElement :: UserSelectElementFields -> Value
 wireUserSelectElement fields =
   object $
     ["type" .= ("users_select" :: Text)] <> optional "action_id" (userSelectElementActionId fields) <> optional "initial_user" (userSelectElementInitialUser fields) <> optional "confirm" (userSelectElementConfirm fields) <> optional "focus_on_load" (userSelectElementFocusOnLoad fields) <> optional "placeholder" (userSelectElementPlaceholder fields) <> extensionPairs (userSelectElementExtensions fields)
 
-instance ToJSON UserSelectElement where toJSON (CheckedUserSelectElement fields) = wireUserSelectElement fields
+instance ToJSON UserSelectElement where toJSON (CheckedUserSelectElement fields _ _) = wireUserSelectElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+userSelectElementDisabled :: UserSelectElement -> Maybe Bool
+userSelectElementDisabled (CheckedUserSelectElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+userSelectElementDisabledReason :: UserSelectElement -> Maybe PlainText
+userSelectElementDisabledReason (CheckedUserSelectElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withUserSelectElementDisabled :: Maybe Bool -> Maybe PlainText -> UserSelectElement -> Result UserSelectElement
+withUserSelectElementDisabled flag reason (CheckedUserSelectElement fields _ _) =
+  let ext = userSelectElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildUserSelectElement (fields {userSelectElementExtensions = updated})
 
 instance FromSlackJSON UserSelectElement where
   fromSlackJSON value = do
@@ -3844,7 +4397,7 @@ instance FromJSON UserSelectElement where parseJSON = checkedParser
 -- | A button that starts a workflow through a link trigger.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/workflow-button-element>
-newtype WorkflowButtonElement = CheckedWorkflowButtonElement WorkflowButtonElementFields deriving (Eq, Show)
+data WorkflowButtonElement = CheckedWorkflowButtonElement WorkflowButtonElementFields (Maybe Bool) (Maybe PlainText) deriving (Eq, Show)
 
 -- | Editable construction input. Call 'buildWorkflowButtonElement' before encoding.
 data WorkflowButtonElementFields = WorkflowButtonElementFields
@@ -3860,7 +4413,7 @@ data WorkflowButtonElementFields = WorkflowButtonElementFields
     workflowButtonElementStyle :: Maybe (ButtonStyle),
     -- | Sets the label read by screen readers in place of the visible text. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @workflow_button.accessibility_label@.
     workflowButtonElementAccessibilityLabel :: Maybe (Text),
-    -- | Unmodeled extension fields. Reserved and modeled keys are rejected.
+    -- | Inspected fields retain the checked control state here for record compatibility. Use 'withWorkflowButtonElementDisabled' to change it. Other modeled and reserved keys are rejected.
     workflowButtonElementExtensions :: Map Text Value
   }
   deriving (Eq, Show)
@@ -3873,21 +4426,40 @@ workflowButtonElement arg0 arg1 arg2 = WorkflowButtonElementFields (arg0) (arg1)
 
 -- | Inspect immutable construction fields. Rebuild edits with 'buildWorkflowButtonElement' to revalidate.
 inspectWorkflowButtonElement :: WorkflowButtonElement -> WorkflowButtonElementFields
-inspectWorkflowButtonElement (CheckedWorkflowButtonElement fields) = fields
+inspectWorkflowButtonElement (CheckedWorkflowButtonElement fields _ _) = fields
 
 -- | Validate fields, extensions and receiving context. Return structured errors or a checked WorkflowButtonElement.
 buildWorkflowButtonElement :: WorkflowButtonElementFields -> Result WorkflowButtonElement
-buildWorkflowButtonElement fields = do
+buildWorkflowButtonElement input = do
+  let fields = input {workflowButtonElementExtensions = Map.filterWithKey (\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) (workflowButtonElementExtensions input)}
   checkExtensions ["text", "workflow", "action_id", "confirm", "style", "accessibility_label"] (workflowButtonElementExtensions fields)
+  obj <- wireObject "workflow_button" (wireWorkflowButtonElement fields)
+  flag <- optionalField "disabled" obj
+  reason <- optionalField "disabled_reason" obj
   validateFields "WorkflowButtonElement" (wireWorkflowButtonElement fields)
-  pure (CheckedWorkflowButtonElement fields)
+  pure (CheckedWorkflowButtonElement fields flag reason)
 
 wireWorkflowButtonElement :: WorkflowButtonElementFields -> Value
 wireWorkflowButtonElement fields =
   object $
     ["type" .= ("workflow_button" :: Text)] <> ["text" .= (workflowButtonElementText fields)] <> ["workflow" .= (workflowButtonElementWorkflow fields)] <> ["action_id" .= (workflowButtonElementActionId fields)] <> optional "confirm" (workflowButtonElementConfirm fields) <> optional "style" (workflowButtonElementStyle fields) <> optional "accessibility_label" (workflowButtonElementAccessibilityLabel fields) <> extensionPairs (workflowButtonElementExtensions fields)
 
-instance ToJSON WorkflowButtonElement where toJSON (CheckedWorkflowButtonElement fields) = wireWorkflowButtonElement fields
+instance ToJSON WorkflowButtonElement where toJSON (CheckedWorkflowButtonElement fields _ _) = wireWorkflowButtonElement fields
+
+-- | Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; Nothing omits the field. Factory default: @Nothing@.
+workflowButtonElementDisabled :: WorkflowButtonElement -> Maybe Bool
+workflowButtonElementDisabled (CheckedWorkflowButtonElement _ flag _) = flag
+
+-- | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; Nothing omits the field. Factory default: @Nothing@. Shared limit: @element.disabled_reason@.
+workflowButtonElementDisabledReason :: WorkflowButtonElement -> Maybe PlainText
+workflowButtonElementDisabledReason (CheckedWorkflowButtonElement _ _ reason) = reason
+
+-- | Replace both settings. A reason requires Just True. Nothing removes a field.
+withWorkflowButtonElementDisabled :: Maybe Bool -> Maybe PlainText -> WorkflowButtonElement -> Result WorkflowButtonElement
+withWorkflowButtonElementDisabled flag reason (CheckedWorkflowButtonElement fields _ _) =
+  let ext = workflowButtonElementExtensions fields
+      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext
+   in buildWorkflowButtonElement (fields {workflowButtonElementExtensions = updated})
 
 instance FromSlackJSON WorkflowButtonElement where
   fromSlackJSON value = do

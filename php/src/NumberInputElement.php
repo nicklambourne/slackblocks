@@ -53,6 +53,16 @@ final readonly class NumberInputElement extends Value implements Element, InputE
      */
     public PlainText|null $placeholder;
 
+    /** Sets whether interaction is disabled. Omit for Slack's enabled default.
+     * @var bool|null
+     */
+    public bool|null $disabled;
+
+    /** Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+     * @var PlainText|null
+     */
+    public PlainText|null $disabledReason;
+
     /**
      * @param bool $isDecimalAllowed Sets whether the input accepts decimal numbers.
      * @param string|null $actionId Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
@@ -62,6 +72,8 @@ final readonly class NumberInputElement extends Value implements Element, InputE
      * @param DispatchActionConfiguration|null $dispatchActionConfig Sets which user interactions send a block_actions payload.
      * @param bool|null $focusOnLoad Sets whether the element receives focus when the view opens. Only one element per view may do so.
      * @param PlainText|string|null $placeholder Sets the placeholder text shown before a value is chosen.
+     * @param bool|null $disabled Sets whether interaction is disabled. Omit for Slack's enabled default.
+     * @param PlainText|string|null $disabledReason Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
      * @param JsonObject|null $extensions Additional JSON fields; modeled names and type are reserved.
      */
     public function __construct(
@@ -74,6 +86,8 @@ final readonly class NumberInputElement extends Value implements Element, InputE
         bool|null $focusOnLoad = null,
         PlainText|string|null $placeholder = null,
         ?JsonObject $extensions = null,
+        bool|null $disabled = null,
+        PlainText|string|null $disabledReason = null,
     ) {
         $this->actionId = $actionId;
         $this->isDecimalAllowed = $isDecimalAllowed;
@@ -83,6 +97,8 @@ final readonly class NumberInputElement extends Value implements Element, InputE
         $this->dispatchActionConfig = $dispatchActionConfig;
         $this->focusOnLoad = $focusOnLoad;
         $this->placeholder = is_string($placeholder) ? new PlainText($placeholder) : $placeholder;
+        $this->disabled = $disabled;
+        $this->disabledReason = is_string($disabledReason) ? new PlainText($disabledReason) : $disabledReason;
         parent::__construct($extensions);
     }
 }

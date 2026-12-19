@@ -218,6 +218,9 @@ internal static class SlackLimits
     /// <summary><c>dispatch_action_configuration.trigger_actions_on.min_items</c></summary>
     public const int DispatchActionConfigurationTriggerActionsOnMinItems = 1;
 
+    /// <summary><c>element.disabled_reason.max_length</c></summary>
+    public const int ElementDisabledReasonMaxLength = 150;
+
     /// <summary><c>email_input.placeholder.max_length</c></summary>
     public const int EmailInputPlaceholderMaxLength = 150;
 

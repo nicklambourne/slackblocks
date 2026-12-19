@@ -10,5 +10,5 @@ final class Version
     /** Coordinated Composer package version, pending first publication. */
     public const PACKAGE = '4.0.2';
     /** Shared Block Kit contract version implemented by this package. */
-    public const SPEC = '1.11.0';
+    public const SPEC = '1.12.0';
 }

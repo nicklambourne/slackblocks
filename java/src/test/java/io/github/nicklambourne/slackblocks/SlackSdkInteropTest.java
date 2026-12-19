@@ -22,6 +22,83 @@ final class SlackSdkInteropTest {
   private static final Gson SDK = GsonFactory.createSnakeCase();
 
   @Test
+  void disabledControlsSurviveSdkRequest() throws Exception {
+    var button =
+        ButtonElement.builder("Approve", "approve")
+            .disabled(true)
+            .disabledReason("Pending")
+            .build();
+    var ready = ButtonElement.builder("Reject", "reject").disabled(false).build();
+    assertEquals(true, button.getDisabled().orElseThrow());
+    assertEquals("Pending", button.getDisabledReason().orElseThrow().getText());
+    var received = new java.util.concurrent.atomic.AtomicReference<String>();
+    var server =
+        com.sun.net.httpserver.HttpServer.create(
+            new java.net.InetSocketAddress(java.net.InetAddress.getLoopbackAddress(), 0), 0);
+    server.createContext(
+        "/chat.postMessage",
+        exchange -> {
+          try (exchange) {
+            received.set(
+                new String(
+                    exchange.getRequestBody().readAllBytes(),
+                    java.nio.charset.StandardCharsets.UTF_8));
+            byte[] response =
+                "{\"ok\":true,\"channel\":\"C12345678\",\"ts\":\"1.1\"}"
+                    .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().add("Content-Type", "application/json");
+            exchange.sendResponseHeaders(200, response.length);
+            exchange.getResponseBody().write(response);
+          }
+        });
+    server.start();
+    try {
+      var config = new com.slack.api.SlackConfig();
+      var address = server.getAddress();
+      config.setMethodsEndpointUrlPrefix(
+          new java.net.URI(
+                  "http",
+                  null,
+                  address.getAddress().getHostAddress(),
+                  address.getPort(),
+                  "/",
+                  null,
+                  null)
+              .toASCIIString());
+      var slack = com.slack.api.Slack.getInstance(config);
+      try {
+        var actions = ActionsBlock.builder().elements(List.of(button, ready)).build();
+        var response =
+            slack
+                .methods("test-token")
+                .chatPostMessage(
+                    r -> r.channel("C12345678").text("Actions").blocks(List.of(actions)));
+        org.junit.jupiter.api.Assertions.assertTrue(response.isOk());
+      } finally {
+        slack.close();
+      }
+    } finally {
+      server.stop(0);
+    }
+    var raw =
+        java.util.Arrays.stream(received.get().split("&"))
+            .filter(part -> part.startsWith("blocks="))
+            .findFirst()
+            .orElseThrow();
+    var json =
+        java.net.URLDecoder.decode(
+            raw.substring("blocks=".length()), java.nio.charset.StandardCharsets.UTF_8);
+    var elements =
+        com.google.gson.JsonParser.parseString(json)
+            .getAsJsonArray()
+            .get(0)
+            .getAsJsonObject()
+            .getAsJsonArray("elements");
+    assertEquals(com.google.gson.JsonParser.parseString(button.toJson()), elements.get(0));
+    assertEquals(com.google.gson.JsonParser.parseString(ready.toJson()), elements.get(1));
+  }
+
+  @Test
   void elementsAreSdkBlockElements() {
     BlockElement button = ButtonElement.builder("Approve", "approve").build();
     BlockElement select =
