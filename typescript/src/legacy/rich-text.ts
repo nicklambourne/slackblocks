@@ -22,6 +22,9 @@ export interface RichTextStyle {
   code?: boolean;
 }
 
+/** Formatting for text and links, including inline code and underline. */
+export type RichTextContentStyle = RichTextStyle & RichTextElementStyle;
+
 /**
  * Creates a styled rich-text text run.
  *
@@ -32,7 +35,7 @@ export interface RichTextStyle {
  */
 export function richText(
   text: string,
-  style?: RichTextStyle,
+  style?: RichTextContentStyle,
   settings: FactorySettings = {},
 ) {
   return create("text", { text, style }, settings);
@@ -119,7 +122,7 @@ export function richTextLink(
     /** Mark a URL as unsafe when mirroring a Slack-provided payload. */
     unsafe?: boolean;
     /** Optional inline formatting. */
-    style?: RichTextStyle;
+    style?: RichTextContentStyle;
   },
   settings: FactorySettings = {},
 ) {

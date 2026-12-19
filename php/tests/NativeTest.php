@@ -31,7 +31,7 @@ final class NativeTest extends TestCase
         yield 'nested list keys' => [fn() => new S\ActionsBlock([2 => new S\ButtonElement('A')]), $mismatch, 'ActionsBlock.elements'];
         yield 'nested wrong role' => [fn() => new S\ActionsBlock([new S\DividerBlock()]), $mismatch, 'ActionsBlock.elements[0]'];
         yield 'wrong table row' => [fn() => new S\TableBlock([new S\RawText('x')]), $mismatch, 'TableBlock.rows[0]'];
-        yield 'style owner' => [fn() => new S\RichTextText('x', style: new S\RichTextStyle(unlink: false)), $mismatch, 'RichTextText.style.unlink'];
+        yield 'style owner' => [fn() => new S\RichTextChannel('C0123456789', style: new S\RichTextStyle(underline: false)), $mismatch, 'RichTextChannel.style.underline'];
         yield 'style flag' => [fn() => S\RichTextText::fromArray(['type' => 'text','text' => 'x','style' => ['unknown' => true]]), $mismatch, 'RichTextText.style'];
         yield 'reserved extension' => [fn() => new S\PlainText('x', extensions: new S\JsonObject(['text' => 'replacement'])), $usage, 'PlainText.text'];
         yield 'reserved type' => [fn() => new S\PlainText('x', extensions: new S\JsonObject(['type' => 'changed'])), $usage, 'PlainText.type'];

@@ -1,6 +1,6 @@
 # slackblocks conformance specification
 
-Version 1.14.0 defines the language-neutral contract for slackblocks implementations.
+Version 1.15.0 defines the language-neutral contract for slackblocks implementations.
 
 For the end-to-end maintenance workflow, follow
 [Adding New Block Kit Features](../docs/docs/contributing/maintaining-block-kit.mdx),
@@ -81,6 +81,10 @@ StaticSelectElement accepts an optional Boolean `show_search_input`. Omission de
 ### Add task icons and optional title hiding (1.14.0)
 
 Standalone and nested [task cards](https://docs.slack.dev/reference/block-kit/blocks/task-card-block/) may include a Slack icon and Boolean hide_title. The title remains required. Preserve both the icon and URL source discriminators when omitting the outer tag in plans.
+
+### Support underline, highlight, client highlight and unlink on rich text and links (1.15.0)
+
+For inline text and links the style keys are bold, italic, strike, code, underline, highlight, client_highlight and unlink. Each accepts a Boolean. Omit unset keys. An explicit false remains present. Mention and emoji restrictions are unchanged.
 
 ### Disabled controls (1.12.0)
 

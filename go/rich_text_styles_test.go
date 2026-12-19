@@ -49,8 +49,8 @@ func TestEmojiStylesAndSDKHandoff(t *testing.T) {
 	}
 }
 
-func TestUnderlineDoesNotExpandLegacyLinkStyles(t *testing.T) {
-	if _, err := slackblocks.NewRichTextLink().URL("https://example.com").Style(slackblocks.RichTextStyle{"underline": false}).Build(); err == nil {
-		t.Fatal("legacy link accepted underline")
+func TestLinkAcceptsUnderline(t *testing.T) {
+	if _, err := slackblocks.NewRichTextLink().URL("https://example.com").Style(slackblocks.RichTextStyle{"underline": false}).Build(); err != nil {
+		t.Fatal(err)
 	}
 }

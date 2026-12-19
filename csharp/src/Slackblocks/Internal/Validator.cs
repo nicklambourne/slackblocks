@@ -318,7 +318,7 @@ internal static partial class Validator
             ValidateConversationFilter(ObjectAt(value["filter"], Child(path, "filter")), Child(path, "filter"));
         }
 
-        if (type is "text" or "link" or "channel" or "user" or "usergroup" && value["style"] is JsonObject inlineStyle && inlineStyle.ContainsKey("underline"))
+        if (type is "channel" or "user" or "usergroup" && value["style"] is JsonObject inlineStyle && inlineStyle.ContainsKey("underline"))
             Fail(ErrorCategory.TypeMismatch, Child(path, "style.underline"), "underline is not supported by this element");
         if (type is "rich_text_preformatted" or "rich_text" or "rich_text_list" && value["elements"] is JsonArray inlineElements)
         {
@@ -345,6 +345,10 @@ internal static partial class Validator
                 }
                 if (type == "rich_text_file" && value.ContainsKey("is_skill_invocation") && (value["is_skill_invocation"] is not JsonValue invocation || !invocation.TryGetValue<bool>(out _))) Fail(ErrorCategory.TypeMismatch, Child(path, "is_skill_invocation"), "expected a boolean");
                 ValidateInlineStyle(value, path, Set("bold", "italic", "strike", "highlight", "client_highlight", "underline", "unlink"));
+                break;
+            case "text":
+            case "link":
+                ValidateInlineStyle(value, path, Set("bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", "unlink"));
                 break;
             case "date":
                 if (value["timestamp"] is not JsonValue stamp || !stamp.TryGetValue<long>(out _)) Fail(ErrorCategory.TypeMismatch, Child(path, "timestamp"), "expected whole Unix seconds");

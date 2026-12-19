@@ -4,6 +4,34 @@ defmodule Slackblocks.Test.ValidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"rich_text/link_content_style",
+       fn ->
+         RichText.Link.new!(
+           url: "https://example.com",
+           style:
+             RichText.Style.new!(
+               underline: true,
+               highlight: true,
+               client_highlight: false,
+               unlink: false,
+               code: false
+             )
+         )
+       end},
+      {"rich_text/text_content_style",
+       fn ->
+         RichText.Text.new!(
+           text: "Sample",
+           style:
+             RichText.Style.new!(
+               underline: true,
+               highlight: true,
+               client_highlight: false,
+               unlink: false,
+               code: false
+             )
+         )
+       end},
       {"blocks/task_icon",
        fn ->
          Blocks.TaskCard.new!(
