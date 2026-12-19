@@ -719,6 +719,7 @@ def generate(model, registry=None):
     for role, members in roles.items():
         exports.append(role)
         desc = next(i["description"] for i in model["interfaces"] if i["name"] == role)
+        discriminator = members[0].get("discriminator", "type")
         s += [
             docs(desc),
             "#[derive(Clone, Debug, PartialEq)]",
@@ -736,14 +737,14 @@ def generate(model, registry=None):
         s += [f"Self::{variant(t['name'], role)}(v) => v.serialize(s)," for t in members]
         s += [
             "}}}",
-            f'impl FromWire for {role} {{ fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {{ match value.get("{members[0].get("discriminator","type")}").and_then(Value::as_str) {{',
+            f'impl FromWire for {role} {{ fn from_wire(value: Value, path: &str) -> Result<Self, ValidationError> {{ match value.get("{discriminator}").and_then(Value::as_str) {{',
         ]
         s += [
             f'Some("{t["wireType"]}") => {name(t["name"])}::from_wire(value,path).map(Into::into),'
             for t in members
         ]
         s += [
-            f'_ => Err(wire::mismatch(&format!("{{path}}.type"), "a {role} discriminator")),',
+            f'_ => Err(wire::mismatch(&format!("{{path}}.{discriminator}"), "a {role} discriminator")),',
             "}}}",
             serde_ingress(role),
         ]

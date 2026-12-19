@@ -2473,7 +2473,7 @@ impl FromWire for CitationDetails {
             Some("message") => MessageCitationDetails::from_wire(value, path).map(Into::into),
             Some("memory") => MemoryCitationDetails::from_wire(value, path).map(Into::into),
             _ => Err(wire::mismatch(
-                &format!("{path}.type"),
+                &format!("{path}.citation_type"),
                 "a CitationDetails discriminator",
             )),
         }
