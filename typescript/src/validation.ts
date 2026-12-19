@@ -389,6 +389,12 @@ function validateTask(task: JsonObject, path: string, standalone: boolean): void
       "a standalone task card cannot be pending; pending is only valid for plan tasks",
     );
   }
+  if (task.icon !== undefined && objectAt(task.icon, child(path, "icon")).type !== "icon") {
+    throw new TypeMismatchError(child(path, "icon"), "expected a Slack icon");
+  }
+  if (task.hide_title !== undefined && typeof task.hide_title !== "boolean") {
+    throw new TypeMismatchError(child(path, "hide_title"), "expected a boolean");
+  }
   if (Array.isArray(task.sources)) {
     task.sources.forEach((source, index) => {
       if (objectAt(source, `${child(path, "sources")}[${index}]`).type !== "url") {

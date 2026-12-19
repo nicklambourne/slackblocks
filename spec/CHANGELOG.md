@@ -1,5 +1,9 @@
 # Spec changelog
 
+## 1.14.0 — Unreleased
+
+- Add task icons and optional title hiding.
+
 ## 1.13.0 — Unreleased
 
 - Control search in single static menus.

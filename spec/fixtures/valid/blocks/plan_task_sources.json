@@ -1,0 +1,24 @@
+{
+  "type": "plan",
+  "title": "Plan",
+  "tasks": [
+    {
+      "task_id": "read",
+      "title": "Read",
+      "status": "complete",
+      "icon": {
+        "type": "icon",
+        "name": "book"
+      },
+      "hide_title": true,
+      "sources": [
+        {
+          "type": "url",
+          "url": "https://docs.slack.dev/",
+          "text": "Docs"
+        }
+      ]
+    }
+  ],
+  "block_id": "plan"
+}

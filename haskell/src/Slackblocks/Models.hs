@@ -110,6 +110,10 @@ module Slackblocks.Models
     tableBlock,
     buildTableBlock,
     inspectTableBlock,
+    withTaskCardOptions,
+    taskCardOptions,
+    taskCardBlockIcon,
+    taskCardBlockHideTitle,
     TaskCardBlock,
     TaskCardBlockFields (..),
     taskCardBlock,
@@ -889,7 +893,7 @@ specVersion :: Text
 
 packageVersion = "4.0.2"
 
-specVersion = "1.13.0"
+specVersion = "1.14.0"
 
 -- | Severity levels supported by alert blocks.
 data AlertLevel
@@ -2226,6 +2230,7 @@ inspectTaskCardBlock (CheckedTaskCardBlock fields) = fields
 buildTaskCardBlock :: TaskCardBlockFields -> Result TaskCardBlock
 buildTaskCardBlock fields = do
   checkExtensions ["task_id", "title", "details", "output", "sources", "status", "block_id"] (taskCardBlockExtensions fields)
+  _ <- taskCardOptions fields
   validateFields "TaskCardBlock" (wireTaskCardBlock fields)
   standaloneTask (wireTaskCardBlock fields)
   pure (CheckedTaskCardBlock fields)
@@ -2236,6 +2241,26 @@ wireTaskCardBlock fields =
     ["type" .= ("task_card" :: Text)] <> ["task_id" .= (taskCardBlockTaskId fields)] <> ["title" .= (taskCardBlockTitle fields)] <> optional "details" (taskCardBlockDetails fields) <> optional "output" (taskCardBlockOutput fields) <> optional "sources" (taskCardBlockSources fields) <> ["status" .= (taskCardBlockStatus fields)] <> optional "block_id" (taskCardBlockBlockId fields) <> extensionPairs (taskCardBlockExtensions fields)
 
 instance ToJSON TaskCardBlock where toJSON (CheckedTaskCardBlock fields) = wireTaskCardBlock fields
+
+-- | Set the task icon and title visibility before building a standalone or plan task.
+withTaskCardOptions :: Maybe SlackIcon -> Maybe Bool -> TaskCardBlockFields -> TaskCardBlockFields
+withTaskCardOptions icon hidden fields = fields {taskCardBlockExtensions = updated}
+  where
+    updated = Map.alter (const (toJSON <$> icon)) "icon" $ Map.alter (const (toJSON <$> hidden)) "hide_title" (taskCardBlockExtensions fields)
+
+-- | Check and read the task icon and title visibility.
+taskCardOptions :: TaskCardBlockFields -> Result (Maybe SlackIcon, Maybe Bool)
+taskCardOptions fields = do
+  obj <- wireObject "task_card" (wireTaskCardBlock fields)
+  (,) <$> optionalField "icon" obj <*> optionalField "hide_title" obj
+
+-- | Sets a named Slack icon for this task. Optional; Nothing omits the field. Factory default: @Nothing@.
+taskCardBlockIcon :: TaskCardBlockFields -> Result (Maybe SlackIcon)
+taskCardBlockIcon = fmap fst . taskCardOptions
+
+-- | Hides the required title so the details appear first. Optional; Nothing omits the field. Factory default: @Nothing@.
+taskCardBlockHideTitle :: TaskCardBlockFields -> Result (Maybe Bool)
+taskCardBlockHideTitle = fmap snd . taskCardOptions
 
 instance FromSlackJSON TaskCardBlock where fromSlackJSON = decodeTaskCard buildTaskCardBlock
 
@@ -7123,6 +7148,7 @@ newtype PlanTask = CheckedPlanTask TaskCardBlock deriving (Eq, Show)
 buildPlanTask :: TaskCardBlockFields -> Result PlanTask
 buildPlanTask fields = do
   checkExtensions ["task_id", "title", "details", "output", "sources", "status", "block_id"] (taskCardBlockExtensions fields)
+  _ <- taskCardOptions fields
   validateFields "TaskCardBlock" (wireTaskCardBlock fields)
   pure (CheckedPlanTask (CheckedTaskCardBlock fields))
 

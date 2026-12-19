@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.13.0",
+  "spec_version": "1.14.0",
   "fixtures": [
     {
       "id": "attachments/attachment_multi_block",
@@ -960,6 +960,18 @@
       "description": "Explicit static menu search true.",
       "since": "1.13.0",
       "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element/"
+    },
+    {
+      "id": "blocks/plan_task_sources",
+      "description": "Task icon, title visibility and URL source.",
+      "since": "1.14.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/blocks/task-card-block/"
+    },
+    {
+      "id": "blocks/task_icon",
+      "description": "Task icon, title visibility and URL source.",
+      "since": "1.14.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/blocks/task-card-block/"
     }
   ]
 }

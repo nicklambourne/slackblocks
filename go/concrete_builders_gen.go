@@ -4968,6 +4968,18 @@ func (b *TaskCardBlockBuilder) BlockID(value string) *TaskCardBlockBuilder {
 	return b
 }
 
+// Icon sets a named Slack icon for this task.
+func (b *TaskCardBlockBuilder) Icon(value *SlackIconBuilder) *TaskCardBlockBuilder {
+	b.core.Icon(value)
+	return b
+}
+
+// HideTitle Hides the required title so the details appear first.
+func (b *TaskCardBlockBuilder) HideTitle(value bool) *TaskCardBlockBuilder {
+	b.core.HideTitle(value)
+	return b
+}
+
 // TimePickerBuilder is the concrete fluent builder returned by NewTimePicker.
 //
 // A time-of-day picker.

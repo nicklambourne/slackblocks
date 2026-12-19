@@ -45,6 +45,7 @@ for file in files:
             "rich-text-dates.mdx",
             "rich-text-references.mdx",
             "disabled-controls.mdx",
+            "task-icons.mdx",
             "static-search.mdx",
         }:
             expected = json.loads(re.search(r"```json\n([\s\S]*?)\n```", source)[1])
@@ -61,6 +62,7 @@ assert sum(
             "rich-text-dates.mdx",
             "rich-text-references.mdx",
             "disabled-controls.mdx",
+            "task-icons.mdx",
             "static-search.mdx",
         )
     )

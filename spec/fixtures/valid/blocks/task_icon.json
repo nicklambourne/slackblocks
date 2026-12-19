@@ -1,0 +1,19 @@
+{
+  "type": "task_card",
+  "block_id": "task",
+  "task_id": "read",
+  "title": "Read",
+  "status": "complete",
+  "icon": {
+    "type": "icon",
+    "name": "book"
+  },
+  "hide_title": false,
+  "sources": [
+    {
+      "type": "url",
+      "url": "https://docs.slack.dev/",
+      "text": "Docs"
+    }
+  ]
+}

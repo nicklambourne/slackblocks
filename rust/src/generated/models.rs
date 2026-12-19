@@ -6341,6 +6341,8 @@ pub struct TaskCardBlock {
     sources: Option<Vec<UrlSource>>,
     status: TaskStatus,
     block_id: Option<String>,
+    icon: Option<SlackIcon>,
+    hide_title: Option<bool>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`TaskCardBlock`]. Validation runs in [`Self::build`].
@@ -6353,6 +6355,8 @@ pub struct TaskCardBlockBuilder {
     sources: Option<Vec<UrlSource>>,
     status: Option<TaskStatus>,
     block_id: Option<String>,
+    icon: Option<SlackIcon>,
+    hide_title: Option<bool>,
     extensions: Map<String, Value>,
 }
 impl Default for TaskCardBlockBuilder {
@@ -6365,6 +6369,8 @@ impl Default for TaskCardBlockBuilder {
             sources: None,
             status: None,
             block_id: None,
+            icon: None,
+            hide_title: None,
             extensions: Map::new(),
         }
     }
@@ -6384,6 +6390,8 @@ impl TaskCardBlock {
             sources: self.sources,
             status: Some(self.status),
             block_id: self.block_id,
+            icon: self.icon,
+            hide_title: self.hide_title,
             extensions: self.extensions,
         }
     }
@@ -6415,6 +6423,14 @@ impl TaskCardBlock {
     pub fn block_id(&self) -> Option<&str> {
         self.block_id.as_deref()
     }
+    /// Borrows or copies `icon`. Sets a named Slack icon for this task.
+    pub fn icon(&self) -> Option<&SlackIcon> {
+        self.icon.as_ref()
+    }
+    /// Borrows or copies `hide_title`. Hides the required title so the details appear first.
+    pub fn hide_title(&self) -> Option<bool> {
+        self.hide_title
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -6442,6 +6458,12 @@ impl TaskCardBlock {
         map.serialize_entry("status", &self.status)?;
         if let Some(value) = &self.block_id {
             map.serialize_entry("block_id", value)?;
+        }
+        if let Some(value) = &self.icon {
+            map.serialize_entry("icon", value)?;
+        }
+        if let Some(value) = &self.hide_title {
+            map.serialize_entry("hide_title", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -6515,6 +6537,26 @@ impl TaskCardBlockBuilder {
         self.block_id = None;
         self
     }
+    /// Sets a named Slack icon for this task.
+    pub fn icon(mut self, value: impl Into<SlackIcon>) -> Self {
+        self.icon = Some(value.into());
+        self
+    }
+    /// Omits `icon`, including any model default.
+    pub fn clear_icon(mut self) -> Self {
+        self.icon = None;
+        self
+    }
+    /// Hides the required title so the details appear first.
+    pub fn hide_title(mut self, value: bool) -> Self {
+        self.hide_title = Some(value);
+        self
+    }
+    /// Omits `hide_title`, including any model default.
+    pub fn clear_hide_title(mut self) -> Self {
+        self.hide_title = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -6533,10 +6575,20 @@ impl TaskCardBlockBuilder {
         let sources = self.sources;
         let status = wire::required(self.status, "TaskCardBlock.status")?;
         let block_id = self.block_id;
+        let icon = self.icon;
+        let hide_title = self.hide_title;
         wire::extensions(
             &self.extensions,
             &[
-                "task_id", "title", "details", "output", "sources", "status", "block_id",
+                "task_id",
+                "title",
+                "details",
+                "output",
+                "sources",
+                "status",
+                "block_id",
+                "icon",
+                "hide_title",
             ],
             "TaskCardBlock",
         )?;
@@ -6548,6 +6600,8 @@ impl TaskCardBlockBuilder {
             sources,
             status,
             block_id,
+            icon,
+            hide_title,
             extensions: self.extensions,
         };
         if let Some(v) = &value.block_id {
@@ -6571,6 +6625,8 @@ impl FromWire for TaskCardBlock {
         let sources = wire::field::<Vec<UrlSource>>(&mut map, "sources", path)?;
         let status = wire::field::<TaskStatus>(&mut map, "status", path)?;
         let block_id = wire::field::<String>(&mut map, "block_id", path)?;
+        let icon = wire::field::<SlackIcon>(&mut map, "icon", path)?;
+        let hide_title = wire::field::<bool>(&mut map, "hide_title", path)?;
         TaskCardBlockBuilder {
             task_id,
             title,
@@ -6579,6 +6635,8 @@ impl FromWire for TaskCardBlock {
             sources,
             status,
             block_id,
+            icon,
+            hide_title,
             extensions: map,
         }
         .build()
