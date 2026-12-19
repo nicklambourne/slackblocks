@@ -70,5 +70,11 @@
     "table_text": "Plain and data table checks accepted even over-budget controls, including aggregate probes. These results cannot establish a counting rule. Local citation counting uses the visible label only.",
     "video": "Author lengths 49 and 50 passed validation and 51 failed. Title and description each passed at 199 and 200 and failed at 201. Use 49 and 199 for portability. No playback test.",
     "adjacent": "chat.update accepted preformatted language and link flags from_llm, is_slack_url and truncated. It rejected an unstyled emoji inside preformatted text. Rendering and any change to legacy compatibility need separate review."
+  },
+  "local_compatibility": {
+    "Python": "Slack SDK 3.41.0 and 3.53.0 each sent nine loopback HTTP requests. chat.update, views.publish and views.update retained omitted, true and false show_search_input on dictionary payloads.",
+    "TypeScript": "The source and tests type-checked with @slack/types 3.3.1 and 3.6.0. This package supplies types only.",
+    "Java": "Slack Java SDK 1.59.0 and 1.61.0 passed the local HTTP interop suite on Java 17. The encoded chat.postMessage form retained both explicit search flags.",
+    "CSharp": "A .NET 8 client compiled against master 52a02b103c7a6c68dbd8351e51993e7edcc55898 emitted eight byte-identical JSON payloads after replacing the assembly and again after recompilation. Samples included positional extensions, a static menu, a standalone task and rich-text link styling."
   }
 }
