@@ -761,12 +761,13 @@ class RichTextCanvasMessageUnfurl(RichTextElement):
 
 
 def _citation_string(value: str, field: str) -> str:
-    return validate_string(
+    validate_string(
         validate_type(value, str, field, allow_none=False),
         field_name=field,
         min_length=1,
         allow_none=False,
     )
+    return value
 
 
 @dataclass(frozen=True)
