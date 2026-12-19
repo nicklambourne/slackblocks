@@ -4074,7 +4074,7 @@ withStaticSelectElementShowSearchInput value menu =
       updated = Map.alter (const (toJSON <$> value)) "show_search_input" (staticSelectElementExtensions fields)
    in buildStaticSelectElement (fields {staticSelectElementExtensions = updated})
 
--- | Inspect the checked search setting.
+-- | Shows a filtering search box when true or a plain list when false. Omit to follow Slack’s desktop default. Optional; Nothing omits the field. Factory default: @Nothing@.
 staticSelectElementShowSearchInput :: StaticSelectElement -> Maybe Bool
 staticSelectElementShowSearchInput menu = case Map.lookup "show_search_input" (staticSelectElementExtensions (inspectStaticSelectElement menu)) of
   Just (Bool value) -> Just value
