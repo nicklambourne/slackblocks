@@ -172,7 +172,7 @@ def field_methods(model: Model, owner: dict, field: dict, imports: Imports) -> l
                 [f'state.set("{wire}", value);'],
             ),
             method(
-                field_doc(model, field, ["Prefer {@link #value(long)} for whole numbers."], [("value", "decimal value")]),
+                field_doc(model, field, [f"Prefer {{@link #{name}(long)}} for whole numbers."], [("value", "decimal value")]),
                 f"Builder {name}(double value)",
                 [f'state.set("{wire}", value);'],
             ),
