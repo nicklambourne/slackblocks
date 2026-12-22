@@ -138,7 +138,7 @@ jobs:
           elixir-version: '1.16.3'
           otp-version: '26.2'
           version-type: strict
-      - uses: haskell-actions/setup@32491538473d282b03c60123adbd44def9677079 # v2
+      - uses: haskell-actions/setup@9f3ac506801e8cf9661c4418b85eac599d33e426 # v2
         if: matrix.language == 'haskell'
         with:
           ghc-version: '9.6.7'
