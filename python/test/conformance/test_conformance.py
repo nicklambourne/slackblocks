@@ -1131,6 +1131,28 @@ INVALID_CASES: dict[str, Callable[[], object]] = {
         ],
         caption="Names",
     ),
+    "home-seven-charts": lambda: HomeTabView(
+        blocks=[DataVisualizationBlock("Chart", PieChart([ChartSegment("A", 1)])) for _ in range(7)]
+    ),
+    "home-layout-seventh-chart": lambda: HomeTabView(
+        blocks=[
+            *[DataVisualizationBlock("Chart", PieChart([ChartSegment("A", 1)])) for _ in range(6)],
+            LayoutBlock(
+                label="Layout",
+                rows=[
+                    LayoutRow(
+                        items=[
+                            LayoutItem(
+                                block=DataVisualizationBlock(
+                                    "Chart", PieChart([ChartSegment("A", 1)])
+                                )
+                            )
+                        ]
+                    )
+                ],
+            ),
+        ]
+    ),
     "message-too-many-charts": lambda: Message(
         channel="C123",
         blocks=[

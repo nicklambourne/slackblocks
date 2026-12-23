@@ -333,6 +333,8 @@ MESSAGE_CHANNEL_MIN_LENGTH = 1
 MESSAGE_BLOCKS_MAX_ITEMS = 50
 # message.attachments.max_items
 MESSAGE_ATTACHMENTS_MAX_ITEMS = 100
+# home.data_visualizations.max_items
+HOME_DATA_VISUALIZATIONS_MAX_ITEMS = 6
 # view.blocks.max_items
 VIEW_BLOCKS_MAX_ITEMS = 100
 # view.private_metadata.max_length

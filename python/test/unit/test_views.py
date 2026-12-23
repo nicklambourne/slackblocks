@@ -1,7 +1,22 @@
 from __future__ import annotations
 
-from slackblocks import HomeTabView, Modal
+import pytest
+
+from slackblocks import (
+    AreaChart,
+    AxisConfig,
+    BarChart,
+    ChartSegment,
+    DataPoint,
+    DataSeries,
+    DataVisualizationBlock,
+    HomeTabView,
+    LineChart,
+    Modal,
+    PieChart,
+)
 from slackblocks.blocks import DividerBlock, SectionBlock
+from slackblocks.errors import LengthError
 
 from .utils import fetch_sample
 
@@ -52,3 +67,38 @@ def test_to_dict() -> None:
 
 def test_hometab_view_accepts_no_blocks() -> None:
     assert HomeTabView(blocks=[])._resolve()["blocks"] == []
+
+
+def test_home_chart_limit_is_separate_from_the_top_level_limit() -> None:
+    charts = [
+        DataVisualizationBlock("Chart", PieChart([ChartSegment("A", 1)]), block_id=f"chart_{i}")
+        for i in range(7)
+    ]
+    dividers = [DividerBlock(block_id=f"d_{i}") for i in range(95)]
+    view = HomeTabView(blocks=[*charts[:6], *dividers[:94]])
+    assert len(view.to_dict()["blocks"]) == 100
+    with pytest.raises(LengthError):
+        HomeTabView(blocks=[*charts[:6], *dividers])
+    view.blocks[6] = charts[6]
+    with pytest.raises(LengthError, match="six"):
+        view.to_dict()
+
+
+def test_home_accepts_six_charts_of_mixed_kinds() -> None:
+    def series() -> list[DataSeries]:
+        return [DataSeries("Work", [DataPoint("Mon", 1), DataPoint("Tue", 2)])]
+
+    axis = AxisConfig(["Mon", "Tue"])
+    charts = [
+        PieChart([ChartSegment("Work", 1)]),
+        LineChart(series(), axis),
+        BarChart(series(), axis),
+        AreaChart(series(), axis),
+        PieChart([ChartSegment("Review", 2)]),
+        PieChart([ChartSegment("Shipped", 3)]),
+    ]
+    blocks = [
+        DataVisualizationBlock(f"Report {i}", chart, block_id=f"chart_{i}")
+        for i, chart in enumerate(charts)
+    ]
+    assert len(HomeTabView(blocks=blocks).to_dict()["blocks"]) == 6

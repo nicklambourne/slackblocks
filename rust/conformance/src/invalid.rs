@@ -9,6 +9,16 @@ pub struct InvalidCase {
 }
 pub const INVALID: &[InvalidCase] = &[
     InvalidCase {
+        id: "home-seven-charts",
+        build: || home_charts(false),
+        parse: || parse_home_charts(false),
+    },
+    InvalidCase {
+        id: "home-layout-seventh-chart",
+        build: || home_charts(true),
+        parse: || parse_home_charts(true),
+    },
+    InvalidCase {
         id: "rich-text-color-value-empty",
         build: || {
             RichTextColor::builder().value("").build()?;
@@ -9261,3 +9271,40 @@ pub const INVALID: &[InvalidCase] = &[
         },
     },
 ];
+
+fn home_charts(nested: bool) -> Result<(), ValidationError> {
+    let chart = DataVisualizationBlock::builder()
+        .title("Chart")
+        .chart(
+            PieChart::builder()
+                .segment(ChartSegment::builder().label("A").value(1).build()?)
+                .build()?,
+        )
+        .build()?;
+    let mut blocks = vec![Block::from(chart.clone()); 6];
+    blocks.push(if nested {
+        Block::from(
+            LayoutBlock::builder()
+                .label("Layout")
+                .rows(vec![
+                    LayoutRow::builder()
+                        .items(vec![LayoutItem::builder().block(chart).build()?])
+                        .build()?,
+                ])
+                .build()?,
+        )
+    } else {
+        chart.into()
+    });
+    HomeTabView::builder().blocks(blocks).build().map(|_| ())
+}
+fn parse_home_charts(nested: bool) -> Result<(), ValidationError> {
+    let chart = serde_json::json!({"type":"data_visualization","title":"Chart","chart":{"type":"pie","segments":[{"label":"A","value":1}]}});
+    let mut blocks = vec![chart.clone(); 6];
+    blocks.push(if nested {
+        serde_json::json!({"type":"layout","label":"Layout","rows":[{"items":[{"block":chart}]}]})
+    } else {
+        chart
+    });
+    HomeTabView::try_from(serde_json::json!({"type":"home","blocks":blocks})).map(|_| ())
+}

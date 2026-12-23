@@ -1,6 +1,6 @@
 // Generated from the shared limits, vocabulary and manifest.
 /// Shared specification implemented by this crate.
-pub(crate) const SPEC_VERSION: &str = "1.10.0";
+pub(crate) const SPEC_VERSION: &str = "1.11.0";
 pub(crate) const LIMITS: &[(&str, i64)] = &[
     ("action_id.max_length", 255),
     ("actions.elements.max_items", 25),
@@ -85,6 +85,7 @@ pub(crate) const LIMITS: &[(&str, i64)] = &[
     ("file_input.max_files.max", 10),
     ("file_input.max_files.min", 1),
     ("header.text.max_length", 150),
+    ("home.data_visualizations.max_items", 6),
     ("icon_button.accessibility_label.max_length", 75),
     ("icon_button.value.max_length", 2000),
     ("icon_button.visible_to_user_ids.max_items", 10),

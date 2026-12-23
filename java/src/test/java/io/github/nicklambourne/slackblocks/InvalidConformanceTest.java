@@ -1771,6 +1771,33 @@ final class InvalidConformanceTest {
       case "data-table-content-too-long" ->
           dataTable(
               List.of(List.of(rawText("Name")), List.of(rawText(repeated("x", 20000)))), "Names");
+      case "home-seven-charts", "home-layout-seventh-chart" -> {
+        var chart =
+            map(
+                "type",
+                "data_visualization",
+                "title",
+                "Chart",
+                "chart",
+                map("type", "pie", "segments", java.util.List.of(map("label", "A", "value", 1))));
+        var last =
+            id.equals("home-seven-charts")
+                ? chart
+                : map(
+                    "type",
+                    "layout",
+                    "label",
+                    "Layout",
+                    "rows",
+                    java.util.List.of(map("items", java.util.List.of(map("block", chart)))));
+        yield invalid(
+            "HomeTabView",
+            map(
+                "type",
+                "home",
+                "blocks",
+                java.util.List.of(chart, chart, chart, chart, chart, chart, last)));
+      }
       case "message-too-many-charts" ->
           invalid(
               "Message",

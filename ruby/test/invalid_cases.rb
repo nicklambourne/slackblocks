@@ -214,6 +214,8 @@ module InvalidCases
     table-content-too-long
     table-total-content-too-long
     data-table-content-too-long
+    home-seven-charts
+    home-layout-seventh-chart
     message-too-many-charts
     data-visualization-title-too-long
     pie-chart-empty
@@ -492,6 +494,10 @@ module InvalidCases
     when "table-content-too-long" then typed("TableBlock", "table", "rows", items(items(obj("raw_number", "value", 1, "text", repeated("😀", 10001)))))
     when "table-total-content-too-long" then invalid_case("Message", map("channel", "C123", "blocks", items(obj("table", "rows", items(items(raw_text(repeated("😀", 5000))))), obj("table", "rows", items(items(obj("raw_number", "value", 1, "text", repeated("😀", 5001))))))))
     when "data-table-content-too-long" then data_table_case(items(items(raw_text("Name")), items(raw_text(repeated("x", 20000)))), "Names")
+    when "home-seven-charts", "home-layout-seventh-chart"
+      chart = obj("data_visualization", "title", "Chart", "chart", obj("pie", "segments", items(map("label", "A", "value", 1))))
+      last = (id == "home-seven-charts") ? chart : obj("layout", "label", "Layout", "rows", items(map("items", items(map("block", chart)))))
+      invalid_case("HomeTabView", map("type", "home", "blocks", [*Array.new(6, chart), last]))
     when "message-too-many-charts" then invalid_case("Message", {"channel" => "C123", "blocks" => Array.new(3) { obj("data_visualization", "title", "Chart", "chart", obj("pie", "segments", items(segment("A", 1)))) }})
     when "data-visualization-title-too-long" then typed("DataVisualizationBlock", "data_visualization", "title", repeated("x", 51), "chart", obj("pie", "segments", items(segment("A", 1))))
     when "pie-chart-empty" then typed("PieChart", "pie", "segments", items)

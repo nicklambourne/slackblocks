@@ -81,6 +81,7 @@ const (
 	limitFileInputMaxFilesMax                                   = 10    // file_input.max_files.max
 	limitFileInputMaxFilesMin                                   = 1     // file_input.max_files.min
 	limitHeaderTextMaxLength                                    = 150   // header.text.max_length
+	limitHomeDataVisualizationsMaxItems                         = 6     // home.data_visualizations.max_items
 	limitIconButtonAccessibilityLabelMaxLength                  = 75    // icon_button.accessibility_label.max_length
 	limitIconButtonValueMaxLength                               = 2000  // icon_button.value.max_length
 	limitIconButtonVisibleToUserIDsMaxItems                     = 10    // icon_button.visible_to_user_ids.max_items
