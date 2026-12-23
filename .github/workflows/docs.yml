@@ -142,7 +142,7 @@ jobs:
           rustup default stable
 
       - name: Install PHP for native reference and executable guide examples
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
         with:
           php-version: "8.2"
           tools: composer:v2
@@ -165,7 +165,7 @@ jobs:
           mix deps.get --check-locked
 
       - name: Install Haskell for compiled reference and executable examples
-        uses: haskell-actions/setup@32491538473d282b03c60123adbd44def9677079 # v2
+        uses: haskell-actions/setup@9f3ac506801e8cf9661c4418b85eac599d33e426 # v2
         with:
           ghc-version: "9.6.7"
           cabal-version: "3.16.1.0"
