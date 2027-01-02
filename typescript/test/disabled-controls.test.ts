@@ -24,3 +24,14 @@ it("rejects malformed control wire fields and preserves explicit false", () => {
     expect(() => assertValid({ ...base, disabled: true, disabled_reason: reason })).toThrow(TypeMismatchError);
   }
 });
+
+it("checks the text options on a disabled reason", () => {
+  const base = button({ text: "Approve", disabled: true });
+  const reason = { type: "plain_text", text: "Waiting" };
+  for (const emoji of [true, false]) {
+    expect(() => assertValid({ ...base, disabled_reason: { ...reason, emoji } })).not.toThrow();
+  }
+  for (const invalid of [{ emoji: "false" }, { verbatim: false }]) {
+    expect(() => assertValid({ ...base, disabled_reason: { ...reason, ...invalid } })).toThrow(TypeMismatchError);
+  }
+});
