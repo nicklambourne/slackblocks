@@ -7,10 +7,14 @@ from slackblocks import (
     AxisConfig,
     BarChart,
     ChartSegment,
+    ContainerBlock,
     DataPoint,
     DataSeries,
     DataVisualizationBlock,
     HomeTabView,
+    LayoutBlock,
+    LayoutItem,
+    LayoutRow,
     LineChart,
     Modal,
     PieChart,
@@ -102,3 +106,13 @@ def test_home_accepts_six_charts_of_mixed_kinds() -> None:
         for i, chart in enumerate(charts)
     ]
     assert len(HomeTabView(blocks=blocks).to_dict()["blocks"]) == 6
+
+
+def test_home_counts_charts_inside_container_layouts() -> None:
+    chart = DataVisualizationBlock("Chart", PieChart([ChartSegment("A", 1)]))
+    layout = LayoutBlock("Grid", [LayoutRow([LayoutItem(chart)])])
+    nested = ContainerBlock(title="Report", child_blocks=[layout])
+    view = HomeTabView(blocks=[chart] * 5 + [nested])
+    assert len(view.to_dict()["blocks"]) == 6
+    with pytest.raises(LengthError, match="six"):
+        HomeTabView(blocks=[chart] * 6 + [nested])
