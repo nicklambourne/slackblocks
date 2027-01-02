@@ -213,3 +213,18 @@ func TestDisabledReasonPlainTextOptions(t *testing.T) {
 	reason["verbatim"] = false
 	assertValidationError(t, slackblocks.Validate(control), slackblocks.TypeMismatch, "disabled_reason.verbatim")
 }
+
+func TestGroupedSearchInitialOption(t *testing.T) {
+	label := slackblocks.Object{"type": "plain_text", "text": "A"}
+	choice := slackblocks.Object{"text": label, "value": "a"}
+	group := slackblocks.Object{"label": label, "options": []any{choice}}
+	menu := slackblocks.Object{
+		"type": "static_select", "option_groups": []any{group},
+		"initial_option": choice, "show_search_input": true,
+	}
+	if err := slackblocks.Validate(menu); err != nil {
+		t.Fatal(err)
+	}
+	menu["initial_option"] = group
+	assertValidationError(t, slackblocks.Validate(menu), slackblocks.MissingRequired, "initial_option")
+}
