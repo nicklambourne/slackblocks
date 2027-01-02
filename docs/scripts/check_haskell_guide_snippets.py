@@ -59,6 +59,7 @@ def main():
                 "rich-text-dates.mdx",
                 "rich-text-references.mdx",
                 "disabled-controls.mdx",
+                "inline-styles.mdx",
                 "task-icons.mdx",
                 "static-search.mdx",
             }:
@@ -76,6 +77,7 @@ def main():
                     "rich-text-dates.mdx",
                     "rich-text-references.mdx",
                     "disabled-controls.mdx",
+                    "inline-styles.mdx",
                     "task-icons.mdx",
                     "static-search.mdx",
                 )

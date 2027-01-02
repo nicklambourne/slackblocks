@@ -9,7 +9,7 @@ defmodule Slackblocks.RichText.Link do
 
   * `url` — Sets the link target. Required.
   * `text` — Sets the visible link text. Slack shows the URL when omitted. Optional; `nil` omits the field.
-  * `style` — Sets the visual style. Optional; `nil` omits the field.
+  * `style` — Sets optional rich-text flags including underline and unlink. Explicit false is preserved. Optional; `nil` omits the field.
   * `unsafe` — Sets whether Slack treats the link as unsafe. Optional; `nil` omits the field.
   """
   alias Slackblocks.Internal.Value

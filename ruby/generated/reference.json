@@ -3656,7 +3656,7 @@
           "type": "RichTextStyle",
           "readerType": "RichTextStyle",
           "required": false,
-          "description": "Sets the visual style."
+          "description": "Sets optional rich-text flags including underline and unlink. Explicit false is preserved."
         },
         {
           "name": "unsafe",
@@ -3780,7 +3780,7 @@
           "type": "RichTextStyle",
           "readerType": "RichTextStyle",
           "required": false,
-          "description": "Sets the visual style."
+          "description": "Sets optional rich-text flags including underline and unlink. Explicit false is preserved."
         }
       ]
     },

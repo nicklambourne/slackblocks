@@ -1,0 +1,11 @@
+{
+  "type": "link",
+  "style": {
+    "underline": true,
+    "highlight": true,
+    "client_highlight": false,
+    "unlink": false,
+    "code": false
+  },
+  "url": "https://example.com"
+}

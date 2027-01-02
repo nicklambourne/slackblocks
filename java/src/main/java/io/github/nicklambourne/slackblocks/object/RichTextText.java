@@ -57,7 +57,7 @@ public final class RichTextText implements RichTextSectionElement {
   }
 
   /**
-   * Returns the visual style.
+   * Returns optional rich-text flags including underline and unlink. Explicit false is preserved.
    *
    * @return the value, or an empty optional when it was not set
    * @throws IllegalStateException if the field was set through a raw wire field to a value this
@@ -112,7 +112,7 @@ public final class RichTextText implements RichTextSectionElement {
     }
 
     /**
-     * Sets the visual style.
+     * Sets optional rich-text flags including underline and unlink. Explicit false is preserved.
      *
      * <p>Replaces any style flags already set.
      *
@@ -165,6 +165,50 @@ public final class RichTextText implements RichTextSectionElement {
      */
     public Builder code(boolean value) {
       state.merge("style", "code", value);
+      return this;
+    }
+
+    /**
+     * Sets whether the {@code highlight} style is applied.
+     *
+     * @param value whether to apply the style
+     * @return this builder
+     */
+    public Builder highlight(boolean value) {
+      state.merge("style", "highlight", value);
+      return this;
+    }
+
+    /**
+     * Sets whether the {@code client_highlight} style is applied.
+     *
+     * @param value whether to apply the style
+     * @return this builder
+     */
+    public Builder clientHighlight(boolean value) {
+      state.merge("style", "client_highlight", value);
+      return this;
+    }
+
+    /**
+     * Sets whether the {@code underline} style is applied.
+     *
+     * @param value whether to apply the style
+     * @return this builder
+     */
+    public Builder underline(boolean value) {
+      state.merge("style", "underline", value);
+      return this;
+    }
+
+    /**
+     * Sets whether the {@code unlink} style is applied.
+     *
+     * @param value whether to apply the style
+     * @return this builder
+     */
+    public Builder unlink(boolean value) {
+      state.merge("style", "unlink", value);
       return this;
     }
 

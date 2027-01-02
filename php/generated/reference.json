@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.14.0",
+  "spec_version": "1.15.0",
   "types": [
     {
       "name": "ActionsBlock",
@@ -4339,9 +4339,13 @@
             "bold",
             "italic",
             "strike",
-            "code"
+            "code",
+            "highlight",
+            "client_highlight",
+            "underline",
+            "unlink"
           ],
-          "description": "Sets the visual style."
+          "description": "Sets optional rich-text flags including underline and unlink. Explicit false is preserved."
         },
         {
           "method": "unsafe",
@@ -4495,9 +4499,13 @@
             "bold",
             "italic",
             "strike",
-            "code"
+            "code",
+            "highlight",
+            "client_highlight",
+            "underline",
+            "unlink"
           ],
-          "description": "Sets the visual style."
+          "description": "Sets optional rich-text flags including underline and unlink. Explicit false is preserved."
         }
       ],
       "rules": []

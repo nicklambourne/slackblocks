@@ -1,5 +1,9 @@
 # Spec changelog
 
+## 1.15.0 — Unreleased
+
+- Support underline, highlight, client highlight and unlink on rich text and links.
+
 ## 1.14.0 — Unreleased
 
 - Add task icons and optional title hiding.

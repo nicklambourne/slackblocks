@@ -58,4 +58,7 @@ it("executes the literal reference guide and compares its JSON", () => {
   expect(output.map(value=>JSON.parse(value))).toEqual([expected]);
 });
 
-it("keeps underline out of legacy link styles", () => { expect(() => assertValid({type:"link",url:"https://example.com",style:{underline:false}})).toThrow(TypeMismatchError); });
+it("accepts link underlining and keeps the mention restriction", () => {
+  expect(() => assertValid({type:"link",url:"https://example.com",style:{underline:false}})).not.toThrow();
+  expect(() => assertValid({type:"user",user_id:"U123",style:{underline:false}})).toThrow(TypeMismatchError);
+});

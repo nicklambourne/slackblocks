@@ -22,4 +22,4 @@ export type {
   TextLike,
   TextObject,
 } from "./legacy/objects.js";
-export type { RichTextStyle } from "./legacy/rich-text.js";
+export type { RichTextStyle, RichTextContentStyle } from "./legacy/rich-text.js";

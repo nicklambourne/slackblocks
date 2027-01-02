@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.14.0",
+  "spec_version": "1.15.0",
   "capabilities": {
     "blocks.actions": [
       "blocks/actions_block_checkboxes"
@@ -284,7 +284,8 @@
     ],
     "rich_text.link": [
       "rich_text/rich_text_link_basic",
-      "rich_text/rich_text_link_code_false"
+      "rich_text/rich_text_link_code_false",
+      "rich_text/link_content_style"
     ],
     "rich_text.list": [
       "rich_text/rich_text_list_basic"
@@ -296,7 +297,8 @@
       "rich_text/rich_text_section_basic"
     ],
     "rich_text.text": [
-      "rich_text/rich_text_basic"
+      "rich_text/rich_text_basic",
+      "rich_text/text_content_style"
     ],
     "rich_text.user": [
       "rich_text/rich_text_user_basic"

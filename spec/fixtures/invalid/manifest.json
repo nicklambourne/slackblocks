@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.14.0",
+  "spec_version": "1.15.0",
   "cases": [
     {
       "id": "text-empty",

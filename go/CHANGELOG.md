@@ -5,6 +5,8 @@ same version number as the Python, TypeScript, and Java packages.
 
 ## [Unreleased]
 
+- Support underline, highlight, client highlight and unlink on rich text and links.
+
 - Add task icons and optional title hiding.
 
 - Control search in single static menus.

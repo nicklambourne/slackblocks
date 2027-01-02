@@ -13,6 +13,8 @@ final class ValidConstructions
     public static function all(): array
     {
         return [
+            'rich_text/link_content_style' => static fn(): S\Value => new S\RichTextLink(url: "https://example.com", style: new S\RichTextStyle(underline: true, highlight: true, clientHighlight: false, unlink: false, code: false)),
+            'rich_text/text_content_style' => static fn(): S\Value => new S\RichTextText(text: "Sample", style: new S\RichTextStyle(underline: true, highlight: true, clientHighlight: false, unlink: false, code: false)),
             'blocks/task_icon' => static fn(): S\Value => new S\TaskCardBlock(taskId: "read", title: "Read", status: S\TaskStatus::Complete, icon: new S\SlackIcon(name: "book"), hideTitle: false, sources: [new S\UrlSource(url: "https://docs.slack.dev/", text: "Docs")], blockId: "task"),
             'blocks/plan_task_sources' => static fn(): S\Value => new S\PlanBlock(title: "Plan", tasks: [new S\TaskCardBlock(taskId: "read", title: "Read", status: S\TaskStatus::Complete, icon: new S\SlackIcon(name: "book"), hideTitle: true, sources: [new S\UrlSource(url: "https://docs.slack.dev/", text: "Docs")])], blockId: "plan"),
             'elements/select_search_true' => static fn(): S\Value => new S\StaticSelectElement(options: [new S\Option(text: new S\PlainText(text: "A"), value: "a")], showSearchInput: true),

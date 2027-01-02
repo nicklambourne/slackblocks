@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Support underline, highlight, client highlight and unlink on rich text and links.
+
 - Add task icons and optional title hiding.
 
 - Control search in single static menus.

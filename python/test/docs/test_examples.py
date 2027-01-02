@@ -165,6 +165,16 @@ def test_task_icons_example(capsys) -> None:
     assert json.loads(capsys.readouterr().out) == json.loads(expected.group(1))
 
 
+def test_inline_styles_example(capsys) -> None:
+    source = (REPO_ROOT / "docs/docs/usage/inline-styles.mdx").read_text(encoding="utf-8")
+    code = PYTHON_FENCE.search(source)
+    assert code is not None
+    exec(compile(code.group(1), "<inline-styles-docs>", "exec"), {})
+    expected = re.search(r"```json\n([\s\S]*?)\n```", source)
+    assert expected is not None
+    assert json.loads(capsys.readouterr().out) == json.loads(expected.group(1))
+
+
 def test_disabled_controls_example(capsys) -> None:
     source = (REPO_ROOT / "docs/docs/usage/disabled-controls.mdx").read_text(encoding="utf-8")
     code = PYTHON_FENCE.search(source)

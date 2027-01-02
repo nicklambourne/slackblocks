@@ -22,7 +22,7 @@ final readonly class RichTextLink extends Value implements RichTextSectionElemen
      */
     public string|null $text;
 
-    /** Sets the visual style.
+    /** Sets optional rich-text flags including underline and unlink. Explicit false is preserved.
      * @var RichTextStyle|null
      */
     public RichTextStyle|null $style;
@@ -35,7 +35,7 @@ final readonly class RichTextLink extends Value implements RichTextSectionElemen
     /**
      * @param string $url Sets the link target.
      * @param string|null $text Sets the visible link text. Slack shows the URL when omitted.
-     * @param RichTextStyle|null $style Sets the visual style.
+     * @param RichTextStyle|null $style Sets optional rich-text flags including underline and unlink. Explicit false is preserved.
      * @param bool|null $unsafe Sets whether Slack treats the link as unsafe.
      * @param JsonObject|null $extensions Additional JSON fields; modeled names and type are reserved.
      */

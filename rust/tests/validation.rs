@@ -186,7 +186,7 @@ fn rich_style_flags_and_text_coercion_are_checked() -> Result<(), ValidationErro
             .text("x")
             .style(style)
             .build()
-            .is_err()
+            .is_ok()
     );
     assert!(RichTextStyle::try_from(json!({"unknown":true})).is_err());
     assert!(RichTextStyle::try_from(json!({"bold":"yes"})).is_err());

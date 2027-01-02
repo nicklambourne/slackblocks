@@ -61,6 +61,21 @@ class RichTextElement(RenderableMixin, ABC):
         return {"type": self.type_.value}
 
 
+def _text_style(element: RichText | RichTextLink) -> dict[str, bool] | None:
+    return _style_dict(
+        bold=validate_type(element.bold, bool, "bold", allow_none=True),
+        italic=validate_type(element.italic, bool, "italic", allow_none=True),
+        strike=validate_type(element.strike, bool, "strike", allow_none=True),
+        code=validate_type(element.code, bool, "code", allow_none=True),
+        unlink=validate_type(element.unlink, bool, "unlink", allow_none=True),
+        underline=validate_type(element.underline, bool, "underline", allow_none=True),
+        client_highlight=validate_type(
+            element.client_highlight, bool, "client_highlight", allow_none=True
+        ),
+        highlight=validate_type(element.highlight, bool, "highlight", allow_none=True),
+    )
+
+
 class RichText(RichTextElement):
     """
     The core unit of the rich text API. Allows for the formatting of text
@@ -76,6 +91,10 @@ class RichText(RichTextElement):
         strike: whether to render the given text with a "strikethrough".
         code: whether to render the given text as an inline code snippet
             (monospaced).
+        underline: underline the content.
+        highlight: highlight the content.
+        client_highlight: request Slack client highlighting.
+        unlink: display without an active link.
     """
 
     def __init__(
@@ -85,6 +104,10 @@ class RichText(RichTextElement):
         italic: bool | None = None,
         strike: bool | None = None,
         code: bool | None = None,
+        highlight: bool | None = None,
+        client_highlight: bool | None = None,
+        underline: bool | None = None,
+        unlink: bool | None = None,
     ) -> None:
         super().__init__(type_=RichTextElementType.TEXT)
         self.text = text
@@ -92,15 +115,18 @@ class RichText(RichTextElement):
         self.italic = italic
         self.strike = strike
         self.code = code
+        self.unlink = unlink
+        self.underline = underline
+        self.client_highlight = client_highlight
+        self.highlight = highlight
+        _text_style(self)
 
     def _resolve(self) -> dict[str, Any]:
         return omit_none(
             {
                 **super()._resolve(),
                 "text": self.text,
-                "style": _style_dict(
-                    bold=self.bold, italic=self.italic, strike=self.strike, code=self.code
-                ),
+                "style": _text_style(self),
             }
         )
 
@@ -265,6 +291,10 @@ class RichTextLink(RichTextElement):
         strike: whether to render the given text with a "strikethrough".
         code: whether to render the given text as an inline code snippet
             (monospaced).
+        underline: underline the content.
+        highlight: highlight the content.
+        client_highlight: request Slack client highlighting.
+        unlink: display without an active link.
     """
 
     def __init__(
@@ -276,6 +306,10 @@ class RichTextLink(RichTextElement):
         italic: bool | None = None,
         strike: bool | None = None,
         code: bool | None = None,
+        highlight: bool | None = None,
+        client_highlight: bool | None = None,
+        underline: bool | None = None,
+        unlink: bool | None = None,
     ) -> None:
         super().__init__(type_=RichTextElementType.LINK)
         self.url = url
@@ -285,6 +319,11 @@ class RichTextLink(RichTextElement):
         self.italic = italic
         self.strike = strike
         self.code = code
+        self.unlink = unlink
+        self.underline = underline
+        self.client_highlight = client_highlight
+        self.highlight = highlight
+        _text_style(self)
 
     def _resolve(self) -> dict[str, Any]:
         return omit_none(
@@ -293,9 +332,7 @@ class RichTextLink(RichTextElement):
                 "url": self.url,
                 "text": self.text,
                 "unsafe": self.unsafe,
-                "style": _style_dict(
-                    bold=self.bold, italic=self.italic, strike=self.strike, code=self.code
-                ),
+                "style": _text_style(self),
             }
         )
 

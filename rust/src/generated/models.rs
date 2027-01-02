@@ -21060,7 +21060,7 @@ impl RichTextLink {
     pub fn text(&self) -> Option<&str> {
         self.text.as_deref()
     }
-    /// Borrows or copies `style`. Sets the visual style.
+    /// Borrows or copies `style`. Sets optional rich-text flags including underline and unlink. Explicit false is preserved.
     pub fn style(&self) -> Option<&RichTextStyle> {
         self.style.as_ref()
     }
@@ -21107,7 +21107,7 @@ impl RichTextLinkBuilder {
         self.text = None;
         self
     }
-    /// Sets the visual style.
+    /// Sets optional rich-text flags including underline and unlink. Explicit false is preserved.
     pub fn style(mut self, value: RichTextStyle) -> Self {
         self.style = Some(value);
         self
@@ -21157,7 +21157,16 @@ impl RichTextLinkBuilder {
         if let Some(v) = &value.style {
             crate::rules::style(
                 v,
-                &["bold", "italic", "strike", "code"],
+                &[
+                    "bold",
+                    "italic",
+                    "strike",
+                    "code",
+                    "highlight",
+                    "client_highlight",
+                    "underline",
+                    "unlink",
+                ],
                 "RichTextLink.style",
             )?;
         }
@@ -21788,7 +21797,7 @@ impl RichTextText {
     pub fn text(&self) -> &str {
         &self.text
     }
-    /// Borrows or copies `style`. Sets the visual style.
+    /// Borrows or copies `style`. Sets optional rich-text flags including underline and unlink. Explicit false is preserved.
     pub fn style(&self) -> Option<&RichTextStyle> {
         self.style.as_ref()
     }
@@ -21815,7 +21824,7 @@ impl RichTextTextBuilder {
         self.text = Some(value.into());
         self
     }
-    /// Sets the visual style.
+    /// Sets optional rich-text flags including underline and unlink. Explicit false is preserved.
     pub fn style(mut self, value: RichTextStyle) -> Self {
         self.style = Some(value);
         self
@@ -21847,7 +21856,16 @@ impl RichTextTextBuilder {
         if let Some(v) = &value.style {
             crate::rules::style(
                 v,
-                &["bold", "italic", "strike", "code"],
+                &[
+                    "bold",
+                    "italic",
+                    "strike",
+                    "code",
+                    "highlight",
+                    "client_highlight",
+                    "underline",
+                    "unlink",
+                ],
                 "RichTextText.style",
             )?;
         }

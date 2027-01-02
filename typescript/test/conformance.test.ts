@@ -365,6 +365,8 @@ function constructFixture(id: string, expected: FixtureInput): unknown {
   if (id === "elements/select_search_true") return api.StaticSelect().options(api.option({text: "A", value: "a"})).showSearchInput(true).build();
   if (id === "blocks/plan_task_sources") return api.PlanBlock().title("Plan").tasks(api.TaskCardBlock().taskId("read").title("Read").status("complete").icon(api.slackIcon("book")).hideTitle(true).sources(api.urlSource({ url: "https://docs.slack.dev/", text: "Docs" }))).blockId("plan").build();
   if (id === "blocks/task_icon") return api.TaskCardBlock().taskId("read").title("Read").status("complete").icon(api.slackIcon("book")).hideTitle(false).sources(api.urlSource({ url: "https://docs.slack.dev/", text: "Docs" })).blockId("task").build();
+  if (id === "rich_text/text_content_style") return api.RichText().text("Sample").style({ underline: true, highlight: true, clientHighlight: false, unlink: false, code: false }).build();
+  if (id === "rich_text/link_content_style") return api.RichTextLink().url("https://example.com").style({ underline: true, highlight: true, clientHighlight: false, unlink: false, code: false }).build();
   if (id === "elements/button_agent_prompt") return api.Button().text("Summarize").agentPrompt("Summarize this incident.").build();
   if (id === "elements/button_agent_prompt_display") return api.Button().text("Summarize").actionId("summarize").agentPrompt("Summarize this incident.").agentPromptDisplay("x".repeat(80)).build();
   if (id === "elements/button_agent_prompt_at_limit") return api.Button().text("Summarize").agentPrompt("😀".repeat(4000)).build();

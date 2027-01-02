@@ -37,6 +37,7 @@ for file in files:
             "rich-text-dates.mdx",
             "rich-text-references.mdx",
             "disabled-controls.mdx",
+            "inline-styles.mdx",
             "task-icons.mdx",
             "static-search.mdx",
         }:
@@ -52,6 +53,7 @@ assert sum(
             "rich-text-dates.mdx",
             "rich-text-references.mdx",
             "disabled-controls.mdx",
+            "inline-styles.mdx",
             "task-icons.mdx",
             "static-search.mdx",
         )

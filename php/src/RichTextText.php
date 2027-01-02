@@ -17,14 +17,14 @@ final readonly class RichTextText extends Value implements RichTextSectionElemen
      */
     public string $text;
 
-    /** Sets the visual style.
+    /** Sets optional rich-text flags including underline and unlink. Explicit false is preserved.
      * @var RichTextStyle|null
      */
     public RichTextStyle|null $style;
 
     /**
      * @param string $text Sets the text content.
-     * @param RichTextStyle|null $style Sets the visual style.
+     * @param RichTextStyle|null $style Sets optional rich-text flags including underline and unlink. Explicit false is preserved.
      * @param JsonObject|null $extensions Additional JSON fields; modeled names and type are reserved.
      */
     public function __construct(
