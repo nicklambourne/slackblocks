@@ -459,6 +459,8 @@ main = either (fail . show) (LBS.putStrLn . encode) $ do
 
 ## Rich Text Block
 
+For upcoming additions, see [link and text styles](inline-styles) and [source citations](rich-text-citations).
+
 Rich text carries formatted content built from sections, lists, preformatted code, and quotes. Inline elements add bold, italic, strikethrough, and code styling, along with links, emoji, and user, channel, or user group mentions.
 
 For the rich-text additions in 4.0.2, see [styling emoji](rich-text-styles), [formatting dates](rich-text-dates) and [using color, file and canvas references](rich-text-references). All three guides include examples for all ten languages.
@@ -771,6 +773,26 @@ main = either (fail . show) (LBS.putStrLn . encode) $ do
 
 </TabItem>
 </Tabs>
+
+In a list, quote or preformatted block, `border` is an integer switch. Use `1` to show the border or `0` to hide it. List `indent` and `offset` default to zero and must be integers. To continue after two items, use `offset: 2`. A [date](rich-text-dates) takes whole Unix seconds. Keep a cited message timestamp as an exact string.
+
+```json
+{
+  "type": "rich_text",
+  "elements": [
+    {
+      "type": "rich_text_list",
+      "style": "ordered",
+      "offset": 2,
+      "indent": 0,
+      "border": 1,
+      "elements": [
+        {"type": "rich_text_section", "elements": [{"type": "text", "text": "Publish the results"}]}
+      ]
+    }
+  ]
+}
+```
 
 ## Header Block
 
@@ -1302,6 +1324,8 @@ main = either (fail . show) (LBS.putStrLn . encode) $ do
 </Tabs>
 
 ## Input Block
+
+For a static menu, supply either `options` or `option_groups`. See [static menu search](static-search) for the upcoming desktop and web default change. Set `dispatch_action` on the input block to receive `block_actions` before submission. Where supported, `dispatch_action_config` on the element selects the trigger, such as Enter or a character change. Only enable the events your app handles.
 
 An input block pairs a label with one input element, such as a text input, select menu, or date picker, to collect a value from the user. Input blocks are most common in modals, and can also appear in messages and App Home.
 
@@ -2354,6 +2378,8 @@ main = either (fail . show) (LBS.putStrLn . encode) $ do
 
 ## Table Block
 
+Use the first row for column headers. A numeric cell such as `{"type":"raw_number","value":1200,"text":"1,200"}` keeps its numeric value separate from its display label. Data tables require a rectangular grid and cannot use rich text in the header row.
+
 A table block lays out raw text, numeric and rich text cells in rows and columns. Optional `column_settings` control each column's alignment and whether its text wraps.
 
 Required: `rows`. Plain tables allow rows of different lengths. `column_settings` may describe only the leading columns; remaining columns use Slack’s defaults. Use native null entries to skip individual columns without shifting later settings; they serialize as empty default-setting objects (`{}`). These entries count toward the 20-setting limit. Data tables have separate rectangular-row rules.
@@ -2897,6 +2923,8 @@ This historical Slack capture uses the earlier raw-text cell example. The execut
 
 ## Video Block
 
+For portability, use at most 49 characters for `author_name` and 199 each for the title and description. The [video reference](https://docs.slack.dev/reference/block-kit/blocks/video-block/) gives those limits. Slack's structural validator also accepted 50 and 200 respectively in December 2026. Slackblocks keeps those existing maxima for compatibility. A schema check cannot verify playback or permission to embed a particular URL.
+
 
 Embeds a video from a Slack-supported provider such as YouTube or Vimeo. Use plain-text values for `title` and `description`; APIs that accept strings coerce them, while explicitly typed APIs require their native plain-text values.
 
@@ -3132,9 +3160,7 @@ See the [Slack reference](https://api.slack.com/reference/block-kit/blocks#video
 
 ## Alert Block
 
-Alerts add a severity-labelled notice to a modal.
-
-Required: `text` (up to 200 characters). `level` sets the severity: `default`, `info`, `warning`, `error`, or `success`.
+Use an [alert](https://docs.slack.dev/reference/block-kit/blocks/alert-block/) in a modal or App Home. Messages cannot contain alerts. Supply a `plain_text` or `mrkdwn` text object with at most 200 Unicode code points. Set `level` to one of the strings `default`, `info`, `warning`, `error` or `success`.
 
 <Tabs>
 <TabItem value={"slackblocks"} label={"slackblocks"}>
@@ -3314,9 +3340,34 @@ main = either (fail . show) (LBS.putStrLn . encode) $ do
 </TabItem>
 </Tabs>
 
+For example, publish a persistent notice in a Home view with `views.publish`.
+
+```json
+{
+  "type": "home",
+  "blocks": [
+    {"type": "alert", "level": "info", "text": {"type": "plain_text", "text": "New reports are ready."}}
+  ]
+}
+```
+
+In a modal, place the alert above the form fields it explains.
+
+```json
+{
+  "type": "modal",
+  "title": {"type": "plain_text", "text": "Report"},
+  "blocks": [
+    {"type": "alert", "level": "warning", "text": {"type": "mrkdwn", "text": "*Review* before sharing."}}
+  ]
+}
+```
+
 ## Card Block
 
-Cards combine text, images, Slack-provided icons, and up to three buttons in a compact panel.
+Cards combine text, images, Slack-provided icons and up to three buttons. The wire values of `title`, `subtitle`, `body` and `subtext` are text objects. Where a constructor accepts a string, it creates the text object for you.
+
+Keep each `block_id` within 255 characters on cards, carousels, containers and layouts. Give each rendered block its own ID. When building a [layout](layouts), check both the child blocks and the fallback against the receiving surface.
 
 Slack controls action placement: buttons align right with primary last. With two
 buttons, danger stays in that group before the other button; with three, it sits
@@ -4812,6 +4863,8 @@ main = either (fail . show) (LBS.putStrLn . encode) $ do
 
 ## Task Card Block
 
+See [task icons and title visibility](task-icons) for standalone cards and tasks nested in a plan. A hidden title is still required.
+
 [Give a task a named icon and control title visibility](task-icons), including inside a plan.
 
 Task cards show a task's state, optional rich-text details or output, and the URL sources used to produce it.
@@ -5035,9 +5088,7 @@ recipe; these controls do not establish a restriction for other surfaces.
 
 Give separately rendered rich-text `details` and `output` fresh block IDs,
 including when their text is identical. Reconstruct each native rich-text value
-with a distinct ID instead of reusing one object. The
-[Slack plan example](https://docs.slack.dev/reference/block-kit/blocks/plan-block/)
-reuses a nested ID. Paired minimal message controls rejected reuse between one
+with a distinct ID. Paired minimal message controls rejected reuse between one
 task's `details` and `output`, both within a plan and in a standalone task, while
 distinct IDs succeeded. Structural validation accepted all four controls.
 The observations are recorded in the [sanitized SB-016 evidence](https://github.com/nicklambourne/slackblocks/blob/master/spec/evidence/SB-016-plan-context.json).
@@ -5654,11 +5705,9 @@ Slack ignores their `block_id`. Tables retain their
 does not invent an aggregate table limit for views. Alerts still allow at most
 200 characters and plain-text or `mrkdwn` content.
 
-Slack's [alert reference](https://docs.slack.dev/reference/block-kit/blocks/alert-block/)
-currently has conflicting surface metadata and modal-only prose. On December 3,
-2026, the actual `views.publish` endpoint accepted direct alerts and alerts inside
-layouts in the test user's Home tab. That establishes API acceptance, not visual
-verification on every client. The [Markdown reference](https://docs.slack.dev/reference/block-kit/blocks/markdown-block/)
+Slack documents alerts on both view surfaces. In the test workspace,
+`views.publish` also accepted alerts inside Home layouts.
+The [Markdown reference](https://docs.slack.dev/reference/block-kit/blocks/markdown-block/)
 and [table reference](https://docs.slack.dev/reference/block-kit/blocks/table-block/)
 now list modals. Sanitized probes and the documented-limit discrepancies are in
 the [surface evidence](https://github.com/nicklambourne/slackblocks/blob/master/spec/evidence/view-surfaces-20261203.json).

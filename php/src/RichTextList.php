@@ -22,17 +22,17 @@ final readonly class RichTextList extends Value implements RichTextBlockElement
      */
     public array $elements;
 
-    /** Sets the list's indentation level.
+    /** Sets the indentation level as an integer from 0 to 8. Slack defaults to 0.
      * @var int|null
      */
     public int|null $indent;
 
-    /** Sets the number of items to skip when numbering an ordered list.
+    /** Skips this many items when numbering an ordered list. Use a nonnegative integer. Slack defaults to 0.
      * @var int|null
      */
     public int|null $offset;
 
-    /** Sets the width of the left border, in pixels.
+    /** Sets the integer border switch. Use 0 for no border or 1 to show a border.
      * @var int|null
      */
     public int|null $border;
@@ -40,9 +40,9 @@ final readonly class RichTextList extends Value implements RichTextBlockElement
     /**
      * @param RichTextListStyle $style Sets whether the list is bulleted or numbered.
      * @param list<RichTextSection> $elements Adds list items, one rich text section per item.
-     * @param int|null $indent Sets the list's indentation level.
-     * @param int|null $offset Sets the number of items to skip when numbering an ordered list.
-     * @param int|null $border Sets the width of the left border, in pixels.
+     * @param int|null $indent Sets the indentation level as an integer from 0 to 8. Slack defaults to 0.
+     * @param int|null $offset Skips this many items when numbering an ordered list. Use a nonnegative integer. Slack defaults to 0.
+     * @param int|null $border Sets the integer border switch. Use 0 for no border or 1 to show a border.
      * @param JsonObject|null $extensions Additional JSON fields; modeled names and type are reserved.
      */
     public function __construct(

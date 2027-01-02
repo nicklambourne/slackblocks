@@ -53,7 +53,7 @@ class ListType(Enum):
     """
     An `Enum` that lists the available types of rich text lists.
 
-    - `ListType.BULLET`: an unorderd (bulleted) list.
+    - `ListType.BULLET`: an unordered (bulleted) list.
     - `ListType.ORDERED`: an ordered (numbered) list.
     """
 
@@ -123,6 +123,12 @@ class RichTextSection(RichTextObject):
         return resolve({**super()._resolve(), "elements": self.elements})
 
 
+def _check_integer(name: str, value: int | None, minimum: int, maximum: int | None = None) -> None:
+    if value is not None and (isinstance(value, bool) or not isinstance(value, int)):
+        raise TypeMismatchError(f"`{name}` must be an integer")
+    validate_int(value, min_value=minimum, max_value=maximum, allow_none=True)
+
+
 class RichTextList(RichTextObject):
     """
     Renders to a HTML list containing rich text elements.
@@ -135,7 +141,7 @@ class RichTextList(RichTextObject):
             Each object in this list will be rendered as a list item.
         indent: indentation level of the list (0-8).
         offset: number of items to skip when numbering an ordered list (0 or more).
-        border: thickness (in pixels) of the (optional) border around the list (0-1).
+        border: integer switch. Use 0 to hide the border or 1 to show it.
 
     Throws:
         InvalidUsageError: if style is not a valid `ListType` or any of the
@@ -151,29 +157,22 @@ class RichTextList(RichTextObject):
         border: int | None = 0,
     ) -> None:
         super().__init__(type_=RichTextObjectType.LIST)
-        if isinstance(style, str):
-            if style in ListType.all():
-                self.style = style
-            else:
-                raise TypeMismatchError(f"`style` must be one of [{ListType.all()}]")
-        elif isinstance(style, ListType):
-            self.style = style.value
+        self.style = style.value if isinstance(style, ListType) else style
         self.elements = coerce_to_list(elements, RichTextSection, min_size=1)
-        self.indent = validate_int(
-            indent,
-            min_value=RICH_TEXT_LIST_INDENT_MIN,
-            max_value=RICH_TEXT_LIST_INDENT_MAX,
-            allow_none=True,
-        )
-        self.offset = validate_int(offset, min_value=RICH_TEXT_LIST_OFFSET_MIN, allow_none=True)
-        self.border = validate_int(
-            border,
-            min_value=RICH_TEXT_LIST_BORDER_MIN,
-            max_value=RICH_TEXT_LIST_BORDER_MAX,
-            allow_none=True,
-        )
+        self.indent = indent
+        self.offset = offset
+        self.border = border
+        self._validate_settings()
+
+    def _validate_settings(self) -> None:
+        if self.style not in ListType.all():
+            raise TypeMismatchError(f"`style` must be one of [{ListType.all()}]")
+        _check_integer("indent", self.indent, RICH_TEXT_LIST_INDENT_MIN, RICH_TEXT_LIST_INDENT_MAX)
+        _check_integer("offset", self.offset, RICH_TEXT_LIST_OFFSET_MIN)
+        _check_integer("border", self.border, RICH_TEXT_LIST_BORDER_MIN, RICH_TEXT_LIST_BORDER_MAX)
 
     def _resolve(self) -> dict[str, Any]:
+        self._validate_settings()
         return resolve(
             {
                 **super()._resolve(),
@@ -198,9 +197,9 @@ class RichTextCodeBlock(RichTextObject):
     See: <https://api.slack.com/reference/block-kit/blocks#rich_text_preformatted>.
 
     Args:
-        elements: one or more rich text primitive objexts
+        elements: one or more rich text primitive objects
             (e.g. [`RichText`](/slackblocks/latest/reference/rich_text/#rich_text.RichText)).
-        border: the thickness (in pixels) of the border around the code block (0-1).
+        border: integer switch. Use 0 to hide the border or 1 to show it.
 
     Throws:
         InvalidUsageError: if any of the items in `elements` aren't valid rich
@@ -214,11 +213,15 @@ class RichTextCodeBlock(RichTextObject):
     ) -> None:
         super().__init__(type_=RichTextObjectType.PREFORMATTED)
         self.elements = self._checked_elements(elements)
-        self.border = validate_int(
-            border,
-            min_value=RICH_TEXT_PREFORMATTED_BORDER_MIN,
-            max_value=RICH_TEXT_PREFORMATTED_BORDER_MAX,
-            allow_none=True,
+        self.border = border
+        self._validate_border()
+
+    def _validate_border(self) -> None:
+        _check_integer(
+            "border",
+            self.border,
+            RICH_TEXT_PREFORMATTED_BORDER_MIN,
+            RICH_TEXT_PREFORMATTED_BORDER_MAX,
         )
 
     @staticmethod
@@ -242,6 +245,7 @@ class RichTextCodeBlock(RichTextObject):
         return items
 
     def _resolve(self) -> dict[str, Any]:
+        self._validate_border()
         return resolve(
             {
                 **super()._resolve(),
@@ -261,9 +265,9 @@ class RichTextQuote(RichTextObject):
     See: <https://api.slack.com/reference/block-kit/blocks#rich_text_quote>
 
     Args:
-        elements: one or more rich text primitive objexts
+        elements: one or more rich text primitive objects
             (e.g. [`RichText`](/slackblocks/latest/reference/rich_text/#rich_text.RichText)).
-        border: the thickness (in pixels) of the border around the quote (0-1).
+        border: integer switch. Use 0 to hide the border or 1 to show it.
     """
 
     def __init__(
@@ -288,14 +292,16 @@ class RichTextQuote(RichTextObject):
                 RichTextUserGroup,
             ),
         )
-        self.border = validate_int(
-            border,
-            min_value=RICH_TEXT_QUOTE_BORDER_MIN,
-            max_value=RICH_TEXT_QUOTE_BORDER_MAX,
-            allow_none=True,
+        self.border = border
+        self._validate_border()
+
+    def _validate_border(self) -> None:
+        _check_integer(
+            "border", self.border, RICH_TEXT_QUOTE_BORDER_MIN, RICH_TEXT_QUOTE_BORDER_MAX
         )
 
     def _resolve(self) -> dict[str, Any]:
+        self._validate_border()
         return resolve(
             {
                 **super()._resolve(),

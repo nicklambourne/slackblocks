@@ -3709,7 +3709,7 @@ See the [Slack reference](https://docs.slack.dev/reference/block-kit/block-eleme
 Construct an immutable, validated value with keyword arguments.
 
 ```ruby
-def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticSelectElement
+def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?show_search_input: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticSelectElement
 ```
 
 | Parameter | Description |
@@ -3723,6 +3723,7 @@ def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups
 | `placeholder` | Sets the placeholder text shown before a value is chosen. |
 | `disabled` | Sets whether interaction is disabled. Omit for Slack's enabled default. |
 | `disabled_reason` | Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. |
+| `show_search_input` | Shows a filtering search box when true or a plain list when false. Omit to follow Slack’s desktop default. |
 | `additional_fields` | JSON-compatible extension fields that do not replace modeled wire keys. |
 
 **Returns:** StaticSelectElement
@@ -3738,7 +3739,7 @@ def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups
 Keyword-only alias for .new.
 
 ```ruby
-def self.[]: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticSelectElement
+def self.[]: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?show_search_input: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticSelectElement
 ```
 
 **Returns:** StaticSelectElement
@@ -3846,6 +3847,16 @@ def disabled_reason: () -> (PlainText)?
 **Returns:** (PlainText)?
 
 **Related types:** [`PlainText`](/reference/ruby/objects#plaintext)
+
+### show_search_input
+
+Shows a filtering search box when true or a plain list when false. Omit to follow Slack’s desktop default. Wire key: show_search_input.
+
+```ruby
+def show_search_input: () -> (bool)?
+```
+
+**Returns:** (bool)?
 
 ### additional_fields
 

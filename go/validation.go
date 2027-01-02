@@ -780,21 +780,21 @@ func validateObjectContext(object Object, path string, inline bool) error {
 			return err
 		}
 	case "rich_text_list":
-		if err := numberBetween(object, "indent", path, limitRichTextListIndentMin, limitRichTextListIndentMax); err != nil {
+		if err := integerBetween(object, "indent", path, limitRichTextListIndentMin, limitRichTextListIndentMax); err != nil {
 			return err
 		}
-		if err := numberBetween(object, "offset", path, limitRichTextListOffsetMin, math.MaxInt); err != nil {
+		if err := integerBetween(object, "offset", path, limitRichTextListOffsetMin, math.MaxInt); err != nil {
 			return err
 		}
-		if err := numberBetween(object, "border", path, limitRichTextListBorderMin, limitRichTextListBorderMax); err != nil {
+		if err := integerBetween(object, "border", path, limitRichTextListBorderMin, limitRichTextListBorderMax); err != nil {
 			return err
 		}
 	case "rich_text_quote":
-		if err := numberBetween(object, "border", path, limitRichTextQuoteBorderMin, limitRichTextQuoteBorderMax); err != nil {
+		if err := integerBetween(object, "border", path, limitRichTextQuoteBorderMin, limitRichTextQuoteBorderMax); err != nil {
 			return err
 		}
 	case "rich_text_preformatted":
-		if err := numberBetween(object, "border", path, limitRichTextPreformattedBorderMin, limitRichTextPreformattedBorderMax); err != nil {
+		if err := integerBetween(object, "border", path, limitRichTextPreformattedBorderMin, limitRichTextPreformattedBorderMax); err != nil {
 			return err
 		}
 	case "overflow", "checkboxes", "radio_buttons":
@@ -1674,6 +1674,18 @@ func validateSlackFile(object Object, path string) error {
 
 // numberBetween checks an optional numeric field against an inclusive range. Pass math.MaxInt
 // as the maximum for a field with only a lower bound.
+func integerBetween(object Object, field, path string, minimum, maximum int) error {
+	raw, present := object[field]
+	if !present {
+		return nil
+	}
+	value, ok := number(raw)
+	if !ok || math.Trunc(value) != value || math.IsInf(value, 0) {
+		return validationError(TypeMismatch, child(path, field), "expected an integer")
+	}
+	return numberBetween(object, field, path, minimum, maximum)
+}
+
 func numberBetween(object Object, field, path string, minimum, maximum int) error {
 	value, ok := number(object[field])
 	if !ok || (value >= float64(minimum) && value <= float64(maximum)) {

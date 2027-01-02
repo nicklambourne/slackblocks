@@ -1044,6 +1044,12 @@
       "description": "Full memory citation.",
       "since": "1.16.0",
       "slack_docs": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/"
+    },
+    {
+      "id": "blocks/alert_plain_text_limit",
+      "description": "A plain-text alert at exactly 200 Unicode code points.",
+      "since": "1.16.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/blocks/alert-block/"
     }
   ]
 }

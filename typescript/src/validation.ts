@@ -366,6 +366,16 @@ const MULTI_SELECT_TYPES = new Set([
 
 const TASK_STATUSES = new Set(["pending", "in_progress", "complete", "error"]);
 
+function integerField(object: JsonObject, key: string, path: string, bounds: {min: number; max?: number}): void {
+  const value = object[key];
+  if (value === undefined) return;
+  const location = child(path, key);
+  if (typeof value !== "number" || !Number.isInteger(value)) {
+    throw new TypeMismatchError(location, "expected an integer");
+  }
+  range(value, location, bounds.min, bounds.max);
+}
+
 function numberField(value: JsonValue | undefined): number | undefined {
   return typeof value === "number" ? value : undefined;
 }
@@ -851,29 +861,17 @@ function validateKnownObject(
       );
       break;
     case "rich_text_list":
-      range(
-        numberField(object.indent),
-        child(path, "indent"),
-        limits.rich_text_list.indent.min,
-        limits.rich_text_list.indent.max,
-      );
-      range(numberField(object.offset), child(path, "offset"), limits.rich_text_list.offset.min);
-      range(
-        numberField(object.border),
-        child(path, "border"),
-        limits.rich_text_list.border.min,
-        limits.rich_text_list.border.max,
-      );
+      if (object.style !== "bullet" && object.style !== "ordered") {
+        throw new TypeMismatchError(child(path, "style"), "expected bullet or ordered");
+      }
+      integerField(object, "indent", path, limits.rich_text_list.indent);
+      integerField(object, "offset", path, limits.rich_text_list.offset);
+      integerField(object, "border", path, limits.rich_text_list.border);
       break;
     case "rich_text_quote":
-    case "rich_text_preformatted": {
-      const border =
-        type === "rich_text_quote"
-          ? limits.rich_text_quote.border
-          : limits.rich_text_preformatted.border;
-      range(numberField(object.border), child(path, "border"), border.min, border.max);
+    case "rich_text_preformatted":
+      integerField(object, "border", path, limits[type].border);
       break;
-    }
     case "overflow":
       if (Array.isArray(object.options)) {
         length(

@@ -658,6 +658,9 @@ CONSTRUCTIONS: dict[str, Callable[[], object]] = {
         from_llm=False,
         is_slack_url=False,
     ),
+    "blocks/alert_plain_text_limit": lambda: AlertBlock(
+        PlainText("😀" * 200), level="info", block_id="a" * 255
+    ),
     "elements/button_basic": lambda: Button(text="Click Me", value="click_me", action_id="button"),
     "elements/button_link": lambda: Button(text="Link!", url="https://ndl.im/", action_id="button"),
     "elements/button_style": lambda: Button(

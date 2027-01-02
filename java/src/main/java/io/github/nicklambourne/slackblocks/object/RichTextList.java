@@ -71,7 +71,7 @@ public final class RichTextList implements RichTextBlockElement {
   }
 
   /**
-   * Returns the list's indentation level.
+   * Returns the indentation level as an integer from 0 to 8. Slack defaults to 0.
    *
    * @return the value, or an empty optional when it was not set
    * @throws IllegalStateException if the field was set through a raw wire field to a value this
@@ -82,7 +82,7 @@ public final class RichTextList implements RichTextBlockElement {
   }
 
   /**
-   * Returns the number of items to skip when numbering an ordered list.
+   * Returns the {@code offset} field.
    *
    * @return the value, or an empty optional when it was not set
    * @throws IllegalStateException if the field was set through a raw wire field to a value this
@@ -93,7 +93,7 @@ public final class RichTextList implements RichTextBlockElement {
   }
 
   /**
-   * Returns the width of the left border, in pixels.
+   * Returns the integer border switch. Use 0 for no border or 1 to show a border.
    *
    * @return the value, or an empty optional when it was not set
    * @throws IllegalStateException if the field was set through a raw wire field to a value this
@@ -161,7 +161,7 @@ public final class RichTextList implements RichTextBlockElement {
     }
 
     /**
-     * Sets the list's indentation level.
+     * Sets the indentation level as an integer from 0 to 8. Slack defaults to 0.
      *
      * <p>Must be between 0 and 8.
      *
@@ -174,7 +174,8 @@ public final class RichTextList implements RichTextBlockElement {
     }
 
     /**
-     * Sets the number of items to skip when numbering an ordered list.
+     * Skips this many items when numbering an ordered list. Use a nonnegative integer. Slack
+     * defaults to 0.
      *
      * <p>Must be at least 0.
      *
@@ -187,7 +188,7 @@ public final class RichTextList implements RichTextBlockElement {
     }
 
     /**
-     * Sets the width of the left border, in pixels.
+     * Sets the integer border switch. Use 0 for no border or 1 to show a border.
      *
      * <p>Must be between 0 and 1.
      *

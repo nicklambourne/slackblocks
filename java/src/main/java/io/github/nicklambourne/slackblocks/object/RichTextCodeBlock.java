@@ -58,7 +58,7 @@ public final class RichTextCodeBlock implements RichTextBlockElement {
   }
 
   /**
-   * Returns the width of the left border, in pixels.
+   * Returns the integer border switch. Use 0 for no border or 1 to show a border.
    *
    * @return the value, or an empty optional when it was not set
    * @throws IllegalStateException if the field was set through a raw wire field to a value this
@@ -114,7 +114,7 @@ public final class RichTextCodeBlock implements RichTextBlockElement {
     }
 
     /**
-     * Sets the width of the left border, in pixels.
+     * Sets the integer border switch. Use 0 for no border or 1 to show a border.
      *
      * <p>Must be between 0 and 1.
      *

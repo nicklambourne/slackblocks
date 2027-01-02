@@ -19936,7 +19936,7 @@ impl RichTextCodeBlock {
     pub fn elements(&self) -> &[RichTextSectionElement] {
         &self.elements
     }
-    /// Borrows or copies `border`. Sets the width of the left border, in pixels.
+    /// Borrows or copies `border`. Sets the integer border switch. Use 0 for no border or 1 to show a border.
     pub fn border(&self) -> Option<i64> {
         self.border
     }
@@ -19975,7 +19975,7 @@ impl RichTextCodeBlockBuilder {
             .push(value.into());
         self
     }
-    /// Sets the width of the left border, in pixels.
+    /// Sets the integer border switch. Use 0 for no border or 1 to show a border.
     pub fn border(mut self, value: i64) -> Self {
         self.border = Some(value);
         self
@@ -21354,15 +21354,15 @@ impl RichTextList {
     pub fn elements(&self) -> &[RichTextSection] {
         &self.elements
     }
-    /// Borrows or copies `indent`. Sets the list's indentation level.
+    /// Borrows or copies `indent`. Sets the indentation level as an integer from 0 to 8. Slack defaults to 0.
     pub fn indent(&self) -> Option<i64> {
         self.indent
     }
-    /// Borrows or copies `offset`. Sets the number of items to skip when numbering an ordered list.
+    /// Borrows or copies `offset`. Skips this many items when numbering an ordered list. Use a nonnegative integer. Slack defaults to 0.
     pub fn offset(&self) -> Option<i64> {
         self.offset
     }
-    /// Borrows or copies `border`. Sets the width of the left border, in pixels.
+    /// Borrows or copies `border`. Sets the integer border switch. Use 0 for no border or 1 to show a border.
     pub fn border(&self) -> Option<i64> {
         self.border
     }
@@ -21413,7 +21413,7 @@ impl RichTextListBuilder {
             .push(value.into());
         self
     }
-    /// Sets the list's indentation level.
+    /// Sets the indentation level as an integer from 0 to 8. Slack defaults to 0.
     pub fn indent(mut self, value: i64) -> Self {
         self.indent = Some(value);
         self
@@ -21423,7 +21423,7 @@ impl RichTextListBuilder {
         self.indent = None;
         self
     }
-    /// Sets the number of items to skip when numbering an ordered list.
+    /// Skips this many items when numbering an ordered list. Use a nonnegative integer. Slack defaults to 0.
     pub fn offset(mut self, value: i64) -> Self {
         self.offset = Some(value);
         self
@@ -21433,7 +21433,7 @@ impl RichTextListBuilder {
         self.offset = None;
         self
     }
-    /// Sets the width of the left border, in pixels.
+    /// Sets the integer border switch. Use 0 for no border or 1 to show a border.
     pub fn border(mut self, value: i64) -> Self {
         self.border = Some(value);
         self
@@ -21596,7 +21596,7 @@ impl RichTextQuote {
     pub fn elements(&self) -> &[RichTextSectionElement] {
         &self.elements
     }
-    /// Borrows or copies `border`. Sets the width of the left border, in pixels.
+    /// Borrows or copies `border`. Sets the integer border switch. Use 0 for no border or 1 to show a border.
     pub fn border(&self) -> Option<i64> {
         self.border
     }
@@ -21635,7 +21635,7 @@ impl RichTextQuoteBuilder {
             .push(value.into());
         self
     }
-    /// Sets the width of the left border, in pixels.
+    /// Sets the integer border switch. Use 0 for no border or 1 to show a border.
     pub fn border(mut self, value: i64) -> Self {
         self.border = Some(value);
         self

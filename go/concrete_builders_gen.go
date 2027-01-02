@@ -4245,7 +4245,8 @@ func (b *RichTextCodeBlockBuilder) Elements(values ...RichTextSectionElement) *R
 	return b
 }
 
-// Border sets the width of the left border, in pixels. Must be between 0 and 1.
+// Border sets the integer border switch. Use 0 for no border or 1 to show a border. Must be
+// between 0 and 1.
 func (b *RichTextCodeBlockBuilder) Border(value int) *RichTextCodeBlockBuilder {
 	b.core.Border(value)
 	return b
@@ -4571,19 +4572,22 @@ func (b *RichTextListBuilder) Elements(values ...*RichTextSectionBuilder) *RichT
 	return b
 }
 
-// Indent sets the list's indentation level. Must be between 0 and 8.
+// Indent sets the indentation level as an integer from 0 to 8. Slack defaults to 0. Must be
+// between 0 and 8.
 func (b *RichTextListBuilder) Indent(value int) *RichTextListBuilder {
 	b.core.Indent(value)
 	return b
 }
 
-// Offset sets the number of items to skip when numbering an ordered list. Must be at least 0.
+// Offset Skips this many items when numbering an ordered list. Use a nonnegative integer. Slack
+// defaults to 0. Must be at least 0.
 func (b *RichTextListBuilder) Offset(value int) *RichTextListBuilder {
 	b.core.Offset(value)
 	return b
 }
 
-// Border sets the width of the left border, in pixels. Must be between 0 and 1.
+// Border sets the integer border switch. Use 0 for no border or 1 to show a border. Must be
+// between 0 and 1.
 func (b *RichTextListBuilder) Border(value int) *RichTextListBuilder {
 	b.core.Border(value)
 	return b
@@ -4613,7 +4617,8 @@ func (b *RichTextQuoteBuilder) Elements(values ...RichTextSectionElement) *RichT
 	return b
 }
 
-// Border sets the width of the left border, in pixels. Must be between 0 and 1.
+// Border sets the integer border switch. Use 0 for no border or 1 to show a border. Must be
+// between 0 and 1.
 func (b *RichTextQuoteBuilder) Border(value int) *RichTextQuoteBuilder {
 	b.core.Border(value)
 	return b

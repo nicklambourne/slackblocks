@@ -510,7 +510,7 @@ export function RichTextList(): FluentBuilder<FirstInput<typeof createRichTextLi
 interface RichTextLayoutBuilderInput {
   /** Rich-text elements displayed inside the layout. */
   elements: JsonObject[];
-  /** Optional border width. */
+  /** Integer border switch. Use 0 to hide the border or 1 to show it. */
   border?: number;
 }
 
