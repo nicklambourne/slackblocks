@@ -785,6 +785,22 @@
           "readerType": "String",
           "required": false,
           "description": "Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again."
+        },
+        {
+          "name": "icon",
+          "wire": "icon",
+          "type": "SlackIcon",
+          "readerType": "SlackIcon",
+          "required": false,
+          "description": "Sets a named Slack icon for this task."
+        },
+        {
+          "name": "hide_title",
+          "wire": "hide_title",
+          "type": "bool",
+          "readerType": "bool",
+          "required": false,
+          "description": "Hides the required title so the details appear first."
         }
       ]
     },

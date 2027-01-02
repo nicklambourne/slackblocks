@@ -10,6 +10,57 @@ pub struct ValidCase {
 
 pub const VALID: &[ValidCase] = &[
     ValidCase {
+        id: "blocks/task_icon",
+        build: || {
+            Ok(serde_json::to_value(
+                TaskCardBlock::builder()
+                    .task_id("read")
+                    .title("Read")
+                    .status(TaskStatus::Complete)
+                    .icon(SlackIcon::builder().name("book").build()?)
+                    .hide_title(false)
+                    .sources(vec![
+                        UrlSource::builder()
+                            .url("https://docs.slack.dev/")
+                            .text("Docs")
+                            .build()?,
+                    ])
+                    .block_id("task")
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| TaskCardBlock::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
+        id: "blocks/plan_task_sources",
+        build: || {
+            Ok(serde_json::to_value(
+                PlanBlock::builder()
+                    .title("Plan")
+                    .tasks(vec![
+                        TaskCardBlock::builder()
+                            .task_id("read")
+                            .title("Read")
+                            .status(TaskStatus::Complete)
+                            .icon(SlackIcon::builder().name("book").build()?)
+                            .hide_title(true)
+                            .sources(vec![
+                                UrlSource::builder()
+                                    .url("https://docs.slack.dev/")
+                                    .text("Docs")
+                                    .build()?,
+                            ])
+                            .build()?,
+                    ])
+                    .block_id("plan")
+                    .build()?,
+            )
+            .unwrap())
+        },
+        parse: |v| PlanBlock::try_from(v).map(|v| serde_json::to_value(v).unwrap()),
+    },
+    ValidCase {
         id: "elements/select_search_true",
         build: || {
             Ok(serde_json::to_value(

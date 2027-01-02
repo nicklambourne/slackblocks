@@ -571,7 +571,9 @@
 		"Output",
 		"Sources",
 		"Status",
-		"BlockID"
+		"BlockID",
+		"Icon",
+		"HideTitle"
 	],
 	"NewTimePicker": [
 		"ActionID",

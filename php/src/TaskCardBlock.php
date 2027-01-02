@@ -48,6 +48,16 @@ final readonly class TaskCardBlock extends Value implements Block
      */
     public string|null $blockId;
 
+    /** Sets a named Slack icon for this task.
+     * @var SlackIcon|null
+     */
+    public SlackIcon|null $icon;
+
+    /** Hides the required title so the details appear first.
+     * @var bool|null
+     */
+    public bool|null $hideTitle;
+
     /**
      * @param string $taskId Sets the identifier of the task.
      * @param string $title Sets the task title.
@@ -56,6 +66,8 @@ final readonly class TaskCardBlock extends Value implements Block
      * @param RichTextBlock|null $output Sets rich text describing the task's output.
      * @param list<UrlSource>|null $sources Adds links to the sources the task used, in display order.
      * @param string|null $blockId Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.
+     * @param SlackIcon|null $icon Sets a named Slack icon for this task.
+     * @param bool|null $hideTitle Hides the required title so the details appear first.
      * @param JsonObject|null $extensions Additional JSON fields; modeled names and type are reserved.
      */
     public function __construct(
@@ -67,6 +79,8 @@ final readonly class TaskCardBlock extends Value implements Block
         array|null $sources = null,
         string|null $blockId = null,
         ?JsonObject $extensions = null,
+        SlackIcon|null $icon = null,
+        bool|null $hideTitle = null,
     ) {
         $this->taskId = $taskId;
         $this->title = $title;
@@ -75,6 +89,8 @@ final readonly class TaskCardBlock extends Value implements Block
         $this->sources = $sources === null ? null : Internal\Collections::copy($sources, 'TaskCardBlock.sources');
         $this->status = $status;
         $this->blockId = $blockId;
+        $this->icon = $icon;
+        $this->hideTitle = $hideTitle;
         parent::__construct($extensions);
     }
 }

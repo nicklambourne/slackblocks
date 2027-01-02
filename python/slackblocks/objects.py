@@ -1074,7 +1074,7 @@ _SLACK_ICON_NAMES = {
 
 class SlackIcon(RenderableMixin):
     """
-    A named Slack-provided icon for a
+    A named Slack-provided icon for a task or a
     [`CardBlock`](/slackblocks/latest/reference/blocks/#blocks.CardBlock).
 
     See: <https://docs.slack.dev/reference/block-kit/blocks/card-block>.
@@ -1089,14 +1089,22 @@ class SlackIcon(RenderableMixin):
     """
 
     def __init__(self, name: SlackIconName) -> None:
-        if name is None:
-            raise MissingRequiredError("SlackIcon requires a `name`.")
-        if name not in _SLACK_ICON_NAMES:
-            raise TypeMismatchError(f"Unknown Slack icon name: {name!r}.")
         self.type = "icon"
         self.name = name
+        self._validate()
+
+    def _validate(self) -> None:
+        if self.name is None:
+            raise MissingRequiredError("SlackIcon requires a `name`.")
+        if (
+            self.type != "icon"
+            or not isinstance(self.name, str)
+            or self.name not in _SLACK_ICON_NAMES
+        ):
+            raise TypeMismatchError(f"Invalid Slack icon: {self.name!r}.")
 
     def _resolve(self) -> dict[str, Any]:
+        self._validate()
         return {"type": self.type, "name": self.name}
 
 

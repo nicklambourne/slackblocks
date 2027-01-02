@@ -249,6 +249,40 @@ func TestStaticSearchDocumentation(t *testing.T) {
 	}
 }
 
+func TestTaskIconsDocumentation(t *testing.T) {
+	source, err := os.ReadFile(filepath.Join("..", "docs", "docs", "usage", "task-icons.mdx"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	snippet := goFencePattern.FindSubmatch(source)
+	if len(snippet) != 2 {
+		t.Fatal("missing Go control recipe")
+	}
+	directory, err := os.MkdirTemp("internal", "taskIconsdocs-")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { os.RemoveAll(directory) })
+	if err := os.WriteFile(filepath.Join(directory, "main.go"), snippet[1], 0o644); err != nil {
+		t.Fatal(err)
+	}
+	output, err := exec.Command("go", "run", "./"+directory).CombinedOutput()
+	if err != nil {
+		t.Fatalf("task icons example failed: %v %s", err, output)
+	}
+	var wire map[string]any
+	if err := json.Unmarshal(output, &wire); err != nil {
+		t.Fatal(err)
+	}
+	var expected map[string]any
+	if err := json.Unmarshal([]byte(`{"type":"task_card","block_id":"task","task_id":"read","title":"Read","status":"complete","icon":{"type":"icon","name":"book"},"hide_title":false,"sources":[{"type":"url","url":"https://docs.slack.dev/","text":"Docs"}]}`), &expected); err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(wire, expected) {
+		t.Fatalf("task icons example differs: %s", output)
+	}
+}
+
 func TestDisabledControlsDocumentation(t *testing.T) {
 	source, err := os.ReadFile(filepath.Join("..", "docs", "docs", "usage", "disabled-controls.mdx"))
 	if err != nil {

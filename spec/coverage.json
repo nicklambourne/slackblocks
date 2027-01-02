@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.13.0",
+  "spec_version": "1.14.0",
   "capabilities": {
     "blocks.actions": [
       "blocks/actions_block_checkboxes"
@@ -63,7 +63,8 @@
       "views/modal_markdown_at_limit"
     ],
     "blocks.plan": [
-      "blocks/plan_block"
+      "blocks/plan_block",
+      "blocks/plan_task_sources"
     ],
     "blocks.rich_text": [
       "blocks/rich_text_block_basic"
@@ -81,7 +82,8 @@
       "views/modal_surface_updates"
     ],
     "blocks.task_card": [
-      "blocks/task_card_block"
+      "blocks/task_card_block",
+      "blocks/task_icon"
     ],
     "blocks.video": [
       "blocks/video_block_basic"

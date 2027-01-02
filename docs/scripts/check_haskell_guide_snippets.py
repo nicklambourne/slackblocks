@@ -59,6 +59,7 @@ def main():
                 "rich-text-dates.mdx",
                 "rich-text-references.mdx",
                 "disabled-controls.mdx",
+                "task-icons.mdx",
                 "static-search.mdx",
             }:
                 expected = json.loads(re.search(r"```json\n([\s\S]*?)\n```", source)[1])
@@ -75,6 +76,7 @@ def main():
                     "rich-text-dates.mdx",
                     "rich-text-references.mdx",
                     "disabled-controls.mdx",
+                    "task-icons.mdx",
                     "static-search.mdx",
                 )
             )

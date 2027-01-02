@@ -1,0 +1,163 @@
+import LanguageContent, { Haskell, CSharp, Go, Java, Python, Ruby, Rust, PHP, Elixir, TypeScript } from '@site/src/components/LanguageContent';
+
+# Give a task an icon
+
+Unreleased. Use a [Slack icon](https://docs.slack.dev/reference/block-kit/composition-objects/slack-icon-object/) for a [task](https://docs.slack.dev/reference/block-kit/blocks/task-card-block/). Unlike an ordinary card's image icon, this is a built-in named icon. To show details first, set `hide_title` to true and still provide the title. Omit the setting to use Slack's default.
+
+For a plan, give each task its own ID and sources. The task loses its outer type and block ID in the plan. The nested icon and source retain their types. Only a task inside a plan can be pending. Use distinct block IDs for details and output.
+
+<LanguageContent>
+<Python>
+
+```python
+from slackblocks import SlackIcon, TaskCardBlock, URLSource
+
+value = TaskCardBlock(task_id="read", title="Read", status="complete", icon=SlackIcon("book"), hide_title=False, sources=[URLSource("https://docs.slack.dev/", "Docs")], block_id="task")
+print(value)
+```
+
+</Python>
+<TypeScript>
+
+```typescript
+import { TaskCardBlock, slackIcon, urlSource } from "@nicklambourne/slackblocks";
+
+const value = TaskCardBlock().taskId("read").title("Read").status("complete").icon(slackIcon("book")).hideTitle(false).sources(urlSource({ url: "https://docs.slack.dev/", text: "Docs" })).blockId("task").build();
+console.log(JSON.stringify(value));
+```
+
+</TypeScript>
+<Go>
+
+```go
+package main
+
+import (
+    "encoding/json"
+    "fmt"
+    slackblocks "github.com/nicklambourne/slackblocks/go/v4"
+)
+
+func main() {
+    value, err := slackblocks.NewTaskCardBlock().TaskID("read").Title("Read").Status("complete").Icon(slackblocks.NewSlackIcon().Name("book")).HideTitle(false).Sources(slackblocks.NewURLSource().URL("https://docs.slack.dev/").Text("Docs")).BlockID("task").Build()
+    if err != nil { panic(err) }
+    wire, err := json.Marshal(value)
+    if err != nil { panic(err) }
+    fmt.Println(string(wire))
+}
+```
+
+</Go>
+<Java>
+
+```java
+import io.github.nicklambourne.slackblocks.block.*;
+import io.github.nicklambourne.slackblocks.object.*;
+
+public final class Example {
+  public static void main(String[] args) {
+    var value = TaskCardBlock.builder().taskId("read").title("Read").status(TaskStatus.COMPLETE).icon(SlackIcon.builder().name("book").build()).hideTitle(false).sources(UrlSource.builder().url("https://docs.slack.dev/").text("Docs").build()).blockId("task").build();
+    System.out.println(value.toJson());
+  }
+}
+```
+
+</Java>
+<CSharp>
+
+```csharp
+using Slackblocks.Blocks;
+using Slackblocks.Objects;
+
+var value = new TaskCardBlock("read", "Read", status: TaskCardStatus.Complete, icon: new SlackIcon("book"), hideTitle: false, sources: [new UrlSource("https://docs.slack.dev/", "Docs")], blockId: "task");
+System.Console.WriteLine(value.ToJson());
+```
+
+</CSharp>
+<Ruby>
+
+```ruby
+require "slackblocks"
+
+value = Slackblocks::TaskCardBlock.new(task_id: "read", title: "Read", status: :complete, icon: Slackblocks::SlackIcon.new(name: "book"), hide_title: false, sources: [Slackblocks::UrlSource.new(url: "https://docs.slack.dev/", text: "Docs")], block_id: "task")
+puts value.to_json
+```
+
+</Ruby>
+<Rust>
+
+```rust
+use slackblocks::*;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let value = TaskCardBlock::builder().task_id("read").title("Read").status(TaskStatus::Complete).icon(SlackIcon::builder().name("book").build()?).hide_title(false).sources(vec![UrlSource::builder().url("https://docs.slack.dev/").text("Docs").build()?]).block_id("task").build()?;
+    println!("{}", serde_json::to_string(&value)?);
+    Ok(())
+}
+```
+
+</Rust>
+<PHP>
+
+```php
+<?php
+require 'vendor/autoload.php';
+use Slackblocks as S;
+
+$value = new S\TaskCardBlock(taskId: "read", title: "Read", status: S\TaskStatus::Complete, icon: new S\SlackIcon(name: "book"), hideTitle: false, sources: [new S\UrlSource(url: "https://docs.slack.dev/", text: "Docs")], blockId: "task");
+echo $value->toJson();
+```
+
+</PHP>
+<Elixir>
+
+```elixir
+alias Slackblocks.{Blocks, Objects}
+value = Blocks.TaskCard.new!(task_id: "read", title: "Read", status: :complete, icon: Objects.SlackIcon.new!(name: "book"), hide_title: false, sources: [Objects.UrlSource.new!(url: "https://docs.slack.dev/", text: "Docs")], block_id: "task")
+Slackblocks.to_map!(value)
+```
+
+</Elixir>
+<Haskell>
+
+```haskell
+{-# LANGUAGE OverloadedStrings #-}
+import Slackblocks
+import Data.Aeson (encode)
+import qualified Data.ByteString.Lazy.Char8 as BL
+
+example :: Result TaskCardBlock
+example = do
+  icon <- buildSlackIcon (slackIcon "book")
+  source <- buildUrlSource (urlSource "https://docs.slack.dev/" "Docs")
+  let fields = (taskCardBlock "read" "Read" TaskStatusComplete) {taskCardBlockBlockId = Just "task", taskCardBlockSources = Just [source]}
+  buildTaskCardBlock (withTaskCardOptions (Just icon) (Just False) fields)
+
+main :: IO ()
+main = either (fail . show) (BL.putStrLn . encode) example
+```
+
+</Haskell>
+</LanguageContent>
+
+```json
+{
+  "type": "task_card",
+  "block_id": "task",
+  "task_id": "read",
+  "title": "Read",
+  "status": "complete",
+  "icon": {
+    "type": "icon",
+    "name": "book"
+  },
+  "hide_title": false,
+  "sources": [
+    {
+      "type": "url",
+      "url": "https://docs.slack.dev/",
+      "text": "Docs"
+    }
+  ]
+}
+```

@@ -8,6 +8,7 @@ import io.github.nicklambourne.slackblocks.internal.BuilderState;
 import io.github.nicklambourne.slackblocks.internal.SlackObjectJsonAdapter;
 import io.github.nicklambourne.slackblocks.internal.TypedFields;
 import io.github.nicklambourne.slackblocks.internal.WireObjects;
+import io.github.nicklambourne.slackblocks.object.SlackIcon;
 import io.github.nicklambourne.slackblocks.object.UrlSource;
 import java.util.List;
 import java.util.Map;
@@ -113,6 +114,28 @@ public final class TaskCardBlock implements Block {
    */
   public Optional<TaskStatus> getStatus() {
     return TypedFields.optionalEnum(fields, "TaskCardBlock", "status", TaskStatus::fromWireValue);
+  }
+
+  /**
+   * Returns a named Slack icon for this task.
+   *
+   * @return the value, or an empty optional when it was not set
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
+   */
+  public Optional<SlackIcon> getIcon() {
+    return TypedFields.optional(fields, "TaskCardBlock", "icon", SlackIcon.class);
+  }
+
+  /**
+   * Returns the {@code hide_title} field.
+   *
+   * @return the value, or an empty optional when it was not set
+   * @throws IllegalStateException if the field was set through a raw wire field to a value this
+   *     type cannot represent
+   */
+  public Optional<Boolean> getHideTitle() {
+    return TypedFields.optional(fields, "TaskCardBlock", "hide_title", Boolean.class);
   }
 
   @Override
@@ -231,6 +254,28 @@ public final class TaskCardBlock implements Block {
      */
     public Builder blockId(String value) {
       state.set("block_id", value);
+      return this;
+    }
+
+    /**
+     * Sets a named Slack icon for this task.
+     *
+     * @param value nested {@link SlackIcon}
+     * @return this builder
+     */
+    public Builder icon(SlackIcon value) {
+      state.set("icon", value);
+      return this;
+    }
+
+    /**
+     * Hides the required title so the details appear first.
+     *
+     * @param value value for Slack's {@code hide_title} field
+     * @return this builder
+     */
+    public Builder hideTitle(boolean value) {
+      state.set("hide_title", value);
       return this;
     }
 

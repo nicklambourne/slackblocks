@@ -17,6 +17,28 @@ namespace Slackblocks.Blocks;
 [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Slackblocks.Internal.SlackObjectJsonConverterFactory))]
 public sealed partial class TaskCardBlock : global::Slackblocks.SlackObject, global::Slackblocks.Blocks.IBlock
 {
+    /// <summary>Preserves the original constructor for compiled consumers.</summary>
+    /// <param name="taskId">The identifier of the task. Required.</param>
+    /// <param name="title">The task title. Required.</param>
+    /// <param name="details">A rich text description of the task.</param>
+    /// <param name="output">Rich text describing the task's output.</param>
+    /// <param name="sources">Links to the sources the task used, in display order.</param>
+    /// <param name="status">The task's current state. Required.</param>
+    /// <param name="blockId">A unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again. Slack allows at most 255 characters.</param>
+    /// <param name="additionalFields">Slack fields that have no named parameter yet, such as a field Slack introduced after this release. Values must be strings, numbers, booleans, lists, dictionaries, JSON nodes, or slackblocks values, and are validated with the rest of the object. Typed properties do not reflect them, and a field cannot be set both here and through its named parameter.</param>
+    public TaskCardBlock(
+        string taskId,
+        string title,
+        global::Slackblocks.Blocks.RichTextBlock? details,
+        global::Slackblocks.Blocks.RichTextBlock? output,
+        global::System.Collections.Generic.IEnumerable<global::Slackblocks.Objects.UrlSource>? sources,
+        global::Slackblocks.Blocks.TaskCardStatus? status,
+        string? blockId,
+        global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields)
+        : this(taskId, title, details, output, sources, status, blockId, additionalFields, null, null)
+    {
+    }
+
     /// <summary>Creates and validates a <see cref="TaskCardBlock"/>.</summary>
     /// <param name="taskId">The identifier of the task. Required.</param>
     /// <param name="title">The task title. Required.</param>
@@ -25,6 +47,8 @@ public sealed partial class TaskCardBlock : global::Slackblocks.SlackObject, glo
     /// <param name="sources">Links to the sources the task used, in display order.</param>
     /// <param name="status">The task's current state. Required.</param>
     /// <param name="blockId">A unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again. Slack allows at most 255 characters.</param>
+    /// <param name="icon">A named Slack icon for this task.</param>
+    /// <param name="hideTitle">Hides the required title so the details appear first.</param>
     /// <param name="additionalFields">Slack fields that have no named parameter yet, such as a field Slack introduced after this release. Values must be strings, numbers, booleans, lists, dictionaries, JSON nodes, or slackblocks values, and are validated with the rest of the object. Typed properties do not reflect them, and a field cannot be set both here and through its named parameter.</param>
     /// <exception cref="global::Slackblocks.ValidationException">The value breaks a Block Kit rule, such as a missing required field or an exceeded length limit.</exception>
     /// <exception cref="global::System.ArgumentException">A collection contains <see langword="null"/>, or an additional field cannot be written as JSON or repeats a named parameter.</exception>
@@ -36,7 +60,9 @@ public sealed partial class TaskCardBlock : global::Slackblocks.SlackObject, glo
         global::System.Collections.Generic.IEnumerable<global::Slackblocks.Objects.UrlSource>? sources = null,
         global::Slackblocks.Blocks.TaskCardStatus? status = null,
         string? blockId = null,
-        global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields = null)
+        global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields = null,
+        global::Slackblocks.Objects.SlackIcon? icon = null,
+        bool? hideTitle = null)
     {
         var wire = new global::Slackblocks.Internal.WireBuilder("TaskCardBlock", "task_card");
         TaskId = wire.String("task_id", taskId)!;
@@ -46,6 +72,8 @@ public sealed partial class TaskCardBlock : global::Slackblocks.SlackObject, glo
         Sources = wire.List("sources", sources);
         Status = wire.Enum("status", status, global::Slackblocks.Blocks.TaskCardStatusExtensions.ToWireValue);
         BlockId = wire.String("block_id", blockId);
+        Icon = wire.Object("icon", icon);
+        HideTitle = wire.Boolean("hide_title", hideTitle);
         Initialize(wire.Build(additionalFields));
     }
 
@@ -74,4 +102,12 @@ public sealed partial class TaskCardBlock : global::Slackblocks.SlackObject, glo
     /// <summary>Gets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again.</summary>
     /// <value>The value, or <see langword="null"/> when it was not set.</value>
     public string? BlockId { get; }
+
+    /// <summary>Gets a named Slack icon for this task.</summary>
+    /// <value>The value, or <see langword="null"/> when it was not set.</value>
+    public global::Slackblocks.Objects.SlackIcon? Icon { get; }
+
+    /// <summary>Gets the <c>hide_title</c> field.</summary>
+    /// <value>The value, or <see langword="null"/> when it was not set.</value>
+    public bool? HideTitle { get; }
 }

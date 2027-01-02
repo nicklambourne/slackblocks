@@ -381,7 +381,8 @@ def class_source(model, names: Names, spec: dict) -> str:
         "an additional field cannot be written as JSON or repeats a named parameter.</exception>",
     ]
     control = any(field.name == "disabledReason" for field in fields)
-    added = {"StaticSelectElement": ("disabled", "disabledReason", "showSearchInput")}.get(
+    added = {"StaticSelectElement": ("disabled", "disabledReason", "showSearchInput"),
+             "TaskCardBlock": ("icon", "hideTitle")}.get(
         name, ("disabled", "disabledReason") if control else ()
     )
     # Keep ButtonElement's existing positional additionalFields argument before new prompt fields.

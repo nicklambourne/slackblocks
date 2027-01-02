@@ -549,6 +549,29 @@ CONSTRUCTIONS: dict[str, Callable[[], object]] = {
     "elements/select_search_true": lambda: StaticSelectMenu(
         options=[Option(PlainText("A"), "a")], show_search_input=True
     ),
+    "blocks/plan_task_sources": lambda: PlanBlock(
+        title="Plan",
+        tasks=[
+            TaskCardBlock(
+                task_id="read",
+                title="Read",
+                status="complete",
+                icon=SlackIcon("book"),
+                hide_title=True,
+                sources=[URLSource("https://docs.slack.dev/", "Docs")],
+            )
+        ],
+        block_id="plan",
+    ),
+    "blocks/task_icon": lambda: TaskCardBlock(
+        task_id="read",
+        title="Read",
+        status="complete",
+        icon=SlackIcon("book"),
+        hide_title=False,
+        sources=[URLSource("https://docs.slack.dev/", "Docs")],
+        block_id="task",
+    ),
     "elements/button_basic": lambda: Button(text="Click Me", value="click_me", action_id="button"),
     "elements/button_link": lambda: Button(text="Link!", url="https://ndl.im/", action_id="button"),
     "elements/button_style": lambda: Button(

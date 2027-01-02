@@ -14,6 +14,8 @@ defmodule Slackblocks.Blocks.TaskCard do
   * `sources` — Adds links to the sources the task used, in display order. Optional; `nil` omits the field.
   * `status` — Sets the task's current state. Required.
   * `block_id` — Sets a unique identifier for this block. Slack returns it in interaction payloads, so use a stable value when you need to find the block again. Optional; `nil` omits the field.
+  * `icon` — Sets a named Slack icon for this task. Optional; `nil` omits the field.
+  * `hide_title` — Hides the required title so the details appear first. Optional; `nil` omits the field.
   """
   alias Slackblocks.Internal.Value
   @enforce_keys [:task_id, :title, :status]
@@ -23,7 +25,9 @@ defmodule Slackblocks.Blocks.TaskCard do
             output: nil,
             sources: nil,
             status: nil,
-            block_id: nil
+            block_id: nil,
+            icon: nil,
+            hide_title: nil
 
   @type t :: %__MODULE__{
           task_id: binary(),
@@ -32,7 +36,9 @@ defmodule Slackblocks.Blocks.TaskCard do
           output: Slackblocks.Blocks.RichText.t() | nil,
           sources: [Slackblocks.Objects.UrlSource.t()] | nil,
           status: Slackblocks.Types.task_status(),
-          block_id: binary() | nil
+          block_id: binary() | nil,
+          icon: Slackblocks.Objects.SlackIcon.t() | nil,
+          hide_title: boolean() | nil
         }
 
   @doc "Constructs and validates a value. Text conveniences apply to keyword input."

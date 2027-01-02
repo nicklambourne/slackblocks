@@ -2,7 +2,7 @@ import { compositeDescendants } from "./layout.js";
 import { validateLayoutBlock, validateCompositeDepth } from "./layout.js";
 import limits from "../../spec/limits.json" with { type: "json" };
 
-import { validateConversationFilter, validateSlackFile, validateFeedbackButton } from "./composition.js";
+import { isSlackIconName, validateConversationFilter, validateSlackFile, validateFeedbackButton } from "./composition.js";
 import {
   InvalidUsageError,
   LengthError,
@@ -380,7 +380,7 @@ function validateTask(task: JsonObject, path: string, standalone: boolean): void
   if (typeof task.task_id !== "string" || typeof task.title !== "string") {
     throw new MissingRequiredError(path, "expected task_id and title");
   }
-  if (!TASK_STATUSES.has(String(task.status))) {
+  if (typeof task.status !== "string" || !TASK_STATUSES.has(task.status)) {
     throw new TypeMismatchError(child(path, "status"), "unknown task status");
   }
   if (standalone && task.status === "pending") {
@@ -389,10 +389,20 @@ function validateTask(task: JsonObject, path: string, standalone: boolean): void
       "a standalone task card cannot be pending; pending is only valid for plan tasks",
     );
   }
-  if (Array.isArray(task.sources)) {
+  if (task.icon !== undefined && objectAt(task.icon, child(path, "icon")).type !== "icon") {
+    throw new TypeMismatchError(child(path, "icon"), "expected a Slack icon");
+  }
+  if (task.hide_title !== undefined && typeof task.hide_title !== "boolean") {
+    throw new TypeMismatchError(child(path, "hide_title"), "expected a boolean");
+  }
+  if (task.sources !== undefined) {
+    const sourcesPath = child(path, "sources");
+    if (!Array.isArray(task.sources)) throw new TypeMismatchError(sourcesPath, "expected an array");
     task.sources.forEach((source, index) => {
-      if (objectAt(source, `${child(path, "sources")}[${index}]`).type !== "url") {
-        throw new TypeMismatchError(`${child(path, "sources")}[${index}]`, "expected a URL source");
+      const location = `${sourcesPath}[${index}]`;
+      const item = objectAt(source, location);
+      if (item.type !== "url" || typeof item.url !== "string" || typeof item.text !== "string") {
+        throw new TypeMismatchError(location, "expected a URL source with a URL and text");
       }
     });
   }
@@ -712,6 +722,11 @@ function validateKnownObject(
       }
       break;
     }
+    case "icon":
+      if (!isSlackIconName(object.name)) {
+        throw new TypeMismatchError(child(path, "name"), "unknown Slack icon");
+      }
+      break;
     case "icon_button":
       if (object.icon !== "trash") {
         throw new TypeMismatchError(child(path, "icon"), "expected trash");

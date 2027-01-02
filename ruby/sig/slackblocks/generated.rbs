@@ -388,10 +388,12 @@ module Slackblocks
     attr_reader sources: (Array[UrlSource])?
     attr_reader status: :pending | :in_progress | :complete | :error
     attr_reader block_id: (String)?
+    attr_reader icon: (SlackIcon)?
+    attr_reader hide_title: (bool)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (task_id: String, title: String, status: :pending | :in_progress | :complete | :error, ?details: (RichTextBlock)?, ?output: (RichTextBlock)?, ?sources: (Array[UrlSource])?, ?block_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (task_id: String, title: String, status: :pending | :in_progress | :complete | :error, ?details: (RichTextBlock)?, ?output: (RichTextBlock)?, ?sources: (Array[UrlSource])?, ?block_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> TaskCardBlock
-    def self.[]: (task_id: String, title: String, status: :pending | :in_progress | :complete | :error, ?details: (RichTextBlock)?, ?output: (RichTextBlock)?, ?sources: (Array[UrlSource])?, ?block_id: (String)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> TaskCardBlock
+    def initialize: (task_id: String, title: String, status: :pending | :in_progress | :complete | :error, ?details: (RichTextBlock)?, ?output: (RichTextBlock)?, ?sources: (Array[UrlSource])?, ?block_id: (String)?, ?icon: (SlackIcon)?, ?hide_title: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (task_id: String, title: String, status: :pending | :in_progress | :complete | :error, ?details: (RichTextBlock)?, ?output: (RichTextBlock)?, ?sources: (Array[UrlSource])?, ?block_id: (String)?, ?icon: (SlackIcon)?, ?hide_title: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> TaskCardBlock
+    def self.[]: (task_id: String, title: String, status: :pending | :in_progress | :complete | :error, ?details: (RichTextBlock)?, ?output: (RichTextBlock)?, ?sources: (Array[UrlSource])?, ?block_id: (String)?, ?icon: (SlackIcon)?, ?hide_title: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> TaskCardBlock
   end
 
   class VideoBlock

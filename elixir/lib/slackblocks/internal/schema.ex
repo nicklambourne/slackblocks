@@ -1051,6 +1051,30 @@ defmodule Slackblocks.Internal.Schema do
           :coerce => nil,
           :limits => "block_id",
           :flags => []
+        },
+        %{
+          :key => :icon,
+          :wire => "icon",
+          :kind => :object,
+          :type => "SlackIcon",
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
+        },
+        %{
+          :key => :hide_title,
+          :wire => "hide_title",
+          :kind => :boolean,
+          :type => nil,
+          :required => false,
+          :default => nil,
+          :has_default => false,
+          :coerce => nil,
+          :limits => nil,
+          :flags => []
         }
       ],
       :roles => ["Block"]
