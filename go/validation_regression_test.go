@@ -228,3 +228,17 @@ func TestGroupedSearchInitialOption(t *testing.T) {
 	menu["initial_option"] = group
 	assertValidationError(t, slackblocks.Validate(menu), slackblocks.MissingRequired, "initial_option")
 }
+
+func TestTaskURLSources(t *testing.T) {
+	for _, sources := range []any{"bad", []any{slackblocks.Object{"type": "image"}}, []any{slackblocks.Object{"type": "url", "url": false, "text": "Docs"}}} {
+		task := slackblocks.Object{"task_id": "read", "title": "Read", "status": "complete", "sources": sources}
+		plan := slackblocks.Object{"type": "plan", "title": "Plan", "tasks": []any{task}}
+		if err := slackblocks.Validate(plan); err == nil {
+			t.Fatal("accepted invalid plan source", sources)
+		}
+		task["type"] = "task_card"
+		if err := slackblocks.Validate(task); err == nil {
+			t.Fatal("accepted invalid task source", sources)
+		}
+	}
+}

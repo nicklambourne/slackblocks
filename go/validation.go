@@ -991,7 +991,7 @@ func validateObjectContext(object Object, path string, inline bool) error {
 		if err := validateTaskOptions(object, path); err != nil {
 			return err
 		}
-		if status, ok := object["status"].(string); ok && !taskStatuses[status] {
+		if status, ok := object["status"].(string); !ok || !taskStatuses[status] {
 			return validationError(TypeMismatch, child(path, "status"), "unknown task status")
 		}
 		if object["status"] == "pending" {
@@ -1483,13 +1483,26 @@ func messageTotals(value any) (markdown, tableContent, plainTableContent int) {
 	return markdown, tableContent, plainTableContent
 }
 
-// validatePlanTasks checks a plan's task cards. Plan tasks are sent without a type and, unlike
-// standalone task cards, may be pending.
 func validateTaskOptions(task map[string]any, path string) error {
 	if raw, ok := task["icon"]; ok {
 		icon, err := objectAt(raw, child(path, "icon"))
 		if err != nil || icon["type"] != "icon" {
 			return validationError(TypeMismatch, child(path, "icon"), "expected a Slack icon")
+		}
+	}
+	if raw, ok := task["sources"]; ok {
+		location := child(path, "sources")
+		sources, err := sliceAt(raw, location)
+		if err != nil {
+			return err
+		}
+		for i, rawSource := range sources {
+			source, _ := rawSource.(Object)
+			_, urlOK := source["url"].(string)
+			_, textOK := source["text"].(string)
+			if source["type"] != "url" || !urlOK || !textOK {
+				return validationError(TypeMismatch, fmt.Sprintf("%s[%d]", location, i), "expected a URL source with a URL and text")
+			}
 		}
 	}
 	if raw, ok := task["hide_title"]; ok {
@@ -1500,6 +1513,8 @@ func validateTaskOptions(task map[string]any, path string) error {
 	return nil
 }
 
+// validatePlanTasks checks a plan's task cards. Plan tasks are sent without a type and, unlike
+// standalone task cards, may be pending.
 func validatePlanTasks(value any, path string) error {
 	tasks, err := sliceAt(value, path)
 	if err != nil {

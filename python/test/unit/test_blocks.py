@@ -685,6 +685,16 @@ def test_task_card_block() -> None:
     assert fetch_sample(path="blocks/task_card_block.json") == repr(block)
 
 
+def test_task_icon_revalidates_mutations_in_plans() -> None:
+    icon = SlackIcon("book")
+    task = TaskCardBlock(task_id="read", title="Read", status="complete", icon=icon)
+    plan = PlanBlock(title="Plan", tasks=[task])
+    icon.name = "not-a-slack-icon"  # type: ignore[assignment]
+    for value in (task, plan):
+        with pytest.raises(TypeMismatchError, match="icon"):
+            str(value)
+
+
 def test_task_card_block_details_must_be_a_rich_text_block() -> None:
     with pytest.raises(TypeMismatchError):
         TaskCardBlock(task_id="task_1", title="Task", details="just text", status="complete")
