@@ -18,7 +18,7 @@ import {
 } from "../errors.js";
 import { codePointLength, create, createObject, textValue, requireArray } from "../internal.js";
 import type { FactorySettings, JsonObject, SlackObject } from "../types.js";
-import { validateConversationFilter, validateSlackFile } from "../composition.js";
+import { isSlackIconName, validateConversationFilter, validateSlackFile } from "../composition.js";
 
 /** A Slack plain-text or mrkdwn composition object. */
 export type TextObject = SlackObject<"plain_text" | "mrkdwn">;
@@ -520,18 +520,8 @@ export type SlackIconName =
   | "user"
   | "warning";
 
-const SLACK_ICON_NAMES = new Set<SlackIconName>([
-  "archive", "book", "bookmark", "bot", "bug", "calendar", "call", "caret-left",
-  "caret-right", "check", "clipboard", "code", "comment", "compass", "copy", "cube",
-  "download", "edit", "email", "eye-closed", "eye-open", "file", "flag", "folder",
-  "gear", "globe", "heart", "help", "image", "info", "key", "lightbulb", "link",
-  "map", "mobile", "new-window", "pin", "plus", "refine", "refresh", "rocket",
-  "save", "screen", "share", "sparkle", "star", "star-filled", "tag", "thumbs-down",
-  "thumbs-up", "trash", "upload", "user", "warning",
-]);
-
 /**
- * Creates a Slack-provided icon for a card.
+ * Creates a Slack-provided icon for a task or card.
  *
  * @param name - One of Slack's supported icon names.
  * @param settings - Per-call validation settings.
@@ -546,7 +536,7 @@ export function slackIcon(
   if (name === undefined) {
     throw new MissingRequiredError("slackIcon.name", "expected an icon name");
   }
-  if (!SLACK_ICON_NAMES.has(name)) {
+  if (!isSlackIconName(name)) {
     throw new TypeMismatchError("slackIcon.name", `unknown icon ${name}`);
   }
   return create("icon", { name }, settings);

@@ -7265,7 +7265,7 @@ instance FromSlackJSON FileCitationDetails where
 
 instance FromJSON FileCitationDetails where parseJSON = checkedParser
 
--- | Source metadata for a external citation.
+-- | Source metadata for an external citation.
 --
 -- <https://docs.slack.dev/reference/block-kit/block-elements/citation-element/>
 newtype ExternalCitationDetails = CheckedExternalCitationDetails ExternalCitationDetailsFields deriving (Eq, Show)

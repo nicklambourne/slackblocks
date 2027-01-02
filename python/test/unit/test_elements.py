@@ -80,6 +80,15 @@ def test_control_state_revalidates_edits_and_preserves_false() -> None:
         Button("Approve", **{"disabled": 1})  # type: ignore[arg-type]
 
 
+def test_disabled_reason_revalidates_plain_text_options() -> None:
+    reason = Text("Waiting", type_=TextType.PLAINTEXT, emoji=True)
+    button = Button("Approve", disabled=True, disabled_reason=reason)
+    assert button._resolve()["disabled_reason"]["emoji"] is True
+    reason.emoji = "false"  # type: ignore[assignment]
+    with pytest.raises(TypeMismatchError, match="emoji"):
+        button._resolve()
+
+
 def test_button_basic() -> None:
     button = Button(text="Click Me", value="click_me", action_id="button")
     assert fetch_sample(path="elements/button_basic.json") == repr(button)

@@ -2444,7 +2444,7 @@ impl From<VideoBlock> for AuthProviderFallback {
 pub enum CitationDetails {
     /// Source metadata for a file citation.
     FileCitationDetails(FileCitationDetails),
-    /// Source metadata for a external citation.
+    /// Source metadata for an external citation.
     ExternalCitationDetails(ExternalCitationDetails),
     /// Source metadata for a web citation.
     WebCitationDetails(WebCitationDetails),
@@ -25927,7 +25927,7 @@ impl<'de> Deserialize<'de> for FileCitationDetails {
     }
 }
 
-/// Source metadata for a external citation.
+/// Source metadata for an external citation.
 ///
 /// [Slack reference](https://docs.slack.dev/reference/block-kit/block-elements/citation-element/).
 

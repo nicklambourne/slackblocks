@@ -2233,7 +2233,7 @@ func (b *EmailInputBuilder) DisabledReasonObject(value *PlainTextBuilder) *Email
 
 // ExternalCitationDetailsBuilder is the concrete fluent builder returned by NewExternalCitationDetails.
 //
-// Source metadata for a external citation.
+// Source metadata for an external citation.
 //
 //   - Required: AppName and AppIconURL.
 //

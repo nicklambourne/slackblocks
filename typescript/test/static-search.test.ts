@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
-import { assertValid, TypeMismatchError, staticSelect, StaticSelect, option } from "../src/index.js";
+import { assertValid, TypeMismatchError, staticSelect, StaticSelect, option, optionGroup, MissingRequiredError } from "../src/index.js";
 
 it("executes the literal static search guide and compares its JSON", () => {
   const source = readFileSync(new URL("../../docs/docs/usage/static-search.mdx", import.meta.url), "utf8");
@@ -27,4 +27,12 @@ it("round-trips all search and disabled states without forcing defaults", () => 
       expect(() => assertValid({ ...value, show_search_input: 1 })).toThrow(TypeMismatchError);
     }
   }
+});
+
+it("keeps the selected option in a searchable group", () => {
+  const choice = option({ text: "A", value: "a" });
+  const group = optionGroup({ label: "First", options: [choice] });
+  const input = { optionGroups: [group], showSearchInput: true };
+  expect(staticSelect({ ...input, initialOption: choice }).initial_option).toEqual(choice);
+  expect(() => staticSelect({ ...input, initialOption: group })).toThrow(MissingRequiredError);
 });

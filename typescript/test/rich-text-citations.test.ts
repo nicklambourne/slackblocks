@@ -54,3 +54,12 @@ it("checks optional flags, index, and allowed parents", () => {
     expect(() => assertValid({type, elements: [citation]})).not.toThrow();
   }
 });
+
+it("rejects fields from a different citation source but preserves extension fields", () => {
+  const details = {citation_type: "web", display_name: "Docs", title: "Reference", future_field: "value"};
+  const citation = {type: "citation", url: "https://example.com", text: "Source", details, index: 0.5};
+  expect(() => assertValid(citation)).not.toThrow();
+  for (const extra of [{type: null}, {file_id: "F123"}, {descriptor: "File"}]) {
+    expect(() => assertValid({...citation, details: {...details, ...extra}})).toThrow();
+  }
+});

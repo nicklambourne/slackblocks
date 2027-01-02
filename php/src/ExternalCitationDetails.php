@@ -7,7 +7,7 @@ declare(strict_types=1);
 namespace Slackblocks;
 
 /**
- * Source metadata for a external citation.
+ * Source metadata for an external citation.
  * @see https://docs.slack.dev/reference/block-kit/block-elements/citation-element/
  */
 final readonly class ExternalCitationDetails extends Value implements CitationDetails

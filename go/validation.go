@@ -146,11 +146,40 @@ func Validate(object Object) error { return validateObject(object, "") }
 
 func validateCitationDetails(object Object, path string, expected string) error {
 	tag, _ := object["citation_type"].(string)
-	fields, ok := map[string][]string{"file": {"file_id"}, "external": {"app_name", "app_icon_url"}, "web": {"display_name"}, "message": {"channel", "message_ts"}, "memory": {"memory_id"}}[tag]
-	if !ok || (expected != "" && expected != tag) || object["type"] != nil {
+	_, hasType := object["type"]
+	if hasType || (expected != "" && expected != tag) {
 		return validationError(TypeMismatch, child(path, "citation_type"), "expected a citation source")
 	}
-	return citationStrings(object, path, fields, []string{"descriptor", "title", "snippet"})
+	for _, key := range []string{"url", "text"} {
+		if _, present := object[key]; present {
+			return validationError(TypeMismatch, child(path, key), "field belongs on the citation")
+		}
+	}
+	var required, optional []string
+	for _, source := range []struct {
+		tag                string
+		required, optional []string
+	}{
+		{"file", []string{"file_id"}, []string{"descriptor"}},
+		{"external", []string{"app_name", "app_icon_url"}, nil},
+		{"web", []string{"display_name"}, []string{"title", "snippet"}},
+		{"message", []string{"channel", "message_ts"}, nil},
+		{"memory", []string{"memory_id"}, nil},
+	} {
+		if source.tag == tag {
+			required, optional = source.required, source.optional
+			continue
+		}
+		for _, key := range append(source.required, source.optional...) {
+			if _, present := object[key]; present {
+				return validationError(TypeMismatch, child(path, key), "field belongs to a different citation source")
+			}
+		}
+	}
+	if required == nil {
+		return validationError(TypeMismatch, child(path, "citation_type"), "expected a citation source")
+	}
+	return citationStrings(object, path, required, optional)
 }
 
 func citationStrings(object Object, path string, required, optional []string) error {
@@ -408,6 +437,9 @@ func validateObjectContext(object Object, path string, inline bool) error {
 	}
 	switch typeName {
 	case "citation":
+		if path != "" && !inline {
+			return validationError(TypeMismatch, path, "citations require a rich text section or quote")
+		}
 		if err := citationStrings(object, path, []string{"url", "text"}, nil); err != nil {
 			return err
 		}
@@ -599,6 +631,14 @@ func validateObjectContext(object Object, path string, inline bool) error {
 			if objectType(reason) != "plain_text" {
 				return validationError(TypeMismatch, location, "expected plain text")
 			}
+			if emoji, ok := reason["emoji"]; ok {
+				if _, valid := emoji.(bool); !valid {
+					return validationError(TypeMismatch, child(location, "emoji"), "expected a boolean")
+				}
+			}
+			if _, ok := reason["verbatim"]; ok {
+				return validationError(TypeMismatch, child(location, "verbatim"), "verbatim is only valid for mrkdwn")
+			}
 			if err := textLength(reason, child(location, "text"), 1, limitElementDisabledReasonMaxLength); err != nil {
 				return err
 			}
@@ -776,6 +816,16 @@ func validateObjectContext(object Object, path string, inline bool) error {
 			return err
 		}
 	case "static_select", "multi_static_select":
+		if raw, ok := object["initial_option"]; ok && typeName == "static_select" {
+			location := child(path, "initial_option")
+			option, err := objectAt(raw, location)
+			if err != nil {
+				return err
+			}
+			if err := validateOption(option, location); err != nil {
+				return err
+			}
+		}
 		if raw, ok := object["show_search_input"]; ok && typeName == "static_select" {
 			if _, ok := raw.(bool); !ok {
 				return validationError(TypeMismatch, child(path, "show_search_input"), "expected a boolean")
@@ -1041,7 +1091,7 @@ func validateObjectContext(object Object, path string, inline bool) error {
 		if err := validateTaskOptions(object, path); err != nil {
 			return err
 		}
-		if status, ok := object["status"].(string); ok && !taskStatuses[status] {
+		if status, ok := object["status"].(string); !ok || !taskStatuses[status] {
 			return validationError(TypeMismatch, child(path, "status"), "unknown task status")
 		}
 		if object["status"] == "pending" {
@@ -1533,13 +1583,26 @@ func messageTotals(value any) (markdown, tableContent, plainTableContent int) {
 	return markdown, tableContent, plainTableContent
 }
 
-// validatePlanTasks checks a plan's task cards. Plan tasks are sent without a type and, unlike
-// standalone task cards, may be pending.
 func validateTaskOptions(task map[string]any, path string) error {
 	if raw, ok := task["icon"]; ok {
 		icon, err := objectAt(raw, child(path, "icon"))
 		if err != nil || icon["type"] != "icon" {
 			return validationError(TypeMismatch, child(path, "icon"), "expected a Slack icon")
+		}
+	}
+	if raw, ok := task["sources"]; ok {
+		location := child(path, "sources")
+		sources, err := sliceAt(raw, location)
+		if err != nil {
+			return err
+		}
+		for i, rawSource := range sources {
+			source, _ := rawSource.(Object)
+			_, urlOK := source["url"].(string)
+			_, textOK := source["text"].(string)
+			if source["type"] != "url" || !urlOK || !textOK {
+				return validationError(TypeMismatch, fmt.Sprintf("%s[%d]", location, i), "expected a URL source with a URL and text")
+			}
 		}
 	}
 	if raw, ok := task["hide_title"]; ok {
@@ -1550,6 +1613,8 @@ func validateTaskOptions(task map[string]any, path string) error {
 	return nil
 }
 
+// validatePlanTasks checks a plan's task cards. Plan tasks are sent without a type and, unlike
+// standalone task cards, may be pending.
 func validatePlanTasks(value any, path string) error {
 	tasks, err := sliceAt(value, path)
 	if err != nil {
