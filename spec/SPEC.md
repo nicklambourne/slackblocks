@@ -1,6 +1,6 @@
 # slackblocks conformance specification
 
-Version 1.10.0 defines the language-neutral contract for slackblocks implementations.
+Version 1.11.0 defines the language-neutral contract for slackblocks implementations.
 
 For the end-to-end maintenance workflow, follow
 [Adding New Block Kit Features](../docs/docs/contributing/maintaining-block-kit.mdx),
@@ -73,6 +73,10 @@ A fresh `views.open` control on 2026-10-13 rejected min-value strings `1e2`, `1e
 ### Message chart count (SB-006)
 
 The [official data visualization reference](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block/) states a maximum of two data visualization blocks per message (checked 2026-10-13, reconfirmed 2026-10-21). Enforce `message.data_visualizations.max_items` across the message and attachment blocks after helper expansion, while leaving application metadata opaque. This is a message context rule, not a standalone chart or view rule. Prior live `chat.postMessage` rejected three charts even though `blocks.validate` accepted them; the stricter confirmed delivery rule governs this contract.
+
+### Home chart count (1.11.0)
+
+The [Slack chart reference](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block/) allows six charts on App Home. Check `home.data_visualizations.max_items` after helper expansion across top-level blocks and layout items, including layouts in containers. Use only modeled block positions. Keep the separate top-level 100-block limit and existing placement rules. Charts remain invalid in modals and as direct container children. See [delivery evidence](evidence/home-chart-limit-20261216.json).
 
 ### Button prompts (1.4.0)
 

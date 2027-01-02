@@ -535,6 +535,11 @@
       "max_items": 100
     }
   },
+  "home": {
+    "data_visualizations": {
+      "max_items": 6
+    }
+  },
   "view": {
     "blocks": {
       "max_items": 100

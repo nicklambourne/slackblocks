@@ -21048,7 +21048,7 @@ impl<'de> Deserialize<'de> for Attachment {
 /// The payload for publishing an App Home tab with views.publish.
 ///
 /// [Slack reference](https://docs.slack.dev/surfaces/app-home).
-/// Only blocks supported on the App Home tab are accepted. Markdown block text totals at most 12,000 Unicode code points across the view.
+/// Only blocks supported on the App Home tab are accepted. At most six data visualization blocks may appear across the Home tab, including layout items (home.data_visualizations.max_items). Markdown block text totals at most 12,000 Unicode code points across the view.
 #[derive(Clone, Debug, PartialEq)]
 pub struct HomeTabView {
     blocks: Vec<Block>,

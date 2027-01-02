@@ -971,6 +971,12 @@ public final class Validator {
     validateSurface(blocks, type, child(path, "blocks"));
     int[] totals = new int[4];
     addMessageTotals(blocks, totals);
+    if ("home".equals(type) && totals[2] > SlackLimits.HOME_DATA_VISUALIZATIONS_MAX_ITEMS) {
+      fail(
+          ErrorCategory.LENGTH_EXCEEDED,
+          path,
+          "a Home tab may contain at most six data visualization blocks");
+    }
     if (totals[0] > SlackLimits.MARKDOWN_TOTAL_TEXT_MAX_LENGTH) {
       fail(ErrorCategory.LENGTH_EXCEEDED, path, "view markdown total exceeded");
     }

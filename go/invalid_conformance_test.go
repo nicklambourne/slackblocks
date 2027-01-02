@@ -533,6 +533,13 @@ func invalidConstruction(id string) error {
 		return buildError(slackblocks.NewMessage().Channel("C123").Blocks(slackblocks.NewTableBlock().Rows([]slackblocks.TableCell{rawText(repeated("😀", 5000))}), slackblocks.NewTableBlock().Rows([]slackblocks.TableCell{slackblocks.NewRawNumber().Value(1).Text(repeated("😀", 5001))})))
 	case "data-table-content-too-long":
 		return buildError(slackblocks.NewDataTableBlock().Rows([]slackblocks.DataTableCell{rawText("Name")}, []slackblocks.DataTableCell{rawText(repeated("x", 20000))}).Caption("Names"))
+	case "home-seven-charts", "home-layout-seventh-chart":
+		chart := slackblocks.NewDataVisualizationBlock().Title("Chart").Chart(slackblocks.NewPieChart().Segments(slackblocks.NewChartSegment().Label("A").Value(1)))
+		var last slackblocks.Block = chart
+		if id == "home-layout-seventh-chart" {
+			last = slackblocks.NewLayoutBlock().Label("Layout").Rows(slackblocks.NewLayoutRow().Items(slackblocks.NewLayoutItem().Block(chart)))
+		}
+		return buildError(slackblocks.NewHomeTab().Blocks(chart, chart, chart, chart, chart, chart, last))
 	case "message-too-many-charts":
 		chart := slackblocks.NewDataVisualizationBlock().Title("Chart").Chart(slackblocks.NewPieChart().Segments(slackblocks.NewChartSegment().Label("A").Value(1)))
 		return buildError(slackblocks.NewMessage().Channel("C123").Blocks(chart, chart, chart))

@@ -13,6 +13,7 @@ from typing import Any
 from slackblocks._core import resolve
 from slackblocks._layout import descendants
 from slackblocks._limits import (
+    HOME_DATA_VISUALIZATIONS_MAX_ITEMS,
     MARKDOWN_TOTAL_TEXT_MAX_LENGTH,
     VIEW_BLOCKS_MAX_ITEMS,
     VIEW_CALLBACK_ID_MAX_LENGTH,
@@ -102,8 +103,13 @@ class View:
         assert blocks is not None
         rendered = [resolve(block) for block in blocks]
         validate_surface_blocks(rendered, ViewType(self.type_).value)
+        all_blocks = descendants(rendered)
+        if self.type_ == ViewType.HOME.value:
+            charts = sum(block.get("type") == "data_visualization" for block in all_blocks)
+            if charts > HOME_DATA_VISUALIZATIONS_MAX_ITEMS:
+                raise LengthError("A Home tab may contain at most six data visualization blocks.")
         markdown = sum(
-            len(block["text"]) for block in descendants(rendered) if block.get("type") == "markdown"
+            len(block["text"]) for block in all_blocks if block.get("type") == "markdown"
         )
         if markdown > MARKDOWN_TOTAL_TEXT_MAX_LENGTH:
             raise LengthError("Markdown text exceeds the view-wide 12,000-character limit.")

@@ -809,7 +809,7 @@ specVersion :: Text
 
 packageVersion = "4.0.2"
 
-specVersion = "1.10.0"
+specVersion = "1.11.0"
 
 -- | Severity levels supported by alert blocks.
 data AlertLevel
@@ -5946,6 +5946,7 @@ instance FromJSON Attachment where parseJSON = checkedParser
 --
 -- <https://docs.slack.dev/surfaces/app-home>
 -- Only blocks supported on the App Home tab are accepted.
+-- At most six data visualization blocks may appear across the Home tab, including layout items (home.data_visualizations.max_items).
 -- Markdown block text totals at most 12,000 Unicode code points across the view.
 newtype HomeTabView = CheckedHomeTabView HomeTabViewFields deriving (Eq, Show)
 

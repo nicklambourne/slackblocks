@@ -182,6 +182,9 @@ module Slackblocks
       when "ModalView", "HomeTabView"
         totals = {"markdown" => 0, "data_table" => 0, "table" => 0, "data_visualization" => 0}
         tally(wire.fetch("blocks"), totals)
+        if klass == HomeTabView && totals["data_visualization"] > limit("home.data_visualizations.max_items")
+          fail!("length-exceeded", path, "a Home tab may contain at most six data visualization blocks")
+        end
         fail!("length-exceeded", path, "view markdown total exceeded") if totals["markdown"] > limit("markdown.total_text.max_length")
         surface(wire.fetch("blocks"), (klass == ModalView) ? "modal" : "home", "#{path}.blocks")
         if klass == ModalView && !wire.key?("submit") && descendants(wire.fetch("blocks")).any? { |block| block["type"] == "input" }

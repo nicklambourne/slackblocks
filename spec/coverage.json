@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.10.0",
+  "spec_version": "1.11.0",
   "capabilities": {
     "blocks.actions": [
       "blocks/actions_block_checkboxes"
@@ -33,7 +33,8 @@
       "blocks/data_visualization_area",
       "blocks/data_visualization_bar",
       "blocks/data_visualization_pie",
-      "blocks/data_visualization_line"
+      "blocks/data_visualization_line",
+      "views/home_six_charts"
     ],
     "blocks.divider": [
       "blocks/divider_block_only"
@@ -298,7 +299,8 @@
     "views.home_tab": [
       "views/hometab_view",
       "views/home_surface_updates",
-      "views/home_markdown_at_limit"
+      "views/home_markdown_at_limit",
+      "views/home_six_charts"
     ],
     "views.modal": [
       "views/modal_with_blocks",

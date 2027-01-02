@@ -1008,6 +1008,11 @@ const invalidCases: Record<string, () => unknown> = {
       rows: [[rawText("Name")], [rawText("x".repeat(limits.data_table.content.max_length))]],
       caption: "Names",
     }),
+  "home-seven-charts": () => homeTab({ blocks: Array.from({ length: 7 }, testChart) }),
+  "home-layout-seventh-chart": () => homeTab({
+    blocks: [...Array.from({ length: 6 }, testChart),
+      layoutBlock({ label: "Layout", rows: [layoutRow({ items: [layoutItem({ block: testChart() })] })] })],
+  }),
   "message-too-many-charts": () => message({channel:"C123", blocks:Array.from({length:3}, () => dataVisualizationBlock({title:"Chart",chart:pieChart([chartSegment({label:"A",value:1})])}))}),
   "data-visualization-title-too-long": () =>
     dataVisualizationBlock({
@@ -1426,3 +1431,7 @@ describe("invalid conformance corpus", () => {
     });
   }
 });
+
+function testChart() {
+  return dataVisualizationBlock({ title: "Chart", chart: pieChart([chartSegment({ label: "A", value: 1 })]) });
+}

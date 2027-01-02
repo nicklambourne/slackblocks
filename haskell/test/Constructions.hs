@@ -874,7 +874,8 @@ valid112 = do
 
 validCases :: [(String, Result Value, Value -> Result Value)]
 validCases =
-  [ ("rich_text/color_minimal", validRichTextReferences0, \value -> toJSON <$> (fromValue value :: Result RichTextColor)),
+  [ ("views/home_six_charts", sixHomeCharts, \value -> toJSON <$> (fromValue value :: Result HomeTabView)),
+    ("rich_text/color_minimal", validRichTextReferences0, \value -> toJSON <$> (fromValue value :: Result RichTextColor)),
     ("rich_text/color_full", validRichTextReferences1, \value -> toJSON <$> (fromValue value :: Result RichTextColor)),
     ("rich_text/file_minimal", validRichTextReferences2, \value -> toJSON <$> (fromValue value :: Result RichTextFile)),
     ("rich_text/file_full", validRichTextReferences3, \value -> toJSON <$> (fromValue value :: Result RichTextFile)),
@@ -2213,7 +2214,9 @@ invalid188 = do
 
 invalidCases :: [(String, Maybe (Result ()), Result ())]
 invalidCases =
-  [ ("rich-text-color-value-empty", Just invalidRichTextReferences0, void (fromValue (object ["type" .= String "color", "value" .= String ""]) :: Result RichTextColor)),
+  [ ("home-seven-charts", Just (sevenHomeCharts False), parseSevenCharts False),
+    ("home-layout-seventh-chart", Just (sevenHomeCharts True), parseSevenCharts True),
+    ("rich-text-color-value-empty", Just invalidRichTextReferences0, void (fromValue (object ["type" .= String "color", "value" .= String ""]) :: Result RichTextColor)),
     ("rich-text-color-preformatted", Just invalidRichTextReferences1, void (fromValue (object ["type" .= String "rich_text_preformatted", "elements" .= toJSON ([object ["type" .= String "color", "value" .= String "#aBc"]] :: [Value])]) :: Result RichTextCodeBlock)),
     ("rich-text-file-file-id-empty", Just invalidRichTextReferences3, void (fromValue (object ["type" .= String "file", "file_id" .= String ""]) :: Result RichTextFile)),
     ("rich-text-file-preformatted", Just invalidRichTextReferences4, void (fromValue (object ["type" .= String "rich_text_preformatted", "elements" .= toJSON ([object ["type" .= String "file", "file_id" .= String "F12345678"]] :: [Value])]) :: Result RichTextCodeBlock)),
@@ -3442,3 +3445,29 @@ invalidRichTextReferences11 :: Result ()
 invalidRichTextReferences11 = do
   v0 <- buildRichTextFile ((richTextFile "F12345678") {richTextFileUrl = Just ""})
   v0 `seq` pure ()
+
+homeChart :: Int -> Result DataVisualizationBlock
+homeChart index = do
+  segment <- buildChartSegment (chartSegment "A" 1)
+  pie <- buildPieChart (pieChart [segment])
+  buildDataVisualizationBlock ((dataVisualizationBlock "Chart" (pieChartAsChart pie)) {dataVisualizationBlockBlockId = Just ("chart_" <> T.pack (show index))})
+
+sixHomeCharts :: Result Value
+sixHomeCharts = do
+  charts <- traverse homeChart [0 .. 5]
+  toJSON <$> buildHomeTabView (homeTabView (map dataVisualizationBlockAsBlock charts))
+
+sevenHomeCharts :: Bool -> Result ()
+sevenHomeCharts nested = do
+  charts <- traverse homeChart [0 .. 5]
+  seventh <- homeChart 6
+  item <- buildLayoutItem (layoutItem (dataVisualizationBlockAsLayoutChild seventh))
+  row <- buildLayoutRow (layoutRow [item])
+  grid <- buildLayoutBlock (layoutBlock "Layout" [row])
+  void (buildHomeTabView (homeTabView (map dataVisualizationBlockAsBlock charts <> [if nested then layoutBlockAsBlock grid else dataVisualizationBlockAsBlock seventh])))
+
+parseSevenCharts :: Bool -> Result ()
+parseSevenCharts nested = do
+  chart <- toJSON <$> homeChart 0
+  let grid = object ["type" .= String "layout", "label" .= String "Layout", "rows" .= [object ["items" .= [object ["block" .= chart]]]]]
+  void (fromValue (object ["type" .= String "home", "blocks" .= (replicate 6 chart <> [if nested then grid else chart])]) :: Result HomeTabView)

@@ -664,6 +664,12 @@ CONSTRUCTIONS: dict[str, Callable[[], object]] = {
             )
         ),
     ),
+    "views/home_six_charts": lambda: HomeTabView(
+        blocks=[
+            DataVisualizationBlock("Chart", PieChart([ChartSegment("A", 1)]), block_id=f"chart_{i}")
+            for i in range(6)
+        ]
+    ),
     "messages/message_two_charts": lambda: Message(
         channel="C123",
         blocks=[

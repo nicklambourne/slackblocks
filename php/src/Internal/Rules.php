@@ -248,6 +248,9 @@ final class Rules
             }
         }
         if ($value instanceof S\ModalView || $value instanceof S\HomeTabView) {
+            if ($value instanceof S\HomeTabView && self::chartCount($value->blocks) > Schema::LIMITS['home.data_visualizations.max_items']) {
+                Validator::fail(C::LengthExceeded, $path, 'a Home tab may contain at most six data visualization blocks');
+            }
             [$markdown] = self::totals($value->blocks);
             if ($markdown > Schema::LIMITS['markdown.total_text.max_length']) {
                 Validator::fail(C::LengthExceeded, $path, 'view markdown total exceeded');

@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.10.0",
+  "spec_version": "1.11.0",
   "fixtures": [
     {
       "id": "attachments/attachment_multi_block",
@@ -918,6 +918,12 @@
       "description": "Modal Without Blocks",
       "slack_docs": "https://docs.slack.dev/surfaces/modals/",
       "since": "1.1.0"
+    },
+    {
+      "id": "views/home_six_charts",
+      "description": "The maximum six charts in an App Home tab.",
+      "since": "1.11.0",
+      "slack_docs": "https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block/"
     }
   ]
 }

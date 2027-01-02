@@ -1008,6 +1008,9 @@ func validateObjectContext(object Object, path string, inline bool) error {
 		if err := validateSurface(blocks, typeName, child(path, "blocks")); err != nil {
 			return err
 		}
+		if typeName == "home" && chartCount(object["blocks"]) > limitHomeDataVisualizationsMaxItems {
+			return validationError(LengthExceeded, path, "Home chart count exceeds maximum %d", limitHomeDataVisualizationsMaxItems)
+		}
 		markdown, _, _ := messageTotals(object["blocks"])
 		if markdown > limitMarkdownTotalTextMaxLength {
 			return validationError(LengthExceeded, path, "view markdown total exceeds maximum %d", limitMarkdownTotalTextMaxLength)

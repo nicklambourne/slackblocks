@@ -1,0 +1,89 @@
+{
+  "type": "home",
+  "blocks": [
+    {
+      "type": "data_visualization",
+      "block_id": "chart_0",
+      "title": "Chart",
+      "chart": {
+        "type": "pie",
+        "segments": [
+          {
+            "label": "A",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "data_visualization",
+      "block_id": "chart_1",
+      "title": "Chart",
+      "chart": {
+        "type": "pie",
+        "segments": [
+          {
+            "label": "A",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "data_visualization",
+      "block_id": "chart_2",
+      "title": "Chart",
+      "chart": {
+        "type": "pie",
+        "segments": [
+          {
+            "label": "A",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "data_visualization",
+      "block_id": "chart_3",
+      "title": "Chart",
+      "chart": {
+        "type": "pie",
+        "segments": [
+          {
+            "label": "A",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "data_visualization",
+      "block_id": "chart_4",
+      "title": "Chart",
+      "chart": {
+        "type": "pie",
+        "segments": [
+          {
+            "label": "A",
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "type": "data_visualization",
+      "block_id": "chart_5",
+      "title": "Chart",
+      "chart": {
+        "type": "pie",
+        "segments": [
+          {
+            "label": "A",
+            "value": 1
+          }
+        ]
+      }
+    }
+  ]
+}

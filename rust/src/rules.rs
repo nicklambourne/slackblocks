@@ -457,29 +457,30 @@ pub(crate) fn attachment(value: &Attachment, path: &str) -> Result<(), Validatio
     surface(value.blocks(), "message", &format!("{path}.blocks"))
 }
 
+fn charts(block: &Block) -> usize {
+    match block {
+        Block::DataVisualization(_) => 1,
+        Block::Container(container) => container.child_blocks().iter().map(charts).sum(),
+        Block::Layout(layout) => layout
+            .rows()
+            .iter()
+            .flat_map(|r| r.items())
+            .map(|i| match i.block() {
+                LayoutChild::DataVisualizationBlock(_) => 1,
+                LayoutChild::ContainerBlock(c) => c.child_blocks().iter().map(charts).sum(),
+                _ => 0,
+            })
+            .sum(),
+        _ => 0,
+    }
+}
+
 pub(crate) fn message(
     blocks: &[Block],
     attachments: &[Attachment],
     path: &str,
 ) -> Result<(), ValidationError> {
     surface(blocks, "message", &format!("{path}.blocks"))?;
-    fn charts(block: &Block) -> usize {
-        match block {
-            Block::DataVisualization(_) => 1,
-            Block::Container(container) => container.child_blocks().iter().map(charts).sum(),
-            Block::Layout(layout) => layout
-                .rows()
-                .iter()
-                .flat_map(|r| r.items())
-                .map(|i| match i.block() {
-                    LayoutChild::DataVisualizationBlock(_) => 1,
-                    LayoutChild::ContainerBlock(c) => c.child_blocks().iter().map(charts).sum(),
-                    _ => 0,
-                })
-                .sum(),
-            _ => 0,
-        }
-    }
     if blocks
         .iter()
         .chain(attachments.iter().flat_map(Attachment::blocks))
@@ -529,6 +530,16 @@ pub(crate) fn view(
     path: &str,
 ) -> Result<(), ValidationError> {
     surface(blocks, name, &format!("{path}.blocks"))?;
+    if name == "home"
+        && blocks.iter().map(charts).sum::<usize>()
+            > limit("home.data_visualizations.max_items") as usize
+    {
+        return Err(fail(
+            C::LengthExceeded,
+            path,
+            "a Home tab may contain at most six data visualization blocks",
+        ));
+    }
     let markdown: usize = blocks.iter().map(|block| totals(block).0).sum();
     if markdown > limit("markdown.total_text.max_length") as usize {
         return Err(fail(

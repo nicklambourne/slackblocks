@@ -223,6 +223,12 @@ final class InvalidConstructions
             'table-content-too-long' => static fn(): S\Value => new S\TableBlock(rows: [[new S\RawNumber(value: 1, text: str_repeat('😀', 10001))]]),
             'table-total-content-too-long' => static fn(): S\Value => new S\MessagePayload(channel: 'C123', blocks: [new S\TableBlock(rows: [[new S\RawText(text: str_repeat('😀', 5000))]]), new S\TableBlock(rows: [[new S\RawNumber(value: 1, text: str_repeat('😀', 5001))]])]),
             'data-table-content-too-long' => static fn(): S\Value => new S\DataTableBlock(rows: [[new S\RawText(text: 'Name')], [new S\RawText(text: str_repeat('x', 20000))]], caption: 'Names'),
+            'home-seven-charts' => static fn(): S\Value => new S\HomeTabView(blocks: array_fill(0, 7, new S\DataVisualizationBlock(title: 'Chart', chart: new S\PieChart(segments: [new S\ChartSegment(label: 'A', value: 1)])))),
+            'home-layout-seventh-chart' => static function (): S\Value {
+                $chart = new S\DataVisualizationBlock(title: 'Chart', chart: new S\PieChart(segments: [new S\ChartSegment(label: 'A', value: 1)]));
+                $layout = new S\LayoutBlock(label: 'Layout', rows: [new S\LayoutRow(items: [new S\LayoutItem(block: $chart)])]);
+                return new S\HomeTabView(blocks: [...array_fill(0, 6, $chart), $layout]);
+            },
             'message-too-many-charts' => static fn(): S\Value => new S\MessagePayload(channel: 'C123', blocks: array_fill(0, 3, new S\DataVisualizationBlock(title: 'Chart', chart: new S\PieChart(segments: [new S\ChartSegment(label: 'A', value: 1)])))),
             'data-visualization-title-too-long' => static fn(): S\Value => new S\DataVisualizationBlock(title: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', chart: new S\PieChart(segments: [new S\ChartSegment(label: 'A', value: 1)])),
             'pie-chart-empty' => static fn(): S\Value => new S\PieChart(segments: []),

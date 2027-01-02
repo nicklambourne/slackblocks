@@ -1238,6 +1238,17 @@ defmodule Slackblocks.Test.InvalidConstructions do
          )
        end},
       {"message-channel-empty", fn -> Slackblocks.Message.new!(channel: "") end},
+      {"home-seven-charts", fn -> Views.Home.new!(blocks: List.duplicate(home_chart(), 7)) end},
+      {"home-layout-seventh-chart",
+       fn ->
+         layout =
+           Blocks.Layout.new!(
+             label: "Layout",
+             rows: [Objects.LayoutRow.new!(items: [Objects.LayoutItem.new!(block: home_chart())])]
+           )
+
+         Views.Home.new!(blocks: [layout | List.duplicate(home_chart(), 6)])
+       end},
       {"message-too-many-charts",
        fn ->
          Slackblocks.Message.new!(
@@ -2473,5 +2484,12 @@ defmodule Slackblocks.Test.InvalidConstructions do
       {"attachment-missing-blocks",
        fn -> Slackblocks.from_map!(Slackblocks.Attachment, %{"fallback" => "Summary"}) end}
     ]
+  end
+
+  defp home_chart do
+    Blocks.DataVisualization.new!(
+      title: "Chart",
+      chart: Objects.PieChart.new!(segments: [Objects.ChartSegment.new!(label: "A", value: 1)])
+    )
   end
 end
