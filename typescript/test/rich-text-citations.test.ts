@@ -45,10 +45,21 @@ it("checks optional flags, index, and allowed parents", () => {
   for (const key of ["is_slack_url", "from_llm"]) {
     expect(() => assertValid({...citation, [key]: 0})).toThrow();
   }
+  expect(() => assertValid({type: "section", text: {type: "plain_text", text: "Source"}, accessory: citation})).toThrow();
+  expect(() => assertValid({type: "home", blocks: [citation]})).toThrow();
   for (const type of ["rich_text_list", "rich_text_preformatted", "rich_text"]) {
     expect(() => assertValid({type, style: "bullet", elements: [citation]})).toThrow();
   }
   for (const type of ["rich_text_section", "rich_text_quote"]) {
     expect(() => assertValid({type, elements: [citation]})).not.toThrow();
+  }
+});
+
+it("rejects fields from a different citation source but preserves extension fields", () => {
+  const details = {citation_type: "web", display_name: "Docs", title: "Reference", future_field: "value"};
+  const citation = {type: "citation", url: "https://example.com", text: "Source", details, index: 0.5};
+  expect(() => assertValid(citation)).not.toThrow();
+  for (const extra of [{type: null}, {file_id: "F123"}, {descriptor: "File"}]) {
+    expect(() => assertValid({...citation, details: {...details, ...extra}})).toThrow();
   }
 });

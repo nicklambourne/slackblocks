@@ -785,7 +785,7 @@ class FileCitationDetails(RenderableMixin):
 
 @dataclass(frozen=True)
 class ExternalCitationDetails(RenderableMixin):
-    """Source metadata for a external citation."""
+    """Source metadata for an external citation."""
 
     app_name: str
     app_icon_url: str

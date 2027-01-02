@@ -496,6 +496,9 @@ function validateKnownObject(
   inline: boolean,
 ): void {
   const type = inline && object.type === "file" ? "rich_text_file" : object.type;
+  if (type === "citation" && path && !inline) {
+    throw new TypeMismatchError(path, "citations require a rich text section or quote");
+  }
   if ((type === "rich_text_preformatted" || type === "rich_text" || type === "rich_text_list") && Array.isArray(object.elements)) {
     object.elements.forEach((element, index) => {
       if (!element || typeof element !== "object" || Array.isArray(element)) return;
@@ -616,9 +619,18 @@ function validateKnownObject(
       for (const field of required[tag]!) {
         if (details[field] === undefined) throw new MissingRequiredError(detailsPath, "expected " + field);
       }
-      for (const [key, value] of Object.entries({...details, url: object.url, text: object.text})) {
-        if (key === "citation_type" || !Object.hasOwn(limits.rich_text.citation, key)) continue;
-        const location = child(key === "url" || key === "text" ? path : detailsPath, key);
+      const optional: Record<string, string[]> = {file: ["descriptor"], web: ["title", "snippet"]};
+      const allowed = [...required[tag]!, ...(optional[tag] ?? [])];
+      for (const [key, value] of Object.entries(details)) {
+        if (!Object.hasOwn(limits.rich_text.citation, key)) continue;
+        const location = child(detailsPath, key);
+        if (!allowed.includes(key)) throw new TypeMismatchError(location, "field does not belong to this citation source");
+        if (typeof value !== "string") throw new TypeMismatchError(location, "expected a string");
+        length(value, location, 1);
+      }
+      for (const key of ["url", "text"]) {
+        const location = child(path, key);
+        const value = object[key];
         if (typeof value !== "string") throw new TypeMismatchError(location, "expected a string");
         length(value, location, 1);
       }

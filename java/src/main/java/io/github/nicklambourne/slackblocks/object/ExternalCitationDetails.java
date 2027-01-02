@@ -11,7 +11,7 @@ import io.github.nicklambourne.slackblocks.internal.WireObjects;
 import java.util.Map;
 
 /**
- * Source metadata for a external citation.
+ * Source metadata for an external citation.
  *
  * <p>Start with {@link #builder()}, set fields with the named fluent methods, and call {@link
  * Builder#build()} to validate and create an immutable value.

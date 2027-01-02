@@ -146,11 +146,40 @@ func Validate(object Object) error { return validateObject(object, "") }
 
 func validateCitationDetails(object Object, path string, expected string) error {
 	tag, _ := object["citation_type"].(string)
-	fields, ok := map[string][]string{"file": {"file_id"}, "external": {"app_name", "app_icon_url"}, "web": {"display_name"}, "message": {"channel", "message_ts"}, "memory": {"memory_id"}}[tag]
-	if !ok || (expected != "" && expected != tag) || object["type"] != nil {
+	_, hasType := object["type"]
+	if hasType || (expected != "" && expected != tag) {
 		return validationError(TypeMismatch, child(path, "citation_type"), "expected a citation source")
 	}
-	return citationStrings(object, path, fields, []string{"descriptor", "title", "snippet"})
+	for _, key := range []string{"url", "text"} {
+		if _, present := object[key]; present {
+			return validationError(TypeMismatch, child(path, key), "field belongs on the citation")
+		}
+	}
+	var required, optional []string
+	for _, source := range []struct {
+		tag                string
+		required, optional []string
+	}{
+		{"file", []string{"file_id"}, []string{"descriptor"}},
+		{"external", []string{"app_name", "app_icon_url"}, nil},
+		{"web", []string{"display_name"}, []string{"title", "snippet"}},
+		{"message", []string{"channel", "message_ts"}, nil},
+		{"memory", []string{"memory_id"}, nil},
+	} {
+		if source.tag == tag {
+			required, optional = source.required, source.optional
+			continue
+		}
+		for _, key := range append(source.required, source.optional...) {
+			if _, present := object[key]; present {
+				return validationError(TypeMismatch, child(path, key), "field belongs to a different citation source")
+			}
+		}
+	}
+	if required == nil {
+		return validationError(TypeMismatch, child(path, "citation_type"), "expected a citation source")
+	}
+	return citationStrings(object, path, required, optional)
 }
 
 func citationStrings(object Object, path string, required, optional []string) error {
@@ -408,6 +437,9 @@ func validateObjectContext(object Object, path string, inline bool) error {
 	}
 	switch typeName {
 	case "citation":
+		if path != "" && !inline {
+			return validationError(TypeMismatch, path, "citations require a rich text section or quote")
+		}
 		if err := citationStrings(object, path, []string{"url", "text"}, nil); err != nil {
 			return err
 		}

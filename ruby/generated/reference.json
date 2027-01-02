@@ -4557,7 +4557,7 @@
     {
       "name": "ExternalCitationDetails",
       "package": "object",
-      "description": "Source metadata for a external citation.",
+      "description": "Source metadata for an external citation.",
       "docUrl": "https://docs.slack.dev/reference/block-kit/block-elements/citation-element/",
       "wireType": "external",
       "fields": [

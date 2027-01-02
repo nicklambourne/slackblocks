@@ -6,7 +6,7 @@
 
 namespace Slackblocks.Objects;
 
-/// <summary>Source metadata for a external citation.</summary>
+/// <summary>Source metadata for an external citation.</summary>
 /// <remarks>
 /// <list type="bullet">
 /// <item><description>Required: <c>appName</c>, <c>appIconUrl</c>.</description></item>
