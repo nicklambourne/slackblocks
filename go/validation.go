@@ -716,6 +716,21 @@ func validateObjectContext(object Object, path string, inline bool) error {
 			return err
 		}
 	case "static_select", "multi_static_select":
+		if raw, ok := object["initial_option"]; ok && typeName == "static_select" {
+			location := child(path, "initial_option")
+			option, err := objectAt(raw, location)
+			if err != nil {
+				return err
+			}
+			if err := validateOption(option, location); err != nil {
+				return err
+			}
+		}
+		if raw, ok := object["show_search_input"]; ok && typeName == "static_select" {
+			if _, ok := raw.(bool); !ok {
+				return validationError(TypeMismatch, child(path, "show_search_input"), "expected a boolean")
+			}
+		}
 		_, hasOptions := object["options"]
 		_, hasGroups := object["option_groups"]
 		if hasOptions && hasGroups {

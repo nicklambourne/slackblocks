@@ -2843,6 +2843,7 @@
     "fn option_groups (& self) -> Option < & [SelectOptionGroup] >",
     "fn options (& self) -> Option < & [SelectOption] >",
     "fn placeholder (& self) -> Option < & PlainText >",
+    "fn show_search_input (& self) -> Option < bool >",
     "impl Deserialize < 'de >",
     "impl FromWire",
     "impl Serialize",
@@ -2860,6 +2861,7 @@
     "fn clear_option_groups (mut self) -> Self",
     "fn clear_options (mut self) -> Self",
     "fn clear_placeholder (mut self) -> Self",
+    "fn clear_show_search_input (mut self) -> Self",
     "fn confirm (mut self , value : impl Into < ConfirmationDialogue >) -> Self",
     "fn disabled (mut self , value : bool) -> Self",
     "fn disabled_reason (mut self , value : impl Into < PlainTextInput >) -> Self",
@@ -2871,6 +2873,7 @@
     "fn option_groups < I , T > (mut self , values : I) -> Self where I : IntoIterator < Item = T > , T : Into < SelectOptionGroup > ,",
     "fn options < I , T > (mut self , values : I) -> Self where I : IntoIterator < Item = T > , T : Into < SelectOption > ,",
     "fn placeholder (mut self , value : impl Into < PlainTextInput >) -> Self",
+    "fn show_search_input (mut self , value : bool) -> Self",
     "impl Default"
   ],
   "TableBlock": [

@@ -4849,6 +4849,13 @@ func (b *StaticSelectBuilder) DisabledReasonObject(value *PlainTextBuilder) *Sta
 	return b
 }
 
+// ShowSearchInput Shows a filtering search box when true or a plain list when false. Omit to
+// follow Slack’s desktop default.
+func (b *StaticSelectBuilder) ShowSearchInput(value bool) *StaticSelectBuilder {
+	b.core.ShowSearchInput(value)
+	return b
+}
+
 // TableBlockBuilder is the concrete fluent builder returned by NewTableBlock.
 //
 // A simple table for messages, modals and App Home. Cell text is limited to 10,000 Unicode code points per table and across tables in a message.

@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.12.0",
+  "spec_version": "1.13.0",
   "capabilities": {
     "blocks.actions": [
       "blocks/actions_block_checkboxes"
@@ -168,7 +168,9 @@
       "elements/select_menu_external"
     ],
     "elements.select_static": [
-      "elements/select_menu_static"
+      "elements/select_menu_static",
+      "elements/select_search_false",
+      "elements/select_search_true"
     ],
     "elements.select_users": [
       "elements/select_menu_user"

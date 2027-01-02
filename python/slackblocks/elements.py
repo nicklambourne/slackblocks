@@ -1642,13 +1642,14 @@ class StaticSelectMenu(_Control):
             provided.
         initial_option: an
             [`Option`](/slackblocks/latest/reference/objects/#objects.Option) object that will be
-            initially selected when first presented to the user.
-        confirm: a `ConfirmationDialogue` object that will be presented when an
-            option in the overflow menu is selected.
+            initially selected. Pass an option inside the group when using grouped choices.
+        confirm: a `ConfirmationDialogue` object presented when an option is selected.
         focus_on_load: whether or not the input will be set to autofocus
             within the view object.
         placeholder: a plain-text `Text` object (max 150 chars) that shows
             in the input when it's initially rendered.
+
+        show_search_input: show a search box, hide it, or leave unset for Slack’s default.
 
     Throws:
         InvalidUsageError: if any of the provided arguments fail validation.
@@ -1659,16 +1660,18 @@ class StaticSelectMenu(_Control):
         action_id: str | None = None,
         options: list[Option] | None = None,
         option_groups: list[OptionGroup] | None = None,
-        initial_option: Option | OptionGroup | None = None,
+        initial_option: Option | None = None,
         confirm: ConfirmationDialogue | None = None,
         focus_on_load: bool = False,
         placeholder: TextLike | None = None,
         disabled: bool | None = None,
         disabled_reason: TextLike | None = None,
+        show_search_input: bool | None = None,
     ) -> None:
         super().__init__(
             type_=ElementType.STATIC_SELECT_MENU, disabled=disabled, disabled_reason=disabled_reason
         )
+        self.show_search_input = show_search_input
         self.action_id = validate_action_id(action_id, allow_none=True)
         if options and option_groups:
             raise MutualExclusivityError(
@@ -1688,17 +1691,6 @@ class StaticSelectMenu(_Control):
             min_size=SELECT_OPTION_GROUPS_MIN_ITEMS,
             max_size=SELECT_OPTION_GROUPS_MAX_ITEMS,
         )
-        if options and initial_option and not isinstance(initial_option, Option):
-            raise TypeMismatchError(
-                "If using `options` then `initial_option` must also be of type `Option`, "
-                f"not `{type(initial_option)}`."
-            )
-        if option_groups and initial_option and not isinstance(initial_option, OptionGroup):
-            raise TypeMismatchError(
-                "If using `option_groups` then `initial_option` must also be of type "
-                f"`OptionGroup`, not `{type(initial_option)}`."
-            )
-
         # Check that Option Text is all TextType.PLAINTEXT
         options_to_validate: list[Option] = []
         if self.options:
@@ -1714,6 +1706,7 @@ class StaticSelectMenu(_Control):
                 )
 
         self.initial_option = initial_option
+        self._validate_selection()
         self.confirm = confirm
         self.focus_on_load = focus_on_load
         self.placeholder = Text.to_text(
@@ -1723,10 +1716,17 @@ class StaticSelectMenu(_Control):
             allow_none=True,
         )
 
+    def _validate_selection(self) -> None:
+        validate_type(self.initial_option, Option, "initial_option", allow_none=True)
+        if self.show_search_input is not None and not isinstance(self.show_search_input, bool):
+            raise TypeMismatchError("show_search_input must be a boolean")
+
     def _resolve(self) -> dict[str, Any]:
+        self._validate_selection()
         return resolve(
             {
                 **self._attributes(),
+                "show_search_input": self.show_search_input,
                 "action_id": self.action_id,
                 "options": self.options if self.options else None,
                 "option_groups": self.option_groups if self.option_groups else None,

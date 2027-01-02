@@ -1,6 +1,6 @@
 # slackblocks conformance specification
 
-Version 1.12.0 defines the language-neutral contract for slackblocks implementations.
+Version 1.13.0 defines the language-neutral contract for slackblocks implementations.
 
 For the end-to-end maintenance workflow, follow
 [Adding New Block Kit Features](../docs/docs/contributing/maintaining-block-kit.mdx),
@@ -73,6 +73,10 @@ A fresh `views.open` control on 2026-10-13 rejected min-value strings `1e2`, `1e
 ### Message chart count (SB-006)
 
 The [official data visualization reference](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block/) states a maximum of two data visualization blocks per message (checked 2026-10-13, reconfirmed 2026-10-21). Enforce `message.data_visualizations.max_items` across the message and attachment blocks after helper expansion, while leaving application metadata opaque. This is a message context rule, not a standalone chart or view rule. Prior live `chat.postMessage` rejected three charts even though `blocks.validate` accepted them; the stricter confirmed delivery rule governs this contract.
+
+### Control search in single static menus (1.13.0)
+
+StaticSelectElement accepts an optional Boolean `show_search_input`. Omission delegates to Slack. Preserve explicit false and true on reads and updates. No date-dependent default is serialized. See [Slack's announcement](https://docs.slack.dev/changelog/2026/12/16/static-select-search-input/).
 
 ### Disabled controls (1.12.0)
 

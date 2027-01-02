@@ -381,8 +381,11 @@ def class_source(model, names: Names, spec: dict) -> str:
         "an additional field cannot be written as JSON or repeats a named parameter.</exception>",
     ]
     control = any(field.name == "disabledReason" for field in fields)
+    added = {"StaticSelectElement": ("disabled", "disabledReason", "showSearchInput")}.get(
+        name, ("disabled", "disabledReason") if control else ()
+    )
     # Keep ButtonElement's existing positional additionalFields argument before new prompt fields.
-    signature.insert({"ButtonElement": 7, "RichTextChannel": 2, "RichTextEmoji": 2}.get(name, len(signature) - (2 if control else 0)),
+    signature.insert({"ButtonElement": 7, "RichTextChannel": 2, "RichTextEmoji": 2}.get(name, len(signature) - len(added)),
                      "global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields = null")
     if name == "ButtonElement":
         # Keep the original CLR signature for already-compiled consumers. Defaults
@@ -395,12 +398,12 @@ def class_source(model, names: Names, spec: dict) -> str:
         lines.append(f"        {legacy[-1]})")
         lines.append("        : this(text, actionId, url, value, style, confirm, accessibilityLabel, additionalFields, null, null, null, null)")
         lines += ["    {", "    }", ""]
-    if control:
+    if added:
         # Preserve the pre-disabled CLR signature without introducing optional overload ambiguity.
-        legacy = [item.removesuffix(" = null") for item in signature[:-2]]
-        forwarding = [item.rsplit(" ", 1)[1] for item in legacy] + ["null", "null"]
+        legacy = [item.removesuffix(" = null") for item in signature[:-len(added)]]
+        forwarding = [item.rsplit(" ", 1)[1] for item in legacy] + ["null"] * len(added)
         lines.append('    /// <summary>Preserves the original constructor for compiled consumers.</summary>')
-        lines += [line for line in constructor_doc if '<param ' in line and 'name="disabled' not in line]
+        lines += [line for line in constructor_doc if '<param ' in line and not any(f'name="{key}"' in line for key in added)]
         lines.append(f"    public {simple}(")
         lines += [f"        {item}," for item in legacy[:-1]]
         lines += [f"        {legacy[-1]})", f"        : this({', '.join(forwarding)})", "    {", "    }", ""]

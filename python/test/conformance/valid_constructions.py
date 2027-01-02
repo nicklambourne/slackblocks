@@ -543,6 +543,12 @@ CONSTRUCTIONS: dict[str, Callable[[], object]] = {
     "elements/button_disabled_at_limit": lambda: Button(
         text="Approve", disabled=True, disabled_reason="😀" * 150
     ),
+    "elements/select_search_false": lambda: StaticSelectMenu(
+        options=[Option(PlainText("A"), "a")], show_search_input=False
+    ),
+    "elements/select_search_true": lambda: StaticSelectMenu(
+        options=[Option(PlainText("A"), "a")], show_search_input=True
+    ),
     "elements/button_basic": lambda: Button(text="Click Me", value="click_me", action_id="button"),
     "elements/button_link": lambda: Button(text="Link!", url="https://ndl.im/", action_id="button"),
     "elements/button_style": lambda: Button(

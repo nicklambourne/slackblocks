@@ -1,5 +1,9 @@
 # Spec changelog
 
+## 1.13.0 — Unreleased
+
+- Control search in single static menus.
+
 ## 1.12.0 — Unreleased
 
 - Support optional disabled controls and plain-text reasons on 26 element types. A reason requires an explicitly disabled control and allows up to 150 characters.

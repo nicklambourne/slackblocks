@@ -215,6 +215,40 @@ func TestRichTextDatesDocumentation(t *testing.T) {
 	}
 }
 
+func TestStaticSearchDocumentation(t *testing.T) {
+	source, err := os.ReadFile(filepath.Join("..", "docs", "docs", "usage", "static-search.mdx"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	snippet := goFencePattern.FindSubmatch(source)
+	if len(snippet) != 2 {
+		t.Fatal("missing Go control recipe")
+	}
+	directory, err := os.MkdirTemp("internal", "staticSearchdocs-")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { os.RemoveAll(directory) })
+	if err := os.WriteFile(filepath.Join(directory, "main.go"), snippet[1], 0o644); err != nil {
+		t.Fatal(err)
+	}
+	output, err := exec.Command("go", "run", "./"+directory).CombinedOutput()
+	if err != nil {
+		t.Fatalf("static search example failed: %v %s", err, output)
+	}
+	var wire map[string]any
+	if err := json.Unmarshal(output, &wire); err != nil {
+		t.Fatal(err)
+	}
+	var expected map[string]any
+	if err := json.Unmarshal([]byte(`{"type":"static_select","options":[{"text":{"type":"plain_text","text":"A"},"value":"a"}],"show_search_input":true}`), &expected); err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(wire, expected) {
+		t.Fatalf("static search example differs: %s", output)
+	}
+}
+
 func TestDisabledControlsDocumentation(t *testing.T) {
 	source, err := os.ReadFile(filepath.Join("..", "docs", "docs", "usage", "disabled-controls.mdx"))
 	if err != nil {

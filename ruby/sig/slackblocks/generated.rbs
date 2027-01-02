@@ -801,10 +801,11 @@ module Slackblocks
     attr_reader placeholder: (PlainText)?
     attr_reader disabled: (bool)?
     attr_reader disabled_reason: (PlainText)?
+    attr_reader show_search_input: (bool)?
     attr_reader additional_fields: Hash[String, untyped]
-    def initialize: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
-    def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticSelectElement
-    def self.[]: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticSelectElement
+    def initialize: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?show_search_input: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> void
+    def self.new: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?show_search_input: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticSelectElement
+    def self.[]: (?action_id: (String)?, ?options: (Array[Option])?, ?option_groups: (Array[OptionGroup])?, ?initial_option: (Option)?, ?confirm: (Confirmation)?, ?focus_on_load: (bool)?, ?placeholder: (String | PlainText)?, ?disabled: (bool)?, ?disabled_reason: (String | PlainText)?, ?show_search_input: (bool)?, ?additional_fields: Hash[String | Symbol, untyped]?) -> StaticSelectElement
   end
 
   class TimePickerElement

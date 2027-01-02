@@ -556,7 +556,8 @@
 		"FocusOnLoad",
 		"Placeholder",
 		"Disabled",
-		"DisabledReason"
+		"DisabledReason",
+		"ShowSearchInput"
 	],
 	"NewTableBlock": [
 		"Rows",

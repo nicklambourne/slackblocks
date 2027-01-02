@@ -874,7 +874,9 @@ valid112 = do
 
 validCases :: [(String, Result Value, Value -> Result Value)]
 validCases =
-  [ ("elements/button_disabled_at_limit", toJSON <$> disabledButton (Just True) (Just (T.replicate 150 "😀")), \value -> toJSON <$> (fromValue value :: Result ButtonElement)),
+  [ ("elements/select_search_true", toJSON <$> (do label <- buildPlainText (plainText "A"); choice <- buildSelectOption (selectOption (plainTextAsText label) "a"); menu <- buildStaticSelectElement (staticSelectElement {staticSelectElementOptions = Just [choice]}); withStaticSelectElementShowSearchInput (Just True) menu), \value -> toJSON <$> (fromValue value :: Result StaticSelectElement)),
+    ("elements/select_search_false", toJSON <$> (do label <- buildPlainText (plainText "A"); choice <- buildSelectOption (selectOption (plainTextAsText label) "a"); menu <- buildStaticSelectElement (staticSelectElement {staticSelectElementOptions = Just [choice]}); withStaticSelectElementShowSearchInput (Just False) menu), \value -> toJSON <$> (fromValue value :: Result StaticSelectElement)),
+    ("elements/button_disabled_at_limit", toJSON <$> disabledButton (Just True) (Just (T.replicate 150 "😀")), \value -> toJSON <$> (fromValue value :: Result ButtonElement)),
     ("elements/button_disabled_reason", toJSON <$> disabledButton (Just True) (Just "Pending"), \value -> toJSON <$> (fromValue value :: Result ButtonElement)),
     ("elements/button_disabled", toJSON <$> disabledButton (Just True) Nothing, \value -> toJSON <$> (fromValue value :: Result ButtonElement)),
     ("elements/button_enabled", toJSON <$> disabledButton (Just False) Nothing, \value -> toJSON <$> (fromValue value :: Result ButtonElement)),

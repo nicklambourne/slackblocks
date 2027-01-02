@@ -14360,6 +14360,7 @@ pub struct StaticSelectElement {
     placeholder: Option<PlainText>,
     disabled: Option<bool>,
     disabled_reason: Option<PlainText>,
+    show_search_input: Option<bool>,
     extensions: Map<String, Value>,
 }
 /// Consuming builder for [`StaticSelectElement`]. Validation runs in [`Self::build`].
@@ -14374,6 +14375,7 @@ pub struct StaticSelectElementBuilder {
     placeholder: Option<PlainTextInput>,
     disabled: Option<bool>,
     disabled_reason: Option<PlainTextInput>,
+    show_search_input: Option<bool>,
     extensions: Map<String, Value>,
 }
 impl Default for StaticSelectElementBuilder {
@@ -14388,6 +14390,7 @@ impl Default for StaticSelectElementBuilder {
             placeholder: None,
             disabled: None,
             disabled_reason: None,
+            show_search_input: None,
             extensions: Map::new(),
         }
     }
@@ -14409,6 +14412,7 @@ impl StaticSelectElement {
             placeholder: self.placeholder.map(Into::into),
             disabled: self.disabled,
             disabled_reason: self.disabled_reason.map(Into::into),
+            show_search_input: self.show_search_input,
             extensions: self.extensions,
         }
     }
@@ -14448,6 +14452,10 @@ impl StaticSelectElement {
     pub fn disabled_reason(&self) -> Option<&PlainText> {
         self.disabled_reason.as_ref()
     }
+    /// Borrows or copies `show_search_input`. Shows a filtering search box when true or a plain list when false. Omit to follow Slack’s desktop default.
+    pub fn show_search_input(&self) -> Option<bool> {
+        self.show_search_input
+    }
     /// Borrows checked, unmodeled JSON extension fields.
     pub fn extensions(&self) -> &Map<String, Value> {
         &self.extensions
@@ -14481,6 +14489,9 @@ impl StaticSelectElement {
         }
         if let Some(value) = &self.disabled_reason {
             map.serialize_entry("disabled_reason", value)?;
+        }
+        if let Some(value) = &self.show_search_input {
+            map.serialize_entry("show_search_input", value)?;
         }
         for (key, value) in &self.extensions {
             map.serialize_entry(key, value)?;
@@ -14601,6 +14612,16 @@ impl StaticSelectElementBuilder {
         self.disabled_reason = None;
         self
     }
+    /// Shows a filtering search box when true or a plain list when false. Omit to follow Slack’s desktop default.
+    pub fn show_search_input(mut self, value: bool) -> Self {
+        self.show_search_input = Some(value);
+        self
+    }
+    /// Omits `show_search_input`, including any model default.
+    pub fn clear_show_search_input(mut self) -> Self {
+        self.show_search_input = None;
+        self
+    }
     /// Adds or replaces an unmodeled extension; reserved names fail at build time.
     pub fn extension(mut self, key: impl Into<String>, value: impl Into<Value>) -> Self {
         self.extensions.insert(key.into(), value.into());
@@ -14633,6 +14654,7 @@ impl StaticSelectElementBuilder {
                     .map_err(|e| e.at("StaticSelectElement.disabled_reason"))
             })
             .transpose()?;
+        let show_search_input = self.show_search_input;
         wire::extensions(
             &self.extensions,
             &[
@@ -14645,6 +14667,7 @@ impl StaticSelectElementBuilder {
                 "placeholder",
                 "disabled",
                 "disabled_reason",
+                "show_search_input",
             ],
             "StaticSelectElement",
         )?;
@@ -14658,6 +14681,7 @@ impl StaticSelectElementBuilder {
             placeholder,
             disabled,
             disabled_reason,
+            show_search_input,
             extensions: self.extensions,
         };
         if let Some(v) = &value.action_id {
@@ -14729,6 +14753,7 @@ impl FromWire for StaticSelectElement {
         let placeholder = wire::field::<PlainText>(&mut map, "placeholder", path)?;
         let disabled = wire::field::<bool>(&mut map, "disabled", path)?;
         let disabled_reason = wire::field::<PlainText>(&mut map, "disabled_reason", path)?;
+        let show_search_input = wire::field::<bool>(&mut map, "show_search_input", path)?;
         StaticSelectElementBuilder {
             action_id,
             options,
@@ -14739,6 +14764,7 @@ impl FromWire for StaticSelectElement {
             placeholder: placeholder.map(Into::into),
             disabled,
             disabled_reason: disabled_reason.map(Into::into),
+            show_search_input,
             extensions: map,
         }
         .build()
