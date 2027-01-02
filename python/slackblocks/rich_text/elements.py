@@ -61,6 +61,21 @@ class RichTextElement(RenderableMixin, ABC):
         return {"type": self.type_.value}
 
 
+def _text_style(element: RichText | RichTextLink) -> dict[str, bool] | None:
+    return _style_dict(
+        bold=validate_type(element.bold, bool, "bold", allow_none=True),
+        italic=validate_type(element.italic, bool, "italic", allow_none=True),
+        strike=validate_type(element.strike, bool, "strike", allow_none=True),
+        code=validate_type(element.code, bool, "code", allow_none=True),
+        unlink=validate_type(element.unlink, bool, "unlink", allow_none=True),
+        underline=validate_type(element.underline, bool, "underline", allow_none=True),
+        client_highlight=validate_type(
+            element.client_highlight, bool, "client_highlight", allow_none=True
+        ),
+        highlight=validate_type(element.highlight, bool, "highlight", allow_none=True),
+    )
+
+
 class RichText(RichTextElement):
     """
     The core unit of the rich text API. Allows for the formatting of text
@@ -100,30 +115,18 @@ class RichText(RichTextElement):
         self.italic = italic
         self.strike = strike
         self.code = code
-        self.unlink = validate_type(unlink, bool, "unlink", allow_none=True)
-        self.underline = validate_type(underline, bool, "underline", allow_none=True)
-        self.client_highlight = validate_type(
-            client_highlight, bool, "client_highlight", allow_none=True
-        )
-        self.highlight = validate_type(highlight, bool, "highlight", allow_none=True)
+        self.unlink = unlink
+        self.underline = underline
+        self.client_highlight = client_highlight
+        self.highlight = highlight
+        _text_style(self)
 
     def _resolve(self) -> dict[str, Any]:
         return omit_none(
             {
                 **super()._resolve(),
                 "text": self.text,
-                "style": _style_dict(
-                    bold=self.bold,
-                    italic=self.italic,
-                    strike=self.strike,
-                    code=self.code,
-                    unlink=validate_type(self.unlink, bool, "unlink", allow_none=True),
-                    underline=validate_type(self.underline, bool, "underline", allow_none=True),
-                    client_highlight=validate_type(
-                        self.client_highlight, bool, "client_highlight", allow_none=True
-                    ),
-                    highlight=validate_type(self.highlight, bool, "highlight", allow_none=True),
-                ),
+                "style": _text_style(self),
             }
         )
 
@@ -316,12 +319,11 @@ class RichTextLink(RichTextElement):
         self.italic = italic
         self.strike = strike
         self.code = code
-        self.unlink = validate_type(unlink, bool, "unlink", allow_none=True)
-        self.underline = validate_type(underline, bool, "underline", allow_none=True)
-        self.client_highlight = validate_type(
-            client_highlight, bool, "client_highlight", allow_none=True
-        )
-        self.highlight = validate_type(highlight, bool, "highlight", allow_none=True)
+        self.unlink = unlink
+        self.underline = underline
+        self.client_highlight = client_highlight
+        self.highlight = highlight
+        _text_style(self)
 
     def _resolve(self) -> dict[str, Any]:
         return omit_none(
@@ -330,18 +332,7 @@ class RichTextLink(RichTextElement):
                 "url": self.url,
                 "text": self.text,
                 "unsafe": self.unsafe,
-                "style": _style_dict(
-                    bold=self.bold,
-                    italic=self.italic,
-                    strike=self.strike,
-                    code=self.code,
-                    unlink=validate_type(self.unlink, bool, "unlink", allow_none=True),
-                    underline=validate_type(self.underline, bool, "underline", allow_none=True),
-                    client_highlight=validate_type(
-                        self.client_highlight, bool, "client_highlight", allow_none=True
-                    ),
-                    highlight=validate_type(self.highlight, bool, "highlight", allow_none=True),
-                ),
+                "style": _text_style(self),
             }
         )
 

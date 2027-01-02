@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from slackblocks import RichTextCodeBlock, RichTextEmoji, RichTextLink
+from slackblocks import RichText, RichTextCodeBlock, RichTextEmoji, RichTextLink
 from slackblocks.errors import TypeMismatchError
 
 
@@ -41,3 +41,18 @@ def test_emoji_styles_preserve_old_positions_and_explicit_false():
 def test_emoji_flags_require_booleans(flag, bad):
     with pytest.raises(TypeMismatchError):
         RichTextEmoji("wave", **{flag: bad})
+
+
+@pytest.mark.parametrize("element", [RichText, RichTextLink])
+@pytest.mark.parametrize(
+    "flag",
+    ["bold", "italic", "strike", "code", "highlight", "client_highlight", "underline", "unlink"],
+)
+def test_text_and_link_styles_validate_at_construction_and_rendering(element, flag):
+    with pytest.raises(TypeMismatchError):
+        element("https://example.com", **{flag: 1})
+    item = element("https://example.com", **{flag: False})
+    assert json.loads(str(item))["style"] == {flag: False}
+    setattr(item, flag, "false")
+    with pytest.raises(TypeMismatchError):
+        str(item)
