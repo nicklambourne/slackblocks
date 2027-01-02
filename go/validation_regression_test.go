@@ -200,3 +200,45 @@ func TestTableBudgetsIgnoreOpaqueCellExtensions(t *testing.T) {
 		}
 	}
 }
+
+func TestDisabledReasonPlainTextOptions(t *testing.T) {
+	reason := slackblocks.Object{"type": "plain_text", "text": "Waiting", "emoji": false}
+	control := slackblocks.Object{"type": "button", "text": slackblocks.Object{"type": "plain_text", "text": "Approve"}, "disabled": true, "disabled_reason": reason}
+	if err := slackblocks.Validate(control); err != nil {
+		t.Fatal(err)
+	}
+	reason["emoji"] = "false"
+	assertValidationError(t, slackblocks.Validate(control), slackblocks.TypeMismatch, "disabled_reason.emoji")
+	delete(reason, "emoji")
+	reason["verbatim"] = false
+	assertValidationError(t, slackblocks.Validate(control), slackblocks.TypeMismatch, "disabled_reason.verbatim")
+}
+
+func TestGroupedSearchInitialOption(t *testing.T) {
+	label := slackblocks.Object{"type": "plain_text", "text": "A"}
+	choice := slackblocks.Object{"text": label, "value": "a"}
+	group := slackblocks.Object{"label": label, "options": []any{choice}}
+	menu := slackblocks.Object{
+		"type": "static_select", "option_groups": []any{group},
+		"initial_option": choice, "show_search_input": true,
+	}
+	if err := slackblocks.Validate(menu); err != nil {
+		t.Fatal(err)
+	}
+	menu["initial_option"] = group
+	assertValidationError(t, slackblocks.Validate(menu), slackblocks.MissingRequired, "initial_option")
+}
+
+func TestTaskURLSources(t *testing.T) {
+	for _, sources := range []any{"bad", []any{slackblocks.Object{"type": "image"}}, []any{slackblocks.Object{"type": "url", "url": false, "text": "Docs"}}} {
+		task := slackblocks.Object{"task_id": "read", "title": "Read", "status": "complete", "sources": sources}
+		plan := slackblocks.Object{"type": "plan", "title": "Plan", "tasks": []any{task}}
+		if err := slackblocks.Validate(plan); err == nil {
+			t.Fatal("accepted invalid plan source", sources)
+		}
+		task["type"] = "task_card"
+		if err := slackblocks.Validate(task); err == nil {
+			t.Fatal("accepted invalid task source", sources)
+		}
+	}
+}

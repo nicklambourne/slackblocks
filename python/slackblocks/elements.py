@@ -181,6 +181,8 @@ class _Control(Element):
                 isinstance(reason, Text) and reason.text_type != TextType.PLAINTEXT
             ):
                 raise TypeMismatchError("disabled_reason must be plain text")
+            if isinstance(reason, Text) and not isinstance(reason.emoji, bool):
+                raise TypeMismatchError("disabled_reason emoji must be a boolean")
             reason = Text.to_text(
                 reason, force_plaintext=True, max_length=ELEMENT_DISABLED_REASON_MAX_LENGTH
             )
@@ -199,6 +201,8 @@ class Button(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#button>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         text: text on the button (plaintext only; max 75 chars).
         action_id: an identifier so the source of the action can be known.
         url: a URL to load in the user's browser when the button is clicked.
@@ -345,6 +349,8 @@ class FeedbackButtons(_Control):
     See: <https://docs.slack.dev/reference/block-kit/block-elements/feedback-buttons-element>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         positive_button: a `FeedbackButton` used to indicate positive feedback.
         negative_button: a `FeedbackButton` used to indicate negative feedback.
         action_id: an identifier so the source of the action can be known.
@@ -389,6 +395,8 @@ class IconButton(_Control):
     See: <https://docs.slack.dev/reference/block-kit/block-elements/icon-button-element>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         text: the text describing the button (plaintext only).
         icon: the icon to show; `trash` is the only icon currently
             supported by Slack.
@@ -492,6 +500,8 @@ class CheckboxGroup(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#checkboxes>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         options: a list of
             [`Option`](/slackblocks/latest/reference/objects/#objects.Option) objects that will form
@@ -552,6 +562,8 @@ class DatePicker(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#datepicker>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         initial_date: the date (in `YYYY-MM-DD` format) that will appear on the
             picker when it first renders.
@@ -619,6 +631,8 @@ class DateTimePicker(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#datetimepicker>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         initial_datetime: the initial value the date-time picker will be set to
             when it first renders.
@@ -666,6 +680,8 @@ class EmailInput(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#email>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         initial_value: The initial value in the email input when it is loaded.
         dispatch_action_config: a `DispatchActionConfiguration` object that
@@ -724,6 +740,8 @@ class FileInput(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#file_input>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         filetypes: a list of file extensions (as strings) that will be accepted
             for upload.
@@ -830,6 +848,8 @@ class StaticMultiSelectMenu(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#static_multi_select>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         options: a list of [`Options`](/slackblocks/latest/reference/objects/#objects.Option)
             (max 100). Only one of `options` or `option_groups` must be
@@ -963,6 +983,8 @@ class ExternalMultiSelectMenu(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#external_multi_select>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         min_query_length: minimum number of characters entered before the query
             is dispactched (defaults to 3 if not provided).
@@ -1045,6 +1067,8 @@ class UserMultiSelectMenu(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#users_multi_select>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         initial_users: a list of string user IDs to be initially selected
             when the element is first rendered.
@@ -1111,6 +1135,8 @@ class ConversationMultiSelectMenu(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#conversation_multi_select>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         initial_conversations: a list of conversation IDs as strings that will
             already be selected when the menu renders.
@@ -1197,6 +1223,8 @@ class ChannelMultiSelectMenu(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#channel_multi_select>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         initial_channels: a list of conversation IDs as strings that will
             already be selected when the menu renders.
@@ -1267,6 +1295,8 @@ class NumberInput(_Control):
     See <https://api.slack.com/reference/block-kit/block-elements#number>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         is_decimal_allowed: whether to accept decimal values as input.
         action_id: an identifier so the source of the action can be known.
         initial_value: the initial value in the number input when it is loaded.
@@ -1390,6 +1420,8 @@ class OverflowMenu(_Control):
     See <https://api.slack.com/reference/block-kit/block-elements#overflow>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         options: a list of
             [`Option`](/slackblocks/latest/reference/objects/#objects.Option) objects that will form
@@ -1443,6 +1475,8 @@ class PlainTextInput(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#input>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         initial_value: the initial value in the plain-text input when it is loaded.
         multiline: whether to accept multiple lines of input(defaults to false).
@@ -1529,6 +1563,8 @@ class RadioButtonGroup(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#radio>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         options: a list of
             [`Option`](/slackblocks/latest/reference/objects/#objects.Option) objects that will form
@@ -1594,6 +1630,8 @@ class StaticSelectMenu(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#static_select>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         options: a list of
             [`Option`](/slackblocks/latest/reference/objects/#objects.Option) objects that will form
@@ -1604,9 +1642,8 @@ class StaticSelectMenu(_Control):
             provided.
         initial_option: an
             [`Option`](/slackblocks/latest/reference/objects/#objects.Option) object that will be
-            initially selected when first presented to the user.
-        confirm: a `ConfirmationDialogue` object that will be presented when an
-            option in the overflow menu is selected.
+            initially selected. Pass an option inside the group when using grouped choices.
+        confirm: a `ConfirmationDialogue` object presented when an option is selected.
         focus_on_load: whether or not the input will be set to autofocus
             within the view object.
         placeholder: a plain-text `Text` object (max 150 chars) that shows
@@ -1623,7 +1660,7 @@ class StaticSelectMenu(_Control):
         action_id: str | None = None,
         options: list[Option] | None = None,
         option_groups: list[OptionGroup] | None = None,
-        initial_option: Option | OptionGroup | None = None,
+        initial_option: Option | None = None,
         confirm: ConfirmationDialogue | None = None,
         focus_on_load: bool = False,
         placeholder: TextLike | None = None,
@@ -1635,7 +1672,6 @@ class StaticSelectMenu(_Control):
             type_=ElementType.STATIC_SELECT_MENU, disabled=disabled, disabled_reason=disabled_reason
         )
         self.show_search_input = show_search_input
-        self._validate_search()
         self.action_id = validate_action_id(action_id, allow_none=True)
         if options and option_groups:
             raise MutualExclusivityError(
@@ -1655,17 +1691,6 @@ class StaticSelectMenu(_Control):
             min_size=SELECT_OPTION_GROUPS_MIN_ITEMS,
             max_size=SELECT_OPTION_GROUPS_MAX_ITEMS,
         )
-        if options and initial_option and not isinstance(initial_option, Option):
-            raise TypeMismatchError(
-                "If using `options` then `initial_option` must also be of type `Option`, "
-                f"not `{type(initial_option)}`."
-            )
-        if option_groups and initial_option and not isinstance(initial_option, OptionGroup):
-            raise TypeMismatchError(
-                "If using `option_groups` then `initial_option` must also be of type "
-                f"`OptionGroup`, not `{type(initial_option)}`."
-            )
-
         # Check that Option Text is all TextType.PLAINTEXT
         options_to_validate: list[Option] = []
         if self.options:
@@ -1681,6 +1706,7 @@ class StaticSelectMenu(_Control):
                 )
 
         self.initial_option = initial_option
+        self._validate_selection()
         self.confirm = confirm
         self.focus_on_load = focus_on_load
         self.placeholder = Text.to_text(
@@ -1690,12 +1716,13 @@ class StaticSelectMenu(_Control):
             allow_none=True,
         )
 
-    def _validate_search(self) -> None:
+    def _validate_selection(self) -> None:
+        validate_type(self.initial_option, Option, "initial_option", allow_none=True)
         if self.show_search_input is not None and not isinstance(self.show_search_input, bool):
             raise TypeMismatchError("show_search_input must be a boolean")
 
     def _resolve(self) -> dict[str, Any]:
-        self._validate_search()
+        self._validate_selection()
         return resolve(
             {
                 **self._attributes(),
@@ -1719,6 +1746,8 @@ class ExternalSelectMenu(_Control):
         <https://api.slack.com/slackblocks/latest/reference/block-kit/block-elements#external_select>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         initial_option: an
             [`Option`](/slackblocks/latest/reference/objects/#objects.Option) object that will be
@@ -1788,6 +1817,8 @@ class UserSelectMenu(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#users_select>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         initial_user: the single (string) user ID that will be initially selected
             when first presented to the user.
@@ -1847,6 +1878,8 @@ class ConversationSelectMenu(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#conversations_select>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         initial_conversation: the single (string) conversation ID that will be initially
             selected when first presented to the user.
@@ -1932,6 +1965,8 @@ class ChannelSelectMenu(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#channels_select>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         initial_channel: the single (string) user ID that will be initially selected
             when first presented to the user.
@@ -2000,6 +2035,8 @@ class TimePicker(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#timepicker>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         initial_time:
         confirm: a `ConfirmationDialogue` object that will be presented when
@@ -2066,6 +2103,8 @@ class URLInput(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#url>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         initial_value: the text to populate the input field with when it
             is first rendered.
@@ -2154,6 +2193,8 @@ class WorkflowButton(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#workflow_button>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         text: the text content that will appear in the button.
         workflow: a [`Workflow`](/slackblocks/latest/reference/objects/#objects.Workflow) object
             that contains details about the workflow that will run when the
@@ -2222,6 +2263,8 @@ class RichTextInput(_Control):
     See: <https://api.slack.com/reference/block-kit/block-elements#rich_text_input>.
 
     Args:
+        disabled: set to True to prevent interaction. Omit for Slack's default.
+        disabled_reason: optional plain-text explanation (1–150 characters) when disabled is True.
         action_id: an identifier so the source of the action can be known.
         initial_value: a [`RichTextBlock`](/slackblocks/latest/reference/blocks/#blocks.RichTextBlock)
             holding the initial value of the rich text input when it is loaded.

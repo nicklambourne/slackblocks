@@ -2,7 +2,7 @@ import { compositeDescendants } from "./layout.js";
 import { validateLayoutBlock, validateCompositeDepth } from "./layout.js";
 import limits from "../../spec/limits.json" with { type: "json" };
 
-import { validateConversationFilter, validateSlackFile, validateFeedbackButton } from "./composition.js";
+import { isSlackIconName, validateConversationFilter, validateSlackFile, validateFeedbackButton } from "./composition.js";
 import {
   InvalidUsageError,
   LengthError,
@@ -380,7 +380,7 @@ function validateTask(task: JsonObject, path: string, standalone: boolean): void
   if (typeof task.task_id !== "string" || typeof task.title !== "string") {
     throw new MissingRequiredError(path, "expected task_id and title");
   }
-  if (!TASK_STATUSES.has(String(task.status))) {
+  if (typeof task.status !== "string" || !TASK_STATUSES.has(task.status)) {
     throw new TypeMismatchError(child(path, "status"), "unknown task status");
   }
   if (standalone && task.status === "pending") {
@@ -395,10 +395,14 @@ function validateTask(task: JsonObject, path: string, standalone: boolean): void
   if (task.hide_title !== undefined && typeof task.hide_title !== "boolean") {
     throw new TypeMismatchError(child(path, "hide_title"), "expected a boolean");
   }
-  if (Array.isArray(task.sources)) {
+  if (task.sources !== undefined) {
+    const sourcesPath = child(path, "sources");
+    if (!Array.isArray(task.sources)) throw new TypeMismatchError(sourcesPath, "expected an array");
     task.sources.forEach((source, index) => {
-      if (objectAt(source, `${child(path, "sources")}[${index}]`).type !== "url") {
-        throw new TypeMismatchError(`${child(path, "sources")}[${index}]`, "expected a URL source");
+      const location = `${sourcesPath}[${index}]`;
+      const item = objectAt(source, location);
+      if (item.type !== "url" || typeof item.url !== "string" || typeof item.text !== "string") {
+        throw new TypeMismatchError(location, "expected a URL source with a URL and text");
       }
     });
   }
@@ -586,6 +590,12 @@ function validateKnownObject(
       if (reason.type !== "plain_text" || typeof reason.text !== "string") {
         throw new TypeMismatchError(location, "expected plain text");
       }
+      if (reason.emoji !== undefined && typeof reason.emoji !== "boolean") {
+        throw new TypeMismatchError(child(location, "emoji"), "expected a boolean");
+      }
+      if (reason.verbatim !== undefined) {
+        throw new TypeMismatchError(child(location, "verbatim"), "verbatim is only valid for mrkdwn");
+      }
       length(reason.text, child(location, "text"), limits.text.min_length, limits.element.disabled_reason.max_length);
     }
   }
@@ -716,6 +726,11 @@ function validateKnownObject(
       }
       break;
     }
+    case "icon":
+      if (!isSlackIconName(object.name)) {
+        throw new TypeMismatchError(child(path, "name"), "unknown Slack icon");
+      }
+      break;
     case "icon_button":
       if (object.icon !== "trash") {
         throw new TypeMismatchError(child(path, "icon"), "expected trash");
@@ -836,6 +851,9 @@ function validateKnownObject(
       break;
     case "static_select":
     case "multi_static_select":
+      if (object.type === "static_select" && object.initial_option !== undefined) {
+        validateOptionEntry(object.initial_option, child(path, "initial_option"));
+      }
       if (object.type === "static_select" && object.show_search_input !== undefined && typeof object.show_search_input !== "boolean") {
         throw new TypeMismatchError(child(path, "show_search_input"), "expected a boolean");
       }
