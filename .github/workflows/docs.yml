@@ -169,6 +169,8 @@ jobs:
         with:
           ghc-version: "9.6.7"
           cabal-version: "3.16.1.0"
+          # The explicit update below must run only once per job.
+          cabal-update: false
 
       - name: Resolve Haskell documentation dependencies
         working-directory: haskell
