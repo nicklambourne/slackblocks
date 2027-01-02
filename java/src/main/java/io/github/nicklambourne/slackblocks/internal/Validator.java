@@ -2,6 +2,7 @@ package io.github.nicklambourne.slackblocks.internal;
 
 import io.github.nicklambourne.slackblocks.ErrorCategory;
 import io.github.nicklambourne.slackblocks.ValidationException;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -1814,7 +1815,8 @@ public final class Validator {
 
   private static List<?> compositeChildren(Map<String, Object> value, boolean includeFallback) {
     String type = objectType(value);
-    if (type.equals("container")) return listAt(value.get("child_blocks"), "child_blocks");
+    if (type.equals("container"))
+      return Collections.unmodifiableList(listAt(value.get("child_blocks"), "child_blocks"));
     if (!type.equals("layout")) return List.of();
     List<Object> result = new java.util.ArrayList<>();
     for (Object row : listAt(value.get("rows"), "rows"))
@@ -1822,7 +1824,7 @@ public final class Validator {
         result.add(objectAt(item, "item").get("block"));
     if (includeFallback && value.containsKey("fallback"))
       result.addAll(listAt(value.get("fallback"), "fallback"));
-    return result;
+    return Collections.unmodifiableList(result);
   }
 
   private static void validateCompositeDepth(

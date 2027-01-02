@@ -1,9 +1,16 @@
-// Checks for type-less composition objects, shared by their factories and by
+// Checks for composition objects, shared by their factories and by
 // the raw-JSON walker, which reaches them through their typed parents.
+import vocabulary from "../../spec/vocabulary.json" with { type: "json" };
 import limits from "../../spec/limits.json" with { type: "json" };
 
 import { LengthError, TypeMismatchError } from "./errors.js";
 import type { JsonObject, JsonValue } from "./types.js";
+
+const SLACK_ICON_NAMES = new Set(vocabulary.slack_icon_names);
+
+export function isSlackIconName(name: unknown): boolean {
+  return typeof name === "string" && SLACK_ICON_NAMES.has(name);
+}
 
 const CONVERSATION_FILTER_INCLUDES = new Set(["im", "mpim", "private", "public"]);
 
