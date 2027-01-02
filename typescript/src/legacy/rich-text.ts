@@ -191,7 +191,7 @@ export function richTextList(
     style: "bullet" | "ordered";
     /** Nesting depth. */
     indent?: number;
-    /** Starting number for an ordered list. */
+    /** Number of items to skip before numbering an ordered list. Use 2 to start at 3. */
     offset?: number;
     /** Integer border switch. Use 0 to hide the border or 1 to show it. */
     border?: number;
