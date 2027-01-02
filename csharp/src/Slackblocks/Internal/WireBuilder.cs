@@ -23,7 +23,16 @@ internal sealed class WireBuilder
         this.name = name;
         if (wireType.Length > 0)
         {
-            values["type"] = wireType;
+            if (name.EndsWith("CitationDetails", StringComparison.Ordinal))
+            {
+                named.Add("citation_type");
+                named.Add("type");
+                values["citation_type"] = wireType;
+            }
+            else
+            {
+                values["type"] = wireType;
+            }
         }
     }
 

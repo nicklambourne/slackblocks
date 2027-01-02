@@ -1,0 +1,9 @@
+{
+  "type": "citation",
+  "url": "https://docs.slack.dev/",
+  "text": "Developer documentation",
+  "details": {
+    "citation_type": "file",
+    "file_id": "F12345678"
+  }
+}

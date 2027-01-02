@@ -377,6 +377,42 @@ internal static class SlackLimits
     /// <summary><c>rich_text.channel.tab_id.min_length</c></summary>
     public const int RichTextChannelTabIdMinLength = 1;
 
+    /// <summary><c>rich_text.citation.app_icon_url.min_length</c></summary>
+    public const int RichTextCitationAppIconUrlMinLength = 1;
+
+    /// <summary><c>rich_text.citation.app_name.min_length</c></summary>
+    public const int RichTextCitationAppNameMinLength = 1;
+
+    /// <summary><c>rich_text.citation.channel.min_length</c></summary>
+    public const int RichTextCitationChannelMinLength = 1;
+
+    /// <summary><c>rich_text.citation.descriptor.min_length</c></summary>
+    public const int RichTextCitationDescriptorMinLength = 1;
+
+    /// <summary><c>rich_text.citation.display_name.min_length</c></summary>
+    public const int RichTextCitationDisplayNameMinLength = 1;
+
+    /// <summary><c>rich_text.citation.file_id.min_length</c></summary>
+    public const int RichTextCitationFileIdMinLength = 1;
+
+    /// <summary><c>rich_text.citation.memory_id.min_length</c></summary>
+    public const int RichTextCitationMemoryIdMinLength = 1;
+
+    /// <summary><c>rich_text.citation.message_ts.min_length</c></summary>
+    public const int RichTextCitationMessageTsMinLength = 1;
+
+    /// <summary><c>rich_text.citation.snippet.min_length</c></summary>
+    public const int RichTextCitationSnippetMinLength = 1;
+
+    /// <summary><c>rich_text.citation.text.min_length</c></summary>
+    public const int RichTextCitationTextMinLength = 1;
+
+    /// <summary><c>rich_text.citation.title.min_length</c></summary>
+    public const int RichTextCitationTitleMinLength = 1;
+
+    /// <summary><c>rich_text.citation.url.min_length</c></summary>
+    public const int RichTextCitationUrlMinLength = 1;
+
     /// <summary><c>rich_text.color.value.min_length</c></summary>
     public const int RichTextColorValueMinLength = 1;
 

@@ -60,7 +60,7 @@ final class Rules
         if ($value instanceof S\RichTextCodeBlock) {
             foreach ($wire->elements as $index => $element) {
                 $styledEmoji = $element->type === 'emoji' && isset($element->style);
-                if (in_array($element->type, ['date', 'color', 'file', 'canvas_message_unfurl'], true) || $styledEmoji) {
+                if (in_array($element->type, ['date', 'color', 'file', 'citation', 'canvas_message_unfurl'], true) || $styledEmoji) {
                     Validator::fail(C::TypeMismatch, $path . '.elements[' . $index . ']', 'this inline element is not allowed in preformatted text');
                 }
             }
@@ -506,7 +506,7 @@ final class Rules
                         $sections = $element instanceof S\RichTextList ? $element->elements : [$element];
                         foreach ($sections as $section) {
                             foreach (($section instanceof S\RichTextSection || $section instanceof S\RichTextQuote || $section instanceof S\RichTextCodeBlock) ? $section->elements : [] as $inline) {
-                                if ($inline instanceof S\RichTextText || $inline instanceof S\RichTextLink || $inline instanceof S\RichTextFile) {
+                                if ($inline instanceof S\RichTextText || $inline instanceof S\RichTextLink || $inline instanceof S\RichTextFile || $inline instanceof S\RichTextCitation) {
                                     $total += Json::length($inline->text ?? '', 'text');
                                 }
                             }

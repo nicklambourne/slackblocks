@@ -25,7 +25,7 @@ public final class BuilderState {
   public BuilderState(String name, String type) {
     this.name = name;
     if (!type.isEmpty()) {
-      values.put("type", type);
+      values.put(name.endsWith("CitationDetails") ? "citation_type" : "type", type);
     }
   }
 

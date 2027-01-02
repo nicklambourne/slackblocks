@@ -112,6 +112,7 @@ defmodule Slackblocks.Types do
           | Slackblocks.RichText.Text.t()
           | Slackblocks.RichText.User.t()
           | Slackblocks.RichText.UserGroup.t()
+          | Slackblocks.RichText.Citation.t()
   @type layout_child ::
           Slackblocks.Blocks.Actions.t()
           | Slackblocks.Blocks.Alert.t()
@@ -147,6 +148,12 @@ defmodule Slackblocks.Types do
           | Slackblocks.Blocks.Section.t()
           | Slackblocks.Blocks.Table.t()
           | Slackblocks.Blocks.Video.t()
+  @type citation_details ::
+          Slackblocks.RichText.FileCitationDetails.t()
+          | Slackblocks.RichText.ExternalCitationDetails.t()
+          | Slackblocks.RichText.WebCitationDetails.t()
+          | Slackblocks.RichText.MessageCitationDetails.t()
+          | Slackblocks.RichText.MemoryCitationDetails.t()
   @type alert_level :: :default | :info | :warning | :error | :success
   @type container_width :: :narrow | :standard | :wide | :full
   @type task_status :: :pending | :in_progress | :complete | :error

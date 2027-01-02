@@ -4,6 +4,122 @@ defmodule Slackblocks.Test.ValidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"rich_text/citation_memory_full",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details: RichText.MemoryCitationDetails.new!(memory_id: "M12345678"),
+           index: 2,
+           from_llm: false,
+           is_slack_url: false
+         )
+       end},
+      {"rich_text/citation_memory_minimal",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details: RichText.MemoryCitationDetails.new!(memory_id: "M12345678")
+         )
+       end},
+      {"rich_text/citation_message_full",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details:
+             RichText.MessageCitationDetails.new!(
+               channel: "C12345678",
+               message_ts: "1701000042.010000"
+             ),
+           index: -1,
+           from_llm: false,
+           is_slack_url: true
+         )
+       end},
+      {"rich_text/citation_message_minimal",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details:
+             RichText.MessageCitationDetails.new!(
+               channel: "C12345678",
+               message_ts: "1701000042.010000"
+             )
+         )
+       end},
+      {"rich_text/citation_web_full",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details:
+             RichText.WebCitationDetails.new!(
+               display_name: "Slack",
+               title: "Guide",
+               snippet: "Read the guide"
+             ),
+           index: 1.5,
+           from_llm: false,
+           is_slack_url: false
+         )
+       end},
+      {"rich_text/citation_web_minimal",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details: RichText.WebCitationDetails.new!(display_name: "Slack")
+         )
+       end},
+      {"rich_text/citation_external_full",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details:
+             RichText.ExternalCitationDetails.new!(
+               app_name: "Docs",
+               app_icon_url: "https://example.com/icon.png"
+             ),
+           index: 1,
+           from_llm: false,
+           is_slack_url: false
+         )
+       end},
+      {"rich_text/citation_external_minimal",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details:
+             RichText.ExternalCitationDetails.new!(
+               app_name: "Docs",
+               app_icon_url: "https://example.com/icon.png"
+             )
+         )
+       end},
+      {"rich_text/citation_file_full",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details: RichText.FileCitationDetails.new!(file_id: "F12345678", descriptor: "Brief"),
+           index: 0,
+           from_llm: false,
+           is_slack_url: false
+         )
+       end},
+      {"rich_text/citation_file_minimal",
+       fn ->
+         RichText.Citation.new!(
+           url: "https://docs.slack.dev/",
+           text: "Developer documentation",
+           details: RichText.FileCitationDetails.new!(file_id: "F12345678")
+         )
+       end},
       {"rich_text/link_content_style",
        fn ->
          RichText.Link.new!(

@@ -30,6 +30,7 @@ var markers = map[string]marker{
 	"DataTableCell":          {name: "DataTableCell", method: "slackblocksDataTableCell", description: "DataTableCell is raw text, a raw number, or a rich text block that can appear as a data table cell."},
 	"Chart":                  {name: "Chart", method: "slackblocksChart", description: "Chart is a pie, bar, area, or line chart that a data visualization block can display."},
 	"RichTextBlockElement":   {name: "RichTextBlockElement", method: "slackblocksRichTextBlockElement", description: "RichTextBlockElement is a section, list, preformatted block, or quote inside a rich text block."},
+	"CitationDetails":        {name: "CitationDetails", method: "slackblocksCitationDetails", description: "CitationDetails identifies one of the five supported citation sources."},
 	"RichTextSectionElement": {name: "RichTextSectionElement", method: "slackblocksRichTextSectionElement", description: "RichTextSectionElement is an inline element for a rich text section or quote. Preformatted text accepts a narrower set."},
 	"Text":                   {name: "TextObject", method: "slackblocksTextObject", description: "TextObject is a plain_text or mrkdwn text composition object."},
 }

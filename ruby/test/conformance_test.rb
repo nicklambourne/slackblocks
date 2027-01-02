@@ -40,7 +40,7 @@ class FixtureDriver
     fields = spec.fetch("fields").to_h { |field| [field.fetch("wire"), field] }
     kwargs = {}
     json.each do |wire, value|
-      next if wire == "type" && value == spec.fetch("wireType")
+      next if wire == spec.fetch("discriminator", "type") && value == spec.fetch("wireType")
 
       field = fields[wire]
       raise "Unmapped field #{type_name}.#{wire} at #{path}" unless field
@@ -59,9 +59,9 @@ class FixtureDriver
   def resolve(json, expected, path)
     return expected if expected && @types.key?(expected)
 
-    wire = json["type"]
+    wire = json[(expected == "CitationDetails") ? "citation_type" : "type"]
     candidates = @types.values.select do |entry|
-      next false unless entry.fetch("wireType") == wire
+      next false unless entry.fetch("wireType") == wire && entry.fetch("discriminator", "type") == ((expected == "CitationDetails") ? "citation_type" : "type")
 
       expected.nil? || Slackblocks.const_get(entry.fetch("name")).ancestors.include?(Slackblocks.const_get(expected))
     end.map { |entry| entry.fetch("name") }

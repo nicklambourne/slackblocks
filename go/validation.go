@@ -10,7 +10,8 @@ import (
 )
 
 var requiredFields = map[string][]string{
-	"color": {"value"}, "rich_text_file": {"file_id"}, "canvas_message_unfurl": {"root_message_ts", "root_message_channel"},
+	"citation": {"url", "text", "details"},
+	"color":    {"value"}, "rich_text_file": {"file_id"}, "canvas_message_unfurl": {"root_message_ts", "root_message_channel"},
 	"date":                   {"timestamp", "format"},
 	"actions":                {"elements"},
 	"alert":                  {"text"},
@@ -143,8 +144,76 @@ func stringSet(values ...string) map[string]bool {
 // Validate recursively checks a Slack wire object.
 func Validate(object Object) error { return validateObject(object, "") }
 
+func validateCitationDetails(object Object, path string, expected string) error {
+	tag, _ := object["citation_type"].(string)
+	_, hasType := object["type"]
+	if hasType || (expected != "" && expected != tag) {
+		return validationError(TypeMismatch, child(path, "citation_type"), "expected a citation source")
+	}
+	for _, key := range []string{"url", "text"} {
+		if _, present := object[key]; present {
+			return validationError(TypeMismatch, child(path, key), "field belongs on the citation")
+		}
+	}
+	var required, optional []string
+	for _, source := range []struct {
+		tag                string
+		required, optional []string
+	}{
+		{"file", []string{"file_id"}, []string{"descriptor"}},
+		{"external", []string{"app_name", "app_icon_url"}, nil},
+		{"web", []string{"display_name"}, []string{"title", "snippet"}},
+		{"message", []string{"channel", "message_ts"}, nil},
+		{"memory", []string{"memory_id"}, nil},
+	} {
+		if source.tag == tag {
+			required, optional = source.required, source.optional
+			continue
+		}
+		for _, key := range append(source.required, source.optional...) {
+			if _, present := object[key]; present {
+				return validationError(TypeMismatch, child(path, key), "field belongs to a different citation source")
+			}
+		}
+	}
+	if required == nil {
+		return validationError(TypeMismatch, child(path, "citation_type"), "expected a citation source")
+	}
+	return citationStrings(object, path, required, optional)
+}
+
+func citationStrings(object Object, path string, required, optional []string) error {
+	for i, key := range append(required, optional...) {
+		raw, ok := object[key]
+		if !ok {
+			if i < len(required) {
+				return validationError(MissingRequired, child(path, key), "required field is missing")
+			}
+			continue
+		}
+		text, ok := raw.(string)
+		if !ok {
+			return validationError(TypeMismatch, child(path, key), "expected a string")
+		}
+		if err := stringLength(text, child(path, key), 1, 0); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
 func validateBuilder(name string, object Object) error {
 	switch name {
+	case "FileCitationDetails":
+		return validateCitationDetails(object, name, "file")
+	case "ExternalCitationDetails":
+		return validateCitationDetails(object, name, "external")
+	case "WebCitationDetails":
+		return validateCitationDetails(object, name, "web")
+	case "MessageCitationDetails":
+		return validateCitationDetails(object, name, "message")
+	case "MemoryCitationDetails":
+		return validateCitationDetails(object, name, "memory")
 	case "LayoutRow":
 		return validateLayoutRow(object, name)
 	case "LayoutItem":
@@ -361,12 +430,39 @@ func validateObjectContext(object Object, path string, inline bool) error {
 				return err
 			}
 			kind := objectType(element)
-			if kind == "date" || kind == "color" || kind == "file" || kind == "canvas_message_unfurl" || (kind == "emoji" && element["style"] != nil) {
+			if kind == "date" || kind == "color" || kind == "file" || kind == "citation" || kind == "canvas_message_unfurl" || (kind == "emoji" && element["style"] != nil) {
 				return validationError(TypeMismatch, location, "inline elements require a rich text section or quote")
 			}
 		}
 	}
 	switch typeName {
+	case "citation":
+		if path != "" && !inline {
+			return validationError(TypeMismatch, path, "citations require a rich text section or quote")
+		}
+		if err := citationStrings(object, path, []string{"url", "text"}, nil); err != nil {
+			return err
+		}
+		details, ok := object["details"].(Object)
+		if !ok {
+			return validationError(TypeMismatch, child(path, "details"), "expected a citation source")
+		}
+		if err := validateCitationDetails(details, child(path, "details"), ""); err != nil {
+			return err
+		}
+		if raw, ok := object["index"]; ok {
+			n, valid := number(raw)
+			if !valid || math.IsNaN(n) || math.IsInf(n, 0) {
+				return validationError(TypeMismatch, child(path, "index"), "expected a finite number")
+			}
+		}
+		for _, key := range []string{"from_llm", "is_slack_url"} {
+			if raw, ok := object[key]; ok {
+				if _, ok := raw.(bool); !ok {
+					return validationError(TypeMismatch, child(path, key), "expected a boolean")
+				}
+			}
+		}
 	case "color", "rich_text_file", "canvas_message_unfurl":
 		fields := []string{"value"}
 		if typeName == "rich_text_file" {
@@ -1695,7 +1791,7 @@ func textCharacterCount(value any) int {
 	switch typed := value.(type) {
 	case Object:
 		switch objectType(typed) {
-		case "raw_text", "raw_number", "text", "link", "file":
+		case "raw_text", "raw_number", "text", "link", "file", "citation":
 			text, _ := typed["text"].(string)
 			return utf8.RuneCountInString(text)
 		case "rich_text", "rich_text_section", "rich_text_list", "rich_text_quote", "rich_text_preformatted":

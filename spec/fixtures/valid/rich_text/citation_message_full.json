@@ -1,0 +1,13 @@
+{
+  "type": "citation",
+  "url": "https://docs.slack.dev/",
+  "text": "Developer documentation",
+  "details": {
+    "citation_type": "message",
+    "channel": "C12345678",
+    "message_ts": "1701000042.010000"
+  },
+  "index": -1,
+  "from_llm": false,
+  "is_slack_url": true
+}

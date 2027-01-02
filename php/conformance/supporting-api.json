@@ -2,10 +2,12 @@
   "Accordion": "Expands collapsible containers, exercised in NativeTest.",
   "AccordionSection": "Creates a modeled container, exercised in NativeTest.",
   "AlertLevel": "Native backed vocabulary enum; represented by its owning capability.",
+  "AuthProviderFallback": "Native closed older-client auth-provider fallback role; checked ingress and typed native child constructors reject unsupported blocks.",
   "Block": "Native role interface; concrete values have capabilities.",
   "Builder": "Preview URL utility exercised in NativeTest.",
   "ButtonStyle": "Native backed vocabulary enum; represented by its owning capability.",
   "Chart": "Native role interface; concrete values have capabilities.",
+  "CitationDetails": "Native role interface; concrete values have capabilities.",
   "Color": "String conveniences exercised in NativeTest.",
   "ColumnAlign": "Native backed vocabulary enum; represented by its owning capability.",
   "ContainerWidth": "Native backed vocabulary enum; represented by its owning capability.",
@@ -33,6 +35,5 @@
   "Text": "Native role interface; concrete values have capabilities.",
   "ValidationError": "Categorized exception, not a payload.",
   "Value": "Abstract immutable base; concrete subclasses are capability producers.",
-  "Version": "Package/spec metadata, not a payload.",
-  "AuthProviderFallback": "Native closed older-client auth-provider fallback role; checked ingress and typed native child constructors reject unsupported blocks."
+  "Version": "Package/spec metadata, not a payload."
 }

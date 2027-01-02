@@ -13,6 +13,18 @@ final class InvalidConstructions
     public static function all(): array
     {
         return [
+            "rich-text-citation-memory-id-empty" => static fn(): S\Value => new S\RichTextCitation(url: "https://docs.slack.dev/", text: "Developer documentation", details: new S\MemoryCitationDetails(memoryId: "")),
+            "rich-text-citation-message-ts-empty" => static fn(): S\Value => new S\RichTextCitation(url: "https://docs.slack.dev/", text: "Developer documentation", details: new S\MessageCitationDetails(channel: "C12345678", messageTs: "")),
+            "rich-text-citation-channel-empty" => static fn(): S\Value => new S\RichTextCitation(url: "https://docs.slack.dev/", text: "Developer documentation", details: new S\MessageCitationDetails(channel: "", messageTs: "1701000042.010000")),
+            "rich-text-citation-text-empty" => static fn(): S\Value => new S\RichTextCitation(url: "https://docs.slack.dev/", text: "", details: new S\WebCitationDetails(displayName: "Slack", title: "Guide", snippet: "Read the guide")),
+            "rich-text-citation-url-empty" => static fn(): S\Value => new S\RichTextCitation(url: "", text: "Developer documentation", details: new S\WebCitationDetails(displayName: "Slack", title: "Guide", snippet: "Read the guide")),
+            "rich-text-citation-snippet-empty" => static fn(): S\Value => new S\RichTextCitation(url: "https://docs.slack.dev/", text: "Developer documentation", details: new S\WebCitationDetails(displayName: "Slack", title: "Guide", snippet: "")),
+            "rich-text-citation-title-empty" => static fn(): S\Value => new S\RichTextCitation(url: "https://docs.slack.dev/", text: "Developer documentation", details: new S\WebCitationDetails(displayName: "Slack", title: "", snippet: "Read the guide")),
+            "rich-text-citation-display-name-empty" => static fn(): S\Value => new S\RichTextCitation(url: "https://docs.slack.dev/", text: "Developer documentation", details: new S\WebCitationDetails(displayName: "", title: "Guide", snippet: "Read the guide")),
+            "rich-text-citation-app-icon-url-empty" => static fn(): S\Value => new S\RichTextCitation(url: "https://docs.slack.dev/", text: "Developer documentation", details: new S\ExternalCitationDetails(appName: "Docs", appIconUrl: "")),
+            "rich-text-citation-app-name-empty" => static fn(): S\Value => new S\RichTextCitation(url: "https://docs.slack.dev/", text: "Developer documentation", details: new S\ExternalCitationDetails(appName: "", appIconUrl: "https://example.com/icon.png")),
+            "rich-text-citation-descriptor-empty" => static fn(): S\Value => new S\RichTextCitation(url: "https://docs.slack.dev/", text: "Developer documentation", details: new S\FileCitationDetails(fileId: "F12345678", descriptor: "")),
+            "rich-text-citation-file-id-empty" => static fn(): S\Value => new S\RichTextCitation(url: "https://docs.slack.dev/", text: "Developer documentation", details: new S\FileCitationDetails(fileId: "", descriptor: "Brief")),
             'disabled-reason-too-long' => static fn(): S\Value => new S\ButtonElement(text: "Approve", disabled: true, disabledReason: str_repeat("😀", 151)),
             'disabled-reason-false' => static fn(): S\Value => new S\ButtonElement(text: "Approve", disabled: false, disabledReason: "Pending"),
             'disabled-reason-missing-flag' => static fn(): S\Value => new S\ButtonElement(text: "Approve", disabledReason: "Pending"),

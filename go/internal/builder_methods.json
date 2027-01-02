@@ -220,6 +220,10 @@
 		"Disabled",
 		"DisabledReason"
 	],
+	"NewExternalCitationDetails": [
+		"AppName",
+		"AppIconURL"
+	],
 	"NewExternalMultiSelect": [
 		"ActionID",
 		"MinQueryLength",
@@ -257,6 +261,10 @@
 		"ExternalID",
 		"Source",
 		"BlockID"
+	],
+	"NewFileCitationDetails": [
+		"FileID",
+		"Descriptor"
 	],
 	"NewFileInput": [
 		"ActionID",
@@ -338,6 +346,9 @@
 		"Text",
 		"BlockID"
 	],
+	"NewMemoryCitationDetails": [
+		"MemoryID"
+	],
 	"NewMessage": [
 		"Channel",
 		"Blocks",
@@ -347,6 +358,10 @@
 		"UnfurlLinks",
 		"UnfurlMedia",
 		"Metadata"
+	],
+	"NewMessageCitationDetails": [
+		"Channel",
+		"MessageTS"
 	],
 	"NewMessageResponse": [
 		"Blocks",
@@ -454,6 +469,14 @@
 		"ChannelID",
 		"Style",
 		"TabID"
+	],
+	"NewRichTextCitation": [
+		"URL",
+		"Text",
+		"Details",
+		"Index",
+		"FromLLM",
+		"IsSlackURL"
 	],
 	"NewRichTextCodeBlock": [
 		"Elements",
@@ -632,6 +655,11 @@
 		"ProviderIconURL",
 		"ProviderName",
 		"TitleURL"
+	],
+	"NewWebCitationDetails": [
+		"DisplayName",
+		"Title",
+		"Snippet"
 	],
 	"NewWebhookMessage": [
 		"Blocks",

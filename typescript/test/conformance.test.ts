@@ -367,6 +367,16 @@ function constructFixture(id: string, expected: FixtureInput): unknown {
   if (id === "blocks/task_icon") return api.TaskCardBlock().taskId("read").title("Read").status("complete").icon(api.slackIcon("book")).hideTitle(false).sources(api.urlSource({ url: "https://docs.slack.dev/", text: "Docs" })).blockId("task").build();
   if (id === "rich_text/text_content_style") return api.RichText().text("Sample").style({ underline: true, highlight: true, clientHighlight: false, unlink: false, code: false }).build();
   if (id === "rich_text/link_content_style") return api.RichTextLink().url("https://example.com").style({ underline: true, highlight: true, clientHighlight: false, unlink: false, code: false }).build();
+  if (id === "rich_text/citation_file_minimal") return api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "file", fileId: "F12345678"}).build();
+  if (id === "rich_text/citation_file_full") return api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "file", fileId: "F12345678", descriptor: "Brief"}).index(0).fromLlm(false).isSlackUrl(false).build();
+  if (id === "rich_text/citation_external_minimal") return api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "external", appName: "Docs", appIconUrl: "https://example.com/icon.png"}).build();
+  if (id === "rich_text/citation_external_full") return api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "external", appName: "Docs", appIconUrl: "https://example.com/icon.png"}).index(1).fromLlm(false).isSlackUrl(false).build();
+  if (id === "rich_text/citation_web_minimal") return api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "web", displayName: "Slack"}).build();
+  if (id === "rich_text/citation_web_full") return api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "web", displayName: "Slack", title: "Guide", snippet: "Read the guide"}).index(1.5).fromLlm(false).isSlackUrl(false).build();
+  if (id === "rich_text/citation_message_minimal") return api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "message", channel: "C12345678", messageTs: "1701000042.010000"}).build();
+  if (id === "rich_text/citation_message_full") return api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "message", channel: "C12345678", messageTs: "1701000042.010000"}).index(-1).fromLlm(false).isSlackUrl(true).build();
+  if (id === "rich_text/citation_memory_minimal") return api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "memory", memoryId: "M12345678"}).build();
+  if (id === "rich_text/citation_memory_full") return api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "memory", memoryId: "M12345678"}).index(2).fromLlm(false).isSlackUrl(false).build();
   if (id === "elements/button_agent_prompt") return api.Button().text("Summarize").agentPrompt("Summarize this incident.").build();
   if (id === "elements/button_agent_prompt_display") return api.Button().text("Summarize").actionId("summarize").agentPrompt("Summarize this incident.").agentPromptDisplay("x".repeat(80)).build();
   if (id === "elements/button_agent_prompt_at_limit") return api.Button().text("Summarize").agentPrompt("😀".repeat(4000)).build();
@@ -552,6 +562,18 @@ const invalidCases: Record<string, () => unknown> = {
   "rich-text-canvas-message-unfurl-root-message-channel-empty": () => richTextCanvasMessageUnfurl({rootMessageTs: "1797026400.123456", rootMessageChannel: ""}),
   "rich-text-canvas-message-unfurl-preformatted": () => richTextCodeBlock([richTextCanvasMessageUnfurl({rootMessageTs: "1797026400.123456", rootMessageChannel: "C12345678"})]),
   "rich-text-file-text-empty": () => richTextFile({fileId: "F12345678", text: ""}),
+  "rich-text-citation-file-id-empty": () => api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "file", fileId: "", descriptor: "Brief"}).build(),
+  "rich-text-citation-descriptor-empty": () => api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "file", fileId: "F12345678", descriptor: ""}).build(),
+  "rich-text-citation-app-name-empty": () => api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "external", appName: "", appIconUrl: "https://example.com/icon.png"}).build(),
+  "rich-text-citation-app-icon-url-empty": () => api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "external", appName: "Docs", appIconUrl: ""}).build(),
+  "rich-text-citation-display-name-empty": () => api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "web", displayName: "", title: "Guide", snippet: "Read the guide"}).build(),
+  "rich-text-citation-title-empty": () => api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "web", displayName: "Slack", title: "", snippet: "Read the guide"}).build(),
+  "rich-text-citation-snippet-empty": () => api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "web", displayName: "Slack", title: "Guide", snippet: ""}).build(),
+  "rich-text-citation-url-empty": () => api.RichTextCitation().url("").text("Developer documentation").details({citationType: "web", displayName: "Slack", title: "Guide", snippet: "Read the guide"}).build(),
+  "rich-text-citation-text-empty": () => api.RichTextCitation().url("https://docs.slack.dev/").text("").details({citationType: "web", displayName: "Slack", title: "Guide", snippet: "Read the guide"}).build(),
+  "rich-text-citation-channel-empty": () => api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "message", channel: "", messageTs: "1701000042.010000"}).build(),
+  "rich-text-citation-message-ts-empty": () => api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "message", channel: "C12345678", messageTs: ""}).build(),
+  "rich-text-citation-memory-id-empty": () => api.RichTextCitation().url("https://docs.slack.dev/").text("Developer documentation").details({citationType: "memory", memoryId: ""}).build(),
   "rich-text-file-url-empty": () => richTextFile({fileId: "F12345678", url: ""}),
   "text-empty": () => plainText(""),
   "text-too-long": () => plainText("x".repeat(3001)),
@@ -1368,6 +1390,7 @@ const CAPABILITY_BY_FACTORY: Record<string, string> = {
   richTextChannel: "rich_text.channel",
   richTextCodeBlock: "rich_text.code_block",
   richTextEmoji: "rich_text.emoji",
+  richTextCitation: "rich_text.citation",
   richTextDate: "rich_text.date",
   richTextColor: "rich_text.color",
   richTextFile: "rich_text.file",

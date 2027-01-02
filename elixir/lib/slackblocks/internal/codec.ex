@@ -5,6 +5,7 @@ defmodule Slackblocks.Internal.Codec do
   import Value, only: [fail: 3]
 
   @selectors %{
+    citation_details: "CitationDetails",
     block: "Block",
     element: "Element",
     text: "Text",
@@ -37,7 +38,7 @@ defmodule Slackblocks.Internal.Codec do
     base =
       if schema.wire == "" or (schema.name == "TaskCardBlock" and context == :plan),
         do: %{},
-        else: %{"type" => schema.wire}
+        else: %{Map.get(schema, :discriminator, "type") => schema.wire}
 
     wire =
       Enum.reduce(schema.fields, base, fn field, acc ->
@@ -250,15 +251,16 @@ defmodule Slackblocks.Internal.Codec do
     Enum.each(Map.keys(input), &string!(&1, path))
     module = select(selector, input, path)
     schema = Schema.model(module)
-    allowed = Enum.map(schema.fields, & &1.wire) ++ if(schema.wire == "", do: [], else: ["type"])
+    tag = Map.get(schema, :discriminator, "type")
+    allowed = Enum.map(schema.fields, & &1.wire) ++ if(schema.wire == "", do: [], else: [tag])
 
     case Enum.find(Enum.sort(Map.keys(input)), &(&1 not in allowed)) do
       nil -> :ok
       key -> fail(:invalid_usage, path ++ [key], "unknown wire field")
     end
 
-    if schema.wire != "" and Map.get(input, "type") != schema.wire,
-      do: fail(:type_mismatch, path ++ ["type"], "incorrect discriminator")
+    if schema.wire != "" and Map.get(input, tag) != schema.wire,
+      do: fail(:type_mismatch, path ++ [tag], "incorrect discriminator")
 
     fields =
       Enum.map(schema.fields, fn f ->
@@ -283,14 +285,18 @@ defmodule Slackblocks.Internal.Codec do
       Map.has_key?(@selectors, selector) ->
         members = Schema.roles()[@selectors[selector]]
 
-        Enum.find(members, &(Schema.model(&1).wire == input["type"])) ||
+        Enum.find(
+          members,
+          &(Schema.model(&1).wire == input[Map.get(Schema.model(&1), :discriminator, "type")])
+        ) ||
           fail(:type_mismatch, path ++ ["type"], "unknown role discriminator")
 
       is_binary(selector) ->
         Enum.find(
           Map.keys(Schema.models()),
           &(Schema.model(&1).name == selector or
-              (selector in Schema.model(&1).roles and Schema.model(&1).wire == input["type"]))
+              (selector in Schema.model(&1).roles and
+                 Schema.model(&1).wire == input[Map.get(Schema.model(&1), :discriminator, "type")]))
         ) || fail(:type_mismatch, path, "unknown child type")
 
       true ->

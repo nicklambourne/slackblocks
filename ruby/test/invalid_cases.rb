@@ -10,6 +10,18 @@ module InvalidCases
     rich-text-canvas-message-unfurl-root-message-channel-empty
     rich-text-canvas-message-unfurl-preformatted
     rich-text-file-text-empty
+    rich-text-citation-file-id-empty
+    rich-text-citation-descriptor-empty
+    rich-text-citation-app-name-empty
+    rich-text-citation-app-icon-url-empty
+    rich-text-citation-display-name-empty
+    rich-text-citation-title-empty
+    rich-text-citation-snippet-empty
+    rich-text-citation-url-empty
+    rich-text-citation-text-empty
+    rich-text-citation-channel-empty
+    rich-text-citation-message-ts-empty
+    rich-text-citation-memory-id-empty
     rich-text-file-url-empty
 
     rich-text-date-format-empty
@@ -294,6 +306,18 @@ module InvalidCases
     when "rich-text-canvas-message-unfurl-root-message-channel-empty" then invalid_case("RichTextCanvasMessageUnfurl", {"type" => "canvas_message_unfurl", "root_message_ts" => "1797026400.123456", "root_message_channel" => ""})
     when "rich-text-canvas-message-unfurl-preformatted" then invalid_case("RichTextCodeBlock", {"type" => "rich_text_preformatted", "elements" => [{"type" => "canvas_message_unfurl", "root_message_ts" => "1797026400.123456", "root_message_channel" => "C12345678"}]})
     when "rich-text-file-text-empty" then invalid_case("RichTextFile", {"type" => "file", "file_id" => "F12345678", "text" => ""})
+    when "rich-text-citation-file-id-empty" then invalid_case("RichTextCitation", {"type" => "citation", "url" => "https://docs.slack.dev/", "text" => "Developer documentation", "details" => {"citation_type" => "file", "file_id" => "", "descriptor" => "Brief"}})
+    when "rich-text-citation-descriptor-empty" then invalid_case("RichTextCitation", {"type" => "citation", "url" => "https://docs.slack.dev/", "text" => "Developer documentation", "details" => {"citation_type" => "file", "file_id" => "F12345678", "descriptor" => ""}})
+    when "rich-text-citation-app-name-empty" then invalid_case("RichTextCitation", {"type" => "citation", "url" => "https://docs.slack.dev/", "text" => "Developer documentation", "details" => {"citation_type" => "external", "app_name" => "", "app_icon_url" => "https://example.com/icon.png"}})
+    when "rich-text-citation-app-icon-url-empty" then invalid_case("RichTextCitation", {"type" => "citation", "url" => "https://docs.slack.dev/", "text" => "Developer documentation", "details" => {"citation_type" => "external", "app_name" => "Docs", "app_icon_url" => ""}})
+    when "rich-text-citation-display-name-empty" then invalid_case("RichTextCitation", {"type" => "citation", "url" => "https://docs.slack.dev/", "text" => "Developer documentation", "details" => {"citation_type" => "web", "display_name" => "", "title" => "Guide", "snippet" => "Read the guide"}})
+    when "rich-text-citation-title-empty" then invalid_case("RichTextCitation", {"type" => "citation", "url" => "https://docs.slack.dev/", "text" => "Developer documentation", "details" => {"citation_type" => "web", "display_name" => "Slack", "title" => "", "snippet" => "Read the guide"}})
+    when "rich-text-citation-snippet-empty" then invalid_case("RichTextCitation", {"type" => "citation", "url" => "https://docs.slack.dev/", "text" => "Developer documentation", "details" => {"citation_type" => "web", "display_name" => "Slack", "title" => "Guide", "snippet" => ""}})
+    when "rich-text-citation-url-empty" then invalid_case("RichTextCitation", {"type" => "citation", "url" => "", "text" => "Developer documentation", "details" => {"citation_type" => "web", "display_name" => "Slack", "title" => "Guide", "snippet" => "Read the guide"}})
+    when "rich-text-citation-text-empty" then invalid_case("RichTextCitation", {"type" => "citation", "url" => "https://docs.slack.dev/", "text" => "", "details" => {"citation_type" => "web", "display_name" => "Slack", "title" => "Guide", "snippet" => "Read the guide"}})
+    when "rich-text-citation-channel-empty" then invalid_case("RichTextCitation", {"type" => "citation", "url" => "https://docs.slack.dev/", "text" => "Developer documentation", "details" => {"citation_type" => "message", "channel" => "", "message_ts" => "1701000042.010000"}})
+    when "rich-text-citation-message-ts-empty" then invalid_case("RichTextCitation", {"type" => "citation", "url" => "https://docs.slack.dev/", "text" => "Developer documentation", "details" => {"citation_type" => "message", "channel" => "C12345678", "message_ts" => ""}})
+    when "rich-text-citation-memory-id-empty" then invalid_case("RichTextCitation", {"type" => "citation", "url" => "https://docs.slack.dev/", "text" => "Developer documentation", "details" => {"citation_type" => "memory", "memory_id" => ""}})
     when "rich-text-file-url-empty" then invalid_case("RichTextFile", {"type" => "file", "file_id" => "F12345678", "url" => ""})
 
     when "rich-text-date-format-empty" then invalid_case("RichTextDate", {"type" => "date", "timestamp" => 0, "format" => ""})

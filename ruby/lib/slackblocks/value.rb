@@ -197,7 +197,7 @@ module Slackblocks
         fail!("type-mismatch", "#{klass.name}.additional_fields", "expected a Hash") unless raw_extra.is_a?(Hash)
 
         normalized = json_value(raw_extra, "#{klass.name}.additional_fields")
-        reserved = fields.map { |field| field.fetch("wire") } + ["type"]
+        reserved = fields.map { |field| field.fetch("wire") } + ["type", discriminator(klass)]
         normalized.each_key do |key|
           fail!("invalid-usage", "#{klass.name}.#{key}", "field is reserved") if key.empty? || reserved.include?(key)
         end
@@ -224,10 +224,14 @@ module Slackblocks
       end
     end
 
+    def self.discriminator(klass)
+      klass.name.end_with?("CitationDetails") ? "citation_type" : "type"
+    end
+
     def self.wire(klass, values)
       # @type var wire: Hash[String, untyped]
       wire = {}
-      wire["type"] = klass::WIRE_TYPE.dup unless klass::WIRE_TYPE.empty?
+      wire[discriminator(klass)] = klass::WIRE_TYPE.dup unless klass::WIRE_TYPE.empty?
       klass::FIELD_SPECS.each do |field|
         value = values[field.fetch("name").to_sym]
         wire[field.fetch("wire").dup] = detach(value) unless value.nil?

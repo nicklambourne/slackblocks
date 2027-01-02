@@ -111,7 +111,7 @@ function textCharacterCount(value: JsonValue): number {
   }
   if (value !== null && typeof value === "object") {
     switch (value.type) {
-      case "raw_text": case "raw_number": case "text": case "link": case "file":
+      case "raw_text": case "raw_number": case "text": case "link": case "file": case "citation":
         return typeof value.text === "string" ? codePointLength(value.text) : 0;
       case "rich_text": case "rich_text_section": case "rich_text_list":
       case "rich_text_quote": case "rich_text_preformatted":
@@ -274,6 +274,7 @@ const REQUIRED_FIELDS: Record<string, readonly string[]> = {
   data_visualization: ["title", "chart"],
   color: ["value"],
   rich_text_file: ["file_id"],
+  citation: ["url", "text", "details"],
   canvas_message_unfurl: ["root_message_ts", "root_message_channel"],
   date: ["timestamp", "format"],
   emoji: ["name"],
@@ -495,11 +496,14 @@ function validateKnownObject(
   inline: boolean,
 ): void {
   const type = inline && object.type === "file" ? "rich_text_file" : object.type;
+  if (type === "citation" && path && !inline) {
+    throw new TypeMismatchError(path, "citations require a rich text section or quote");
+  }
   if ((type === "rich_text_preformatted" || type === "rich_text" || type === "rich_text_list") && Array.isArray(object.elements)) {
     object.elements.forEach((element, index) => {
       if (!element || typeof element !== "object" || Array.isArray(element)) return;
       const styledEmoji = element.type === "emoji" && element.style !== undefined;
-      if (["date", "color", "file", "canvas_message_unfurl"].includes(element.type as string) || styledEmoji) {
+      if (["date", "color", "file", "citation", "canvas_message_unfurl"].includes(element.type as string) || styledEmoji) {
         throw new TypeMismatchError(child(path, `elements[${index}]`), "inline elements require a rich text section or quote");
       }
     });
@@ -601,6 +605,45 @@ function validateKnownObject(
   }
 
   switch (type) {
+    case "citation": {
+      const detailsPath = child(path, "details");
+      const details = objectAt(object.details, detailsPath);
+      const required: Record<string, string[]> = {
+        file: ["file_id"], external: ["app_name", "app_icon_url"],
+        web: ["display_name"], message: ["channel", "message_ts"], memory: ["memory_id"],
+      };
+      const tag = details.citation_type;
+      if (typeof tag !== "string" || !Object.hasOwn(required, tag) || details.type !== undefined) {
+        throw new TypeMismatchError(detailsPath, "expected a citation source");
+      }
+      for (const field of required[tag]!) {
+        if (details[field] === undefined) throw new MissingRequiredError(detailsPath, "expected " + field);
+      }
+      const optional: Record<string, string[]> = {file: ["descriptor"], web: ["title", "snippet"]};
+      const allowed = [...required[tag]!, ...(optional[tag] ?? [])];
+      for (const [key, value] of Object.entries(details)) {
+        if (!Object.hasOwn(limits.rich_text.citation, key)) continue;
+        const location = child(detailsPath, key);
+        if (!allowed.includes(key)) throw new TypeMismatchError(location, "field does not belong to this citation source");
+        if (typeof value !== "string") throw new TypeMismatchError(location, "expected a string");
+        length(value, location, 1);
+      }
+      for (const key of ["url", "text"]) {
+        const location = child(path, key);
+        const value = object[key];
+        if (typeof value !== "string") throw new TypeMismatchError(location, "expected a string");
+        length(value, location, 1);
+      }
+      if (object.index !== undefined && !Number.isFinite(object.index)) {
+        throw new TypeMismatchError(child(path, "index"), "expected a finite number");
+      }
+      for (const key of ["from_llm", "is_slack_url"]) {
+        if (object[key] !== undefined && typeof object[key] !== "boolean") {
+          throw new TypeMismatchError(child(path, key), "expected a boolean");
+        }
+      }
+      break;
+    }
     case "color":
     case "rich_text_file":
     case "canvas_message_unfurl": {

@@ -12,9 +12,15 @@ See: <https://api.slack.com/reference/block-kit/blocks#rich_text>.
 from __future__ import annotations
 
 from .elements import (
+    CitationDetails,
+    ExternalCitationDetails,
+    FileCitationDetails,
+    MemoryCitationDetails,
+    MessageCitationDetails,
     RichText,
     RichTextCanvasMessageUnfurl,
     RichTextChannel,
+    RichTextCitation,
     RichTextColor,
     RichTextDate,
     RichTextElement,
@@ -23,6 +29,7 @@ from .elements import (
     RichTextLink,
     RichTextUser,
     RichTextUserGroup,
+    WebCitationDetails,
 )
 from .objects import (
     ListType,

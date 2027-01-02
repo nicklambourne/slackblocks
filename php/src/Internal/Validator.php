@@ -29,6 +29,7 @@ final class Validator
             }
         }
         $reserved = array_column($model['fields'], 'wire');
+        $reserved[] = $model['discriminator'] ?? 'type';
         foreach ($value->extensions?->toArray() ?? [] as $key => $unused) {
             if ($key === '' || $key === 'type' || in_array($key, $reserved, true)) {
                 self::fail(C::InvalidUsage, $name . '.' . $key, 'extension field is reserved');

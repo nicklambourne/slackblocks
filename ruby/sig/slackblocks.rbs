@@ -15,6 +15,7 @@ module Slackblocks
     def self.normalize_field: (Hash[String, untyped] field, untyped value, String path) -> untyped
     def self.construct: (untyped klass, Hash[Symbol, untyped] keywords) -> Hash[Symbol, untyped]
     def self.detach: (untyped value) -> untyped
+    def self.discriminator: (untyped klass) -> String
     def self.wire: (untyped klass, Hash[Symbol, untyped] values) -> Hash[String, untyped]
     def initialize: (**untyped keywords) -> void
     def additional_fields: () -> Hash[String, untyped]
