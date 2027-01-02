@@ -531,6 +531,14 @@ func validateObjectContext(object Object, path string, inline bool) error {
 			if objectType(reason) != "plain_text" {
 				return validationError(TypeMismatch, location, "expected plain text")
 			}
+			if emoji, ok := reason["emoji"]; ok {
+				if _, valid := emoji.(bool); !valid {
+					return validationError(TypeMismatch, child(location, "emoji"), "expected a boolean")
+				}
+			}
+			if _, ok := reason["verbatim"]; ok {
+				return validationError(TypeMismatch, child(location, "verbatim"), "verbatim is only valid for mrkdwn")
+			}
 			if err := textLength(reason, child(location, "text"), 1, limitElementDisabledReasonMaxLength); err != nil {
 				return err
 			}
