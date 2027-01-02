@@ -531,6 +531,14 @@ func validateObjectContext(object Object, path string, inline bool) error {
 			if objectType(reason) != "plain_text" {
 				return validationError(TypeMismatch, location, "expected plain text")
 			}
+			if emoji, ok := reason["emoji"]; ok {
+				if _, valid := emoji.(bool); !valid {
+					return validationError(TypeMismatch, child(location, "emoji"), "expected a boolean")
+				}
+			}
+			if _, ok := reason["verbatim"]; ok {
+				return validationError(TypeMismatch, child(location, "verbatim"), "verbatim is only valid for mrkdwn")
+			}
 			if err := textLength(reason, child(location, "text"), 1, limitElementDisabledReasonMaxLength); err != nil {
 				return err
 			}
@@ -708,6 +716,16 @@ func validateObjectContext(object Object, path string, inline bool) error {
 			return err
 		}
 	case "static_select", "multi_static_select":
+		if raw, ok := object["initial_option"]; ok && typeName == "static_select" {
+			location := child(path, "initial_option")
+			option, err := objectAt(raw, location)
+			if err != nil {
+				return err
+			}
+			if err := validateOption(option, location); err != nil {
+				return err
+			}
+		}
 		if raw, ok := object["show_search_input"]; ok && typeName == "static_select" {
 			if _, ok := raw.(bool); !ok {
 				return validationError(TypeMismatch, child(path, "show_search_input"), "expected a boolean")

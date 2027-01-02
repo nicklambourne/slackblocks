@@ -4,7 +4,7 @@ import LanguageContent, { Haskell, CSharp, Go, Java, Python, Ruby, Rust, PHP, El
 
 Unreleased. For a single static menu, set `show_search_input` to true for filtering or false for a plain list. Omit the field to follow Slack. During [13–20 January 2027](https://docs.slack.dev/changelog/2026/12/16/static-select-search-input/), the desktop and web default changes from filtering to a list with keyboard prefix navigation. Mobile and other select types are unaffected.
 
-Previously sent menus retain their behavior until updated. Preserve explicit true when reading a menu from Slack or rebuilding a message or view with `chat.update`, a `response_url`, `views.update` or `views.publish`. Use either options or option groups. For frequently changing lists or more than 100 choices, use an external menu.
+Previously sent menus retain their behavior until updated. Preserve explicit true when reading a menu from Slack or rebuilding a message or view with `chat.update`, a `response_url`, `views.update` or `views.publish`. Use either options or option groups. Set `initial_option` to one matching option, even when it belongs to a group. In Python, pass the individual `Option` instead of the enclosing `OptionGroup`. For frequently changing lists or more than 100 choices, use an external menu.
 
 <LanguageContent>
 <Python>

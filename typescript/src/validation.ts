@@ -586,6 +586,12 @@ function validateKnownObject(
       if (reason.type !== "plain_text" || typeof reason.text !== "string") {
         throw new TypeMismatchError(location, "expected plain text");
       }
+      if (reason.emoji !== undefined && typeof reason.emoji !== "boolean") {
+        throw new TypeMismatchError(child(location, "emoji"), "expected a boolean");
+      }
+      if (reason.verbatim !== undefined) {
+        throw new TypeMismatchError(child(location, "verbatim"), "verbatim is only valid for mrkdwn");
+      }
       length(reason.text, child(location, "text"), limits.text.min_length, limits.element.disabled_reason.max_length);
     }
   }
@@ -832,6 +838,9 @@ function validateKnownObject(
       break;
     case "static_select":
     case "multi_static_select":
+      if (object.type === "static_select" && object.initial_option !== undefined) {
+        validateOptionEntry(object.initial_option, child(path, "initial_option"));
+      }
       if (object.type === "static_select" && object.show_search_input !== undefined && typeof object.show_search_input !== "boolean") {
         throw new TypeMismatchError(child(path, "show_search_input"), "expected a boolean");
       }
