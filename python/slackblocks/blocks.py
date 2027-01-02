@@ -2010,6 +2010,12 @@ class AuthProviderBlock(Block):
                 ConfirmationDialogue.from_dict(accessory["confirm"])
                 if "confirm" in accessory
                 else None,
+                disabled=accessory.get("disabled"),
+                disabled_reason=Text.from_dict(
+                    validate_type(accessory["disabled_reason"], dict, "accessory.disabled_reason")
+                )
+                if accessory.get("disabled_reason") is not None
+                else None,
             )
         if "fallback" in data:
             fallback = []

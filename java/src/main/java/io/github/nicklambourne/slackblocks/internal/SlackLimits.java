@@ -213,6 +213,9 @@ public final class SlackLimits {
   /** {@code dispatch_action_configuration.trigger_actions_on.min_items} */
   public static final int DISPATCH_ACTION_CONFIGURATION_TRIGGER_ACTIONS_ON_MIN_ITEMS = 1;
 
+  /** {@code element.disabled_reason.max_length} */
+  public static final int ELEMENT_DISABLED_REASON_MAX_LENGTH = 150;
+
   /** {@code email_input.placeholder.max_length} */
   public static final int EMAIL_INPUT_PLACEHOLDER_MAX_LENGTH = 150;
 

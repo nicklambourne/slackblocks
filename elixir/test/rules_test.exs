@@ -39,6 +39,12 @@ defmodule Slackblocks.RulesTest do
       if max && (field["kind"] == "string" || field["coerce"] in ["plain_text", "mrkdwn"]) do
         value = sample(model["name"])
         key = String.to_existing_atom(field["wire"])
+
+        value =
+          if key == :disabled_reason,
+            do: value.__struct__.change!(value, disabled: true),
+            else: value
+
         # ASCII and astral text both count as one code point per repetition.
         for char <- ["x", "🦀"] do
           bounded =

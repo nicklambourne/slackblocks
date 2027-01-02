@@ -95,6 +95,9 @@ module InvalidCases
 
     text-empty
     text-too-long
+    disabled-reason-missing-flag
+    disabled-reason-false
+    disabled-reason-too-long
     button-agent-prompt-too-long
     button-agent-prompt-display-without-prompt
     button-action-id-too-long
@@ -366,6 +369,9 @@ module InvalidCases
 
     when "text-empty" then invalid_case("PlainText", text_object("plain_text", ""))
     when "text-too-long" then invalid_case("PlainText", text_object("plain_text", repeated("x", 3001)))
+    when "disabled-reason-missing-flag" then typed("Button", "button", "text", plain("Approve"), "disabled_reason", plain("Pending"))
+    when "disabled-reason-false" then typed("Button", "button", "text", plain("Approve"), "disabled", false, "disabled_reason", plain("Pending"))
+    when "disabled-reason-too-long" then typed("Button", "button", "text", plain("Approve"), "disabled", true, "disabled_reason", plain(repeated("😀", 151)))
     when "button-agent-prompt-too-long" then typed("Button", "button", "text", plain("A"), "agent_prompt", repeated("😀", 4001))
     when "button-agent-prompt-display-without-prompt" then typed("Button", "button", "text", plain("A"), "agent_prompt_display", "")
     when "button-action-id-too-long" then typed("Button", "button", "text", plain("A"), "action_id", repeated("x", 256))

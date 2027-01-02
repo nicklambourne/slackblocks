@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.11.0",
+  "spec_version": "1.12.0",
   "cases": [
     {
       "id": "text-empty",
@@ -1602,6 +1602,24 @@
       "category": "length-exceeded",
       "constraint": "layout.home.chart_total",
       "description": "A chart inside a layout counts towards the Home total."
+    },
+    {
+      "id": "disabled-reason-missing-flag",
+      "category": "missing-required",
+      "constraint": "element.disabled_reason.requires_disabled",
+      "description": "A reason requires the disabled field."
+    },
+    {
+      "id": "disabled-reason-false",
+      "category": "invalid-usage",
+      "constraint": "element.disabled_reason.disabled_true",
+      "description": "A reason conflicts with false."
+    },
+    {
+      "id": "disabled-reason-too-long",
+      "category": "length-exceeded",
+      "constraint": "element.disabled_reason.max_length",
+      "description": "The explanation exceeds 150 Unicode code points."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # slackblocks conformance specification
 
-Version 1.11.0 defines the language-neutral contract for slackblocks implementations.
+Version 1.12.0 defines the language-neutral contract for slackblocks implementations.
 
 For the end-to-end maintenance workflow, follow
 [Adding New Block Kit Features](../docs/docs/contributing/maintaining-block-kit.mdx),
@@ -73,6 +73,10 @@ A fresh `views.open` control on 2026-10-13 rejected min-value strings `1e2`, `1e
 ### Message chart count (SB-006)
 
 The [official data visualization reference](https://docs.slack.dev/reference/block-kit/blocks/data-visualization-block/) states a maximum of two data visualization blocks per message (checked 2026-10-13, reconfirmed 2026-10-21). Enforce `message.data_visualizations.max_items` across the message and attachment blocks after helper expansion, while leaving application metadata opaque. This is a message context rule, not a standalone chart or view rule. Prior live `chat.postMessage` rejected three charts even though `blocks.validate` accepted them; the stricter confirmed delivery rule governs this contract.
+
+### Disabled controls (1.12.0)
+
+On each element with a modeled `disabled` field, omission preserves Slack's enabled default. Preserve explicit false. The optional `disabled_reason` must be a plain-text object of 1–150 Unicode code points and requires `disabled: true`. Report a missing flag as `missing-required` and a false flag with a reason as `invalid-usage`. Never infer the flag. This applies to both feedback choices as a pair. It does not change the separate modal submit setting or an element's placement rules.
 
 ### Home chart count (1.11.0)
 

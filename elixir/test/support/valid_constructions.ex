@@ -4,6 +4,20 @@ defmodule Slackblocks.Test.ValidConstructions do
   # Explicit native attempts, maintained independently of the fixture JSON and API generator.
   def all do
     [
+      {"elements/button_disabled_at_limit",
+       fn ->
+         Elements.Button.new!(
+           text: "Approve",
+           disabled: true,
+           disabled_reason: String.duplicate("😀", 150)
+         )
+       end},
+      {"elements/button_disabled_reason",
+       fn -> Elements.Button.new!(text: "Approve", disabled: true, disabled_reason: "Pending") end},
+      {"elements/button_disabled",
+       fn -> Elements.Button.new!(text: "Approve", disabled: true) end},
+      {"elements/button_enabled",
+       fn -> Elements.Button.new!(text: "Approve", disabled: false) end},
       {"rich_text/color_minimal", fn -> RichText.Color.new!(value: "#aBc") end},
       {"rich_text/color_full",
        fn ->

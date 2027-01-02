@@ -535,6 +535,14 @@ CONSTRUCTIONS: dict[str, Callable[[], object]] = {
     "elements/button_agent_prompt_empty": lambda: Button(
         text="Summarize", agent_prompt="", agent_prompt_display=""
     ),
+    "elements/button_enabled": lambda: Button(text="Approve", disabled=False),
+    "elements/button_disabled": lambda: Button(text="Approve", disabled=True),
+    "elements/button_disabled_reason": lambda: Button(
+        text="Approve", disabled=True, disabled_reason="Pending"
+    ),
+    "elements/button_disabled_at_limit": lambda: Button(
+        text="Approve", disabled=True, disabled_reason="😀" * 150
+    ),
     "elements/button_basic": lambda: Button(text="Click Me", value="click_me", action_id="button"),
     "elements/button_link": lambda: Button(text="Link!", url="https://ndl.im/", action_id="button"),
     "elements/button_style": lambda: Button(

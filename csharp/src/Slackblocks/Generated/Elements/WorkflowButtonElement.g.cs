@@ -16,6 +16,26 @@ namespace Slackblocks.Elements;
 [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Slackblocks.Internal.SlackObjectJsonConverterFactory))]
 public sealed partial class WorkflowButtonElement : global::Slackblocks.SlackObject, global::Slackblocks.Elements.IElement
 {
+    /// <summary>Preserves the original constructor for compiled consumers.</summary>
+    /// <param name="text">The button label. Required. Slack allows at most 75 characters. A string is sent as a <c>plain_text</c> text object.</param>
+    /// <param name="workflow">The workflow started when the button is clicked. Required.</param>
+    /// <param name="actionId">The identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block. Required. Slack allows at most 255 characters.</param>
+    /// <param name="confirm">A confirmation dialog shown before the action is sent.</param>
+    /// <param name="style">The button's emphasis. Omit it for the default neutral style.</param>
+    /// <param name="accessibilityLabel">The label read by screen readers in place of the visible text. Slack allows at most 75 characters.</param>
+    /// <param name="additionalFields">Slack fields that have no named parameter yet, such as a field Slack introduced after this release. Values must be strings, numbers, booleans, lists, dictionaries, JSON nodes, or slackblocks values, and are validated with the rest of the object. Typed properties do not reflect them, and a field cannot be set both here and through its named parameter.</param>
+    public WorkflowButtonElement(
+        global::Slackblocks.Objects.PlainText text,
+        global::Slackblocks.Objects.Workflow workflow,
+        string? actionId,
+        global::Slackblocks.Objects.Confirmation? confirm,
+        global::Slackblocks.Elements.ButtonStyle? style,
+        string? accessibilityLabel,
+        global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields)
+        : this(text, workflow, actionId, confirm, style, accessibilityLabel, additionalFields, null, null)
+    {
+    }
+
     /// <summary>Creates and validates a <see cref="WorkflowButtonElement"/>.</summary>
     /// <param name="text">The button label. Required. Slack allows at most 75 characters. A string is sent as a <c>plain_text</c> text object.</param>
     /// <param name="workflow">The workflow started when the button is clicked. Required.</param>
@@ -23,6 +43,8 @@ public sealed partial class WorkflowButtonElement : global::Slackblocks.SlackObj
     /// <param name="confirm">A confirmation dialog shown before the action is sent.</param>
     /// <param name="style">The button's emphasis. Omit it for the default neutral style.</param>
     /// <param name="accessibilityLabel">The label read by screen readers in place of the visible text. Slack allows at most 75 characters.</param>
+    /// <param name="disabled">Whether interaction is disabled. Omit for Slack's enabled default.</param>
+    /// <param name="disabledReason">Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Slack allows at most 150 characters. A string is sent as a <c>plain_text</c> text object.</param>
     /// <param name="additionalFields">Slack fields that have no named parameter yet, such as a field Slack introduced after this release. Values must be strings, numbers, booleans, lists, dictionaries, JSON nodes, or slackblocks values, and are validated with the rest of the object. Typed properties do not reflect them, and a field cannot be set both here and through its named parameter.</param>
     /// <exception cref="global::Slackblocks.ValidationException">The value breaks a Block Kit rule, such as a missing required field or an exceeded length limit.</exception>
     /// <exception cref="global::System.ArgumentException">A collection contains <see langword="null"/>, or an additional field cannot be written as JSON or repeats a named parameter.</exception>
@@ -33,7 +55,9 @@ public sealed partial class WorkflowButtonElement : global::Slackblocks.SlackObj
         global::Slackblocks.Objects.Confirmation? confirm = null,
         global::Slackblocks.Elements.ButtonStyle? style = null,
         string? accessibilityLabel = null,
-        global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields = null)
+        global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields = null,
+        bool? disabled = null,
+        global::Slackblocks.Objects.PlainText? disabledReason = null)
     {
         var wire = new global::Slackblocks.Internal.WireBuilder("WorkflowButtonElement", "workflow_button");
         Text = wire.Text("text", text, "plain_text")!;
@@ -42,6 +66,8 @@ public sealed partial class WorkflowButtonElement : global::Slackblocks.SlackObj
         Confirm = wire.Object("confirm", confirm);
         Style = wire.Enum("style", style, global::Slackblocks.Elements.ButtonStyleExtensions.ToWireValue);
         AccessibilityLabel = wire.String("accessibility_label", accessibilityLabel);
+        Disabled = wire.Boolean("disabled", disabled);
+        DisabledReason = wire.Text("disabled_reason", disabledReason, "plain_text");
         Initialize(wire.Build(additionalFields));
     }
 
@@ -66,4 +92,12 @@ public sealed partial class WorkflowButtonElement : global::Slackblocks.SlackObj
     /// <summary>Gets the label read by screen readers in place of the visible text.</summary>
     /// <value>The value, or <see langword="null"/> when it was not set.</value>
     public string? AccessibilityLabel { get; }
+
+    /// <summary>Gets whether interaction is disabled. Omit for Slack's enabled default.</summary>
+    /// <value>The value, or <see langword="null"/> when it was not set.</value>
+    public bool? Disabled { get; }
+
+    /// <summary>Gets the <c>disabled_reason</c> field.</summary>
+    /// <value>The value, or <see langword="null"/> when it was not set.</value>
+    public global::Slackblocks.Objects.PlainText? DisabledReason { get; }
 }

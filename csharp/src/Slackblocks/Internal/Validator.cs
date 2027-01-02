@@ -247,6 +247,20 @@ internal static partial class Validator
     {
         var wireType = ObjectType(value);
         var type = inline && wireType == "file" ? "rich_text_file" : wireType;
+        if (InputElementTypes.Contains(type) || type is "button" or "workflow_button" or "feedback_buttons" or "icon_button" or "overflow")
+        {
+            if (value.ContainsKey("disabled") && (value["disabled"] is not JsonValue flag || !flag.TryGetValue<bool>(out _)))
+                Fail(ErrorCategory.TypeMismatch, Child(path, "disabled"), "expected a boolean");
+            if (value.ContainsKey("disabled_reason"))
+            {
+                if (!value.ContainsKey("disabled")) Fail(ErrorCategory.MissingRequired, Child(path, "disabled"), "required with disabled_reason");
+                if (value["disabled"]?.GetValue<bool>() != true) Fail(ErrorCategory.InvalidUsage, Child(path, "disabled"), "disabled_reason requires disabled to be true");
+                var location = Child(path, "disabled_reason");
+                var reason = ObjectAt(value["disabled_reason"], location);
+                if (ObjectType(reason) != "plain_text") Fail(ErrorCategory.TypeMismatch, location, "expected plain text");
+                TextLength(reason, Child(location, "text"), 1, SlackLimits.ElementDisabledReasonMaxLength);
+            }
+        }
         if (RequiredFields.TryGetValue(type, out var required))
         {
             foreach (var field in required)

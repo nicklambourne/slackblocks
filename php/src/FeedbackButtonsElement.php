@@ -27,10 +27,22 @@ final readonly class FeedbackButtonsElement extends Value implements Element, Co
      */
     public string|null $actionId;
 
+    /** Sets whether interaction is disabled. Omit for Slack's enabled default.
+     * @var bool|null
+     */
+    public bool|null $disabled;
+
+    /** Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
+     * @var PlainText|null
+     */
+    public PlainText|null $disabledReason;
+
     /**
      * @param FeedbackButton $positiveButton Sets the button for positive feedback.
      * @param FeedbackButton $negativeButton Sets the button for negative feedback.
      * @param string|null $actionId Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.
+     * @param bool|null $disabled Sets whether interaction is disabled. Omit for Slack's enabled default.
+     * @param PlainText|string|null $disabledReason Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true.
      * @param JsonObject|null $extensions Additional JSON fields; modeled names and type are reserved.
      */
     public function __construct(
@@ -38,10 +50,14 @@ final readonly class FeedbackButtonsElement extends Value implements Element, Co
         FeedbackButton $negativeButton,
         string|null $actionId = null,
         ?JsonObject $extensions = null,
+        bool|null $disabled = null,
+        PlainText|string|null $disabledReason = null,
     ) {
         $this->positiveButton = $positiveButton;
         $this->negativeButton = $negativeButton;
         $this->actionId = $actionId;
+        $this->disabled = $disabled;
+        $this->disabledReason = is_string($disabledReason) ? new PlainText($disabledReason) : $disabledReason;
         parent::__construct($extensions);
     }
 }

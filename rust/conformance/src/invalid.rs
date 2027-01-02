@@ -9,6 +9,47 @@ pub struct InvalidCase {
 }
 pub const INVALID: &[InvalidCase] = &[
     InvalidCase {
+        id: "disabled-reason-too-long",
+        build: || {
+            ButtonElement::builder()
+                .text("Approve")
+                .disabled(true)
+                .disabled_reason("😀".repeat(151))
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            ButtonElement::try_from(serde_json::json!({"type": "button", "text": {"type": "plain_text", "text": "Approve"}, "disabled": true, "disabled_reason": {"type": "plain_text", "text": "😀".repeat(151)}})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "disabled-reason-false",
+        build: || {
+            ButtonElement::builder()
+                .text("Approve")
+                .disabled(false)
+                .disabled_reason("Pending")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            ButtonElement::try_from(serde_json::json!({"type": "button", "text": {"type": "plain_text", "text": "Approve"}, "disabled": false, "disabled_reason": {"type": "plain_text", "text": "Pending"}})).map(|_| ())
+        },
+    },
+    InvalidCase {
+        id: "disabled-reason-missing-flag",
+        build: || {
+            ButtonElement::builder()
+                .text("Approve")
+                .disabled_reason("Pending")
+                .build()?;
+            Ok(())
+        },
+        parse: || {
+            ButtonElement::try_from(serde_json::json!({"type": "button", "text": {"type": "plain_text", "text": "Approve"}, "disabled_reason": {"type": "plain_text", "text": "Pending"}})).map(|_| ())
+        },
+    },
+    InvalidCase {
         id: "home-seven-charts",
         build: || home_charts(false),
         parse: || parse_home_charts(false),

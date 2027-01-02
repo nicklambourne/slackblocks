@@ -917,6 +917,27 @@ func (b *ButtonBuilder) AgentPromptDisplay(value string) *ButtonBuilder {
 	return b
 }
 
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *ButtonBuilder) Disabled(value bool) *ButtonBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *ButtonBuilder) DisabledReason(value string) *ButtonBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *ButtonBuilder) DisabledReasonObject(value *PlainTextBuilder) *ButtonBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
 // CardBlockBuilder is the concrete fluent builder returned by NewCardBlock.
 //
 // A compact card with an image, text, and up to three buttons.
@@ -1116,6 +1137,27 @@ func (b *ChannelMultiSelectBuilder) PlaceholderObject(value *PlainTextBuilder) *
 	return b
 }
 
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *ChannelMultiSelectBuilder) Disabled(value bool) *ChannelMultiSelectBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *ChannelMultiSelectBuilder) DisabledReason(value string) *ChannelMultiSelectBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *ChannelMultiSelectBuilder) DisabledReasonObject(value *PlainTextBuilder) *ChannelMultiSelectBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
 // ChannelSelectBuilder is the concrete fluent builder returned by NewChannelSelect.
 //
 // A menu for selecting one public channel.
@@ -1173,6 +1215,27 @@ func (b *ChannelSelectBuilder) Placeholder(value string) *ChannelSelectBuilder {
 // NewPlainText().Text("...").Emoji(true).
 func (b *ChannelSelectBuilder) PlaceholderObject(value *PlainTextBuilder) *ChannelSelectBuilder {
 	b.core.Placeholder(value)
+	return b
+}
+
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *ChannelSelectBuilder) Disabled(value bool) *ChannelSelectBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *ChannelSelectBuilder) DisabledReason(value string) *ChannelSelectBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *ChannelSelectBuilder) DisabledReasonObject(value *PlainTextBuilder) *ChannelSelectBuilder {
+	b.core.DisabledReason(value)
 	return b
 }
 
@@ -1254,6 +1317,27 @@ func (b *CheckboxesBuilder) Confirm(value *ConfirmationBuilder) *CheckboxesBuild
 // view may do so.
 func (b *CheckboxesBuilder) FocusOnLoad(value bool) *CheckboxesBuilder {
 	b.core.FocusOnLoad(value)
+	return b
+}
+
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *CheckboxesBuilder) Disabled(value bool) *CheckboxesBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *CheckboxesBuilder) DisabledReason(value string) *CheckboxesBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *CheckboxesBuilder) DisabledReasonObject(value *PlainTextBuilder) *CheckboxesBuilder {
+	b.core.DisabledReason(value)
 	return b
 }
 
@@ -1625,6 +1709,27 @@ func (b *ConversationMultiSelectBuilder) PlaceholderObject(value *PlainTextBuild
 	return b
 }
 
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *ConversationMultiSelectBuilder) Disabled(value bool) *ConversationMultiSelectBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *ConversationMultiSelectBuilder) DisabledReason(value string) *ConversationMultiSelectBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *ConversationMultiSelectBuilder) DisabledReasonObject(value *PlainTextBuilder) *ConversationMultiSelectBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
 // ConversationSelectBuilder is the concrete fluent builder returned by NewConversationSelect.
 //
 // A menu for selecting one conversation.
@@ -1695,6 +1800,27 @@ func (b *ConversationSelectBuilder) Placeholder(value string) *ConversationSelec
 // NewPlainText().Text("...").Emoji(true).
 func (b *ConversationSelectBuilder) PlaceholderObject(value *PlainTextBuilder) *ConversationSelectBuilder {
 	b.core.Placeholder(value)
+	return b
+}
+
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *ConversationSelectBuilder) Disabled(value bool) *ConversationSelectBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *ConversationSelectBuilder) DisabledReason(value string) *ConversationSelectBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *ConversationSelectBuilder) DisabledReasonObject(value *PlainTextBuilder) *ConversationSelectBuilder {
+	b.core.DisabledReason(value)
 	return b
 }
 
@@ -1898,6 +2024,27 @@ func (b *DatePickerBuilder) PlaceholderObject(value *PlainTextBuilder) *DatePick
 	return b
 }
 
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *DatePickerBuilder) Disabled(value bool) *DatePickerBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *DatePickerBuilder) DisabledReason(value string) *DatePickerBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *DatePickerBuilder) DisabledReasonObject(value *PlainTextBuilder) *DatePickerBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
 // DateTimePickerBuilder is the concrete fluent builder returned by NewDateTimePicker.
 //
 // A combined date and time picker.
@@ -1933,6 +2080,27 @@ func (b *DateTimePickerBuilder) Confirm(value *ConfirmationBuilder) *DateTimePic
 // view may do so.
 func (b *DateTimePickerBuilder) FocusOnLoad(value bool) *DateTimePickerBuilder {
 	b.core.FocusOnLoad(value)
+	return b
+}
+
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *DateTimePickerBuilder) Disabled(value bool) *DateTimePickerBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *DateTimePickerBuilder) DisabledReason(value string) *DateTimePickerBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *DateTimePickerBuilder) DisabledReasonObject(value *PlainTextBuilder) *DateTimePickerBuilder {
+	b.core.DisabledReason(value)
 	return b
 }
 
@@ -2027,6 +2195,27 @@ func (b *EmailInputBuilder) PlaceholderObject(value *PlainTextBuilder) *EmailInp
 	return b
 }
 
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *EmailInputBuilder) Disabled(value bool) *EmailInputBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *EmailInputBuilder) DisabledReason(value string) *EmailInputBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *EmailInputBuilder) DisabledReasonObject(value *PlainTextBuilder) *EmailInputBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
 // ExternalMultiSelectBuilder is the concrete fluent builder returned by NewExternalMultiSelect.
 //
 // A menu for selecting multiple options loaded from your app.
@@ -2100,6 +2289,27 @@ func (b *ExternalMultiSelectBuilder) PlaceholderObject(value *PlainTextBuilder) 
 	return b
 }
 
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *ExternalMultiSelectBuilder) Disabled(value bool) *ExternalMultiSelectBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *ExternalMultiSelectBuilder) DisabledReason(value string) *ExternalMultiSelectBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *ExternalMultiSelectBuilder) DisabledReasonObject(value *PlainTextBuilder) *ExternalMultiSelectBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
 // ExternalSelectBuilder is the concrete fluent builder returned by NewExternalSelect.
 //
 // A menu for selecting one option loaded from your app.
@@ -2158,6 +2368,27 @@ func (b *ExternalSelectBuilder) Placeholder(value string) *ExternalSelectBuilder
 // NewPlainText().Text("...").Emoji(true).
 func (b *ExternalSelectBuilder) PlaceholderObject(value *PlainTextBuilder) *ExternalSelectBuilder {
 	b.core.Placeholder(value)
+	return b
+}
+
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *ExternalSelectBuilder) Disabled(value bool) *ExternalSelectBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *ExternalSelectBuilder) DisabledReason(value string) *ExternalSelectBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *ExternalSelectBuilder) DisabledReasonObject(value *PlainTextBuilder) *ExternalSelectBuilder {
+	b.core.DisabledReason(value)
 	return b
 }
 
@@ -2234,6 +2465,27 @@ func (b *FeedbackButtonsBuilder) ActionID(value string) *FeedbackButtonsBuilder 
 	return b
 }
 
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *FeedbackButtonsBuilder) Disabled(value bool) *FeedbackButtonsBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *FeedbackButtonsBuilder) DisabledReason(value string) *FeedbackButtonsBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *FeedbackButtonsBuilder) DisabledReasonObject(value *PlainTextBuilder) *FeedbackButtonsBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
 // FileBlockBuilder is the concrete fluent builder returned by NewFileBlock.
 //
 // A retrieved remote-file representation. Register and share files through the files.remote API; Slack does not accept directly posting file blocks.
@@ -2297,6 +2549,27 @@ func (b *FileInputBuilder) Filetypes(values ...string) *FileInputBuilder {
 // MaxFiles sets the maximum number of files a user can upload. Must be between 1 and 10.
 func (b *FileInputBuilder) MaxFiles(value int) *FileInputBuilder {
 	b.core.MaxFiles(value)
+	return b
+}
+
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *FileInputBuilder) Disabled(value bool) *FileInputBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *FileInputBuilder) DisabledReason(value string) *FileInputBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *FileInputBuilder) DisabledReasonObject(value *PlainTextBuilder) *FileInputBuilder {
+	b.core.DisabledReason(value)
 	return b
 }
 
@@ -2447,6 +2720,27 @@ func (b *IconButtonBuilder) AccessibilityLabel(value string) *IconButtonBuilder 
 // items. Each call appends to any values already added.
 func (b *IconButtonBuilder) VisibleToUserIDs(values ...string) *IconButtonBuilder {
 	b.core.VisibleToUserIDs(values...)
+	return b
+}
+
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *IconButtonBuilder) Disabled(value bool) *IconButtonBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *IconButtonBuilder) DisabledReason(value string) *IconButtonBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *IconButtonBuilder) DisabledReasonObject(value *PlainTextBuilder) *IconButtonBuilder {
+	b.core.DisabledReason(value)
 	return b
 }
 
@@ -3167,6 +3461,27 @@ func (b *NumberInputBuilder) PlaceholderObject(value *PlainTextBuilder) *NumberI
 	return b
 }
 
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *NumberInputBuilder) Disabled(value bool) *NumberInputBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *NumberInputBuilder) DisabledReason(value string) *NumberInputBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *NumberInputBuilder) DisabledReasonObject(value *PlainTextBuilder) *NumberInputBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
 // OptionBuilder is the concrete fluent builder returned by NewOption.
 //
 // A selectable option for menus, checkboxes, radio buttons, and overflow menus.
@@ -3297,6 +3612,27 @@ func (b *OverflowBuilder) Confirm(value *ConfirmationBuilder) *OverflowBuilder {
 	return b
 }
 
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *OverflowBuilder) Disabled(value bool) *OverflowBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *OverflowBuilder) DisabledReason(value string) *OverflowBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *OverflowBuilder) DisabledReasonObject(value *PlainTextBuilder) *OverflowBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
 // PieChartBuilder is the concrete fluent builder returned by NewPieChart.
 //
 // A pie chart for a data visualization block.
@@ -3421,6 +3757,27 @@ func (b *PlainTextInputBuilder) PlaceholderObject(value *PlainTextBuilder) *Plai
 	return b
 }
 
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *PlainTextInputBuilder) Disabled(value bool) *PlainTextInputBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *PlainTextInputBuilder) DisabledReason(value string) *PlainTextInputBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *PlainTextInputBuilder) DisabledReasonObject(value *PlainTextBuilder) *PlainTextInputBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
 // PlanBlockBuilder is the concrete fluent builder returned by NewPlanBlock.
 //
 // A titled sequence of task cards.
@@ -3509,6 +3866,27 @@ func (b *RadioButtonsBuilder) Confirm(value *ConfirmationBuilder) *RadioButtonsB
 // view may do so.
 func (b *RadioButtonsBuilder) FocusOnLoad(value bool) *RadioButtonsBuilder {
 	b.core.FocusOnLoad(value)
+	return b
+}
+
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *RadioButtonsBuilder) Disabled(value bool) *RadioButtonsBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *RadioButtonsBuilder) DisabledReason(value string) *RadioButtonsBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *RadioButtonsBuilder) DisabledReasonObject(value *PlainTextBuilder) *RadioButtonsBuilder {
+	b.core.DisabledReason(value)
 	return b
 }
 
@@ -3941,6 +4319,27 @@ func (b *RichTextInputBuilder) MaxLines(value int) *RichTextInputBuilder {
 	return b
 }
 
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *RichTextInputBuilder) Disabled(value bool) *RichTextInputBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *RichTextInputBuilder) DisabledReason(value string) *RichTextInputBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *RichTextInputBuilder) DisabledReasonObject(value *PlainTextBuilder) *RichTextInputBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
 // RichTextLinkBuilder is the concrete fluent builder returned by NewRichTextLink.
 //
 // A hyperlink inside rich text.
@@ -4329,6 +4728,27 @@ func (b *StaticMultiSelectBuilder) PlaceholderObject(value *PlainTextBuilder) *S
 	return b
 }
 
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *StaticMultiSelectBuilder) Disabled(value bool) *StaticMultiSelectBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *StaticMultiSelectBuilder) DisabledReason(value string) *StaticMultiSelectBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *StaticMultiSelectBuilder) DisabledReasonObject(value *PlainTextBuilder) *StaticMultiSelectBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
 // StaticSelectBuilder is the concrete fluent builder returned by NewStaticSelect.
 //
 // A menu for selecting one option defined in the payload.
@@ -4405,6 +4825,27 @@ func (b *StaticSelectBuilder) Placeholder(value string) *StaticSelectBuilder {
 // NewPlainText().Text("...").Emoji(true).
 func (b *StaticSelectBuilder) PlaceholderObject(value *PlainTextBuilder) *StaticSelectBuilder {
 	b.core.Placeholder(value)
+	return b
+}
+
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *StaticSelectBuilder) Disabled(value bool) *StaticSelectBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *StaticSelectBuilder) DisabledReason(value string) *StaticSelectBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *StaticSelectBuilder) DisabledReasonObject(value *PlainTextBuilder) *StaticSelectBuilder {
+	b.core.DisabledReason(value)
 	return b
 }
 
@@ -4581,6 +5022,27 @@ func (b *TimePickerBuilder) PlaceholderObject(value *PlainTextBuilder) *TimePick
 	return b
 }
 
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *TimePickerBuilder) Disabled(value bool) *TimePickerBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *TimePickerBuilder) DisabledReason(value string) *TimePickerBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *TimePickerBuilder) DisabledReasonObject(value *PlainTextBuilder) *TimePickerBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
 // TriggerBuilder is the concrete fluent builder returned by NewTrigger.
 //
 // A link trigger that starts a workflow.
@@ -4661,6 +5123,27 @@ func (b *URLInputBuilder) Placeholder(value string) *URLInputBuilder {
 // NewPlainText().Text("...").Emoji(true).
 func (b *URLInputBuilder) PlaceholderObject(value *PlainTextBuilder) *URLInputBuilder {
 	b.core.Placeholder(value)
+	return b
+}
+
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *URLInputBuilder) Disabled(value bool) *URLInputBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *URLInputBuilder) DisabledReason(value string) *URLInputBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *URLInputBuilder) DisabledReasonObject(value *PlainTextBuilder) *URLInputBuilder {
+	b.core.DisabledReason(value)
 	return b
 }
 
@@ -4749,6 +5232,27 @@ func (b *UserMultiSelectBuilder) PlaceholderObject(value *PlainTextBuilder) *Use
 	return b
 }
 
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *UserMultiSelectBuilder) Disabled(value bool) *UserMultiSelectBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *UserMultiSelectBuilder) DisabledReason(value string) *UserMultiSelectBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *UserMultiSelectBuilder) DisabledReasonObject(value *PlainTextBuilder) *UserMultiSelectBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
 // UserSelectBuilder is the concrete fluent builder returned by NewUserSelect.
 //
 // A menu for selecting one workspace user.
@@ -4799,6 +5303,27 @@ func (b *UserSelectBuilder) Placeholder(value string) *UserSelectBuilder {
 // NewPlainText().Text("...").Emoji(true).
 func (b *UserSelectBuilder) PlaceholderObject(value *PlainTextBuilder) *UserSelectBuilder {
 	b.core.Placeholder(value)
+	return b
+}
+
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *UserSelectBuilder) Disabled(value bool) *UserSelectBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *UserSelectBuilder) DisabledReason(value string) *UserSelectBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *UserSelectBuilder) DisabledReasonObject(value *PlainTextBuilder) *UserSelectBuilder {
+	b.core.DisabledReason(value)
 	return b
 }
 
@@ -5054,5 +5579,26 @@ func (b *WorkflowButtonBuilder) Style(value ButtonStyle) *WorkflowButtonBuilder 
 // allows at most 75 characters.
 func (b *WorkflowButtonBuilder) AccessibilityLabel(value string) *WorkflowButtonBuilder {
 	b.core.AccessibilityLabel(value)
+	return b
+}
+
+// Disabled sets whether interaction is disabled. Omit for Slack's enabled default.
+func (b *WorkflowButtonBuilder) Disabled(value bool) *WorkflowButtonBuilder {
+	b.core.Disabled(value)
+	return b
+}
+
+// DisabledReason Explains why the control is disabled in 1–150 plain-text characters.
+// Requires disabled to be true. Slack allows at most 150 characters. The string is sent as a
+// plain_text text object; use DisabledReasonObject to pass a text object instead.
+func (b *WorkflowButtonBuilder) DisabledReason(value string) *WorkflowButtonBuilder {
+	b.core.DisabledReason(value)
+	return b
+}
+
+// DisabledReasonObject is DisabledReason for a text object, such as
+// NewPlainText().Text("...").Emoji(true).
+func (b *WorkflowButtonBuilder) DisabledReasonObject(value *PlainTextBuilder) *WorkflowButtonBuilder {
+	b.core.DisabledReason(value)
 	return b
 }

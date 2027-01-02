@@ -2000,6 +2000,8 @@ main = either (fail . show) (LBS.putStrLn . encode) $ do
 
 ## Actions Block
 
+To keep an action visible while waiting for approval, [disable its control](disabled-controls) and give a short plain-text reason.
+
 An actions block holds a row of interactive elements, such as buttons, select menus, overflow menus, checkboxes, and date pickers.
 
 Required: `elements` (up to 25 elements).

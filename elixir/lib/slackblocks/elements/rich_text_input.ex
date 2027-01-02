@@ -14,6 +14,8 @@ defmodule Slackblocks.Elements.RichTextInput do
   * `placeholder` — Sets the placeholder text shown before a value is chosen. Optional; `nil` omits the field.
   * `min_lines` — Sets the minimum visible height of the input, in lines. Optional; `nil` omits the field.
   * `max_lines` — Sets the maximum visible height of the input, in lines. Optional; `nil` omits the field.
+  * `disabled` — Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; `nil` omits the field.
+  * `disabled_reason` — Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; `nil` omits the field.
   """
   alias Slackblocks.Internal.Value
   @enforce_keys [:action_id]
@@ -23,7 +25,9 @@ defmodule Slackblocks.Elements.RichTextInput do
             focus_on_load: nil,
             placeholder: nil,
             min_lines: nil,
-            max_lines: nil
+            max_lines: nil,
+            disabled: nil,
+            disabled_reason: nil
 
   @type t :: %__MODULE__{
           action_id: binary(),
@@ -32,7 +36,9 @@ defmodule Slackblocks.Elements.RichTextInput do
           focus_on_load: boolean() | nil,
           placeholder: Slackblocks.Objects.PlainText.t() | nil,
           min_lines: integer() | nil,
-          max_lines: integer() | nil
+          max_lines: integer() | nil,
+          disabled: boolean() | nil,
+          disabled_reason: Slackblocks.Objects.PlainText.t() | nil
         }
 
   @doc "Constructs and validates a value. Text conveniences apply to keyword input."

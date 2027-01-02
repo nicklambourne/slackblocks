@@ -200,3 +200,16 @@ func TestTableBudgetsIgnoreOpaqueCellExtensions(t *testing.T) {
 		}
 	}
 }
+
+func TestDisabledReasonPlainTextOptions(t *testing.T) {
+	reason := slackblocks.Object{"type": "plain_text", "text": "Waiting", "emoji": false}
+	control := slackblocks.Object{"type": "button", "text": slackblocks.Object{"type": "plain_text", "text": "Approve"}, "disabled": true, "disabled_reason": reason}
+	if err := slackblocks.Validate(control); err != nil {
+		t.Fatal(err)
+	}
+	reason["emoji"] = "false"
+	assertValidationError(t, slackblocks.Validate(control), slackblocks.TypeMismatch, "disabled_reason.emoji")
+	delete(reason, "emoji")
+	reason["verbatim"] = false
+	assertValidationError(t, slackblocks.Validate(control), slackblocks.TypeMismatch, "disabled_reason.verbatim")
+}

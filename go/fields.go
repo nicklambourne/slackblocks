@@ -296,6 +296,14 @@ func (b *builder) Filetypes(values ...string) *builder {
 // Filter sets a conversation filter.
 func (b *builder) Filter(value any) *builder { return b.set("filter", value) }
 
+// Disabled sets whether this control accepts interactions.
+func (b *builder) Disabled(value bool) *builder { return b.set("disabled", value) }
+
+// DisabledReason explains why the control is disabled.
+func (b *builder) DisabledReason(value any) *builder {
+	return b.coerce("disabled_reason", plainTextLike).set("disabled_reason", value)
+}
+
 // FocusOnLoad controls initial focus in a view.
 func (b *builder) FocusOnLoad(value bool) *builder { return b.set("focus_on_load", value) }
 

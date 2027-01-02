@@ -10,15 +10,23 @@ defmodule Slackblocks.Elements.FeedbackButtons do
   * `positive_button` — Sets the button for positive feedback. Required.
   * `negative_button` — Sets the button for negative feedback. Required.
   * `action_id` — Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block. Optional; `nil` omits the field.
+  * `disabled` — Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; `nil` omits the field.
+  * `disabled_reason` — Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; `nil` omits the field.
   """
   alias Slackblocks.Internal.Value
   @enforce_keys [:positive_button, :negative_button]
-  defstruct positive_button: nil, negative_button: nil, action_id: nil
+  defstruct positive_button: nil,
+            negative_button: nil,
+            action_id: nil,
+            disabled: nil,
+            disabled_reason: nil
 
   @type t :: %__MODULE__{
           positive_button: Slackblocks.Objects.FeedbackButton.t(),
           negative_button: Slackblocks.Objects.FeedbackButton.t(),
-          action_id: binary() | nil
+          action_id: binary() | nil,
+          disabled: boolean() | nil,
+          disabled_reason: Slackblocks.Objects.PlainText.t() | nil
         }
 
   @doc "Constructs and validates a value. Text conveniences apply to keyword input."

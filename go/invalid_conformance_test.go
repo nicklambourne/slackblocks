@@ -269,6 +269,12 @@ func invalidConstruction(id string) error {
 		return buildError(slackblocks.NewPlainText().Text(""))
 	case "text-too-long":
 		return buildError(slackblocks.NewPlainText().Text(repeated("x", 3001)))
+	case "disabled-reason-missing-flag":
+		return buildError(slackblocks.NewButton().Text("Approve").DisabledReason("Pending"))
+	case "disabled-reason-false":
+		return buildError(slackblocks.NewButton().Text("Approve").Disabled(false).DisabledReason("Pending"))
+	case "disabled-reason-too-long":
+		return buildError(slackblocks.NewButton().Text("Approve").Disabled(true).DisabledReason(strings.Repeat("😀", 151)))
 	case "button-agent-prompt-too-long":
 		return buildError(slackblocks.NewButton().Text("A").AgentPrompt(strings.Repeat("😀", 4001)))
 	case "button-agent-prompt-display-without-prompt":

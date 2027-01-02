@@ -144,6 +144,17 @@ instance FromJSON RichTextEmoji where parseJSON = checkedParser
 '''
 
 
+def field_doc(t, f, enums):
+    description = f['description']
+    if f.get('required'):
+        description += ' Required.'
+    else:
+        description += ' Optional; Nothing omits the field. Factory default: @' + default(t, f, enums) + '@.'
+    if f.get('limits'):
+        description += ' Shared limit: @' + f['limits'] + '@.'
+    return description
+
+
 def generate(model):
     roles = resolve(model)
     exports = ['packageVersion', 'specVersion']
@@ -164,12 +175,25 @@ def generate(model):
             lines += emoji_source().splitlines()
             continue
         n = name(t['name']); factory = lower(n); fs = t['fields']; required = [f for f in fs if f.get('required')]
+        # Preserve exported positional field records and patterns. The two new
+        # keys travel through inspected extensions, checked at every rebuild.
+        control = any(f['wire'] == 'disabled_reason' for f in fs)
+        if control:
+            fs = [f for f in fs if f['wire'] not in {'disabled', 'disabled_reason'}]
+            exports += [factory+'Disabled', factory+'DisabledReason', 'with'+n+'Disabled']
         exports += [n, n+'Fields(..)', factory, 'build'+n, 'inspect'+n]
         lines += ['-- | ' + t['description'], '--', '-- <' + t['docUrl'] + '>']
         lines += ['-- ' + r for r in t['rules']]
-        lines += [f'newtype {n} = Checked{n} {n}Fields deriving (Eq, Show)', f'-- | Editable construction input. Call \'build{n}\' before encoding.', f'data {n}Fields = {n}Fields']
-        fielddecls = [(fieldname(t,f), native(f) if f.get('required') else 'Maybe ('+native(f)+')',f['description'] + (' Required.' if f.get('required') else ' Optional; Nothing omits the field. Factory default: @' + default(t, f, enums) + '@.') + (' Shared limit: @' + f['limits'] + '@.' if f.get('limits') else '')) for f in fs]
-        fielddecls.append((factory+'Extensions', 'Map Text Value', 'Unmodeled extension fields. Reserved and modeled keys are rejected.'))
+        representation = (f'data {n} = Checked{n} {n}Fields (Maybe Bool) (Maybe PlainText)' if control
+                          else f'newtype {n} = Checked{n} {n}Fields')
+        pattern = f'Checked{n} fields' + (' _ _' if control else '')
+        lines += [representation + ' deriving (Eq, Show)', f'-- | Editable construction input. Call \'build{n}\' before encoding.', f'data {n}Fields = {n}Fields']
+        fielddecls = [(fieldname(t,f), native(f) if f.get('required') else 'Maybe ('+native(f)+')', field_doc(t, f, enums)) for f in fs]
+        extension_doc = 'Unmodeled extension fields. Reserved and modeled keys are rejected.'
+        if control:
+            extension_doc = (f"Inspected fields retain the checked control state here for record compatibility. "
+                             f"Use 'with{n}Disabled' to change it. Other modeled and reserved keys are rejected.")
+        fielddecls.append((factory+'Extensions', 'Map Text Value', extension_doc))
         for i,(fn,typ,desc) in enumerate(fielddecls):
             lines += [('  { ' if i==0 else '  , ') + fn + ' :: ' + typ + ' -- ^ ' + desc]
         lines += ['  } deriving (Eq, Show)', f'-- | Start editable fields for {n}; required arguments follow the signature.', '-- Optional fields start absent except the explicit shared defaults; no block ID is invented.', f'-- Finish with \'build{n}\' to validate before JSON encoding.', f'{factory} :: ' + ' -> '.join([native(f) for f in required]+[n+'Fields'])]
@@ -179,10 +203,17 @@ def generate(model):
             values.append(args[required.index(f)] if f.get('required') else default(t,f,enums))
         values.append('Map.empty')
         lines += [factory+' '+ ' '.join(args) + ' = '+n+'Fields '+' '.join('('+v+')' for v in values),
-                  f'-- | Inspect immutable construction fields. Rebuild edits with \'build{n}\' to revalidate.', f'inspect{n} :: {n} -> {n}Fields',f'inspect{n} (Checked{n} fields) = fields',
-                  f'-- | Validate fields, extensions and receiving context. Return structured errors or a checked {n}.', f'build{n} :: {n}Fields -> Result {n}',f'build{n} fields = do',
-                  f'  checkExtensions {hslist(string(f["wire"]) for f in fs)} ({factory}Extensions fields)',
-                  f'  validateFields {string(t["name"])} (wire{n} fields)',f'  pure (Checked{n} fields)',
+                  f'-- | Inspect immutable construction fields. Rebuild edits with \'build{n}\' to revalidate.', f'inspect{n} :: {n} -> {n}Fields',f'inspect{n} ({pattern}) = fields',
+                  f'-- | Validate fields, extensions and receiving context. Return structured errors or a checked {n}.', f'build{n} :: {n}Fields -> Result {n}',f'build{n} {"input" if control else "fields"} = do']
+        if control:
+            lines += [f'  let fields = input {{ {factory}Extensions = Map.filterWithKey (\\key val -> val /= Null || key `notElem` ["disabled", "disabled_reason"]) ({factory}Extensions input) }}']
+        lines += [f'  checkExtensions {hslist(string(f["wire"]) for f in fs)} ({factory}Extensions fields)']
+        if control:
+            lines += [f'  obj <- wireObject {string(t["wireType"])} (wire{n} fields)',
+                      '  flag <- optionalField "disabled" obj',
+                      '  reason <- optionalField "disabled_reason" obj']
+        lines += [f'  validateFields {string(t["name"])} (wire{n} fields)',
+                  '  pure (Checked' + n + ' fields' + (' flag reason' if control else '') + ')',
                   f'wire{n} :: {n}Fields -> Value',f'wire{n} fields = object $']
         pieces = ['['+'"type" .= ('+string(t['wireType'])+' :: Text)'+']'] if t['wireType'] else ['[]']
         for f in fs:
@@ -196,7 +227,21 @@ def generate(model):
         if t['name'] == 'TaskCardBlock':
             position = lines.index('  pure (CheckedTaskCardBlock fields)')
             lines.insert(position, '  standaloneTask (wireTaskCardBlock fields)')
-        lines += ['    '+ ' <> '.join(pieces),f'instance ToJSON {n} where toJSON (Checked{n} fields) = wire{n} fields']
+        lines += ['    '+ ' <> '.join(pieces),f'instance ToJSON {n} where toJSON ({pattern}) = wire{n} fields']
+        if control:
+            fields = {f['wire']: f for f in t['fields']}
+            lines += ['-- | ' + field_doc(t, fields['disabled'], enums),
+                      f'{factory}Disabled :: {n} -> Maybe Bool',
+                      f'{factory}Disabled (Checked{n} _ flag _) = flag',
+                      '-- | ' + field_doc(t, fields['disabled_reason'], enums),
+                      f'{factory}DisabledReason :: {n} -> Maybe PlainText',
+                      f'{factory}DisabledReason (Checked{n} _ _ reason) = reason',
+                      '-- | Replace both settings. A reason requires Just True. Nothing removes a field.',
+                      f'with{n}Disabled :: Maybe Bool -> Maybe PlainText -> {n} -> Result {n}',
+                      f'with{n}Disabled flag reason (Checked{n} fields _ _) =',
+                      f'  let ext = {factory}Extensions fields',
+                      '      updated = Map.alter (const (toJSON <$> flag)) "disabled" $ Map.alter (const (toJSON <$> reason)) "disabled_reason" ext',
+                      f'   in build{n} (fields {{ {factory}Extensions = updated }})']
         if t['name'] == 'TaskCardBlock':
             lines += ['instance FromSlackJSON TaskCardBlock where fromSlackJSON = decodeTaskCard buildTaskCardBlock',
                       'decodeTaskCard :: (TaskCardBlockFields -> Result a) -> Value -> Result a',

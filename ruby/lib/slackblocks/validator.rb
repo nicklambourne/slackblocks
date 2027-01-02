@@ -9,6 +9,10 @@ module Slackblocks
 
         check_limits(wire[field.fetch("wire")], field["limits"], "#{path}.#{field.fetch("wire")}")
       end
+      if wire.key?("disabled_reason") && klass::FIELD_SPECS.any? { |field| field["wire"] == "disabled_reason" }
+        fail!("missing-required", "#{path}.disabled", "required with disabled_reason") unless wire.key?("disabled")
+        fail!("invalid-usage", "#{path}.disabled", "disabled_reason requires disabled to be true") unless wire["disabled"] == true
+      end
       special(klass, wire, path)
     end
 

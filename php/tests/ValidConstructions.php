@@ -13,6 +13,10 @@ final class ValidConstructions
     public static function all(): array
     {
         return [
+            'elements/button_disabled_at_limit' => static fn(): S\Value => new S\ButtonElement(text: "Approve", disabled: true, disabledReason: str_repeat("😀", 150)),
+            'elements/button_disabled_reason' => static fn(): S\Value => new S\ButtonElement(text: "Approve", disabled: true, disabledReason: "Pending"),
+            'elements/button_disabled' => static fn(): S\Value => new S\ButtonElement(text: "Approve", disabled: true),
+            'elements/button_enabled' => static fn(): S\Value => new S\ButtonElement(text: "Approve", disabled: false),
             "rich_text/color_minimal" => static fn(): S\Value => new S\RichTextColor(value: "#aBc"),
             "rich_text/color_full" => static fn(): S\Value => new S\RichTextColor(value: "#aBc", style: new S\RichTextStyle(bold: false, italic: false, strike: false, highlight: false, clientHighlight: false, underline: false, unlink: false)),
             "rich_text/file_minimal" => static fn(): S\Value => new S\RichTextFile(fileId: "F12345678"),

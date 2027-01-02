@@ -16,6 +16,28 @@ namespace Slackblocks.Elements;
 [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Slackblocks.Internal.SlackObjectJsonConverterFactory))]
 public sealed partial class IconButtonElement : global::Slackblocks.SlackObject, global::Slackblocks.Elements.IElement, global::Slackblocks.Blocks.IContextActionsElement
 {
+    /// <summary>Preserves the original constructor for compiled consumers.</summary>
+    /// <param name="text">The text used as the button's accessible name. Required. A string is sent as a <c>plain_text</c> text object.</param>
+    /// <param name="icon">The icon shown on the button. Required.</param>
+    /// <param name="actionId">The identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block. Slack allows at most 255 characters.</param>
+    /// <param name="value">The application-defined value sent in interaction payloads. Slack allows at most 2000 characters.</param>
+    /// <param name="confirm">A confirmation dialog shown before the action is sent.</param>
+    /// <param name="accessibilityLabel">The label read by screen readers in place of the visible text. Slack allows at most 75 characters.</param>
+    /// <param name="visibleToUserIds">The IDs of users who can see this button. Slack allows at most 10 items.</param>
+    /// <param name="additionalFields">Slack fields that have no named parameter yet, such as a field Slack introduced after this release. Values must be strings, numbers, booleans, lists, dictionaries, JSON nodes, or slackblocks values, and are validated with the rest of the object. Typed properties do not reflect them, and a field cannot be set both here and through its named parameter.</param>
+    public IconButtonElement(
+        global::Slackblocks.Objects.PlainText text,
+        global::Slackblocks.Elements.IconButtonIcon? icon,
+        string? actionId,
+        string? value,
+        global::Slackblocks.Objects.Confirmation? confirm,
+        string? accessibilityLabel,
+        global::System.Collections.Generic.IEnumerable<string>? visibleToUserIds,
+        global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields)
+        : this(text, icon, actionId, value, confirm, accessibilityLabel, visibleToUserIds, additionalFields, null, null)
+    {
+    }
+
     /// <summary>Creates and validates a <see cref="IconButtonElement"/>.</summary>
     /// <param name="text">The text used as the button's accessible name. Required. A string is sent as a <c>plain_text</c> text object.</param>
     /// <param name="icon">The icon shown on the button. Required.</param>
@@ -24,6 +46,8 @@ public sealed partial class IconButtonElement : global::Slackblocks.SlackObject,
     /// <param name="confirm">A confirmation dialog shown before the action is sent.</param>
     /// <param name="accessibilityLabel">The label read by screen readers in place of the visible text. Slack allows at most 75 characters.</param>
     /// <param name="visibleToUserIds">The IDs of users who can see this button. Slack allows at most 10 items.</param>
+    /// <param name="disabled">Whether interaction is disabled. Omit for Slack's enabled default.</param>
+    /// <param name="disabledReason">Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Slack allows at most 150 characters. A string is sent as a <c>plain_text</c> text object.</param>
     /// <param name="additionalFields">Slack fields that have no named parameter yet, such as a field Slack introduced after this release. Values must be strings, numbers, booleans, lists, dictionaries, JSON nodes, or slackblocks values, and are validated with the rest of the object. Typed properties do not reflect them, and a field cannot be set both here and through its named parameter.</param>
     /// <exception cref="global::Slackblocks.ValidationException">The value breaks a Block Kit rule, such as a missing required field or an exceeded length limit.</exception>
     /// <exception cref="global::System.ArgumentException">A collection contains <see langword="null"/>, or an additional field cannot be written as JSON or repeats a named parameter.</exception>
@@ -35,7 +59,9 @@ public sealed partial class IconButtonElement : global::Slackblocks.SlackObject,
         global::Slackblocks.Objects.Confirmation? confirm = null,
         string? accessibilityLabel = null,
         global::System.Collections.Generic.IEnumerable<string>? visibleToUserIds = null,
-        global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields = null)
+        global::System.Collections.Generic.IReadOnlyDictionary<string, object?>? additionalFields = null,
+        bool? disabled = null,
+        global::Slackblocks.Objects.PlainText? disabledReason = null)
     {
         var wire = new global::Slackblocks.Internal.WireBuilder("IconButtonElement", "icon_button");
         Text = wire.Text("text", text, "plain_text")!;
@@ -45,6 +71,8 @@ public sealed partial class IconButtonElement : global::Slackblocks.SlackObject,
         Confirm = wire.Object("confirm", confirm);
         AccessibilityLabel = wire.String("accessibility_label", accessibilityLabel);
         VisibleToUserIds = wire.Strings("visible_to_user_ids", visibleToUserIds);
+        Disabled = wire.Boolean("disabled", disabled);
+        DisabledReason = wire.Text("disabled_reason", disabledReason, "plain_text");
         Initialize(wire.Build(additionalFields));
     }
 
@@ -73,4 +101,12 @@ public sealed partial class IconButtonElement : global::Slackblocks.SlackObject,
     /// <summary>Gets the IDs of users who can see this button.</summary>
     /// <value>The values in order, or an empty list when none were set.</value>
     public global::System.Collections.Generic.IReadOnlyList<string> VisibleToUserIds { get; }
+
+    /// <summary>Gets whether interaction is disabled. Omit for Slack's enabled default.</summary>
+    /// <value>The value, or <see langword="null"/> when it was not set.</value>
+    public bool? Disabled { get; }
+
+    /// <summary>Gets the <c>disabled_reason</c> field.</summary>
+    /// <value>The value, or <see langword="null"/> when it was not set.</value>
+    public global::Slackblocks.Objects.PlainText? DisabledReason { get; }
 }

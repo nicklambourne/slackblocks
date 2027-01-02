@@ -1,4 +1,9 @@
 {
+  "element": {
+    "disabled_reason": {
+      "max_length": 150
+    }
+  },
   "rich_text": {
     "channel": {
       "tab_id": {

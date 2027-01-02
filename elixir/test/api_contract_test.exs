@@ -97,6 +97,9 @@ defmodule Slackblocks.ApiContractTest do
         end
 
         if field["kind"] == "text" and field["coerce"] in ["plain_text", "mrkdwn"] do
+          value =
+            if key == :disabled_reason, do: module.change!(value, disabled: true), else: value
+
           updated = module.change!(value, [{key, "native text"}])
           assert Map.fetch!(updated, key).text == "native text"
           assert Schema.model(Map.fetch!(updated, key).__struct__).wire == field["coerce"]

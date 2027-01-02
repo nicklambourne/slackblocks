@@ -58,6 +58,7 @@ def main():
                 "rich-text-styles.mdx",
                 "rich-text-dates.mdx",
                 "rich-text-references.mdx",
+                "disabled-controls.mdx",
             }:
                 expected = json.loads(re.search(r"```json\n([\s\S]*?)\n```", source)[1])
             cases.append((label, code, expected))
@@ -72,6 +73,7 @@ def main():
                     "rich-text-styles.mdx",
                     "rich-text-dates.mdx",
                     "rich-text-references.mdx",
+                    "disabled-controls.mdx",
                 )
             )
             for label, _, expected in cases

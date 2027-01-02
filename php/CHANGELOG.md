@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Support optional disabled controls and plain-text reasons on 26 element types. A reason requires an explicitly disabled control and allows up to 150 characters.
+
 - Limit App Home to six data visualization blocks, including charts in layouts. A seventh chart now fails validation. Messages retain their separate two-chart limit.
 
 ## [4.0.2] — 2026-12-13

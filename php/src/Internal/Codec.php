@@ -174,6 +174,9 @@ final class Codec
                 }
                 return new RichTextStyle(...$args);
             case 'text':
+                if ($field['wire'] === 'disabled_reason' && is_string($value)) {
+                    throw $bad();
+                }
                 if (is_string($value)) {
                     $class = $field['coerce'] === 'plain_text' ? \Slackblocks\PlainText::class : \Slackblocks\MarkdownText::class;
                     return self::decode($class, (object) ['type' => $field['coerce'], 'text' => $value], $path);

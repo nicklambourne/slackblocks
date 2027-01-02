@@ -1,5 +1,5 @@
 {
-  "spec_version": "1.11.0",
+  "spec_version": "1.12.0",
   "types": [
     {
       "name": "ActionsBlock",
@@ -1176,6 +1176,23 @@
           "wire": "agent_prompt_display",
           "kind": "string",
           "description": "Sets the collapsed Slackbot message text in place of the full prompt. Requires agent_prompt. Omit this field to let Slack use the button text; the full prompt remains expandable."
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": [
@@ -1241,6 +1258,23 @@
           "coerce": "plain_text",
           "description": "Sets the placeholder text shown before a value is chosen.",
           "limits": "select.placeholder"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []
@@ -1303,6 +1337,23 @@
           "coerce": "plain_text",
           "description": "Sets the placeholder text shown before a value is chosen.",
           "limits": "select.placeholder"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []
@@ -1359,6 +1410,23 @@
           "wire": "focus_on_load",
           "kind": "boolean",
           "description": "Sets whether the element receives focus when the view opens. Only one element per view may do so."
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []
@@ -1437,6 +1505,23 @@
           "coerce": "plain_text",
           "description": "Sets the placeholder text shown before a value is chosen.",
           "limits": "select.placeholder"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []
@@ -1514,6 +1599,23 @@
           "coerce": "plain_text",
           "description": "Sets the placeholder text shown before a value is chosen.",
           "limits": "select.placeholder"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []
@@ -1569,6 +1671,23 @@
           "coerce": "plain_text",
           "description": "Sets the placeholder text shown before a value is chosen.",
           "limits": "date_picker.placeholder"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": [
@@ -1616,6 +1735,23 @@
           "wire": "focus_on_load",
           "kind": "boolean",
           "description": "Sets whether the element receives focus when the view opens. Only one element per view may do so."
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []
@@ -1671,6 +1807,23 @@
           "coerce": "plain_text",
           "description": "Sets the placeholder text shown before a value is chosen.",
           "limits": "email_input.placeholder"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []
@@ -1743,6 +1896,23 @@
           "coerce": "plain_text",
           "description": "Sets the placeholder text shown before a value is chosen.",
           "limits": "select.placeholder"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": [
@@ -1809,6 +1979,23 @@
           "coerce": "plain_text",
           "description": "Sets the placeholder text shown before a value is chosen.",
           "limits": "select.placeholder"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []
@@ -1850,6 +2037,23 @@
           "kind": "string",
           "description": "Sets the identifier Slack returns in interaction payloads when a user acts on this element. It must be unique among the elements of its block.",
           "limits": "action_id"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []
@@ -1888,6 +2092,23 @@
           "kind": "int",
           "description": "Sets the maximum number of files a user can upload.",
           "limits": "file_input.max_files"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []
@@ -1964,6 +2185,23 @@
           "kind": "stringList",
           "description": "Adds the IDs of users who can see this button.",
           "limits": "icon_button.visible_to_user_ids"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []
@@ -2085,6 +2323,23 @@
           "coerce": "plain_text",
           "description": "Sets the placeholder text shown before a value is chosen.",
           "limits": "number_input.placeholder"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": [
@@ -2126,6 +2381,23 @@
           "kind": "object",
           "type": "Confirmation",
           "description": "Sets a confirmation dialog shown before the action is sent."
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []
@@ -2204,6 +2476,23 @@
           "coerce": "plain_text",
           "description": "Sets the placeholder text shown before a value is chosen.",
           "limits": "plain_text_input.placeholder"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": [
@@ -2262,6 +2551,23 @@
           "wire": "focus_on_load",
           "kind": "boolean",
           "description": "Sets whether the element receives focus when the view opens. Only one element per view may do so."
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []
@@ -2335,6 +2641,23 @@
           "kind": "int",
           "description": "Sets the maximum visible height of the input, in lines.",
           "limits": "rich_text_input.max_lines"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []
@@ -2417,6 +2740,23 @@
           "coerce": "plain_text",
           "description": "Sets the placeholder text shown before a value is chosen.",
           "limits": "select.placeholder"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": [
@@ -2493,6 +2833,23 @@
           "coerce": "plain_text",
           "description": "Sets the placeholder text shown before a value is chosen.",
           "limits": "select.placeholder"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": [
@@ -2557,6 +2914,23 @@
           "coerce": "plain_text",
           "description": "Sets the placeholder text shown before a value is chosen.",
           "limits": "time_picker.placeholder"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": [
@@ -2614,6 +2988,23 @@
           "coerce": "plain_text",
           "description": "Sets the placeholder text shown before a value is chosen.",
           "limits": "url_input.placeholder"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []
@@ -2677,6 +3068,23 @@
           "coerce": "plain_text",
           "description": "Sets the placeholder text shown before a value is chosen.",
           "limits": "select.placeholder"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []
@@ -2732,6 +3140,23 @@
           "coerce": "plain_text",
           "description": "Sets the placeholder text shown before a value is chosen.",
           "limits": "select.placeholder"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []
@@ -2798,6 +3223,23 @@
           "kind": "string",
           "description": "Sets the label read by screen readers in place of the visible text.",
           "limits": "workflow_button.accessibility_label"
+        },
+        {
+          "method": "disabled",
+          "goMethod": "Disabled",
+          "wire": "disabled",
+          "kind": "boolean",
+          "description": "Sets whether interaction is disabled. Omit for Slack's enabled default."
+        },
+        {
+          "method": "disabledReason",
+          "goMethod": "DisabledReason",
+          "wire": "disabled_reason",
+          "kind": "text",
+          "type": "PlainText",
+          "coerce": "plain_text",
+          "description": "Explains why the control is disabled in 1\u2013150 plain-text characters. Requires disabled to be true.",
+          "limits": "element.disabled_reason"
         }
       ],
       "rules": []

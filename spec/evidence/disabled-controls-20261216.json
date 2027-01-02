@@ -1,0 +1,379 @@
+{
+  "checked_on": "2026-12-16",
+  "timezone": "Australia/Sydney",
+  "source": "Official field tables and synthetic test workspace. No customer data, credentials, identifiers or interaction payloads.",
+  "flag": true,
+  "reason": {
+    "type": "plain_text",
+    "text": "Waiting for review"
+  },
+  "schema_method": "blocks.validate",
+  "schema_controls": [
+    {
+      "type": "button",
+      "parent": "actions",
+      "surface": "message",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/button-element/"
+    },
+    {
+      "type": "channels_select",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element/"
+    },
+    {
+      "type": "checkboxes",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/checkboxes-element/"
+    },
+    {
+      "type": "conversations_select",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element/"
+    },
+    {
+      "type": "datepicker",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/date-picker-element/"
+    },
+    {
+      "type": "datetimepicker",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/datetime-picker-element/"
+    },
+    {
+      "type": "email_text_input",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/email-input-element/"
+    },
+    {
+      "type": "external_select",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element/"
+    },
+    {
+      "type": "feedback_buttons",
+      "parent": "context_actions",
+      "surface": "message",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/feedback-buttons-element/"
+    },
+    {
+      "type": "file_input",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/file-input-element/"
+    },
+    {
+      "type": "icon_button",
+      "parent": "context_actions",
+      "surface": "message",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/icon-button-element/"
+    },
+    {
+      "type": "multi_channels_select",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/"
+    },
+    {
+      "type": "multi_conversations_select",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/"
+    },
+    {
+      "type": "multi_external_select",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/"
+    },
+    {
+      "type": "multi_static_select",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/"
+    },
+    {
+      "type": "multi_users_select",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element/"
+    },
+    {
+      "type": "number_input",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/number-input-element/"
+    },
+    {
+      "type": "overflow",
+      "parent": "actions",
+      "surface": "message",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/overflow-menu-element/"
+    },
+    {
+      "type": "plain_text_input",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/plain-text-input-element/"
+    },
+    {
+      "type": "radio_buttons",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/radio-button-group-element/"
+    },
+    {
+      "type": "rich_text_input",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/rich-text-input-element/"
+    },
+    {
+      "type": "static_select",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element/"
+    },
+    {
+      "type": "timepicker",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/time-picker-element/"
+    },
+    {
+      "type": "url_text_input",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/url-input-element/"
+    },
+    {
+      "type": "users_select",
+      "parent": "input",
+      "surface": "modal",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element/"
+    },
+    {
+      "type": "workflow_button",
+      "parent": "actions",
+      "surface": "message",
+      "accepted": true,
+      "source": "https://docs.slack.dev/reference/block-kit/block-elements/workflow-button-element/"
+    }
+  ],
+  "boundaries": [
+    {
+      "test": "String flag",
+      "method": "blocks.validate",
+      "accepted": false,
+      "error": "invalid_message",
+      "detail": {
+        "message": "must be a boolean",
+        "pointer": "/blocks/0/elements/0/disabled"
+      }
+    },
+    {
+      "test": "Markdown explanation",
+      "method": "blocks.validate",
+      "accepted": false,
+      "error": "invalid_message",
+      "detail": {
+        "message": "must be a valid enum value",
+        "pointer": "/blocks/0/elements/0/disabled_reason/type"
+      }
+    },
+    {
+      "test": "Empty explanation",
+      "method": "blocks.validate",
+      "accepted": false,
+      "error": "invalid_message",
+      "detail": {
+        "message": "must be more than 0 characters",
+        "pointer": "/blocks/0/elements/0/disabled_reason/text"
+      }
+    },
+    {
+      "test": "Explanation without flag",
+      "method": "blocks.validate",
+      "accepted": true
+    },
+    {
+      "test": "Explanation with false",
+      "method": "blocks.validate",
+      "accepted": true
+    },
+    {
+      "test": "Explanation without flag",
+      "method": "chat.update",
+      "accepted": false,
+      "error": "invalid_blocks",
+      "detail": "[ERROR] disabled_reason requires disabled to be true [json-pointer:/blocks/0/elements/0/disabled_reason]"
+    },
+    {
+      "test": "Explanation with false",
+      "method": "chat.update",
+      "accepted": false,
+      "error": "invalid_blocks",
+      "detail": "[ERROR] disabled_reason requires disabled to be true [json-pointer:/blocks/0/elements/0/disabled_reason]"
+    },
+    {
+      "test": "150 grinning-face emoji",
+      "method": "chat.update",
+      "accepted": true
+    },
+    {
+      "test": "151 grinning-face emoji",
+      "method": "chat.update",
+      "accepted": false,
+      "error": "invalid_blocks",
+      "detail": "[ERROR] must be less than 151 characters [json-pointer:/blocks/0/elements/0/disabled_reason/text]"
+    },
+    {
+      "test": "Workflow button with synthetic link trigger",
+      "method": "chat.update",
+      "accepted": false,
+      "error": "invalid_blocks",
+      "detail": "[ERROR] invalid trigger url [json-pointer:/blocks/0/elements/0]"
+    }
+  ],
+  "receipts": [
+    {
+      "method": "chat.postMessage",
+      "parents": [
+        "actions",
+        "actions",
+        "context_actions",
+        "context_actions"
+      ],
+      "controls": [
+        "button",
+        "overflow",
+        "feedback_buttons",
+        "icon_button"
+      ],
+      "disabled": true,
+      "explanation_returned": true,
+      "charts": 0
+    },
+    {
+      "method": "chat.update",
+      "parents": [
+        "section"
+      ],
+      "controls": [
+        "button"
+      ],
+      "disabled": true,
+      "explanation_returned": true,
+      "charts": 0
+    },
+    {
+      "method": "chat.update",
+      "parents": [
+        "actions"
+      ],
+      "controls": [
+        "button"
+      ],
+      "disabled": false,
+      "explanation_returned": false,
+      "charts": 0
+    },
+    {
+      "method": "views.publish",
+      "parents": [
+        "actions"
+      ],
+      "controls": [
+        "button"
+      ],
+      "disabled": true,
+      "explanation_returned": true,
+      "charts": 0
+    },
+    {
+      "method": "views.publish",
+      "parents": [
+        "actions"
+      ],
+      "controls": [
+        "button"
+      ],
+      "disabled": false,
+      "explanation_returned": false,
+      "charts": 0
+    },
+    {
+      "method": "views.publish",
+      "parents": [
+        "input"
+      ],
+      "controls": [
+        "plain_text_input"
+      ],
+      "disabled": true,
+      "explanation_returned": true,
+      "charts": 0
+    },
+    {
+      "method": "views.publish",
+      "parents": [
+        "input",
+        "input",
+        "input"
+      ],
+      "controls": [
+        "checkboxes",
+        "static_select",
+        "datepicker"
+      ],
+      "disabled": true,
+      "explanation_returned": true,
+      "charts": 0
+    },
+    {
+      "method": "views.publish",
+      "parents": [
+        "actions"
+      ],
+      "controls": [
+        "button"
+      ],
+      "disabled": true,
+      "explanation_returned": true,
+      "charts": 6
+    }
+  ],
+  "scope": "The 26 schema probes use objects built in Python. Slack accepted four of these message controls together and returned both fields. An invalid synthetic link trigger prevented workflow button delivery. Slack normalizes emoji in returned messages. These results do not establish tooltip rendering, interaction suppression, or modal submission behavior."
+}

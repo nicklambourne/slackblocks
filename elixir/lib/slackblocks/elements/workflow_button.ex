@@ -13,6 +13,8 @@ defmodule Slackblocks.Elements.WorkflowButton do
   * `confirm` — Sets a confirmation dialog shown before the action is sent. Optional; `nil` omits the field.
   * `style` — Sets the button's emphasis. Omit it for the default neutral style. Optional; `nil` omits the field.
   * `accessibility_label` — Sets the label read by screen readers in place of the visible text. Optional; `nil` omits the field.
+  * `disabled` — Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; `nil` omits the field.
+  * `disabled_reason` — Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; `nil` omits the field.
   """
   alias Slackblocks.Internal.Value
   @enforce_keys [:text, :workflow, :action_id]
@@ -21,7 +23,9 @@ defmodule Slackblocks.Elements.WorkflowButton do
             action_id: nil,
             confirm: nil,
             style: nil,
-            accessibility_label: nil
+            accessibility_label: nil,
+            disabled: nil,
+            disabled_reason: nil
 
   @type t :: %__MODULE__{
           text: Slackblocks.Objects.PlainText.t(),
@@ -29,7 +33,9 @@ defmodule Slackblocks.Elements.WorkflowButton do
           action_id: binary(),
           confirm: Slackblocks.Objects.Confirmation.t() | nil,
           style: Slackblocks.Types.button_style() | nil,
-          accessibility_label: binary() | nil
+          accessibility_label: binary() | nil,
+          disabled: boolean() | nil,
+          disabled_reason: Slackblocks.Objects.PlainText.t() | nil
         }
 
   @doc "Constructs and validates a value. Text conveniences apply to keyword input."

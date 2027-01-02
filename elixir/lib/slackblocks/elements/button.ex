@@ -16,6 +16,8 @@ defmodule Slackblocks.Elements.Button do
   * `accessibility_label` — Sets the label read by screen readers in place of the visible text. Optional; `nil` omits the field.
   * `agent_prompt` — Sets a prompt sent to Slackbot when AI is available to the clicking user. The app receives a block_actions payload in either case and must acknowledge it within three seconds. Optional; `nil` omits the field.
   * `agent_prompt_display` — Sets the collapsed Slackbot message text in place of the full prompt. Requires agent_prompt. Omit this field to let Slack use the button text; the full prompt remains expandable. Optional; `nil` omits the field.
+  * `disabled` — Sets whether interaction is disabled. Omit for Slack's enabled default. Optional; `nil` omits the field.
+  * `disabled_reason` — Explains why the control is disabled in 1–150 plain-text characters. Requires disabled to be true. Optional; `nil` omits the field.
   """
   alias Slackblocks.Internal.Value
   @enforce_keys [:text]
@@ -27,7 +29,9 @@ defmodule Slackblocks.Elements.Button do
             confirm: nil,
             accessibility_label: nil,
             agent_prompt: nil,
-            agent_prompt_display: nil
+            agent_prompt_display: nil,
+            disabled: nil,
+            disabled_reason: nil
 
   @type t :: %__MODULE__{
           text: Slackblocks.Objects.PlainText.t(),
@@ -38,7 +42,9 @@ defmodule Slackblocks.Elements.Button do
           confirm: Slackblocks.Objects.Confirmation.t() | nil,
           accessibility_label: binary() | nil,
           agent_prompt: binary() | nil,
-          agent_prompt_display: binary() | nil
+          agent_prompt_display: binary() | nil,
+          disabled: boolean() | nil,
+          disabled_reason: Slackblocks.Objects.PlainText.t() | nil
         }
 
   @doc "Constructs and validates a value. Text conveniences apply to keyword input."
