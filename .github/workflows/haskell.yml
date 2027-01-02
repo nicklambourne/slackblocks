@@ -69,6 +69,8 @@ jobs:
         with:
           ghc-version: ${{ matrix.ghc }}
           cabal-version: "3.16.1.0"
+          # The explicit update below must run only once per job.
+          cabal-update: false
       - name: Install Python for package checks
         if: needs.changes.outputs.relevant == 'true'
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -98,6 +100,7 @@ jobs:
         with:
           ghc-version: "9.6.7"
           cabal-version: "3.16.1.0"
+          cabal-update: false
       - name: Install Python
         if: needs.changes.outputs.relevant == 'true'
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -145,6 +148,7 @@ jobs:
         with:
           ghc-version: ${{ matrix.ghc }}
           cabal-version: "3.16.1.0"
+          cabal-update: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         if: needs.changes.outputs.relevant == 'true'
         with:
@@ -180,6 +184,7 @@ jobs:
         with:
           ghc-version: ${{ matrix.ghc }}
           cabal-version: "3.16.1.0"
+          cabal-update: false
       - name: Execute every native suite on intermediate supported compilers
         if: needs.changes.outputs.relevant == 'true'
         run: |
@@ -210,6 +215,7 @@ jobs:
         with:
           ghc-version: ${{ matrix.ghc }}
           cabal-version: "3.16.1.0"
+          cabal-update: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         if: needs.changes.outputs.relevant == 'true'
         with:
